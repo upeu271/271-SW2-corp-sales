@@ -9,3 +9,9 @@ semana,fecha,tarea,estado,avance_pct,horas_plan,horas_real,desviacion,acciones,r
 8,2027-05-05,T-08 Criterios de valoración y refactorización,Terminada,100,25,31,+6 h: la medición después reveló un duplicado nuevo que se corrigió,Medir siempre después de refactorizar,Julia
 9,2027-05-12,T-09 Valorar y documentar resultados 25010,Terminada,100,25,27,+2 h: verificar en el repositorio público de LP2 las claves versionadas,Ninguna,Julia
 10,2027-05-19,T-10 Control de avance de la Unidad II,Terminada,100,25,23,-2 h,Preparar las entrevistas de la Unidad III con una semana de anticipación,Julia
+11,2027-05-26,T-11 Mapear el proyecto a CMMI,Terminada,100,25,26,+1 h,Ninguna,Julia
+12,2027-06-04,T-12 Auditar la gestión del proyecto (29110 PM),Terminada,100,25,30,+5 h: caracterizar 48 prácticas con evidencia,Repartir las prácticas de ingeniería entre dos auditores,Julia
+13,2027-06-11,T-13 Auditar la ingeniería (29110 SI),Terminada,100,25,27,+2 h: verificar los pull requests en la API de GitHub,Reproducir IN-01-D1 con una prueba en la auditoría del producto,Julia
+14,2027-06-18,T-14 Auditar el producto (25010),Terminada,100,25,29,+4 h: prueba de concurrencia contra Oracle y evidencia del frontend,Consolidar los hallazgos con el comité,Julia
+15,2027-06-23,T-15 Consolidar hallazgos impacto y riesgo,Terminada,100,25,26,+1 h: comité de hallazgos,Redactar el informe final desde el registro,Julia
+16,2027-06-30,T-16 Informe final y sustentación,Terminada,100,25,27,+2 h: generar el informe y ensayar la sustentación,Cerrar el proyecto con el acta de aceptación,Julia

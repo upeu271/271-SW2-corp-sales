@@ -1,0 +1,10 @@
+metrica,valor,unidad,fuente
+archivos_de_prueba,24,archivos,Vitest (ng test)
+pruebas_unitarias_frontend,126,pruebas,Vitest (ng test)
+pruebas_fallidas_frontend,0,pruebas,Vitest (ng test)
+compilacion_produccion,correcta,,ng build
+bundle_inicial,353.65,kB,"ng build (presupuesto: aviso 400 kB, error 500 kB)"
+bundle_inicial_transferido,95.28,kB,ng build (estimado con compresión)
+formato_prettier,correcto,,prettier --check
+vulnerabilidades_altas_o_criticas,0,avisos,npm audit (2026-12-08)
+vulnerabilidades_total,0,avisos,npm audit (2026-12-08)

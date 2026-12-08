@@ -1,0 +1,5 @@
+id,observacion,evidencia,origen
+O-01,Cobertura de ramas 60.3 % frente a la meta de 70 % (MC-08),checklist-producto.csv PR-13,CH-07
+O-02,Cinco clases con CBO > 20 frente a la meta de 2 (MC-06); son controladores y servicios que dependen de Spring,medicion-despues/clases.csv,MC-06
+O-03,"El registro de riesgos guarda solo el estado final, sin revisiones con fecha (PMC SP 1.3)",checklist-gestion.md,—
+O-04,Los diagramas de diseño no se actualizaron con el código final (TS SP 2.2),"checklist-ingenieria.md; entrevista de ingeniería, pregunta 4",HP-I4

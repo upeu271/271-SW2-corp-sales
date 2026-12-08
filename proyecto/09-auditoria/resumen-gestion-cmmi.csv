@@ -1,0 +1,8 @@
+area,FI,LI,PI,NI,NY,pct_FI_LI,estado
+REQM,3,1,1,0,0,80,no satisfecha
+PP,10,3,1,0,0,93,no satisfecha
+PMC,6,3,1,0,0,90,no satisfecha
+CM,6,1,0,0,0,100,satisfecha con debilidades
+PPQA,0,0,2,2,0,0,no satisfecha
+MA,1,4,3,0,0,62,no satisfecha
+Total,26,12,8,2,0,79,

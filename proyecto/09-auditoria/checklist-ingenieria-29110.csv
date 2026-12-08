@@ -1,0 +1,13 @@
+id,actividad,criterio,cumple,evidencia
+SI-01,SI.1,El equipo revisó el plan del proyecto y se comprometió con las tareas,Sí,acta-equipo.md; Sprint Planning
+SI-02,SI.2,Hay una especificación de requerimientos verificada por el equipo y validada por el cliente,Sí,matriz-requerimientos.md; LB-01 aprobada
+SI-03,SI.2,La especificación incluye las interfaces,Parcial,Contrato OpenAPI generado del código; no forma parte de la especificación de requerimientos (RD SP 2.3)
+SI-04,SI.3,Hay un diseño arquitectónico y detallado verificado,Parcial,Documento de arquitectura y diagramas; no actualizados con el código final (TS SP 2.2)
+SI-05,SI.3,Los casos de prueba se diseñan a partir de los requerimientos,Sí,casos-prueba.csv: cada CP con requerimiento e historia
+SI-06,SI.4,Los componentes se construyen y prueban de forma unitaria,Sí,104 pruebas unitarias en verde (medición S7)
+SI-07,SI.4,El código se verifica contra el diseño,Parcial,DA-03 no se cumple en concurrencia (IN-01-D1); sin revisiones por pares
+SI-08,SI.5,Se integra el software y se ejecutan las pruebas de integración,Sí,CP-06 y 20 pruebas de integración
+SI-09,SI.5,Los defectos se registran y se corrigen hasta su cierre,Sí,registro-defectos.csv DF-01 a DF-03 con causa y fecha de cierre
+SI-10,SI.5,La documentación de usuario y de operación se verifica,Sí,"manual-usuario.md, manual-tecnico.md, capacitacion.md"
+SI-11,SI.6,La configuración del software se entrega con su documentación,Parcial,Entrega en la rama semana-16; incluye una clave privada versionada
+SI-12,SI.6,El cliente recibe el producto y lo acepta,Sí,acta-aceptacion.md
