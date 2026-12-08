@@ -17,3 +17,14 @@
 
 **Evaluación (PM.3):** la desviación es menor al 10 % que fija el criterio de control del [plan](plan-proyecto.md) §9. La causa principal (+5 h en T-02) fue
 definir cómo clasificar los commits de LP2; la decisión queda documentada y no se repetirá. **Acción:** ninguna; se mantiene el plan.
+
+## Estado al 07/04/2027 (semana 4)
+
+| Indicador | Valor |
+|---|---|
+| Tareas terminadas | 4 de 16 (T-01 a T-04) |
+| Horas planificadas / reales a la fecha | 100 / 109 |
+| Desviación del esfuerzo | +9 h (+9 %) |
+
+**Evaluación (PM.3):** la desviación se acerca al umbral del 10 %. La causa de esta semana (+3 h en T-04) fue acordar las metas de la
+matriz de calidad con la patrocinadora. **Acción:** se mantiene el plan, pero se vigila T-05 (sustentación): si la desviación pasa del 10 %, se replanifica.
