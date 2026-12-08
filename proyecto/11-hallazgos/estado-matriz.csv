@@ -12,5 +12,5 @@ MC-10,Corrección funcional,0 defectos mayores,1 (H-01),❌,concurrencia-in01d1.
 MC-11,Seguridad: confidencialidad,0 secretos,2 (H-02),❌,evidencias-manuales.csv
 MC-12,Seguridad: integridad,0 SpotBugs alta,0,✅,medicion-despues
 MC-13,Gestión de nivel 2 (CMMI),≥ 70 % FI o LI,79 %,✅,checklist-gestion.md
-MC-14,Calidad del informe,100 % de hallazgos con 4 elementos,9 de 9 en este registro; se verifica en el informe (S16),🟡,hallazgos.csv
+MC-14,Calidad del informe,100 % de hallazgos con 4 elementos,9 de 9; verificado en el informe final (S16),✅,hallazgos.csv
 MC-15,Ingeniería (CMMI),≥ 70 % FI o LI,82 %,✅,checklist-ingenieria.md

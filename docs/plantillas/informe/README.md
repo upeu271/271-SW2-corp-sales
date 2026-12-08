@@ -2,7 +2,7 @@
 
 | Archivo | Para qué sirve |
 |---|---|
-| `plantilla-informe-auditoria-apa7.docx` | Plantilla oficial de la **ruta de auditoría**: 14 secciones con instrucciones en recuadros grises, que debes borrar al llenarla |
+| `plantilla-informe-auditoria-apa7.docx` | Plantilla oficial de la **ruta de auditoría**: 14 apartados (resumen, 11 secciones, referencias y apéndices) con instrucciones en recuadros azules, que debes borrar al llenarla |
 | `plantilla-informe-desarrollo-apa7.docx` | Variante **Informe de desarrollo de software** (ruta de desarrollo): el informe de Ingeniería de Software I más tres secciones de calidad (proceso, producto y madurez) |
 | `informe-caso-guia.docx` | Informe del Equipo Faro completamente lleno: úsalo como ejemplo de redacción, tablas y figuras |
 
