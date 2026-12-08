@@ -13,7 +13,7 @@ from itertools import combinations
 
 
 def main(pares_csv, salida_csv):
-    with open(pares_csv, encoding="utf-8") as f:
+    with open(pares_csv, encoding="utf-8-sig") as f:
         pares = list(csv.DictReader(f))
     nombres = []
     for p in pares:
