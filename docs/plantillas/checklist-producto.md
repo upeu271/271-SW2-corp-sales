@@ -29,7 +29,7 @@ propio producto contra las metas que prometiste.
 |---|---|
 | Plan | <enlace a tu plan de auditoría> (SCAMPI clase C; evidencia del producto) |
 | Criterios | Metas de producto de la matriz de calidad (<MC-xx a MC-yy>) y candidatos <CH-xx a CH-yy> |
-| Evidencia nueva | <archivo CSV de la reproducción> (<script>) · <resumen del frontend> (<script>) |
+| Evidencia nueva | «archivo CSV de la reproducción» («script que la genera») · «resumen del frontend» («script que lo genera») |
 | Evidencia previa | <medición, valoración u otros artefactos de semanas anteriores> |
 | Datos | `checklist-producto.csv` |
 | Auditores | <nombres> · revisó <nombre> |

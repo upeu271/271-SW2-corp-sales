@@ -53,3 +53,7 @@ Cada decisión indica **qué** se decidió, **por qué** y **cómo revertirla**.
 | Dónde | Qué falta |
 |---|---|
 | `docs/plantillas/informe/*.pdf` | Exportar los tres PDF con Word (`generar_informe.py --pdf`) y comprobar que coinciden con los `.docx` |
+| Textos de normas de pago (NTP-ISO/IEC 12207:2016, ISO/IEC 29110-5-1-2:2025 cláusulas 6, 8 y 9, ISO/IEC 25010:2023 en español) | Contrastar nombres de procesos, tareas y productos con el texto oficial: guías S1–S4 y S6, `proyecto/01-procesos`, `proyecto/02-gestion-29110`, `proyecto/04-calidad-25010`, plantilla `proceso-implementacion-si.md` |
+| CMMI | Nombres de los niveles de capacidad de la v1.3 y correspondencia de PP, PMC, CM, PPQA y MA con la V3.0 (guía S11, `mapeo-cmmi.md`) |
+| Bibliografía | Volumen de CrossTalk (2013) y DOI de Watson y McCabe (1996) en `docs/curso/fuentes.md`; roles de inspección en fuente primaria (guía S2) |
+| Sílabo | Reparto de puntos y combinación del examen teórico en las evaluaciones S5, S10, S15 y S16; tiempo de sustentación y plazo de observaciones (S16) |

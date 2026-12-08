@@ -31,7 +31,7 @@ corriges el defecto.
 | Invariante | <regla de negocio que debe cumplirse siempre> |
 | Prueba | `<ruta del archivo de la prueba>` |
 | Por qué no entra a la suite del equipo | <nombre fuera de la convención / etiqueta / carpeta; efecto sobre la medición> |
-| Comando | `<script> <archivo-csv-de-salida>` |
+| Comando | `<comando-del-script> <archivo-csv-de-salida>` |
 | Requisitos | <versión del lenguaje o JDK, Docker, base de datos, puertos> |
 | Resultados | `<ruta del CSV>` |
 | Autor y revisor | <quién la escribió> · <quién la repitió en otra máquina> |

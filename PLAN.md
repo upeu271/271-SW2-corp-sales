@@ -92,9 +92,11 @@ docs/                              # sitio: guías, meditaciones, interactivos, 
 5. Plantillas e informe APA 7.
 6. Verificación final y resumen en `AVANCE.md`.
 
+Estado al 08/12/2026: los pasos 1 a 6 están hechos; solo falta exportar los PDF del informe (paso 5).
+
 ## 6. Vacíos encontrados
 
-- No hay `mkdocs`, `pandoc` ni LibreOffice instalados: MkDocs se instala en un entorno virtual temporal; el PDF se exporta con Microsoft Word (instalado).
+- No hay `mkdocs`, `pandoc` ni LibreOffice instalados: MkDocs se instala en un entorno virtual temporal; el PDF se exporta con Microsoft Word (instalado). Al cierre, Word no respondió a la automatización (diálogo abierto) y el PDF quedó pendiente.
 - La máquina tiene JDK 17 por defecto; el sistema necesita **JDK 21** (instalado) y la herramienta CK necesita **JDK 25+** (hay JDK 26).
 - Las pruebas de integración necesitan Oracle: se usa un contenedor desechable en el puerto 1522 para no tocar el Oracle de desarrollo de LP2 (puerto 1521, en uso).
 - El texto de las normas ISO/IEC y del modelo CMMI es de pago: se verifican nombres y estructura en fuentes oficiales públicas; lo que no se pueda verificar queda como `PENDIENTE:`.
