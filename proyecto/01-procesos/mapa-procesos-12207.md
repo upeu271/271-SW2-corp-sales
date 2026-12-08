@@ -109,8 +109,9 @@ la medición existe, pero nadie definió **qué** medir ni **para qué** (no hay
 | 6.4.10 Mantenimiento del software | Aún no hay mantenimiento: el proyecto termina en la entrega | — | ➖ |
 | 6.4.11 Retiro del software | No corresponde | — | ➖ |
 
-*Nota:* 6.4.7 y 6.4.8 se marcan «No aplica» porque la entrega del curso es una **demostración**, no una instalación en la tienda;
-si la patrocinadora decide usarlo en la segunda tienda, pasan a ser obligatorios. *Por qué parciales:* la prueba de humo y la calificación
+*Nota:* 6.4.7 se marca «No aplica» porque la entrega del curso es una **demostración**, no una instalación en la tienda;
+si la patrocinadora decide usarlo en la segunda tienda, pasa a ser obligatorio. 6.4.8 sí está evidenciado: la patrocinadora
+firmó un acta de aceptación y los usuarios recibieron capacitación. *Por qué parciales:* la prueba de humo y la calificación
 cubren el flujo principal de venta, pero no todos los requerimientos no funcionales.
 
 ### 7.1 Procesos de implementación del software
