@@ -39,10 +39,10 @@ Cada decisión indica **qué** se decidió, **por qué** y **cómo revertirla**.
 ## Incidencias
 
 - 08/12/2026: en la semana 13 se caracterizó «sin especificación de API»; en la semana 14 apareció el contrato OpenAPI (springdoc). Se corrigió en la rama `semana-13` (RD SP 2.3 → LI, PI SP 2.1 → PI, MC-15 80 % → 82 %) y se propagó; la guía de la semana 13 lo usa como lección.
-- 08/12/2026: los agentes de las guías 6 a 10 reportaron inconsistencias en los artefactos (javadoc desplazado por RF-03, filas del modelo de calidad sin meta, nombres de la 25019 no verificados, guion sin bloque para Julia y Helena, conteo de smells). Se corrigieron en la rama de origen y se propagaron con merges.
+- 08/12/2026: la revisión de las guías 6 a 10 encontró inconsistencias en los artefactos (javadoc desplazado por RF-03, filas del modelo de calidad sin meta, nombres de la 25019 no verificados, guion sin bloque para Julia y Helena, conteo de smells). Se corrigieron en la rama de origen y se propagaron con merges.
 
 - 08/12/2026: el workflow de `main` falló en `generar.mjs --check` porque los enlaces de las ramas dependen de qué ramas existen en `origin`; se resolvió publicando las ramas `semana-NN` antes que `main`. Regla: publicar primero las ramas.
-- 08/12/2026: las revisiones de los agentes encontraron inconsistencias en los artefactos del caso (mapa 12207: 6.4.8 y 7.2.8; plan 29110; OU1-05; afirmación sobre riesgos). Se corrigieron en su rama de origen y se propagaron con merges (sin reescribir historia).
+- 08/12/2026: las revisiones cruzadas encontraron inconsistencias en los artefactos del caso (mapa 12207: 6.4.8 y 7.2.8; plan 29110; OU1-05; afirmación sobre riesgos). Se corrigieron en su rama de origen y se propagaron con merges (sin reescribir historia).
 
 | Fecha | Incidencia | Qué se hizo |
 |---|---|---|
