@@ -43,5 +43,10 @@ Esfuerzo: cuánto código y cuántas pruebas hay que tocar (1–3). Prioridad = 
 
 - **IN-01-D1** (actualización perdida de stock) no es un *smell*: es un **defecto** de corrección funcional. Se reporta como hallazgo, no se «refactoriza»:
   corregirlo cambia el comportamiento (requiere `@Version` o un bloqueo).
+- **Los defectos menores de la inspección IN-01** (el acta los envía a este inventario): IN-01-D3 (método `crear` largo) es el mismo
+  problema que **CS-11** y se atiende con RF-03; IN-01-D4 (dos búsquedas del producto por línea) no lo detecta ninguna herramienta y
+  Hibernate lo resuelve con una sola consulta, así que se anota como deuda menor sin acción; IN-01-D5 (usuario en el log INFO) es trivial
+  y se acepta si los logs están protegidos. IN-01-D2 (sin prueba de concurrencia) es de fiabilidad, no de mantenibilidad: queda en el
+  registro de deuda técnica de la semana 8.
 - Los 26 números mágicos de Checkstyle y los 22 avisos `EI_EXPOSE_REP` se registran como deuda menor: la mayoría están en configuración
   (tiempos de expiración, tamaños de clave) y en entidades JPA, donde exponer la lista es el patrón esperado.
