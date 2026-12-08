@@ -1,0 +1,37 @@
+a,b,ganador,razon
+Adecuación funcional,Eficiencia de desempeño,Adecuación funcional,Una venta mal calculada cuesta más que una venta lenta
+Adecuación funcional,Compatibilidad,Adecuación funcional,El sistema no convive con otros sistemas de la tienda
+Adecuación funcional,Capacidad de interacción,Adecuación funcional,Los vendedores ya aprendieron la interfaz; importa que el total y el stock sean correctos
+Adecuación funcional,Fiabilidad,Adecuación funcional,Rosa: «prefiero que el sistema se caiga a que cobre mal»
+Adecuación funcional,Seguridad,empate,Cobrar bien y que nadie anule ventas sin permiso pesan igual para Rosa (OE-2 y OE-4 del Charter de SW1)
+Adecuación funcional,Mantenibilidad,Adecuación funcional,El objetivo OE-2 (0 ventas sin stock) es el que motivó el sistema
+Adecuación funcional,Flexibilidad,Adecuación funcional,Sin corrección no tiene sentido llevarlo a otra tienda
+Adecuación funcional,Protección,Adecuación funcional,No hay riesgo físico para personas
+Eficiencia de desempeño,Compatibilidad,Eficiencia de desempeño,Tres cajas en hora punta exigen respuesta rápida; no hay integraciones
+Eficiencia de desempeño,Capacidad de interacción,empate,Rapidez del sistema y rapidez del vendedor apuntan al mismo objetivo OE-1 (venta en ≤ 1 min)
+Eficiencia de desempeño,Fiabilidad,Fiabilidad,Una caja caída detiene la venta; una caja lenta no
+Eficiencia de desempeño,Seguridad,Seguridad,Hay anulaciones y roles; una brecha cuesta más que unos segundos
+Eficiencia de desempeño,Mantenibilidad,Mantenibilidad,La segunda tienda exigirá cambios; el sistema hoy responde rápido
+Eficiencia de desempeño,Flexibilidad,empate,Escalar a dos tiendas es a la vez tema de capacidad y de flexibilidad
+Eficiencia de desempeño,Protección,Eficiencia de desempeño,No hay riesgo físico
+Compatibilidad,Capacidad de interacción,Capacidad de interacción,Los vendedores usan el sistema todo el día; no hay otros sistemas con los que convivir
+Compatibilidad,Fiabilidad,Fiabilidad,"Sin integraciones, la compatibilidad casi no se ejerce"
+Compatibilidad,Seguridad,Seguridad,Ídem
+Compatibilidad,Mantenibilidad,Mantenibilidad,Ídem
+Compatibilidad,Flexibilidad,Flexibilidad,La segunda tienda se instalará en otro equipo
+Compatibilidad,Protección,empate,Ninguna de las dos se ejerce en este contexto
+Capacidad de interacción,Fiabilidad,Fiabilidad,La interfaz ya pasó pruebas de usabilidad en SW1 (RNF-04)
+Capacidad de interacción,Seguridad,Seguridad,Las anulaciones sin control afectan el dinero de la tienda
+Capacidad de interacción,Mantenibilidad,Mantenibilidad,"El problema de Rosa es crecer, no aprender a usar el sistema"
+Capacidad de interacción,Flexibilidad,empate,Una tienda nueva necesita tanto instalar el sistema como capacitar vendedores
+Capacidad de interacción,Protección,Capacidad de interacción,No hay riesgo físico
+Fiabilidad,Seguridad,empate,Una caída y una anulación indebida cuestan parecido en una tienda pequeña
+Fiabilidad,Mantenibilidad,Fiabilidad,Primero debe funcionar todos los días
+Fiabilidad,Flexibilidad,Fiabilidad,Ídem
+Fiabilidad,Protección,Fiabilidad,No hay riesgo físico
+Seguridad,Mantenibilidad,Seguridad,"Las 5 correcciones del historial no tocaron la seguridad, pero hay una clave privada versionada en LP2"
+Seguridad,Flexibilidad,Seguridad,Ídem
+Seguridad,Protección,Seguridad,No hay riesgo físico
+Mantenibilidad,Flexibilidad,Mantenibilidad,Para la segunda tienda habrá que cambiar el código antes de instalarlo
+Mantenibilidad,Protección,Mantenibilidad,No hay riesgo físico
+Flexibilidad,Protección,Flexibilidad,No hay riesgo físico

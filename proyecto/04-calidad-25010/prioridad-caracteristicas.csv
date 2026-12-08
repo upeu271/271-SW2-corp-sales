@@ -1,0 +1,10 @@
+posicion,caracteristica,puntos,peso_pct,acumulado_pct
+1,Adecuación funcional,7.5,20.8,20.8
+2,Seguridad,7,19.4,40.3
+3,Fiabilidad,6.5,18.1,58.3
+4,Mantenibilidad,5,13.9,72.2
+5,Eficiencia de desempeño,3,8.3,80.6
+6,Capacidad de interacción,3,8.3,88.9
+7,Flexibilidad,3,8.3,97.2
+8,Compatibilidad,0.5,1.4,98.6
+9,Protección,0.5,1.4,100.0

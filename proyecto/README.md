@@ -20,3 +20,4 @@ Cada rama `semana-NN` deja esta carpeta tal como queda al final de esa sesión. 
 | 4 | [`02-gestion-29110/proceso-implementacion-si.md`](02-gestion-29110/proceso-implementacion-si.md) | Proceso de Implementación de Software (SI.1–SI.6) aplicado a los dos equipos |
 | 4 | [`03-charter/`](03-charter/project-charter.md) | Project Charter de la auditoría con [matriz de calidad](03-charter/matriz-calidad.csv) |
 | 5 | [`03-charter/observaciones-u1.md`](03-charter/observaciones-u1.md) | Observaciones de la Unidad I, Charter v1.1 y [guion de sustentación](03-charter/guion-sustentacion-u1.md) |
+| 6 | [`04-calidad-25010/`](04-calidad-25010/modelo-calidad.md) | Modelo de calidad 25010 con [priorización por pares](04-calidad-25010/comparacion-pares.csv) (script `herramientas/calidad/priorizar.py`) |
