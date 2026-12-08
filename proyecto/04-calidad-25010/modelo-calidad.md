@@ -9,7 +9,7 @@
 | Elaborado por | Iván · revisado por Helena |
 | Fecha | 21/04/2027 (semana 6) · Versión 1.0 |
 
-> La calidad en uso (efectividad, eficiencia, satisfacción) ya no está en la 25010:2023: pasó a la ISO/IEC 25019:2023. Este modelo evalúa el **producto**.
+> La calidad en uso ya no está en la 25010:2023: pasó a la ISO/IEC 25019:2023 (PENDIENTE: verificar los nombres de sus características en la norma). Este modelo evalúa el **producto**.
 
 ## 1. Priorización por comparación por pares
 
@@ -47,20 +47,23 @@ pie title Peso de cada característica para el Sistema de Ventas
 
 ## 2. Modelo: características, subcaracterísticas y cómo se miden
 
-| Característica (peso) | Subcaracterística | Pregunta para el Sistema de Ventas | Métrica o evidencia | Fila de la matriz |
+| Característica (peso) | Subcaracterística | Pregunta para el Sistema de Ventas | Métrica o evidencia | Fila de la matriz con meta |
 |---|---|---|---|:---:|
 | Adecuación funcional (20.8 %) | Corrección funcional | ¿Calcula bien totales y stock, también con ventas simultáneas? | Defectos mayores abiertos en reglas de negocio | MC-10 |
-| | Completitud funcional | ¿Cubre los 13 RF de la línea base? | % de RF con prueba que pasa (reporte de SW1) | MC-10 |
+| | Completitud funcional | ¿Cubre los 13 RF de la línea base? | % de RF con prueba que pasa (reporte de SW1) | — (evidencia manual) |
 | Seguridad (19.4 %) | Confidencialidad | ¿Hay secretos en el repositorio o datos sensibles expuestos? | Secretos versionados | MC-11 |
 | | Integridad | ¿El código permite modificar datos de forma indebida? | Advertencias SpotBugs de prioridad alta; exposición de representación interna | MC-12 |
-| | Responsabilidad (rendición de cuentas) | ¿Queda registrado quién anuló cada venta? | Evidencia en el código y en los logs | MC-10 |
+| | Responsabilidad (rendición de cuentas) | ¿Queda registrado quién anuló cada venta? | Evidencia en el código y en los logs | — (evidencia manual) |
 | Fiabilidad (18.1 %) | Ausencia de fallos | ¿Las pruebas automatizadas pasan? | Pruebas que fallan | MC-09 |
-| | Tolerancia a fallos | ¿Un error deja la venta a medias? | Pruebas de rollback (`VentaRollbackIT`) y respuestas de error uniformes | MC-09 |
+| | Tolerancia a fallos | ¿Un error deja la venta a medias? | Pruebas de rollback (`VentaRollbackIT`) y respuestas de error uniformes | — (evidencia manual) |
 | Mantenibilidad (13.9 %) | Modificabilidad | ¿Es fácil cambiar un método? | Complejidad ciclomática y cognitiva, líneas por método | MC-05 |
 | | Modularidad | ¿Un cambio en una clase obliga a cambiar muchas? | Acoplamiento (CBO), cohesión (LCOM) | MC-06 |
 | | Reusabilidad | ¿Hay lógica repetida? | Densidad de duplicación (CPD) | MC-07 |
 | | Capacidad de prueba | ¿Cuánto del código ejecutan las pruebas? | Cobertura de líneas y de ramas (JaCoCo) | MC-08 |
-| | Analizabilidad | ¿Se entiende rápido qué hace una clase? | Advertencias de tamaño y números mágicos (Checkstyle); clases grandes | MC-05 |
+| | Analizabilidad | ¿Se entiende rápido qué hace una clase? | Advertencias de tamaño y números mágicos (Checkstyle); clases grandes | — (sin meta) |
+
+> Cuatro subcaracterísticas no tienen fila propia en la matriz: se valoran con evidencia manual (semana 9) o sin meta. Las ocho filas
+> MC-05 a MC-12 son las metas de producto que el Charter comprometió con Rosa.
 
 ```mermaid
 flowchart TB
