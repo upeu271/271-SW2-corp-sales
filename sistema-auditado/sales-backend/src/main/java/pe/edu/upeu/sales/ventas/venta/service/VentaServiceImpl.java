@@ -103,20 +103,9 @@ public class VentaServiceImpl implements VentaService {
 
         BigDecimal total = BigDecimal.ZERO;
         for (DetalleVentaRequest linea : request.detalles()) {
-            ProductoResponse producto = productoService.obtener(linea.productoId());   // 404 si no existe
-            productoService.descontarStock(linea.productoId(), linea.cantidad());     // 409 si no alcanza
-
-            BigDecimal subtotal = producto.precio().multiply(BigDecimal.valueOf(linea.cantidad()));
-
-            DetalleVenta detalle = new DetalleVenta();
-            detalle.setProductoId(producto.id());
-            detalle.setNombreProducto(producto.nombre());
-            detalle.setCantidad(linea.cantidad());
-            detalle.setPrecioUnitario(producto.precio());   // precio vigente, no el que mande el cliente
-            detalle.setSubtotal(subtotal);
+            DetalleVenta detalle = crearDetalle(linea);
             venta.agregarDetalle(detalle);
-
-            total = total.add(subtotal);
+            total = total.add(detalle.getSubtotal());
         }
         venta.setTotal(total);
 
@@ -149,6 +138,23 @@ public class VentaServiceImpl implements VentaService {
     }
 
     /** Regla de negocio: un rango al revés no es un rango vacío, es un error del cliente (400). */
+    /**
+     * Una línea de la venta: valida el producto, descuenta el stock y fija el precio vigente.
+     * Refactorización RF-03 (SW2, semana 8): se extrajo de crear(), que tenía 24 líneas (CS-11).
+     */
+    private DetalleVenta crearDetalle(DetalleVentaRequest linea) {
+        ProductoResponse producto = productoService.obtener(linea.productoId());   // 404 si no existe
+        productoService.descontarStock(linea.productoId(), linea.cantidad());     // 409 si no alcanza
+
+        DetalleVenta detalle = new DetalleVenta();
+        detalle.setProductoId(producto.id());
+        detalle.setNombreProducto(producto.nombre());
+        detalle.setCantidad(linea.cantidad());
+        detalle.setPrecioUnitario(producto.precio());   // precio vigente, no el que mande el cliente
+        detalle.setSubtotal(producto.precio().multiply(BigDecimal.valueOf(linea.cantidad())));
+        return detalle;
+    }
+
     private static void validarRango(LocalDate desde, LocalDate hasta) {
         if (desde != null && hasta != null && desde.isAfter(hasta)) {
             throw new SolicitudInvalidaException("La fecha 'desde' (" + desde
