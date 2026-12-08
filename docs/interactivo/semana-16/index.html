@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 16 · Proyecto integrador: examen teórico y sustentación · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre las 16 semanas del curso como una sola cadena de evidencia, verifica tu informe final APA 7 sección por sección, ensaya la sustentación con cronómetro por bloques y preguntas del jurado, y resuelve el quiz final.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Recorrido de 16 semanas ---- */
+    .diagrama .nodo.eval rect { stroke-dasharray: 5 3; }
+    .diagrama .nodo .sem { font-family: var(--mono); font-weight: 700; font-size: 12px; fill: var(--acento); }
+    .diagrama .etq-unidad { font-size: 12px; font-weight: 700; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .banda { fill: var(--superficie-2); stroke: none; }
+    .cifra { font-family: var(--mono); font-weight: 700; }
+    /* ---- Verificador del informe ---- */
+    .resumen-ver { display: grid; gap: .6rem; align-self: start; align-content: start; }
+    .resumen-ver .cifra-total { font-size: 2.2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .grupo-ver { border: 1px solid var(--borde); border-radius: 10px; padding: .6rem .8rem; margin: 0 0 1rem; }
+    .grupo-ver legend { font-weight: 700; padding: 0 .3rem; }
+    .grupo-ver .conteo { font-size: .85rem; color: var(--texto-suave); margin: 0 0 .4rem; }
+    .items-ver { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+    .items-ver label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem; align-items: start; border: 1px solid var(--borde);
+      border-radius: 8px; padding: .45rem .6rem; cursor: pointer; font-size: .92rem; background: var(--superficie); }
+    .items-ver label:has(input:checked) { border-color: var(--ok); background: var(--ok-suave); }
+    .items-ver input { margin-top: .25rem; accent-color: var(--ok); width: 1.05rem; height: 1.05rem; }
+    .items-ver .detalle { display: block; font-size: .8rem; color: var(--texto-suave); margin-top: .15rem; }
+    .items-ver .num { font-family: var(--mono); font-weight: 700; margin-right: .25rem; }
+    .faltan { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .88rem; }
+    .medidor.ok span { background: var(--ok); }
+    .total-fijo { position: sticky; top: 4.2rem; }
+    /* ---- Cronómetro ---- */
+    .reloj { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin-bottom: .5rem; }
+    .reloj .grande { font-family: var(--mono); font-size: clamp(2rem, 8vw, 3rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .reloj .fase { font-weight: 600; }
+    .linea-tiempo { position: relative; display: flex; height: 22px; border-radius: 6px; overflow: hidden; border: 1px solid var(--borde); margin: .5rem 0 1.4rem; }
+    .linea-tiempo .seg { height: 100%; background: var(--superficie-2); border-right: 1px solid var(--borde); }
+    .linea-tiempo .seg.hecho { background: var(--acento-suave); }
+    .linea-tiempo .seg.actual { background: var(--acento); }
+    .linea-tiempo .seg.preg { background: var(--aviso-suave); }
+    .linea-tiempo .seg.preg.actual { background: var(--aviso); }
+    .linea-tiempo .aguja { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--texto); border-radius: 2px; transition: left .25s linear; }
+    .marcas-tiempo { position: relative; height: 1rem; margin-top: -1.3rem; margin-bottom: .6rem; font-size: .72rem; color: var(--texto-suave); }
+    .marcas-tiempo span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .bloque-actual { border-left: 5px solid var(--acento); }
+    .bloque-actual.preg { border-left-color: var(--aviso); }
+    .bloque-actual dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem .75rem; margin: .5rem 0 0; }
+    .bloque-actual dt { font-weight: 700; color: var(--texto-suave); font-size: .88rem; }
+    .bloque-actual dd { margin: 0; }
+    .lista-bloques { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+    .lista-bloques button { width: 100%; text-align: left; font: inherit; font-size: .88rem; padding: .4rem .6rem; border-radius: 8px;
+      border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; display: flex; gap: .5rem; }
+    .lista-bloques button:hover { border-color: var(--acento); }
+    .lista-bloques button.hecho { color: var(--texto-suave); }
+    .lista-bloques button[aria-current="true"] { border-color: var(--acento); background: var(--acento-suave); font-weight: 600; }
+    .lista-bloques .min { font-family: var(--mono); min-width: 5.4rem; flex-shrink: 0; }
+    .controles { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 1rem; }
+    .controles label { font-size: .9rem; font-weight: 600; }
+    .lamina { border: 2px solid var(--acento); border-radius: 10px; padding: .7rem .9rem; background: var(--acento-suave); margin-top: 1rem; }
+    .lamina p { margin: .2rem 0; }
+    /* ---- Jurado ---- */
+    .pregunta-jurado { font-size: 1.1rem; font-weight: 600; margin: .3rem 0 .6rem; }
+    .respuesta-modelo { border-left: 4px solid var(--ok); background: var(--ok-suave); padding: .6rem .8rem; border-radius: 0 8px 8px 0; }
+    .autoeval { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+    .autoeval button[aria-pressed="true"] { border-color: var(--acento); background: var(--acento-suave); font-weight: 700; }
+    .marcador-jurado { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+    @media (max-width: 820px) { .total-fijo { position: static; } }
+    @media (max-width: 480px) {
+      .bloque-actual dl { grid-template-columns: minmax(0, 1fr); }
+      .lista-bloques .min { min-width: 4.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 16 · Evaluación final · <span data-dato="fecha"></span></span>
+      <h1>Proyecto integrador: examen teórico y sustentación</h1>
+      <p>Recorre las dieciséis semanas como una sola cadena: procesos, producto, madurez, hallazgos y plan. Luego verifica tu informe final APA 7 sección por sección, ensaya la sustentación con un cronómetro por bloques, practica con las preguntas del jurado y cierra con el quiz final.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de la semana</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-16</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Dieciséis semanas, una sola cadena</h2>
+      <p class="bajada">Un paso por semana, con la cifra del caso guía que esa semana dejó para el informe final. Datos de la rama <code>semana-16</code>. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso por las 16 semanas; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de las 16 semanas (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 340" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Las 16 semanas del curso</title>
+            <desc id="svg-desc">Camino en zigzag. Primera fila, de izquierda a derecha: semanas 1 a 5, Unidad I, procesos. Segunda fila, de derecha a izquierda: semanas 6 a 10, Unidad II, producto. Tercera fila, de izquierda a derecha: semanas 11 a 16, Unidad III, madurez, hallazgos y cierre. Las semanas de evaluación, 5, 10, 15 y 16, tienen borde punteado.</desc>
+            <g data-bandas></g>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete transform="translate(80,20)">
+              <circle r="14" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>1</text>
+            </g>
+          </svg>
+        </div>
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a una semana"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Herramientas ===================== -->
+    <section id="herramientas" aria-labelledby="t-herramientas">
+      <h2 id="t-herramientas">2. Verificador del informe y simulador de sustentación</h2>
+      <p class="bajada">Tres herramientas para el día de la evaluación. Lo que marques se guarda en este navegador.</p>
+
+      <div class="pestanas" role="tablist" aria-label="Herramientas de la semana">
+        <button role="tab" aria-selected="true" aria-controls="panel-verificador" id="tab-verificador" type="button">✅ Verificador del informe</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-reloj" id="tab-reloj" type="button">⏱️ Cronómetro</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-jurado" id="tab-jurado" type="button">🎲 Preguntas del jurado</button>
+      </div>
+
+      <!-- 2a. Verificador -->
+      <div id="panel-verificador" role="tabpanel" aria-labelledby="tab-verificador">
+        <div class="rejilla-2">
+          <form class="tarjeta" data-verificador aria-label="Lista de verificación del informe final" novalidate></form>
+          <div class="tarjeta total-fijo resumen-ver" aria-live="polite">
+            <h3>Tu informe</h3>
+            <p class="cifra-total" data-ver-total>0 %</p>
+            <div class="medidor" data-ver-medidor-caja aria-hidden="true"><span data-ver-medidor style="width:0%"></span></div>
+            <div data-ver-veredicto></div>
+            <div data-ver-faltan></div>
+            <button class="boton chico" type="button" data-accion="borrar-verificador">↺ Desmarcar todo</button>
+            <p class="pequeno">Criterios de la lista de verificación de la guía de la semana 16 y de la guía de la plantilla (<code>docs/plantillas/informe/README.md</code>). Las 14 secciones son las de la plantilla de la ruta de auditoría.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2b. Cronómetro -->
+      <div id="panel-reloj" role="tabpanel" aria-labelledby="tab-reloj" class="oculto">
+        <div class="tarjeta">
+          <div class="controles">
+            <label for="formato">Formato</label>
+            <select id="formato" data-formato>
+              <option value="20">20 + 10 min (caso guía)</option>
+              <option value="15">15 + 10 min (unidades I a III)</option>
+            </select>
+          </div>
+          <div class="reloj">
+            <span class="grande" data-reloj aria-label="Tiempo transcurrido">00:00</span>
+            <span class="fase" data-fase></span>
+          </div>
+          <div class="linea-tiempo" data-linea aria-hidden="true"></div>
+          <div class="marcas-tiempo" data-marcas aria-hidden="true"></div>
+          <p class="pequeno" data-reglas-reloj></p>
+          <div class="controles">
+            <button class="boton primario" type="button" data-reloj-accion="iniciar">▶ Iniciar</button>
+            <button class="boton" type="button" data-reloj-accion="siguiente">⏭ Siguiente bloque</button>
+            <button class="boton" type="button" data-reloj-accion="reiniciar">↺ Reiniciar</button>
+            <label for="velocidad">Velocidad</label>
+            <select id="velocidad" data-velocidad>
+              <option value="1">×1 (tiempo real)</option>
+              <option value="10">×10 (ensayo rápido)</option>
+              <option value="60">×60 (1 s = 1 min)</option>
+            </select>
+          </div>
+          <div class="estado aviso oculto" data-aviso-reloj role="status"></div>
+          <p class="oculto" data-anuncio aria-live="polite"></p>
+          <div class="rejilla-2">
+            <div class="tarjeta bloque-actual" data-bloque-actual></div>
+            <div>
+              <h3>Guion del Equipo Faro (30/06/2027)</h3>
+              <ol class="lista-bloques" data-lista-bloques aria-label="Bloques del guion; elige uno para saltar a su inicio"></ol>
+              <p class="pequeno">Fuente: <code>proyecto/12-cierre/guion-sustentacion-final.md</code> (rama <code>semana-16</code>). En el formato de 15 minutos, los bloques se escalan en proporción. El tiempo oficial por equipo lo confirma el docente.</p>
+            </div>
+          </div>
+          <div class="lamina">
+            <p><strong>Lámina final del caso guía</strong></p>
+            <p>No abrir la segunda tienda hasta cerrar AC-01, AC-02 y AC-03 (14 horas estimadas del Equipo Puente). Las acciones de proceso (AC-04 a AC-09) avanzan en paralelo y se verifican en una reauditoría con los mismos scripts.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2c. Jurado -->
+      <div id="panel-jurado" role="tabpanel" aria-labelledby="tab-jurado" class="oculto">
+        <div class="tarjeta">
+          <div class="controles">
+            <label for="filtro-tema">Tema</label>
+            <select id="filtro-tema" data-filtro-tema>
+              <option value="">Todos los temas</option>
+            </select>
+            <button class="boton primario" type="button" data-jurado="otra">🎲 Pregunta al azar</button>
+            <button class="boton" type="button" data-jurado="repasar">🔁 Solo las que debo repasar</button>
+            <button class="boton" type="button" data-jurado="reiniciar">↺ Reiniciar</button>
+          </div>
+          <div class="marcador-jurado" data-jurado-marcador aria-live="polite"></div>
+          <div data-jurado-area aria-live="polite">
+            <p class="bajada">Pulsa «Pregunta al azar». Responde en voz alta en menos de un minuto, citando un archivo y una cifra; luego compara con la respuesta modelo y califícate con honestidad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Quiz final del curso</h2>
+      <p class="bajada">Diez preguntas de las tres unidades, como las del examen teórico. La retroalimentación es inmediata y tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Normas y modelos: NTP-ISO/IEC 12207:2016, ISO/IEC 29110-5-1-2:2025, ISO/IEC 25010:2023, CMMI-DEV v1.3, SCAMPI v1.3 (clase C) y APA 7 (trabajo de estudiante). Explicaciones propias; nombres en español traducidos por el curso.
+      Datos del caso guía: rama <code>semana-16</code>, en especial <code>proyecto/11-hallazgos/</code>, <code>12-cierre/</code> y <code>02-gestion-29110/registro-seguimiento.csv</code> (organización y equipos ficticios; sistema auditado real).
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 16;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+    function chip(clase, texto) { return '<span class="chip ' + clase + '">' + texto + '</span>'; }
+
+    // =====================================================================
+    // 1. Recorrido de las 16 semanas
+    // Cifras (rama semana-16): 01-procesos/mapa-procesos-12207.md; 01-procesos/metricas-proceso/reporte-metricas-proceso.md;
+    // 02-gestion-29110/plan-proyecto.md, registro-seguimiento.csv, seguimiento.md; 03-charter/observaciones-u1.md;
+    // 04-calidad-25010/modelo-calidad.md; 05-codigo/medicion-antes|despues/smells.csv; 06-valoracion/despues/valoracion-caracteristicas.csv;
+    // 07-avance/reporte-avance-u2.md; 09-auditoria/resumen-*-cmmi.csv y checklist-*-29110.csv; 10-producto/checklist-producto.csv,
+    // concurrencia-in01d1.csv; 11-hallazgos/*.csv; 12-cierre/*.md.
+    // =====================================================================
+    var COLX = [80, 228, 376, 524, 672, 820];
+    var FILAY = [60, 170, 280];
+    // [semana, fila, columna, etiqueta corta]
+    var POS = [
+      [1, 0, 0, '12207: procesos'], [2, 0, 1, 'Métricas y QA'], [3, 0, 2, '29110: gestión'], [4, 0, 3, '29110 SI y Charter'], [5, 0, 4, 'Evaluación U1'],
+      [6, 1, 4, '25010: modelo'], [7, 1, 3, 'Métricas y smells'], [8, 1, 2, 'Refactorizar'], [9, 1, 1, 'Valoración'], [10, 1, 0, 'Evaluación U2'],
+      [11, 2, 0, 'CMMI'], [12, 2, 1, 'SCAMPI: gestión'], [13, 2, 2, 'SCAMPI: ingeniería'], [14, 2, 3, 'SCAMPI: producto'], [15, 2, 4, 'Hallazgos'], [16, 2, 5, 'Informe final']
+    ];
+    var EVAL = { 5: true, 10: true, 15: true, 16: true };
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var gB = document.querySelector('[data-bandas]'), gF = document.querySelector('[data-flechas]'), gN = document.querySelector('[data-nodos]');
+    [['U1 · Procesos', 0], ['U2 · Producto', 1], ['U3 · Madurez y cierre', 2]].forEach(function (u) {
+      gB.appendChild(s('rect', { class: 'banda', x: 6, y: FILAY[u[1]] - 42, width: 888, height: 84, rx: 12 }));
+    });
+    var et1 = s('text', { x: COLX[5], y: FILAY[0] + 4, class: 'etq-unidad', 'text-anchor': 'middle' }); et1.textContent = 'U1 · Procesos'; gB.appendChild(et1);
+    var et2 = s('text', { x: COLX[5], y: FILAY[1] + 4, class: 'etq-unidad', 'text-anchor': 'middle' }); et2.textContent = 'U2 · Producto'; gB.appendChild(et2);
+    var et3 = s('text', { x: 450, y: 334, class: 'etq-unidad', 'text-anchor': 'middle' }); et3.textContent = 'U3 · Madurez, hallazgos y cierre · borde punteado: semana de evaluación'; gB.appendChild(et3);
+    var centro = {};
+    POS.forEach(function (p) { centro[p[0]] = { x: COLX[p[2]], y: FILAY[p[1]] }; });
+    var flechas = {};
+    for (var k = 2; k <= 16; k++) {
+      var a = centro[k - 1], b = centro[k], d;
+      if (a.y === b.y) d = a.x < b.x ? 'M' + (a.x + 62) + ' ' + a.y + ' H' + (b.x - 62) : 'M' + (a.x - 62) + ' ' + a.y + ' H' + (b.x + 62);
+      else d = 'M' + a.x + ' ' + (a.y + 24) + ' V' + (b.y - 24);
+      flechas[k] = s('path', { class: 'flecha ida', d: d });
+      gF.appendChild(flechas[k]);
+    }
+    var nodosSvg = {};
+    POS.forEach(function (p) {
+      var c = centro[p[0]];
+      var g = s('g', { class: 'nodo' + (EVAL[p[0]] ? ' eval' : '') });
+      g.appendChild(s('rect', { x: c.x - 62, y: c.y - 24, width: 124, height: 48, rx: 9 }));
+      var t1 = s('text', { x: c.x, y: c.y - 4, class: 'sem' }); t1.textContent = 'S' + p[0]; g.appendChild(t1);
+      var t2 = s('text', { x: c.x, y: c.y + 13, class: 'sub' }); t2.textContent = p[3]; g.appendChild(t2);
+      gN.appendChild(g); nodosSvg[p[0]] = g;
+    });
+
+    var GH = 'https://github.com/upeu271/271-SW2-corp-sales/blob/semana-16/proyecto/';
+    function enl(ruta, texto) { return '<a href="' + GH + ruta + '">' + texto + '</a>'; }
+    var PASOS = [
+      { sem: 1, titulo: 'Semana 1 · Mapa de procesos con la NTP-ISO/IEC 12207',
+        html: '<p>La NTP-ISO/IEC 12207:2016 adopta la ISO/IEC 12207:2008: 7 grupos y 43 procesos. El Equipo Faro ubica cada actividad del Equipo Puente en un proceso y anota su evidencia.</p><p>Resultado: de <span class="cifra">32</span> procesos aplicables, <span class="cifra">17</span> con evidencia completa: <strong>53 %</strong>, por debajo de la meta MC-01 (70 %). ' + chip('error', 'MC-01 ❌') + '</p><p>' + enl('01-procesos/mapa-procesos-12207.md', 'Mapa de procesos') + ' · Va al informe: <em>Evaluación de Procesos</em>.</p>' },
+      { sem: 2, titulo: 'Semana 2 · Métricas de proceso y aseguramiento',
+        html: '<p>Cuatro fichas de métricas. El <em>lead time</em> de 18.1 min <strong>no es válido</strong>: los 57 commits de LP2 ocurren en 8.6 horas (OBS-01).</p><p>La inspección IN-01 registra <strong>IN-01-D1</strong>: dos ventas simultáneas podrían descontar mal el stock. Por ahora es un defecto <em>posible</em>. ' + chip('aviso', 'Semilla de H-01') + '</p><p>' + enl('01-procesos/aseguramiento/acta-inspeccion-01.md', 'Acta IN-01') + '</p>' },
+      { sem: 3, titulo: 'Semana 3 · ISO/IEC 29110: enunciado de trabajo y plan',
+        html: '<p>El enunciado de trabajo entra a PM.1; el plan sale de PM.1. Plan del Equipo Faro: <span class="cifra">16</span> tareas y <strong>400 horas</strong>, con un criterio de control: replanificar si la desviación acumulada pasa del 10 %.</p><p>' + enl('02-gestion-29110/plan-proyecto.md', 'Plan del proyecto') + ' · Va al informe: <em>Organización de la Auditoría</em>.</p>' },
+      { sem: 4, titulo: 'Semana 4 · Proceso SI y Project Charter',
+        html: '<p>El proceso de Implementación de Software es la línea de referencia para auditar. La matriz de calidad vuelve medible cada criterio: metas <strong>MC-01 a MC-15</strong> (la 15 llegó con la observación OU1-02).</p><p>' + enl('03-charter/project-charter.md', 'Charter') + ' · ' + enl('03-charter/matriz-calidad.csv', 'Matriz de calidad') + '</p>' },
+      { sem: 5, titulo: 'Semana 5 · Evaluación de la Unidad I',
+        html: '<p>Sustentación del Charter: <strong>5 observaciones</strong> (OU1-01 a OU1-05), dos mayores (una meta no verificable y un conflicto de independencia). Se levantan en el Charter v1.1.</p><p>' + chip('acento', 'Lección') + ' la advertencia de una cifra va escrita en la lámina, no solo dicha (OU1-05).</p><p>' + enl('03-charter/observaciones-u1.md', 'Observaciones U1') + '</p>' },
+      { sem: 6, titulo: 'Semana 6 · ISO/IEC 25010:2023: modelo de calidad',
+        html: '<p>Nueve características comparadas de dos en dos con Rosa. Regla de corte: se evalúan las que suman al menos el 70 % del peso.</p><p>Resultado: <strong>4 características, 72.2 %</strong>: adecuación funcional, seguridad, fiabilidad y mantenibilidad.</p><p>' + enl('04-calidad-25010/modelo-calidad.md', 'Modelo de calidad') + '</p>' },
+      { sem: 7, titulo: 'Semana 7 · Métricas de código y code smells',
+        html: '<p>Umbrales fijados <strong>antes</strong> de medir. La medición «antes» encuentra <strong>11 code smells</strong>.</p><p>' + enl('05-codigo/inventario-code-smells.md', 'Inventario de code smells') + ' · Va al informe: <em>Evaluación del Producto</em>.</p>' },
+      { sem: 8, titulo: 'Semana 8 · Valoración y refactorización',
+        html: '<p>Refactorizar cambia la estructura, no el comportamiento: las mismas <span class="cifra">124</span> pruebas en verde antes y después, y <strong>11 → 6 smells</strong>.</p><p>El primer intento de RF-02 creó un duplicado nuevo: se midió de nuevo y se corrigió. ' + chip('acento', 'Medir después') + '</p><p>' + enl('05-codigo/comparacion-antes-despues.md', 'Comparación antes y después') + '</p>' },
+      { sem: 9, titulo: 'Semana 9 · Valoración y resultados',
+        html: '<p>Calidad global <strong>6.05, mínimamente aceptable</strong>. Mantenibilidad 9.54, pero seguridad 3.33 (inaceptable) y adecuación funcional 5.00: la regla de veto castiga la corrección funcional y la confidencialidad.</p><p>' + chip('aviso', 'Los promedios esconden') + '</p><p>' + enl('06-valoracion/resultados-valoracion.md', 'Resultados de la valoración') + '</p>' },
+      { sem: 10, titulo: 'Semana 10 · Evaluación de la Unidad II',
+        html: '<p>Control de avance: el plan dentro del 10 % y <strong>7 candidatos a hallazgo</strong> (CH-01 a CH-07) que pasan a la Unidad III.</p><p>' + enl('07-avance/reporte-avance-u2.md', 'Reporte de avance') + '</p>' },
+      { sem: 11, titulo: 'Semana 11 · CMMI: niveles e Ingeniería',
+        html: '<p>CMMI-DEV v1.3: 22 áreas de proceso y 5 niveles. Alcance: 6 áreas de nivel 2 (meta MC-13) y las 5 de Ingeniería (meta MC-15). El mapeo es una estimación, no una caracterización.</p><p>' + enl('08-madurez-cmmi/mapeo-cmmi.md', 'Mapeo CMMI') + ' · Va al informe: <em>Evaluación de Madurez</em>.</p>' },
+      { sem: 12, titulo: 'Semana 12 · SCAMPI clase C: la gestión',
+        html: '<p>48 prácticas: 26 FI, 12 LI, 8 PI, 2 NI → <strong>79 %</strong> FI o LI. ' + chip('ok', 'MC-13 ✅') + '</p><p>Pero con la regla de agregación solo CM queda satisfecha (con debilidades) y <strong>PPQA tiene 0 %</strong>. ISO/IEC 29110 PM: <strong>75 %</strong> (9 de 12; meta 80 %). ' + chip('error', 'MC-03 ❌') + '</p><p>' + enl('09-auditoria/checklist-gestion.md', 'Checklist de gestión') + '</p>' },
+      { sem: 13, titulo: 'Semana 13 · SCAMPI clase C: la ingeniería',
+        html: '<p>40 prácticas: 22 FI, 11 LI, 4 PI, 3 NI → <strong>82 %</strong>. ' + chip('ok', 'MC-15 ✅') + '</p><p>Pero la revisión por pares no existe: VER SG 2 con tres prácticas NI y <strong>0 pull requests</strong>. ISO/IEC 29110 SI: <strong>67 %</strong> (8 de 12). ' + chip('error', 'MC-04 ❌') + '</p><p>' + enl('09-auditoria/checklist-ingenieria.md', 'Checklist de ingeniería') + '</p>' },
+      { sem: 14, titulo: 'Semana 14 · SCAMPI: el producto',
+        html: '<p>20 criterios de la 25010:2023 en backend y frontend: <strong>14 de 20</strong> se cumplen.</p><p>IN-01-D1 se <strong>demuestra</strong>: 8 ventas simultáneas con stock 5, las 8 registradas y el stock en 4, en <strong>5 de 5 rondas</strong>. Lo posible de la semana 2 ya es un hecho.</p><p>' + enl('10-producto/concurrencia-in01d1.csv', 'concurrencia-in01d1.csv') + '</p>' },
+      { sem: 15, titulo: 'Semana 15 · Hallazgos, impacto y riesgo',
+        html: '<p>Comité del 21/06/2027: <strong>9 hallazgos</strong> (4 críticos, 1 alto, 4 medios) y 4 observaciones. Plan: <strong>9 acciones, 28 horas-persona</strong>. Matriz de calidad: <strong>7 de 15</strong> metas.</p><p>H-04 y H-05 (proceso) explican por qué H-01 a H-03 (producto) llegaron a la aceptación sin que nadie los detectara.</p><p>' + enl('11-hallazgos/hallazgos.md', 'Hallazgos') + ' · ' + enl('11-hallazgos/plan-accion.md', 'Plan de acción') + '</p>' },
+      { sem: 16, titulo: 'Semana 16 · Informe final, sustentación y cierre',
+        html: '<p>El informe APA 7 ensambla todo lo anterior y responde los objetivos uno por uno. Recomendación: <strong>no abrir la segunda tienda hasta cerrar AC-01 a AC-03</strong> (14 h).</p><p>Cierre del proyecto (PM.4): 400 h planificadas y <strong>432 reales (+8.0 %)</strong>, bajo el criterio de control; acta de aceptación firmada por Rosa. ' + chip('ok', 'Fin del curso') + '</p><p>' + enl('12-cierre/acta-aceptacion.md', 'Acta de aceptación') + ' · ' + enl('12-cierre/lecciones-aprendidas.md', 'Lecciones aprendidas') + '</p>' }
+    ];
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    function colorUnidad(n) { return n <= 5 ? 'var(--acento)' : (n <= 10 ? 'var(--aviso)' : 'var(--ok)'); }
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = paso.sem;
+        Object.keys(nodosSvg).forEach(function (k2) {
+          var kk = Number(k2);
+          nodosSvg[k2].classList.toggle('activo', kk === n);
+          nodosSvg[k2].classList.toggle('visitado', kk < n);
+        });
+        Object.keys(flechas).forEach(function (k2) { flechas[k2].classList.toggle('activa', Number(k2) <= n); });
+        var c = centro[n];
+        paquete.setAttribute('transform', 'translate(' + (c.x + 56) + ',' + (c.y - 26) + ')');
+        circulo.style.fill = colorUnidad(n);
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = String(n);
+      }
+    });
+
+    // =====================================================================
+    // 2a. Verificador del informe
+    // Criterios: lista de verificación de la guía de la semana 16; secciones: herramientas/informe/secciones.py (rama semana-16)
+    // y docs/plantillas/informe/README.md.
+    // =====================================================================
+    var GRUPOS = [
+      { id: 'apa', titulo: 'Formato APA 7 (trabajo de estudiante)', items: [
+        ['portada', 'Portada de estudiante completa', 'Título en negrita, integrantes, afiliación, curso, docente y fecha; todo centrado.'],
+        ['pagina', 'Número de página arriba a la derecha y sin titulillo', 'La portada es la página 1; los trabajos de estudiante no llevan running head.'],
+        ['formato', 'Márgenes de 2.54 cm, doble espacio y sangría de 1.27 cm', 'Texto alineado a la izquierda, sin justificar y sin espacios extra entre párrafos.'],
+        ['resumen', 'Resumen de 150 a 250 palabras y 3 a 5 palabras clave', 'Un solo párrafo sin sangría; se escribe al final.'],
+        ['intro', 'La introducción no lleva el rótulo «Introducción»', 'Empieza bajo el título del informe repetido.'],
+        ['estilos', 'Encabezados con los estilos Título 1 a Título 5 e índice actualizado', 'Clic derecho en el índice → Actualizar campo → Actualizar toda la tabla.'],
+        ['tablas', 'Tablas y figuras: número en negrita y título en cursiva encima', 'Nota debajo con la fuente de los datos; tablas sin líneas verticales.'],
+        ['menciona', 'Cada tabla y figura se menciona en el texto antes de aparecer', '«La Tabla 8 resume…»'],
+        ['normas', 'Normas citadas con autor corporativo y año', 'En el texto (ISO e IEC, 2023); en la referencia, el número de la norma después del título.'],
+        ['refs', 'Citas y referencias coinciden, con sangría francesa', 'Todo lo citado está en Referencias y todo lo de Referencias está citado.'],
+        ['copia', 'Ningún párrafo copia el texto de una norma', 'Las normas tienen derechos de autor: resume con tus palabras y da la cláusula.'],
+        ['recuadros', 'No queda ningún recuadro de instrucciones', 'Bórralos todos antes de exportar el PDF.']
+      ] },
+      { id: 'sec', titulo: 'Las 14 secciones de la plantilla de auditoría', items: [
+        ['s01', 'Resumen y palabras clave', 'S16 · problema, objetivo, normas, método, cifras y conclusión.'],
+        ['s02', 'Introducción: organización, problema, objetivos, alcance y limitaciones', 'S1–S3 · problema-auditoria.md, enunciado-trabajo.md, Charter.'],
+        ['s03', 'Marco Normativo', 'S1–S4, S6, S11 · versión exacta de cada norma y por qué aplica.'],
+        ['s04', 'Organización de la Auditoría', 'S1, S3–S5 · equipo y roles, plan, Charter y matriz de calidad.'],
+        ['s05', 'Metodología', 'S2, S6–S8, S12 · criterios, instrumentos, escalas y herramientas con versión.'],
+        ['s06', 'Evaluación de Procesos', 'S1–S4 · mapa 12207, métricas de proceso, revisión e inspección.'],
+        ['s07', 'Evaluación del Producto', 'S6–S9 · modelo, medición, refactorización, deuda técnica y valoración.'],
+        ['s08', 'Evaluación de Madurez', 'S11–S13 · mapeo y resultado por área de proceso, sin asignar nivel.'],
+        ['s09', 'Resultados de la Auditoría', 'S12–S14 · cumplimiento por checklist y estado final de la matriz.'],
+        ['s10', 'Hallazgos: fortalezas, no conformidades y oportunidades de mejora', 'S14–S15 · ordenados por riesgo, sin nombres de personas.'],
+        ['s11', 'Plan de Acción', 'S15 · responsable (rol), plazo, esfuerzo y criterio de cierre.'],
+        ['s12', 'Conclusiones y Lecciones Aprendidas', 'S16 · una conclusión por objetivo y la recomendación al cliente.'],
+        ['s13', 'Referencias', 'Orden alfabético, doble espacio, DOI o URL cuando exista.'],
+        ['s14', 'Apéndices A a E', 'Checklists completos, reportes de herramientas y actas de entrevista.']
+      ] },
+      { id: 'ent', titulo: 'Antes de entregar', items: [
+        ['figuras', 'Figuras regeneradas desde los CSV con un script', 'La nota de cada figura dice de qué archivo y con qué comando se obtuvo.'],
+        ['cifras', 'Cada cifra tiene su fuente y, si tiene limitación, su advertencia', 'Como el lead time no válido (OBS-01).'],
+        ['pdf', 'PDF exportado desde Word con las mismas páginas que el .docx', 'Revisa que el índice y las tablas se vean igual.'],
+        ['cruzada', 'Revisión cruzada hecha por un integrante distinto del autor', 'Es la lección del caso: el hallazgo H-05 también vale para el auditor.']
+      ] }
+    ];
+    var $ver = document.querySelector('[data-verificador]');
+    var $vTotal = document.querySelector('[data-ver-total]');
+    var $vMed = document.querySelector('[data-ver-medidor]');
+    var $vMedCaja = document.querySelector('[data-ver-medidor-caja]');
+    var $vVer = document.querySelector('[data-ver-veredicto]');
+    var $vFaltan = document.querySelector('[data-ver-faltan]');
+    var marcas = Curso.almacen.leer('s16-verificador', {});
+    var conteos = {};
+    GRUPOS.forEach(function (g) {
+      var fs = el('fieldset', { class: 'grupo-ver' });
+      fs.appendChild(el('legend', { texto: g.titulo }));
+      conteos[g.id] = el('p', { class: 'conteo' });
+      fs.appendChild(conteos[g.id]);
+      var ul = el('ul', { class: 'items-ver' });
+      g.items.forEach(function (it, j) {
+        var id = 'v-' + g.id + '-' + it[0];
+        var inp = el('input', { type: 'checkbox', id: id, 'data-clave': g.id + ':' + it[0] });
+        if (marcas[g.id + ':' + it[0]]) inp.checked = true;
+        var cuerpo = el('span', { html: (g.id === 'sec' ? '<span class="num">' + (j + 1) + '.</span>' : '') + esc(it[1]) + '<span class="detalle">' + esc(it[2]) + '</span>' });
+        ul.appendChild(el('li', {}, [el('label', { for: id }, [inp, cuerpo])]));
+      });
+      fs.appendChild(ul);
+      $ver.appendChild(fs);
+    });
+    function dibujarVerificador() {
+      var total = 0, hechos = 0, faltan = [];
+      GRUPOS.forEach(function (g) {
+        var h = 0;
+        g.items.forEach(function (it) {
+          total++;
+          if (marcas[g.id + ':' + it[0]]) { h++; hechos++; } else faltan.push({ g: g, txt: it[1] });
+        });
+        conteos[g.id].textContent = h + ' de ' + g.items.length + ' listos';
+      });
+      var pct = Math.round(hechos / total * 100);
+      $vTotal.textContent = pct + ' %';
+      $vMed.style.width = pct + '%';
+      $vMedCaja.classList.toggle('ok', pct === 100);
+      if (pct === 100) $vVer.innerHTML = '<div class="estado ok"><span class="icono">✅</span><div><strong>Listo para entregar.</strong> Exporta el PDF y súbelo con su versión y fecha.</div></div>';
+      else if (pct >= 70) $vVer.innerHTML = '<div class="estado aviso"><span class="icono">⚠️</span><div><strong>' + hechos + ' de ' + total + ' criterios.</strong> Ya casi: revisa lo que falta antes de sustentar.</div></div>';
+      else $vVer.innerHTML = '<div class="estado error"><span class="icono">📝</span><div><strong>' + hechos + ' de ' + total + ' criterios.</strong> Empieza por las secciones 6 a 11: ya tienes sus datos en el repositorio.</div></div>';
+      if (faltan.length && faltan.length <= 6) {
+        $vFaltan.innerHTML = '<p class="pequeno" style="margin:0"><strong>Te falta:</strong></p><ul class="faltan">' +
+          faltan.map(function (f) { return '<li>' + esc(f.txt) + '</li>'; }).join('') + '</ul>';
+      } else $vFaltan.innerHTML = '';
+    }
+    $ver.addEventListener('change', function (e) {
+      var c = e.target.getAttribute('data-clave');
+      if (!c) return;
+      if (e.target.checked) marcas[c] = true; else delete marcas[c];
+      Curso.almacen.guardar('s16-verificador', marcas);
+      dibujarVerificador();
+    });
+    $ver.addEventListener('submit', function (e) { e.preventDefault(); });
+    document.querySelector('[data-accion="borrar-verificador"]').addEventListener('click', function () {
+      marcas = {}; Curso.almacen.borrar('s16-verificador');
+      $ver.querySelectorAll('input[type="checkbox"]').forEach(function (x) { x.checked = false; });
+      dibujarVerificador();
+    });
+    dibujarVerificador();
+
+    // =====================================================================
+    // 2b. Cronómetro por bloques
+    // Guion: proyecto/12-cierre/guion-sustentacion-final.md (rama semana-16): 20 minutos + 10 de preguntas.
+    // =====================================================================
+    var GUION = [
+      { ini: 0, fin: 2, tit: 'El problema de Rosa', quien: 'Fernanda', dice: 'El problema de Rosa: ¿puede confiar en el sistema para abrir la segunda tienda? Alcance y método (SCAMPI clase C).', muestra: 'Enunciado de trabajo y plan de auditoría' },
+      { ini: 2, fin: 5, tit: 'Procesos', quien: 'Helena', dice: 'Procesos: mapa 12207 (53 %) y métricas de proceso válidas e inválidas (OBS-01).', muestra: 'Mapa de procesos y reporte de métricas' },
+      { ini: 5, fin: 8, tit: 'Producto', quien: 'Iván', dice: 'Producto: modelo priorizado, medición y refactorización con pruebas en verde.', muestra: 'Modelo de calidad y comparación antes y después' },
+      { ini: 8, fin: 11, tit: 'Valoración y demostración', quien: 'Gabriel', dice: 'Valoración 6.05 y la demostración: 8 ventas con stock 5 en 5 de 5 rondas.', muestra: 'Resultados de valoración y concurrencia-in01d1.csv' },
+      { ini: 11, fin: 14, tit: 'Madurez', quien: 'Helena', dice: 'Madurez: 79 % y 82 % de prácticas FI o LI, pero PPQA y VER SG 2 sin evidencia; por qué un promedio no basta.', muestra: 'Checklists de gestión e ingeniería' },
+      { ini: 14, fin: 17, tit: 'Hallazgos y matriz', quien: 'Julia', dice: 'Los 9 hallazgos en la matriz de riesgo y el estado de la matriz de calidad (8 de 15).', muestra: 'Registro de hallazgos' },
+      { ini: 17, fin: 20, tit: 'Plan y recomendación', quien: 'Fernanda', dice: 'Plan de acción (28 h), qué hacer primero y la recomendación a Rosa.', muestra: 'Plan de acción y lámina final' }
+    ];
+    var PREGUNTAS_MIN = 10;
+    var $reloj = document.querySelector('[data-reloj]');
+    var $fase = document.querySelector('[data-fase]');
+    var $linea = document.querySelector('[data-linea]');
+    var $marcas = document.querySelector('[data-marcas]');
+    var $reglas = document.querySelector('[data-reglas-reloj]');
+    var $actual = document.querySelector('[data-bloque-actual]');
+    var $lista = document.querySelector('[data-lista-bloques]');
+    var $aviso = document.querySelector('[data-aviso-reloj]');
+    var $anuncio = document.querySelector('[data-anuncio]');
+    var $btnIni = document.querySelector('[data-reloj-accion="iniciar"]');
+    var $vel = document.querySelector('[data-velocidad]');
+    var $formato = document.querySelector('[data-formato]');
+    var BLOQUES = [], EXPO = 20, TOTAL = 0, TARJETA = 0, CORTE = 0, segs = [], itemsLista = [], aguja = null;
+    var reloj = { t: 0, corriendo: false, vel: 1, ultimo: 0, id: null, bloque: -1, hitos: {} };
+    function mmss(seg) { seg = Math.max(0, Math.floor(seg)); return String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0'); }
+    function minTxt(b) { return mmss(b.ini * 60) + '–' + mmss(b.fin * 60); }
+    function armar() {
+      EXPO = Number($formato.value) || 20;
+      var f = EXPO / 20;
+      BLOQUES = GUION.map(function (b) { return { ini: b.ini * f, fin: b.fin * f, quien: b.quien, tit: b.tit, dice: b.dice, muestra: b.muestra }; });
+      BLOQUES.push({ ini: EXPO, fin: EXPO + PREGUNTAS_MIN, quien: 'Todos', tit: 'Preguntas del jurado', dice: 'Preguntas del jurado. Responde quien expuso esa parte; el relator anota cada observación literal, sin discutirla.', muestra: 'Borrador de observaciones', preg: true });
+      TOTAL = (EXPO + PREGUNTAS_MIN) * 60; CORTE = EXPO * 60; TARJETA = (EXPO - 2) * 60;
+      var totalMin = EXPO + PREGUNTAS_MIN;
+      $linea.innerHTML = ''; $lista.innerHTML = '';
+      segs = BLOQUES.map(function (b) {
+        var d = el('div', { class: 'seg' + (b.preg ? ' preg' : '') });
+        d.style.width = ((b.fin - b.ini) / totalMin * 100) + '%';
+        $linea.appendChild(d);
+        return d;
+      });
+      aguja = el('div', { class: 'aguja' }); $linea.appendChild(aguja);
+      $marcas.innerHTML = '<span style="left:0%;transform:none">0</span>' +
+        '<span style="left:' + ((EXPO - 2) / totalMin * 100) + '%">' + (EXPO - 2) + '</span>' +
+        '<span style="left:' + (EXPO / totalMin * 100) + '%">' + EXPO + '</span>' +
+        '<span style="left:100%;transform:translateX(-100%)">' + totalMin + ' min</span>';
+      $reglas.textContent = 'Minuto ' + (EXPO - 2) + ': tarjeta del docente · minuto ' + EXPO + ': se corta la exposición y empiezan los ' + PREGUNTAS_MIN + ' minutos de preguntas (franja amarilla).';
+      itemsLista = BLOQUES.map(function (b) {
+        var btn = el('button', { type: 'button', 'aria-label': 'Saltar al bloque ' + minTxt(b) + ', ' + b.quien },
+          [el('span', { class: 'min', texto: minTxt(b) }), el('span', { texto: b.quien + ' · ' + b.tit })]);
+        btn.addEventListener('click', function () { reloj.t = b.ini * 60; reloj.hitos = {}; marcarHitosPasados(); dibujarReloj(); });
+        $lista.appendChild(el('li', {}, [btn]));
+        return btn;
+      });
+      reloj.bloque = -1;
+    }
+    function indiceBloque(t) { for (var i = 0; i < BLOQUES.length; i++) if (t < BLOQUES[i].fin * 60) return i; return BLOQUES.length - 1; }
+    function marcarHitosPasados() { if (reloj.t >= TARJETA) reloj.hitos.tarjeta = true; if (reloj.t >= CORTE) reloj.hitos.corte = true; $aviso.classList.add('oculto'); }
+    function avisar(texto, clase) { $aviso.className = 'estado ' + clase; $aviso.innerHTML = texto; }
+    function dibujarReloj() {
+      var t = reloj.t, i = indiceBloque(t), b = BLOQUES[i];
+      $reloj.textContent = mmss(t);
+      if (t < CORTE) $fase.textContent = 'Exposición · quedan ' + mmss(CORTE - t);
+      else if (t < TOTAL) $fase.textContent = 'Preguntas · quedan ' + mmss(TOTAL - t);
+      else $fase.textContent = 'Sustentación terminada';
+      segs.forEach(function (sg, j) { sg.classList.toggle('hecho', j < i || t >= TOTAL); sg.classList.toggle('actual', j === i && t < TOTAL); });
+      aguja.style.left = 'calc(' + (t / TOTAL * 100) + '% - 1px)';
+      itemsLista.forEach(function (btn, j) { if (j === i) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current'); btn.classList.toggle('hecho', j < i); });
+      $actual.classList.toggle('preg', !!b.preg);
+      $actual.innerHTML = '<h3>Bloque ' + (i + 1) + ' de ' + BLOQUES.length + ' · ' + esc(minTxt(b)) + '</h3>' +
+        '<p class="pequeno">Quedan <strong>' + mmss(b.fin * 60 - t) + '</strong> en este bloque.</p>' +
+        '<dl><dt>Quién habla</dt><dd><strong>' + esc(b.quien) + '</strong></dd><dt>Qué dice</dt><dd>' + esc(b.dice) + '</dd><dt>Qué muestra</dt><dd>' + esc(b.muestra) + '</dd></dl>';
+      if (i !== reloj.bloque) { reloj.bloque = i; $anuncio.textContent = 'Bloque ' + (i + 1) + ', ' + minTxt(b) + ': habla ' + b.quien + '.'; }
+      if (t >= TARJETA && !reloj.hitos.tarjeta) {
+        reloj.hitos.tarjeta = true;
+        avisar('<span class="icono">🟨</span><div><strong>Minuto ' + (EXPO - 2) + ': tarjeta del docente.</strong> Quedan 2 minutos: pasa a la lámina de recomendación.</div>', 'aviso');
+      }
+      if (t >= CORTE && !reloj.hitos.corte) {
+        reloj.hitos.corte = true;
+        avisar('<span class="icono">⛔</span><div><strong>Minuto ' + EXPO + ': se corta la exposición.</strong> Empiezan las preguntas. Practícalas en «Preguntas del jurado».</div>', 'error');
+      }
+      if (t >= TOTAL) avisar('<span class="icono">🏁</span><div><strong>Fin de la sustentación.</strong> El relator ordena las observaciones: levantarlas es tu actividad autónoma de esta semana.</div>', 'ok');
+    }
+    function detener() { reloj.corriendo = false; if (reloj.id) { clearInterval(reloj.id); reloj.id = null; } $btnIni.textContent = reloj.t > 0 && reloj.t < TOTAL ? '▶ Continuar' : '▶ Iniciar'; }
+    function tic() { var ahora = Date.now(); reloj.t = Math.min(TOTAL, reloj.t + (ahora - reloj.ultimo) / 1000 * reloj.vel); reloj.ultimo = ahora; dibujarReloj(); if (reloj.t >= TOTAL) detener(); }
+    $btnIni.addEventListener('click', function () {
+      if (reloj.corriendo) { detener(); return; }
+      if (reloj.t >= TOTAL) { reloj.t = 0; reloj.hitos = {}; $aviso.classList.add('oculto'); }
+      reloj.corriendo = true; reloj.ultimo = Date.now(); reloj.id = setInterval(tic, 250); $btnIni.textContent = '⏸ Pausar';
+    });
+    document.querySelector('[data-reloj-accion="siguiente"]').addEventListener('click', function () {
+      var i = indiceBloque(reloj.t); reloj.t = Math.min(TOTAL, BLOQUES[i].fin * 60); reloj.ultimo = Date.now(); dibujarReloj(); if (reloj.t >= TOTAL) detener();
+    });
+    function reiniciarReloj() { detener(); reloj.t = 0; reloj.hitos = {}; $aviso.classList.add('oculto'); dibujarReloj(); $btnIni.textContent = '▶ Iniciar'; }
+    document.querySelector('[data-reloj-accion="reiniciar"]').addEventListener('click', reiniciarReloj);
+    $vel.addEventListener('change', function () { reloj.vel = Number($vel.value) || 1; });
+    $formato.value = String(Curso.almacen.leer('s16-formato', 20));
+    $formato.addEventListener('change', function () { Curso.almacen.guardar('s16-formato', Number($formato.value)); armar(); reiniciarReloj(); });
+    armar();
+    dibujarReloj();
+
+    // =====================================================================
+    // 2c. Simulador de preguntas del jurado
+    // Fuentes (rama semana-16): 12-cierre/guion-sustentacion-final.md (preguntas preparadas), lecciones-aprendidas.md, acta-aceptacion.md;
+    // 11-hallazgos/; 09-auditoria/resumen-*-cmmi.csv; 06-valoracion/; 01-procesos/; docs/plantillas/informe/README.md.
+    // =====================================================================
+    var BANCO = [
+      { tema: 'Procesos', p: 'Su mapa dice 53 %. ¿El Equipo Puente cumple a medias la 12207?',
+        r: 'No es una nota de calidad: de 32 procesos aplicables, 17 tienen evidencia completa, 14 parcial y 1 ninguna. Mide cobertura con evidencia, frente a la meta MC-01 del 70 %. El vacío más importante es el aseguramiento de la calidad, que luego explica H-04.' },
+      { tema: 'Procesos', p: '¿Por qué no informan el lead time del Equipo Puente?',
+        r: 'Porque no es válido: los 57 commits de LP2 ocurren en 8.6 horas (OBS-01), así que el historial no refleja el ritmo real. Lo informamos con su advertencia escrita, no como cifra suelta.' },
+      { tema: 'Procesos', p: 'Se pasaron 32 horas del plan. ¿Por qué no replanificaron?',
+        r: '432 horas frente a 400 es +8.0 %, por debajo del criterio de control del 10 % (plan §9). La regla dice que por debajo del umbral se registra la causa y se mantiene el plan. Las mayores desviaciones fueron T-08 y T-12.' },
+      { tema: 'Producto', p: '¿Qué tan confiable es el 6.05?',
+        r: 'Es reproducible con valorar.py a partir de las mediciones. Depende de los pesos que priorizó Rosa por comparación de pares, y eso está declarado en las limitaciones del modelo.' },
+      { tema: 'Producto', p: '¿Por qué evaluaron solo cuatro características de la 25010?',
+        r: 'Por una regla de corte escrita antes de evaluar: las que, en orden de peso, suman al menos el 70 %. Adecuación funcional, seguridad, fiabilidad y mantenibilidad suman el 72.2 %. Las otras quedan fuera de alcance, declaradas.' },
+      { tema: 'Producto', p: 'Si el sistema pasa todas sus pruebas, ¿por qué tienen cuatro hallazgos críticos?',
+        r: 'Porque las pruebas solo prueban lo que alguien pensó probar: nadie probó dos cajas a la vez. Nuestra prueba de concurrencia lanzó 8 ventas con stock 5 y se registraron las 8, en 5 de 5 rondas.' },
+      { tema: 'Madurez', p: '¿El Equipo Puente es de nivel 2 de CMMI?',
+        r: 'La clase C no asigna niveles. Lo que sí decimos: con PPQA sin prácticas implementadas, un appraisal de nivel 2 no se aprobaría. De las seis áreas de gestión, solo CM queda satisfecha, con debilidades.' },
+      { tema: 'Madurez', p: 'Gestión tiene 79 % y la meta era 70 %. ¿Por qué H-04 es crítico?',
+        r: 'Porque el 79 % es global y PPQA tiene 0 %: 2 prácticas NI y 2 PI. Con la regla de agregación, el área no queda satisfecha. Un promedio no puede tapar un área vacía; el impacto es que H-01 a H-03 llegaron a la aceptación sin detectarse.' },
+      { tema: 'Madurez', p: '¿Por qué una auditoría clase C y no clase A?',
+        r: 'Porque la clase A exige un líder certificado y produce ratings. El equipo auditor no es certificado; la clase C permite caracterizar prácticas con artefactos o afirmaciones, sin calificar oficialmente.' },
+      { tema: 'Hallazgos y plan', p: '¿Por qué no corrigieron ustedes el defecto de concurrencia?',
+        r: 'El auditor demuestra y recomienda; corregirlo es del Equipo Puente (exclusión del enunciado de trabajo §3). Sí dejamos la prueba que lo comprueba y que servirá para cerrarlo.' },
+      { tema: 'Hallazgos y plan', p: '¿Cómo sabrán que H-01 se corrigió?',
+        r: 'Repitiendo concurrencia.sh: en 5 de 5 rondas deben quedar 5 ventas registradas, 3 rechazadas y stock final 0. Es el criterio de cierre de AC-01.' },
+      { tema: 'Hallazgos y plan', p: '¿Por qué recomiendan no abrir la segunda tienda?',
+        r: 'Porque con más tiendas y más cajas, H-01 deja de ser un riesgo y se vuelve una diferencia diaria de inventario. La condición es cerrar AC-01, AC-02 y AC-03: 14 horas estimadas del Equipo Puente.' },
+      { tema: 'Informe', p: '¿Por qué su introducción no tiene título?',
+        r: 'Porque APA 7 lo pide así: la introducción empieza bajo el título del trabajo repetido, sin el rótulo «Introducción». Sus apartados sí usan títulos de nivel 2.' },
+      { tema: 'Informe', p: '¿De dónde sale la figura de concurrencia?',
+        r: 'De concurrencia-in01d1.csv, obtenido con concurrencia.sh, y dibujada con herramientas/informe/figuras.py. La nota de la figura lo dice. Si cambia el dato, se regenera la figura; nunca se retoca a mano.' },
+      { tema: 'Informe', p: 'La meta MC-14 está en amarillo en su matriz. ¿Se cumple o no?',
+        r: 'Pide que el 100 % de los hallazgos tengan sus cuatro elementos obligatorios. En el registro son 9 de 9, y la meta se verifica en el informe final: la nota de la tabla de la matriz lo explica.' },
+      { tema: 'Cierre', p: 'Si repitieran la auditoría, ¿qué cambiarían?',
+        r: 'Buscar antes de escribir «no existe» (en la semana 13 afirmamos que no había especificación de la API y existía un contrato OpenAPI), validar la fuente de datos antes de escribir la ficha y revisar la independencia al asignar tareas desde el plan.' },
+      { tema: 'Cierre', p: '¿Cuánto costó la auditoría y quién la aceptó?',
+        r: '432 horas-persona frente a 400 planificadas (+8 %). Rosa, la patrocinadora, aceptó los cinco entregables en el acta del 30/06/2027 y pidió la reauditoría como un nuevo enunciado de trabajo.' }
+    ];
+    var TEMAS = ['Procesos', 'Producto', 'Madurez', 'Hallazgos y plan', 'Informe', 'Cierre'];
+    var $tema = document.querySelector('[data-filtro-tema]');
+    var $area = document.querySelector('[data-jurado-area]');
+    var $marcJ = document.querySelector('[data-jurado-marcador]');
+    TEMAS.forEach(function (t) { $tema.appendChild(el('option', { value: t, texto: t })); });
+    var notas = Curso.almacen.leer('s16-jurado', {}); // { indice: 'bien' | 'regular' | 'repasar' }
+    function pool() { return BANCO.map(function (q, i) { return i; }).filter(function (i) { return !$tema.value || BANCO[i].tema === $tema.value; }); }
+    function marcador() {
+      var p = pool(), c = { bien: 0, regular: 0, repasar: 0 }, vistas = 0;
+      p.forEach(function (i) { if (notas[i]) { vistas++; c[notas[i]]++; } });
+      $marcJ.innerHTML = '<span class="chip">Practicadas: ' + vistas + ' de ' + p.length + '</span>' +
+        '<span class="chip ok">Bien: ' + c.bien + '</span><span class="chip aviso">Regular: ' + c.regular + '</span><span class="chip error">Repasar: ' + c.repasar + '</span>';
+    }
+    function mostrar(soloRepasar) {
+      var p = pool();
+      var candidatas = soloRepasar ? p.filter(function (i) { return notas[i] === 'repasar' || notas[i] === 'regular'; }) : p.filter(function (i) { return !notas[i]; });
+      if (!candidatas.length) {
+        if (soloRepasar) { $area.innerHTML = '<p class="bajada">No tienes preguntas marcadas para repasar' + ($tema.value ? ' en este tema' : '') + '. ¡Bien!</p>'; return; }
+        candidatas = p;
+      }
+      var i = candidatas[Math.floor(Math.random() * candidatas.length)], q = BANCO[i];
+      var resp = el('div', { class: 'respuesta-modelo oculto', id: 'resp-jurado' }, [el('p', { html: '<strong>Respuesta modelo:</strong> ' + esc(q.r) })]);
+      var btn = el('button', { type: 'button', class: 'boton', 'aria-expanded': 'false', 'aria-controls': 'resp-jurado', texto: '👁 Mostrar respuesta modelo' });
+      btn.addEventListener('click', function () {
+        var abierta = resp.classList.toggle('oculto') === false;
+        btn.setAttribute('aria-expanded', abierta ? 'true' : 'false');
+        btn.textContent = abierta ? '🙈 Ocultar respuesta modelo' : '👁 Mostrar respuesta modelo';
+      });
+      var auto = el('div', { class: 'autoeval', role: 'group', 'aria-label': '¿Cómo respondiste?' });
+      [['bien', '✅ La respondí bien'], ['regular', '🟡 A medias'], ['repasar', '🔁 Debo repasarla']].forEach(function (o) {
+        var b = el('button', { type: 'button', class: 'boton chico', 'aria-pressed': notas[i] === o[0] ? 'true' : 'false', texto: o[1] });
+        b.addEventListener('click', function () {
+          notas[i] = o[0]; Curso.almacen.guardar('s16-jurado', notas);
+          Array.prototype.forEach.call(auto.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          marcador();
+        });
+        auto.appendChild(b);
+      });
+      $area.innerHTML = '';
+      $area.appendChild(el('p', {}, [el('span', { class: 'chip acento', texto: q.tema })]));
+      $area.appendChild(el('p', { class: 'pregunta-jurado', texto: '«' + q.p + '»' }));
+      $area.appendChild(el('p', { class: 'pequeno', texto: 'Responde en voz alta en menos de un minuto y cita un archivo del repositorio o una sección del informe.' }));
+      $area.appendChild(el('div', { class: 'controles' }, [btn]));
+      $area.appendChild(resp);
+      $area.appendChild(el('p', { class: 'pequeno', texto: 'Después de comparar, califícate:' }));
+      $area.appendChild(auto);
+    }
+    document.querySelector('[data-jurado="otra"]').addEventListener('click', function () { mostrar(false); });
+    document.querySelector('[data-jurado="repasar"]').addEventListener('click', function () { mostrar(true); });
+    document.querySelector('[data-jurado="reiniciar"]').addEventListener('click', function () {
+      notas = {}; Curso.almacen.borrar('s16-jurado'); marcador();
+      $area.innerHTML = '<p class="bajada">Banco reiniciado. Pulsa «Pregunta al azar».</p>';
+    });
+    $tema.addEventListener('change', marcador);
+    marcador();
+
+    Curso.pestanas(document.querySelector('.pestanas'));
+
+    // =====================================================================
+    // 3. Quiz final (cifras de la rama semana-16 y docs/curso/fuentes.md)
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: 'La NTP-ISO/IEC 12207:2016 adopta la ISO/IEC 12207:2008. ¿Cómo organiza esta los procesos del ciclo de vida?',
+          opciones: ['4 grupos y 30 procesos', '7 grupos y 43 procesos', '9 características y 40 subcaracterísticas', '22 áreas de proceso'],
+          correcta: 1, explicacion: 'La edición 2008 tiene 7 grupos y 43 procesos; la ISO/IEC/IEEE 12207:2017 los reorganiza en 4 grupos y 30 procesos.' },
+        { texto: 'El Equipo Faro planificó 400 horas y usó 432, con un criterio de control del 10 %. ¿Qué corresponde?',
+          opciones: ['Mantener el plan y registrar la causa: +8.0 % está bajo el umbral', 'Replanificar: se pasó del plan', 'Rehacer el plan desde la semana 1', 'Nada: el esfuerzo no se controla en la 29110'],
+          correcta: 0, explicacion: 'El criterio de control (PM.3) dice qué hacer en cada caso: por debajo del 10 % se registra la causa y se mantiene el plan.' },
+        { texto: '¿Qué característica agregó la ISO/IEC 25010:2023 respecto de la edición 2011?',
+          opciones: ['Mantenibilidad', 'Usabilidad', 'Protección (safety)', 'Portabilidad'],
+          correcta: 2, explicacion: 'Se agregó protección; además usabilidad pasó a capacidad de interacción y portabilidad a flexibilidad. Son 9 características.' },
+        { texto: 'Mantenibilidad vale 9.54, pero la calidad global del caso es 6.05. ¿Por qué?',
+          opciones: ['Por un error de cálculo', 'Porque se promediaron las 9 características', 'Porque el frontend no se midió', 'Porque la global es ponderada y la regla de veto castiga la corrección funcional y la confidencialidad en 0'],
+          correcta: 3, explicacion: 'Adecuación funcional queda en 5.00 y seguridad en 3.33. Un código mantenible no compensa un sistema que vende sin stock.' },
+        { texto: 'En CMMI-DEV v1.3, ¿a qué categoría y nivel pertenece REQM?',
+          opciones: ['Gestión de Proyectos, nivel 2', 'Ingeniería, nivel 3', 'Soporte, nivel 2', 'Gestión de Procesos, nivel 3'],
+          correcta: 0, explicacion: 'REQM es de Gestión de Proyectos (nivel 2). Ingeniería tiene exactamente cinco áreas de nivel 3: RD, TS, PI, VER y VAL.' },
+        { texto: '¿Por qué el informe del caso no dice «el Equipo Puente es nivel 1»?',
+          opciones: ['Porque Rosa lo prohibió', 'Porque CMMI ya no tiene niveles', 'Porque es una auditoría SCAMPI clase C, que no admite ratings', 'Porque faltó evaluar VAL'],
+          correcta: 2, explicacion: 'Solo la clase A, con un líder certificado, produce ratings. El informe dice qué áreas impedirían el nivel 2.' },
+        { texto: 'Gestión tiene 79 % de prácticas FI o LI (meta 70 %), pero PPQA tiene 2 NI y 2 PI. ¿Qué concluye el informe?',
+          opciones: ['Gestión cumple el nivel 2', 'MC-13 se cumple, pero PPQA no queda satisfecha y eso impediría el nivel 2', 'Hay que subir la meta al 80 %', 'PPQA no aplica a equipos pequeños'],
+          correcta: 1, explicacion: 'Con la regla de agregación, un área con alguna práctica PI o NI no queda satisfecha. Por eso H-04 es crítico aunque la meta global se cumpla.' },
+        { texto: 'Un hallazgo tiene probabilidad 4 e impacto 4. Con la escala del registro, ¿qué nivel tiene?',
+          opciones: ['Medio (8)', 'Alto (16)', 'Crítico (16)', 'Bajo (4)'],
+          correcta: 2, explicacion: '4 × 4 = 16 ≥ 15: crítico. Es el caso de H-04 y H-05.' },
+        { texto: 'En APA 7, ¿dónde van el número y el título de una tabla?',
+          opciones: ['Debajo de la tabla, ambos en negrita', 'En el encabezado de página', 'Solo en el índice de tablas', 'Encima: el número en negrita y, en la línea siguiente, el título en cursiva'],
+          correcta: 3, explicacion: 'Número y título van encima; la nota, si la hay, va debajo e indica la fuente de los datos.' },
+        { texto: '¿Cuál fue la recomendación del Equipo Faro a Rosa?',
+          opciones: ['No abrir la segunda tienda hasta cerrar AC-01, AC-02 y AC-03 (14 horas estimadas)', 'Cambiar de sistema', 'Abrir la segunda tienda de inmediato', 'Contratar una auditoría clase A'],
+          correcta: 0, explicacion: 'Una recomendación es una decisión concreta con su condición y su costo. Las acciones de proceso avanzan en paralelo y se verifican en una reauditoría.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

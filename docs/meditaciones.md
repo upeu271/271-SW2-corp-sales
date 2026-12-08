@@ -29,6 +29,7 @@ desde la Biblia), idea central del pasaje, reflexión breve, una pregunta para d
 | 13 | 07/06–13/06/2027 | SCAMPI: auditoría del ciclo de vida · ingeniería | [Oír antes de responder](curso/meditaciones/semana-13.md) | Constancia en el esfuerzo | Proverbios 18:13, 17 |
 | 14 | 14/06–20/06/2027 | SCAMPI: auditoría del software | [Pesas justas, inventario que cuadra](curso/meditaciones/semana-14.md) | Ejecución | Proverbios 11:1 |
 | 15 | 21/06–27/06/2027 | Evaluación de la Unidad III | [Las heridas del amigo fiel](curso/meditaciones/semana-15.md) | Firmeza de propósito | Proverbios 27:6 |
+| 16 | 28/06–04/07/2027 | Proyecto integrador: examen teórico y sustentación | [Acabar la carrera](curso/meditaciones/semana-16.md) | Constancia en el esfuerzo | 2 Timoteo 4:7 |
 
 > [!TIP]
 > Cada meditación aparece también al inicio de su guía de sesión. El texto se edita en un solo lugar,

@@ -40,4 +40,5 @@ Cópiala al repositorio de tu equipo y llénala con tu proyecto.
 | [Prueba de auditoría](prueba-auditoria.md) | 14 |
 | [Registro de hallazgos](registro-hallazgos.md) · [CSV](csv/hallazgos.csv) | 15 |
 | [Plan de acción](plan-accion.md) · [CSV](csv/plan-accion.csv) | 15 |
+| [Guion de sustentación final](guion-sustentacion-final.md) | 16 |
 | [Informe de auditoría APA 7](informe/README.md): plantilla, variante de desarrollo y caso guía (`.docx`) | 16 |

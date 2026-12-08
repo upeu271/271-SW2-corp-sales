@@ -33,6 +33,7 @@ nav:
       - "Enunciado de trabajo": plantillas/enunciado-trabajo.md
       - "Ficha de métrica de proceso": plantillas/ficha-metrica.md
       - "Ficha de refactorización": plantillas/ficha-refactorizacion.md
+      - "Guion de sustentación final": plantillas/guion-sustentacion-final.md
       - "Guion de sustentación": plantillas/guion-sustentacion.md
       - "Informe de auditoría de calidad y madurez (APA 7)": plantillas/informe/README.md
       - "Inventario de code smells": plantillas/inventario-code-smells.md
@@ -71,6 +72,7 @@ nav:
       - "S13 · SCAMPI: auditoría del ciclo de vida · ingeniería": curso/sesiones/semana-13-scampi-auditoria-ingenieria.md
       - "S14 · SCAMPI: auditoría del software": curso/sesiones/semana-14-scampi-auditoria-software.md
       - "S15 · Evaluación de la Unidad III": curso/sesiones/semana-15-evaluacion-unidad-3.md
+      - "S16 · Proyecto integrador: examen teórico y sustentación": curso/sesiones/semana-16-proyecto-integrador-sustentacion.md
   - Meditaciones:
       - Índice: meditaciones.md
       - "S1 · De corazón, aunque nadie revise": curso/meditaciones/semana-01.md
@@ -88,6 +90,7 @@ nav:
       - "S13 · Oír antes de responder": curso/meditaciones/semana-13.md
       - "S14 · Pesas justas, inventario que cuadra": curso/meditaciones/semana-14.md
       - "S15 · Las heridas del amigo fiel": curso/meditaciones/semana-15.md
+      - "S16 · Acabar la carrera": curso/meditaciones/semana-16.md
   # /gen:nav
 
 theme:

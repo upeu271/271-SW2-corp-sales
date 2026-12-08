@@ -154,7 +154,7 @@ y Python 3; para la cohesión con CK, un JDK 25 o superior; para las pruebas de 
 | 13 | 07/06–13/06/2027 | SCAMPI: auditoría del ciclo de vida · ingeniería | [`semana-13`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-13) | [Guía](docs/curso/sesiones/semana-13-scampi-auditoria-ingenieria.md) | [▶ Abrir](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-13/) | [Oír antes de responder](docs/curso/meditaciones/semana-13.md) |
 | 14 | 14/06–20/06/2027 | SCAMPI: auditoría del software | [`semana-14`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-14) | [Guía](docs/curso/sesiones/semana-14-scampi-auditoria-software.md) | [▶ Abrir](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-14/) | [Pesas justas, inventario que cuadra](docs/curso/meditaciones/semana-14.md) |
 | 15 | 21/06–27/06/2027 | **Evaluación de la Unidad III** | [`semana-15`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-15) | [Guía](docs/curso/sesiones/semana-15-evaluacion-unidad-3.md) | [▶ Abrir](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-15/) | [Las heridas del amigo fiel](docs/curso/meditaciones/semana-15.md) |
-| 16 | 28/06–04/07/2027 | **Proyecto integrador: examen teórico y sustentación** | [`semana-16`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-16) | pendiente | pendiente | — |
+| 16 | 28/06–04/07/2027 | **Proyecto integrador: examen teórico y sustentación** | [`semana-16`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-16) | [Guía](docs/curso/sesiones/semana-16-proyecto-integrador-sustentacion.md) | [▶ Abrir](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-16/) | [Acabar la carrera](docs/curso/meditaciones/semana-16.md) |
 <!-- /gen:semanas -->
 
 ## Evaluación
