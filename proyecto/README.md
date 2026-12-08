@@ -23,3 +23,4 @@ Cada rama `semana-NN` deja esta carpeta tal como queda al final de esa sesión. 
 | 6 | [`04-calidad-25010/`](04-calidad-25010/modelo-calidad.md) | Modelo de calidad 25010 con [priorización por pares](04-calidad-25010/comparacion-pares.csv) (script `herramientas/calidad/priorizar.py`) |
 | 7 | [`05-codigo/`](05-codigo/niveles-medicion.md) | Niveles de medición, [medición «antes»](05-codigo/reporte-medicion-antes.md) e [inventario de code smells](05-codigo/inventario-code-smells.md) |
 | 8 | [`05-codigo/refactorizaciones.md`](05-codigo/refactorizaciones.md) | [Criterios de valoración](05-codigo/criterios-valoracion.md), refactorizaciones RF-01 a RF-03, [comparación antes/después](05-codigo/comparacion-antes-despues.md) y [deuda técnica](05-codigo/deuda-tecnica.md) |
+| 9 | [`06-valoracion/`](06-valoracion/resultados-valoracion.md) | Valoración por característica y subcaracterística (script `herramientas/calidad/valorar.py`) y resultados |
