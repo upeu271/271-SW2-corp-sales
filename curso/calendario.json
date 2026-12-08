@@ -1,0 +1,70 @@
+{
+  "curso": "Ingeniería de Software II",
+  "sigla": "SW2",
+  "proyecto": "Sistema de Ventas",
+  "organizacion": "Minimarket El Puente (organización ficticia)",
+  "universidad": "Universidad Peruana Unión",
+  "facultad": "Facultad de Ingeniería y Arquitectura",
+  "escuela": "EP Ingeniería de Sistemas",
+  "ciclo": 7,
+  "docente": "Noe Wilber Tipo Mamani",
+  "semestre": "2027-1",
+  "repositorio": "upeu271/271-SW2-corp-sales",
+  "urlPages": "https://upeu271.github.io/271-SW2-corp-sales/",
+  "repositorioCursoPrevio": "upeu271/271-LP2-corp-sales",
+  "repositorioGestion": "upeu271/271-SW1-corp-sales",
+  "duracionSesionHoras": 4,
+  "horasTeoria": 2,
+  "horasPractica": 2,
+  "minutosPorHora": 60,
+  "horasAutonomas": 1,
+  "minutosMeditacion": "3–5",
+  "competencia": "Carácter y aprendizaje autónomo",
+  "ruta": [
+    { "bloque": "Meditación y reto de arranque", "peso": 15 },
+    { "bloque": "Teoría en corto + explicación interactiva", "peso": 60 },
+    { "bloque": "Taller guiado sobre el caso", "peso": 60 },
+    { "bloque": "Ahora tu proyecto", "peso": 50 },
+    { "bloque": "Dinámica de equipo", "peso": 25 },
+    { "bloque": "Retos por niveles", "peso": 15 },
+    { "bloque": "Autoevaluación y cierre", "peso": 15 }
+  ],
+  "rutaEvaluacion": [
+    { "bloque": "Meditación", "peso": 5 },
+    { "bloque": "Repaso integrador", "peso": 25 },
+    { "bloque": "Verificación del producto", "peso": 20 },
+    { "bloque": "Evaluación escrita o caso práctico", "peso": 70 },
+    { "bloque": "Exposiciones y sustentación", "peso": 100 },
+    { "bloque": "Retroalimentación y cierre", "peso": 20 }
+  ],
+  "evaluacion": [
+    { "unidad": 1, "producto": 20, "sesiones": 5 },
+    { "unidad": 2, "producto": 20, "sesiones": 5 },
+    { "unidad": 3, "producto": 30, "sesiones": 10 },
+    { "competencia": "Carácter y aprendizaje autónomo", "peso": 10 }
+  ],
+  "notaMinima": 13,
+  "unidades": [
+    { "numero": 1, "nombre": "Calidad en los procesos de desarrollo de software", "producto": "Project Charter del proyecto integrador fundamentado en la NTP ISO/IEC 12207 y la ISO/IEC 29110" },
+    { "numero": 2, "nombre": "Calidad del software con ISO/IEC 25010", "producto": "Avance del proyecto integrador con la evaluación de calidad según la ISO/IEC 25010" },
+    { "numero": 3, "nombre": "Modelo de madurez y desarrollo de la auditoría", "producto": "Informe de auditoría (o de desarrollo) basado en CMMI y SCAMPI" }
+  ],
+  "semanas": [
+    { "numero": 1, "unidad": 1, "fecha": "2027-03-15", "slug": "iso12207-modelamiento-procesos", "tema": "NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software", "practica": "Lectura del estándar y discusión", "autonoma": "Organización del grupo de trabajo", "evaluacion": false },
+    { "numero": 2, "unidad": 1, "fecha": "2027-03-22", "slug": "iso12207-metricas-aseguramiento", "tema": "NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad", "practica": "Identificar métricas de proceso (defectos, lead time, cycle time) y elaborar revisiones, inspecciones y checklist", "autonoma": "Determinar el problema a resolver", "evaluacion": false },
+    { "numero": 3, "unidad": 1, "fecha": "2027-03-29", "slug": "iso29110-gestion-proyecto", "tema": "ISO/IEC 29110: Gestión del Proyecto", "practica": "Formulación de un proyecto (Project Charter)", "autonoma": "Recolección de la información base (enunciado de trabajo)", "evaluacion": false },
+    { "numero": 4, "unidad": 1, "fecha": "2027-04-05", "slug": "iso29110-implementacion-software", "tema": "ISO/IEC 29110: Implementación de Software (ingeniería)", "practica": "Diseño del proceso de desarrollo en base a la ISO/IEC 29110", "autonoma": "Elaborar el Project Charter del proyecto del semestre", "evaluacion": false },
+    { "numero": 5, "unidad": 1, "fecha": "2027-04-12", "slug": "evaluacion-unidad-1", "tema": "Evaluación de la Unidad I", "practica": "Examen teórico + exposición del Project Charter", "autonoma": "Levantamiento de observaciones", "evaluacion": true },
+    { "numero": 6, "unidad": 2, "fecha": "2027-04-19", "slug": "iso25010-modelo-calidad", "tema": "ISO/IEC 25010: modelo de calidad, características internas y externas", "practica": "Establecer un modelo y priorizar los atributos de calidad del caso", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 7, "unidad": 2, "fecha": "2027-04-26", "slug": "iso25010-metricas-code-smells", "tema": "ISO/IEC 25010: métricas de código fuente y code smells", "practica": "Establecer niveles y métricas; identificar code smells (duplicación, alta complejidad, acoplamiento y cohesión) asociados a la mantenibilidad", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 8, "unidad": 2, "fecha": "2027-05-03", "slug": "iso25010-valoracion-refactorizacion", "tema": "ISO/IEC 25010: criterios de valoración y refactorización", "practica": "Establecer formatos y criterios de evaluación; priorizar la refactorización según su impacto en la deuda técnica", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 9, "unidad": 2, "fecha": "2027-05-10", "slug": "iso25010-evaluacion-resultados", "tema": "ISO/IEC 25010: evaluación del software y documentación de resultados", "practica": "Tomar medidas y valorar los resultados del caso", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 10, "unidad": 2, "fecha": "2027-05-17", "slug": "evaluacion-unidad-2", "tema": "Evaluación de la Unidad II", "practica": "Examen teórico + control de avance del proyecto integrador", "autonoma": "Levantamiento de observaciones", "evaluacion": true },
+    { "numero": 11, "unidad": 3, "fecha": "2027-05-24", "slug": "cmmi-niveles-ingenieria", "tema": "CMMI: niveles de madurez y áreas de proceso de Ingeniería", "practica": "Lectura y discusión; identificar Solución Técnica (TS), Integración de Producto (PI) y Verificación (VER)", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 12, "unidad": 3, "fecha": "2027-05-31", "slug": "scampi-auditoria-gestion", "tema": "SCAMPI: auditoría del ciclo de vida · gestión del proyecto", "practica": "Checklist de auditoría de gestión en base a la ISO/IEC 29110", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 13, "unidad": 3, "fecha": "2027-06-07", "slug": "scampi-auditoria-ingenieria", "tema": "SCAMPI: auditoría del ciclo de vida · ingeniería", "practica": "Checklist de auditoría de ingeniería en base a la ISO/IEC 29110", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 14, "unidad": 3, "fecha": "2027-06-14", "slug": "scampi-auditoria-software", "tema": "SCAMPI: auditoría del software", "practica": "Checklist de auditoría en base a la ISO/IEC 25010, con criterios de mantenibilidad (code smells corregidos y deuda técnica gestionada)", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 15, "unidad": 3, "fecha": "2027-06-21", "slug": "evaluacion-unidad-3", "tema": "Evaluación de la Unidad III", "practica": "Evaluación práctica de un caso: identificar hallazgos y analizar su impacto y riesgos", "autonoma": "Preparación de la sustentación final", "evaluacion": true },
+    { "numero": 16, "unidad": 3, "fecha": "2027-06-28", "slug": "proyecto-integrador-sustentacion", "tema": "Proyecto integrador: examen teórico y sustentación", "practica": "Examen teórico + sustentación del resultado del proyecto integrador", "autonoma": "Levantamiento de observaciones", "evaluacion": true }
+  ]
+}

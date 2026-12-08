@@ -1,0 +1,32 @@
+# Decisiones tomadas en modo autónomo
+
+Cada decisión indica **qué** se decidió, **por qué** y **cómo revertirla**.
+
+| # | Decisión | Por qué | Cómo revertirla |
+|:---:|---|---|---|
+| D01 | El sitio usa **MkDocs Material**, con la infraestructura de SW1 | El encargo pide la misma base técnica; LP2 usa Jekyll | Reemplazar `mkdocs.yml`, `overrides/` y `deploy.yml` |
+| D02 | Semestre **2027-1**, inicio el lunes **15/03/2027** (igual que `docs/curso/calendario.json` de LP2) | Decisión del encargo; las fechas del sílabo (2026-2) son solo referencia | Editar `fecha` en `curso/calendario.json` y ejecutar `node curso/generar.mjs` |
+| D03 | Hora académica = 60 min (`minutosPorHora`), 240 min por sesión; 1 h autónoma por semana | Coherencia con LP2 y SW1; el encargo fija 1 h autónoma | Cambiar `minutosPorHora` o `horasAutonomas` y regenerar |
+| D04 | Semanas 5, 10, 15 y 16 marcadas como evaluación | Sílabo | Campo `evaluacion` del calendario |
+| D05 | Caso guía: el Sistema de Ventas del *Minimarket El Puente* (ficticio, el mismo de SW1); equipo auditor ficticio *Equipo Faro* (Fernanda, Gabriel, Helena, Iván, Julia) | Hace falta un equipo y una organización; no se usan datos de personas reales | Buscar y reemplazar los nombres en `proyecto/` y las guías |
+| D06 | La evidencia de la auditoría sale de tres fuentes reales: el código (`sistema-auditado/`), el historial de git de LP2 y los artefactos de gestión de SW1 (se enlazan, no se copian) | Que cada hallazgo tenga una evidencia verificable | — |
+| D07 | No se copiaron las claves `dev-private.pem` y `dev-public.pem` de LP2; `herramientas/medicion/preparar-claves.sh` las genera y `.gitignore` las excluye | Regla del encargo: nunca subir claves | Copiar las claves desde LP2 (no recomendado) |
+| D08 | La contraseña `123456` de `application-dev.yml` (Oracle local de desarrollo) **se deja** en la instantánea | Es parte del objeto auditado y no es una credencial real; se reporta como hallazgo | Reemplazarla por `${DB_PASSWORD}` en una refactorización |
+| D09 | Las herramientas de medición se ejecutan por su CLI con versiones fijas en `herramientas/medicion/pom.xml` (un perfil por herramienta), **sin modificar el `pom.xml` del sistema auditado** | El plugin de PMD no acepta reglas propias desde la línea de comandos, y medir no debe cambiar lo medido | Agregar los plugins al `pom.xml` del sistema |
+| D10 | Herramientas: PMD 7.7.0 + CPD, Checkstyle 10.21.4 (solo reglas de tamaño y complejidad), SpotBugs 4.9.3, CK 0.7.0, JaCoCo 0.8.13. SonarQube **no** se usa | SonarQube requiere un servidor; las cinco herramientas cubren duplicación, complejidad, acoplamiento, cohesión, defectos probables y cobertura | Agregar un paso con `sonar-scanner` en `medir.sh` |
+| D11 | CK se ejecuta con **JDK 25 o superior** (variable `JAVA_CK`); el resto con JDK 21 (variable `JAVA21`) | CK 0.7.0 declara dependencias de Eclipse JDT con rango abierto, que hoy resuelven a versiones compiladas para Java 25 | Fijar versiones de JDT compatibles con Java 21 en el perfil `ck` |
+| D12 | CK reporta TCC = 0 o NaN en todas las clases: la cohesión se mide con **LCOM** (Chidamber y Kemerer) y **LCOM\*** (Henderson-Sellers) | TCC no es confiable con esta herramienta y este código | — |
+| D13 | Las métricas de código se toman sobre `sales-backend` (Java); el frontend solo entra en el tamaño del producto | Las herramientas elegidas son de Java; se declara como limitación del caso | Agregar ESLint/complejidad para TypeScript |
+| D14 | Las pruebas de integración se ejecutan con un **Oracle desechable en el puerto 1522** (`oracle-medicion.yml`, sin volumen) | El Oracle de desarrollo de LP2 (puerto 1521) está en uso y tiene datos del usuario | — |
+| D15 | Métricas de proceso: el «defecto» es un commit de corrección según reglas explícitas (`clasificacion-commits.json`); cycle time = primer a último commit de la semana; lead time = entrega anterior a entrega actual | No hay gestor de incidencias en LP2; las reglas quedan a la vista para discutirlas | Cambiar las reglas y volver a ejecutar `historial.py` |
+| D16 | Umbrales de las métricas de código en `herramientas/medicion/niveles.json`, cada uno con su origen; los que no vienen de una fuente publicada se declaran como decisión del equipo auditor | No hay umbrales «oficiales» en la ISO/IEC 25010 | Editar `niveles.json` y volver a medir |
+
+## Incidencias
+
+| Fecha | Incidencia | Qué se hizo |
+|---|---|---|
+
+## Pendientes (`PENDIENTE:`)
+
+| Dónde | Qué falta |
+|---|---|

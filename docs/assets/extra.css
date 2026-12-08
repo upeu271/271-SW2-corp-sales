@@ -1,0 +1,6 @@
+/* Ajustes del sitio MkDocs Material para el curso SW2 */
+.md-typeset table:not([class]) { font-size: .74rem; }
+.md-typeset table:not([class]) th { white-space: nowrap; }
+.md-typeset details summary b, .md-typeset details summary strong { font-weight: 700; }
+.md-typeset img[src$="recorrido.svg"] { width: 100%; border-radius: 12px; }
+.md-typeset .task-list-item { list-style: none; }

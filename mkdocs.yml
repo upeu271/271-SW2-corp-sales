@@ -1,0 +1,90 @@
+site_name: "Ingeniería de Software II · Sistema de Ventas"
+site_description: "UPeU · EP Ingeniería de Sistemas · Calidad y madurez del software: NTP ISO/IEC 12207, ISO/IEC 29110, ISO/IEC 25010, CMMI y SCAMPI"
+site_author: "Noe Wilber Tipo Mamani"
+site_url: "https://upeu271.github.io/271-SW2-corp-sales/"
+repo_url: "https://github.com/upeu271/271-SW2-corp-sales"
+repo_name: "upeu271/271-SW2-corp-sales"
+edit_uri: "edit/main/docs/"
+docs_dir: docs
+# Las guías se publican como .html (semana-01-....html), igual que en GitHub se ven como .md.
+use_directory_urls: false
+
+# El menú de las guías y meditaciones lo genera curso/generar.mjs entre las marcas gen:nav.
+nav:
+  - Inicio: index.md
+  - Índice del curso: curso/README.md
+  - Explicaciones interactivas: interactivo/index.html
+  - Fuentes verificadas: curso/fuentes.md
+  - Sistema auditado y mediciones: curso/sistema-auditado.md
+  # gen:nav
+  # /gen:nav
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: es
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a tema oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a tema claro
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - navigation.sections
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+    - content.action.view
+
+extra_css:
+  - assets/extra.css
+
+hooks:
+  - overrides/hooks.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - github-callouts
+  - pymdownx.details
+  - pymdownx.magiclink
+  - pymdownx.tilde
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: true
+
+plugins:
+  - search:
+      lang: es
+
+validation:
+  omitted_files: warn
+  absolute_links: info
+  unrecognized_links: warn
+  anchors: warn
