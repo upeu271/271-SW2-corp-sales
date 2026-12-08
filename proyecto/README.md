@@ -25,3 +25,4 @@ Cada rama `semana-NN` deja esta carpeta tal como queda al final de esa sesión. 
 | 8 | [`05-codigo/refactorizaciones.md`](05-codigo/refactorizaciones.md) | [Criterios de valoración](05-codigo/criterios-valoracion.md), refactorizaciones RF-01 a RF-03, [comparación antes/después](05-codigo/comparacion-antes-despues.md) y [deuda técnica](05-codigo/deuda-tecnica.md) |
 | 9 | [`06-valoracion/`](06-valoracion/resultados-valoracion.md) | Valoración por característica y subcaracterística (script `herramientas/calidad/valorar.py`) y resultados |
 | 10 | [`07-avance/`](07-avance/reporte-avance-u2.md) | Reporte integrado de avance de la Unidad II y [guion de exposición](07-avance/guion-exposicion-u2.md) |
+| 11 | [`08-madurez-cmmi/`](08-madurez-cmmi/mapeo-cmmi.md) | Mapeo del proyecto a CMMI-DEV v1.3 (niveles 2 e Ingeniería) con equivalencias a V3.0 |

@@ -9,3 +9,4 @@ semana,fecha,tarea,estado,avance_pct,horas_plan,horas_real,desviacion,acciones,r
 8,2027-05-05,T-08 Criterios de valoración y refactorización,Terminada,100,25,31,+6 h: la medición después reveló un duplicado nuevo que se corrigió,Medir siempre después de refactorizar,Julia
 9,2027-05-12,T-09 Valorar y documentar resultados 25010,Terminada,100,25,27,+2 h: verificar en el repositorio público de LP2 las claves versionadas,Ninguna,Julia
 10,2027-05-19,T-10 Control de avance de la Unidad II,Terminada,100,25,23,-2 h,Preparar las entrevistas de la Unidad III con una semana de anticipación,Julia
+11,2027-05-26,T-11 Mapear el proyecto a CMMI,Terminada,100,25,26,+1 h,Ninguna,Julia
