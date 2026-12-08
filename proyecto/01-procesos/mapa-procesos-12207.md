@@ -90,7 +90,7 @@ flowchart TB
 | 6.3.6 Gestión de la información | Repositorio como fuente única; manuales | SW1 `09-entrega/`; LP2 `README.md` | 🟡 |
 | 6.3.7 Medición | Velocidad y burndown en Scrum; cobertura en LP2 | SW1 `05-scrum/sprint-01/metricas.md`; LP2 umbral de JaCoCo en `pom.xml` | 🟡 |
 
-*Por qué parciales:* las decisiones solo cubren la arquitectura; el registro de riesgos no muestra seguimiento después de la semana 13;
+*Por qué parciales:* las decisiones solo cubren la arquitectura; el registro de riesgos guarda solo el estado final de cada riesgo (los 8 cerrados), sin historial de revisiones con fecha;
 la medición existe, pero nadie definió **qué** medir ni **para qué** (no hay fichas de métrica). Este último punto es el tema de la semana 2.
 
 ### 6.4 Procesos técnicos (de sistema)
