@@ -1,0 +1,16 @@
+id,objeto,atributo,norma_criterio,metrica_o_evidencia,meta,instrumento,responsable,semana
+MC-01,Proceso,Cobertura de procesos del ciclo de vida,NTP-ISO/IEC 12207:2016 (ISO/IEC 12207:2008),% de procesos aplicables con evidencia completa,>= 70 %,Mapa de procesos 12207,Helena,1 y 12
+MC-02,Proceso,Validez de las métricas de proceso,12207 6.3.7 Medición,Fichas de métricas con fórmula y umbral; datos reproducibles,4 fichas reproducibles,historial.py,Gabriel,2
+MC-03,Proceso,Gestión del proyecto,ISO/IEC 29110-5-1-2 PM.1-PM.4,% de tareas PM con evidencia,>= 80 %,Checklist de gestión,Fernanda,12
+MC-04,Proceso,Implementación del software,ISO/IEC 29110-5-1-2 SI.1-SI.6,% de tareas SI con evidencia,>= 80 %,Checklist de ingeniería,Helena,13
+MC-05,Producto,Mantenibilidad: complejidad,ISO/IEC 25010:2023 Mantenibilidad - modificabilidad,Métodos con complejidad ciclomática > 10,0,medir.sh (PMD),Gabriel,7 y 14
+MC-06,Producto,Mantenibilidad: modularidad,ISO/IEC 25010:2023 Mantenibilidad - modularidad,Clases con CBO > 20,<= 2,medir.sh (CK),Gabriel,7 y 14
+MC-07,Producto,Mantenibilidad: duplicación,ISO/IEC 25010:2023 Mantenibilidad - reusabilidad,Densidad de código duplicado,< 3 %,medir.sh (CPD),Gabriel,7 y 14
+MC-08,Producto,Mantenibilidad: capacidad de prueba,ISO/IEC 25010:2023 Mantenibilidad - capacidad de prueba,Cobertura de líneas / ramas (unitarias + integración),>= 80 % / >= 70 %,medir.sh (JaCoCo),Gabriel,7 y 14
+MC-09,Producto,Fiabilidad: ausencia de fallos,ISO/IEC 25010:2023 Fiabilidad - ausencia de fallos,Pruebas automatizadas que fallan,0,medir.sh (Maven),Iván,7 y 14
+MC-10,Producto,Corrección funcional,ISO/IEC 25010:2023 Adecuación funcional - corrección funcional,Defectos mayores abiertos en reglas de negocio,0,Inspección y pruebas,Iván,2 y 14
+MC-11,Producto,Seguridad: confidencialidad,ISO/IEC 25010:2023 Seguridad - confidencialidad,Secretos versionados en el repositorio,0,Revisión del repositorio,Iván,14
+MC-12,Producto,Seguridad: integridad,ISO/IEC 25010:2023 Seguridad - integridad,Advertencias SpotBugs de prioridad alta,0,medir.sh (SpotBugs),Gabriel,7 y 14
+MC-13,Madurez,Gestión de nivel 2,"CMMI-DEV v1.3 nivel 2: REQM, PP, PMC, CM, PPQA, MA",Prácticas específicas caracterizadas FI o LI,>= 70 %,Checklists + SCAMPI C,Helena,11 a 13
+MC-14,Auditoría,Calidad del informe,APA 7 y rúbrica del curso,Hallazgos con criterio + evidencia + impacto + riesgo,100 %,Revisión cruzada del informe,Julia,15 y 16
+MC-15,Madurez,Ingeniería de nivel 3,"CMMI-DEV v1.3 Ingeniería: RD, TS, PI, VER, VAL",Prácticas específicas caracterizadas FI o LI,>= 70 %,Checklists + SCAMPI C,Helena,"11, 13 y 14"

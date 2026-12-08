@@ -13,3 +13,10 @@ Cada rama `semana-NN` deja esta carpeta tal como queda al final de esa sesión. 
 |:---:|---|---|
 | 1 | [`00-equipo/`](00-equipo/acta-equipo.md) | Acta de conformación del equipo auditor |
 | 1 | [`01-procesos/`](01-procesos/mapa-procesos-12207.md) | Mapa de procesos del ciclo de vida según la NTP-ISO/IEC 12207:2016 |
+| 2 | [`01-procesos/metricas-proceso/`](01-procesos/metricas-proceso/fichas-metricas.md) | Fichas de métricas de proceso, datos del historial de LP2 y [reporte](01-procesos/metricas-proceso/reporte-metricas-proceso.md) |
+| 2 | [`01-procesos/aseguramiento/`](01-procesos/aseguramiento/checklist-aseguramiento.md) | Checklist de aseguramiento, [acta de revisión RV-01](01-procesos/aseguramiento/acta-revision-01.md) y [acta de inspección IN-01](01-procesos/aseguramiento/acta-inspeccion-01.md) |
+| 2 | [`00-equipo/problema-auditoria.md`](00-equipo/problema-auditoria.md) | Problema que resuelve la auditoría |
+| 3 | [`02-gestion-29110/`](02-gestion-29110/enunciado-trabajo.md) | Enunciado de trabajo, [plan del proyecto](02-gestion-29110/plan-proyecto.md) (PM.1) y [registro de seguimiento](02-gestion-29110/seguimiento.md) (PM.2–PM.3) |
+| 4 | [`02-gestion-29110/proceso-implementacion-si.md`](02-gestion-29110/proceso-implementacion-si.md) | Proceso de Implementación de Software (SI.1–SI.6) aplicado a los dos equipos |
+| 4 | [`03-charter/`](03-charter/project-charter.md) | Project Charter de la auditoría con [matriz de calidad](03-charter/matriz-calidad.csv) |
+| 5 | [`03-charter/observaciones-u1.md`](03-charter/observaciones-u1.md) | Observaciones de la Unidad I, Charter v1.1 y [guion de sustentación](03-charter/guion-sustentacion-u1.md) |

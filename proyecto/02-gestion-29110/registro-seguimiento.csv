@@ -1,0 +1,6 @@
+semana,fecha,tarea,estado,avance_pct,horas_plan,horas_real,desviacion,acciones,registrado_por
+1,2027-03-17,T-01 Conformar el equipo y mapear procesos 12207,Terminada,100,25,27,+2 h: buscar evidencias en dos repositorios tomó más de lo previsto,Ninguna,Julia
+2,2027-03-24,T-02 Medir el proceso e instrumentar el aseguramiento,Terminada,100,25,30,+5 h: el historial de LP2 obligó a definir reglas de clasificación de commits,Las reglas quedan en clasificacion-commits.json para reutilizarlas,Julia
+3,2027-04-02,T-03 Formular el enunciado de trabajo y el plan,Terminada,100,25,24,-1 h,Ninguna,Julia
+4,2027-04-07,T-04 Diseñar el proceso de trabajo (29110 SI) y el Project Charter,Terminada,100,25,28,+3 h: acordar las metas de la matriz de calidad con la patrocinadora,Ninguna,Julia
+5,2027-04-14,T-05 Sustentar y corregir el Charter,Terminada,100,25,22,-3 h,Ninguna,Julia

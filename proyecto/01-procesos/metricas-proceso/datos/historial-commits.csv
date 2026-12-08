@@ -1,0 +1,58 @@
+semana,commit,fecha,tipo,archivos,lineas_agregadas,lineas_borradas,mensaje
+1,d4ad6f0,2026-12-07T11:03:46-05:00,gestion,30,4251,0,Primer commit
+1,0fafec2,2026-12-07T11:18:44-05:00,gestion,30,0,0,cambios
+1,9aae183,2026-12-07T15:08:42-05:00,funcionalidad,8,714,0,Crea sales-backend con Spring Boot 4 y Maven Wrapper
+1,fb1ed5a,2026-12-07T15:08:42-05:00,funcionalidad,4,115,0,"Configura el ambiente dev: Oracle en contenedor, conexión JPA y script del catálogo"
+1,a9f95c7,2026-12-07T15:08:42-05:00,funcionalidad,3,55,0,Publica el endpoint de verificación y el contrato OpenAPI v1
+1,c937ed6,2026-12-07T15:08:42-05:00,funcionalidad,7,137,0,Agrega el recurso REST inicial de categorías con su DTO
+1,32401e4,2026-12-07T15:08:42-05:00,funcionalidad,7,144,0,Agrega el recurso REST inicial de productos con su DTO
+1,89c6119,2026-12-07T15:08:42-05:00,pruebas,1,20,0,Verifica la estructura modular con Spring Modulith
+1,66807af,2026-12-07T15:08:42-05:00,documentacion,1,55,0,Documenta el arranque y la verificación del backend
+2,119d5d1,2026-12-07T16:29:09-05:00,funcionalidad,1,27,0,Agrega MapStruct junto a Lombok como procesador de anotaciones
+2,c884fff,2026-12-07T16:29:09-05:00,funcionalidad,2,51,0,Agrega ProductoRequest con Bean Validation y el mapper de productos
+2,71d1357,2026-12-07T16:29:09-05:00,funcionalidad,2,73,0,Agrega el manejo global de errores con respuestas 404 y 400
+2,de082ed,2026-12-07T16:29:09-05:00,funcionalidad,4,225,7,Agrega el CRUD REST de productos con sus pruebas de controlador
+2,e33b9da,2026-12-07T16:29:09-05:00,funcionalidad,3,74,0,Agrega el identificador de traza por petición en los logs
+2,44e81ce,2026-12-07T16:29:09-05:00,documentacion,1,42,2,Documenta la API de productos y el formato de errores
+3,e5639f7,2026-12-07T16:36:24-05:00,funcionalidad,1,16,0,Hace obligatoria la categoría del producto y agrega datos de ejemplo
+3,31afe63,2026-12-07T16:36:25-05:00,funcionalidad,19,495,29,Relaciona productos con categorías y completa el CRUD de categorías
+3,9cd66e0,2026-12-07T16:36:25-05:00,documentacion,1,37,5,Documenta la API de categorías y la relación con productos
+4,f1db4b9,2026-12-07T16:43:42-05:00,funcionalidad,5,50,0,Expone la API de productos y el descuento de stock para otros módulos
+4,50d6f88,2026-12-07T16:43:43-05:00,funcionalidad,14,394,0,"Agrega el módulo de ventas con cabecera, detalle y descuento de stock transaccional"
+4,809510c,2026-12-07T16:43:43-05:00,pruebas,4,326,3,Prueba el registro de ventas y el rollback por stock insuficiente
+5,5f6d3f5,2026-12-07T16:56:35-05:00,correccion,2,67,0,Responde 400 claro ante parámetros de consulta inválidos
+5,dce256a,2026-12-07T16:56:35-05:00,funcionalidad,7,261,25,"Agrega paginación, orden, búsqueda por nombre y stock bajo a productos"
+5,72c5d27,2026-12-07T16:56:35-05:00,funcionalidad,14,591,9,Agrega filtros de ventas y reportes agregados con proyecciones JPQL
+5,bfd3ac9,2026-12-07T16:56:35-05:00,funcionalidad,2,106,0,Configura CORS para el frontend en /api/**
+5,159c1fb,2026-12-07T16:56:35-05:00,documentacion,1,72,5,"Documenta las consultas, reportes y CORS de la semana 5"
+6,bc0de98,2026-12-07T17:01:37-05:00,gestion,1,11,0,Prepara el punto de partida de la evaluación de la Unidad 1
+7,5e0fd38,2026-12-07T17:08:20-05:00,funcionalidad,34,8380,0,"Crea el proyecto Angular sales-frontend con Material, layout e interceptores"
+7,4202a68,2026-12-07T17:08:20-05:00,funcionalidad,12,709,0,"Agrega el CRUD de categorías con mat-table, formulario reactivo y confirmación"
+7,768748b,2026-12-07T17:08:20-05:00,documentacion,1,78,0,"Documenta cómo arrancar, probar y desplegar sales-frontend"
+8,1331e86,2026-12-07T17:24:22-05:00,correccion,6,82,2,Traduce a 409 claro la eliminación de productos con ventas y rechaza stock decimal
+8,ae026ec,2026-12-07T17:24:22-05:00,funcionalidad,17,1344,4,Agrega el CRUD de productos con paginación en el servidor y mat-select de categoría
+8,206a780,2026-12-07T17:24:22-05:00,documentacion,1,25,3,Documenta la pantalla de productos y la paginación en el servidor
+9,e5fedde,2026-12-07T17:31:44-05:00,funcionalidad,11,306,1,Agrega la anulación de ventas que repone el stock en una transacción
+9,26664b3,2026-12-07T17:43:56-05:00,funcionalidad,33,2245,31,"Agrega el formulario cabecera–detalle de ventas, la lista con anulación y el reporte"
+10,9a3f94e,2026-12-07T18:05:32-05:00,funcionalidad,52,1874,74,"Agrega la seguridad con JWT propio (RS256), usuarios y roles"
+10,c57a912,2026-12-07T18:05:40-05:00,documentacion,2,100,1,"Documenta la seguridad con JWT, los usuarios de prueba y el 401 del frontend"
+11,6538593,2026-12-07T18:16:29-05:00,funcionalidad,36,1407,38,"Agrega el login, el interceptor con refresh del token y los guards por rol en el frontend"
+11,c02c6e9,2026-12-07T18:26:12-05:00,documentacion,4,70,24,"Documenta el login, los roles en la SPA y la renovación del token"
+12,6d7535a,2026-12-07T18:29:11-05:00,gestion,1,12,0,Prepara el punto de partida de la evaluación de la Unidad 2
+13,c10b681,2026-12-07T18:46:54-05:00,funcionalidad,14,459,0,Agrega la caché con Redis para las categorías y el reporte de ventas
+13,f665597,2026-12-07T18:46:54-05:00,funcionalidad,4,177,0,Agrega el perfil prod y la imagen Docker multi-etapa del backend
+13,f0e1b3f,2026-12-07T18:57:41-05:00,funcionalidad,3,55,8,Reduce el bundle inicial cargando el snackbar bajo demanda
+13,761d09c,2026-12-07T18:57:41-05:00,funcionalidad,6,149,8,Agrega la imagen Docker del frontend con nginx como proxy de la API
+13,963fd41,2026-12-07T18:57:41-05:00,correccion,2,41,27,Corrige el perfil prod: logs JSON sin archivo y tiempos de Hikari en milisegundos
+13,5afc1f3,2026-12-07T18:57:41-05:00,funcionalidad,4,131,0,Agrega la pila de producción con docker compose y healthchecks
+13,e0cdfff,2026-12-07T18:57:41-05:00,documentacion,2,81,10,"Documenta la caché, el perfil prod y el despliegue con Docker"
+14,c919a66,2026-12-07T19:10:00-05:00,correccion,8,139,0,Uniformiza los errores 415 y 500 en el GlobalExceptionHandler
+14,aed248b,2026-12-07T19:10:00-05:00,pruebas,10,471,7,Separa pruebas unitarias e integración (Surefire/Failsafe) y agrega cobertura con JaCoCo
+14,6858447,2026-12-07T19:19:03-05:00,funcionalidad,17,164,51,"Mejora la accesibilidad de la SPA: regiones, títulos, foco y nombres accesibles"
+14,b1fe0ae,2026-12-07T19:19:03-05:00,pruebas,10,480,1,Agrega pruebas E2E con Playwright y revisión de accesibilidad con axe-core
+14,ee73a78,2026-12-07T19:23:53-05:00,correccion,5,102,1,"Muestra ""Página no encontrada"" para URL inexistentes y ids no numéricos"
+14,c015f21,2026-12-07T19:28:58-05:00,pruebas,6,142,2,Agrega la prueba de humo de la pila desplegada y un 503 en JSON cuando el backend no responde
+14,f6f25cc,2026-12-07T19:35:28-05:00,documentacion,3,197,9,"Documenta las pruebas, la cobertura, las E2E y la accesibilidad; agrega el CHANGELOG de las semanas 1 a 14"
+14,daebbe0,2026-12-07T19:37:58-05:00,funcionalidad,1,128,0,Agrega la integración continua con GitHub Actions (pull requests y ejecución manual)
+15,166ff0e,2026-12-07T19:39:40-05:00,gestion,1,13,0,Prepara el punto de partida de la evaluación de la Unidad 3
+16,c74c651,2026-12-07T19:39:40-05:00,gestion,1,9,0,Marca la versión final del Sistema de Ventas para la evaluación final
