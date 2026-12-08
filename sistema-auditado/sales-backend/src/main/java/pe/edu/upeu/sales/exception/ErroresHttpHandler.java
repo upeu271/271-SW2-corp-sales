@@ -112,7 +112,7 @@ public class ErroresHttpHandler {
     }
 
     /**
-     * Ruta inexistente (p. ej. /api/v1/noexiste). Igual que el 405 de la semana 9: sin este handler
+     * Ruta inexistente (p. ej. /api/v1/noexiste). Igual que el 405 de la semana 9 de LP2: sin este handler
      * responde el /error de Spring Boot con el stack trace completo (DevTools).
      */
     @ExceptionHandler(NoResourceFoundException.class)
@@ -123,7 +123,7 @@ public class ErroresHttpHandler {
     }
 
     /**
-     * Semana 14: Content-Type equivocado (p. ej. un formulario o texto plano en lugar de JSON). Sin este
+     * Semana 14 de LP2: Content-Type equivocado (p. ej. un formulario o texto plano en lugar de JSON). Sin este
      * handler respondía el /error de Spring Boot: {"status":415,"error":"Unsupported Media Type"} SIN "message",
      * y el frontend mostraba su mensaje genérico.
      */
