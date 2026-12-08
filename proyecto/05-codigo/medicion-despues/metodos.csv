@@ -1,0 +1,166 @@
+clase,metodo,linea,lineas,parametros,complejidad_ciclomatica,complejidad_cognitiva
+AutenticacionConfig,"authenticationManager(UserDetailsService, PasswordEncoder)",21,5,2,1,0
+AuthController,login(LoginRequest),37,3,1,1,0
+AuthController,refresh(RefreshRequest),46,3,1,1,0
+AuthController,me(Authentication),55,3,1,1,0
+AuthController,registrar(RegistroRequest),66,3,1,1,0
+AuthService,login(LoginRequest),14,1,1,1,0
+AuthService,refresh(RefreshRequest),17,1,1,1,0
+AuthService,obtener(String),20,1,1,1,0
+AuthService,registrar(RegistroRequest),26,1,1,1,0
+AuthServiceImpl,login(LoginRequest),49,13,1,3,1
+AuthServiceImpl,refresh(RefreshRequest),66,11,1,3,1
+AuthServiceImpl,obtener(String),81,3,1,1,0
+AuthServiceImpl,registrar(RegistroRequest),89,24,1,7,3
+AuthServiceImpl,emitirTokens(Usuario),116,3,1,1,0
+AuthServiceImpl,toResponse(Usuario),125,4,1,1,0
+CacheConfig,reglasComunesDeCache(),30,3,0,1,0
+CacheConfig,errorHandler(),42,17,0,1,0
+CacheConfig,"handleCacheGetError(RuntimeException, Cache, Object)",45,,,1,0
+CacheConfig,"handleCachePutError(RuntimeException, Cache, Object, Object)",50,,,1,0
+CacheConfig,"handleCacheEvictError(RuntimeException, Cache, Object)",55,,,1,0
+CacheConfig,"handleCacheClearError(RuntimeException, Cache)",60,,,1,0
+CategoriaCacheConfig,"cachesDeCategoria(Duration, Duration)",33,6,2,1,0
+CategoriaCacheConfig,"json(JsonMapper, JavaType, Duration)",45,3,3,1,0
+CategoriaController,listar(),37,3,0,1,0
+CategoriaController,obtener(Long),45,3,1,1,0
+CategoriaController,listarProductos(Long),53,3,1,1,0
+CategoriaController,crear(CategoriaRequest),63,3,1,1,0
+CategoriaController,"actualizar(Long, CategoriaRequest)",72,3,2,1,0
+CategoriaController,eliminar(Long),83,3,1,1,0
+CategoriaMapper,toEntity(CategoriaRequest),15,1,1,1,0
+CategoriaMapper,toResponse(Categoria),17,1,1,1,0
+CategoriaMapper,toResumen(Categoria),20,1,1,1,0
+CategoriaMapper,"actualizar(CategoriaRequest, Categoria)",23,1,2,1,0
+CategoriaRepository,existsByNombreIgnoreCase(String),9,1,1,1,0
+CategoriaRepository,"existsByNombreIgnoreCaseAndIdNot(String, Long)",11,1,2,1,0
+CategoriaService,listar(),8,1,0,1,0
+CategoriaService,obtener(Long),9,1,1,1,0
+CategoriaService,crear(CategoriaRequest),10,1,1,1,0
+CategoriaService,"actualizar(Long, CategoriaRequest)",11,1,2,1,0
+CategoriaService,eliminar(Long),12,1,1,1,0
+CategoriaServiceImpl,listar(),45,4,0,1,0
+CategoriaServiceImpl,obtener(Long),54,4,1,1,0
+CategoriaServiceImpl,crear(CategoriaRequest),62,8,1,3,1
+CategoriaServiceImpl,"actualizar(Long, CategoriaRequest)",76,8,2,3,1
+CategoriaServiceImpl,eliminar(Long),95,9,1,3,1
+CategoriaServiceImpl,buscarOFallar(Long),106,3,1,1,0
+CorrelationIdFilter,"doFilterInternal(HttpServletRequest, HttpServletResponse, FilterChain)",32,14,3,3,2
+CorsConfig,addCorsMappings(CorsRegistry),24,3,1,1,0
+CuerpoError,"crear(HttpStatus, String, String)",24,9,3,1,0
+CuerpoError,"respuesta(HttpStatus, String, HttpServletRequest)",35,3,3,1,0
+ErroresHttpHandler,"handleTypeMismatch(MethodArgumentTypeMismatchException, HttpServletRequest)",45,11,2,4,3
+ErroresHttpHandler,"handleMissingParam(MissingServletRequestParameterException, HttpServletRequest)",59,3,2,1,0
+ErroresHttpHandler,"handleMethodValidation(HandlerMethodValidationException, HttpServletRequest)",70,7,2,1,0
+ErroresHttpHandler,"handlePropertyReference(PropertyReferenceException, HttpServletRequest)",85,3,2,1,0
+ErroresHttpHandler,"handleNotReadable(HttpMessageNotReadableException, HttpServletRequest)",92,3,2,1,0
+ErroresHttpHandler,"handleMethodNotSupported(HttpRequestMethodNotSupportedException, HttpServletRequest)",103,6,2,2,1
+ErroresHttpHandler,"handleNoResource(NoResourceFoundException, HttpServletRequest)",119,3,2,1,0
+ErroresHttpHandler,"handleMediaType(HttpMediaTypeNotSupportedException, HttpServletRequest)",131,5,2,2,1
+GlobalExceptionHandler,"handleNotFound(ResourceNotFoundException, HttpServletRequest)",30,3,2,1,0
+GlobalExceptionHandler,"handleConflict(ConflictException, HttpServletRequest)",36,3,2,1,0
+GlobalExceptionHandler,"handleDataIntegrity(DataIntegrityViolationException, HttpServletRequest)",46,4,2,1,0
+GlobalExceptionHandler,"handleValidation(MethodArgumentNotValidException, HttpServletRequest)",54,7,2,1,0
+GlobalExceptionHandler,"handleSolicitudInvalida(SolicitudInvalidaException, HttpServletRequest)",68,3,2,1,0
+GlobalExceptionHandler,"handleAuthentication(AuthenticationException, HttpServletRequest)",79,3,2,1,0
+GlobalExceptionHandler,"handleAccessDenied(AccessDeniedException, HttpServletRequest)",89,3,2,1,0
+GlobalExceptionHandler,"handleInesperado(Exception, HttpServletRequest)",103,11,2,5,6
+HelloController,holaMundo(),10,3,0,1,0
+JsonAccessDeniedHandler,"handle(HttpServletRequest, HttpServletResponse, AccessDeniedException)",26,6,3,2,1
+JsonAuthenticationEntryPoint,"commence(HttpServletRequest, HttpServletResponse, AuthenticationException)",27,5,3,2,1
+JwksController,jwks(),27,3,0,1,0
+JwtKeyConfig,rsaKey(JwtProperties),47,18,1,3,3
+JwtKeyConfig,jwtEncoder(RSAKey),72,3,1,1,0
+JwtKeyConfig,"jwtDecoder(RSAKey, JwtProperties)",82,5,2,1,0
+JwtKeyConfig,"leer(Resource, boolean)",90,6,2,2,1
+JwtService,generarAccessToken(Usuario),58,5,1,1,0
+JwtService,generarRefreshToken(Usuario),68,4,1,1,0
+JwtService,validarRefreshToken(String),79,3,1,1,0
+JwtService,getExpiracionSegundos(),84,3,0,1,0
+JwtService,"base(Usuario, Duration, String)",88,4,3,1,0
+JwtService,firmar(JwtClaimsSet),98,4,1,1,0
+OpenApiConfig,salesOpenApi(),22,3,0,1,0
+PaginaResponse,de(Page<T>),22,,,1,0
+ProductoController,"listar(String, Long, Pageable)",48,3,3,1,0
+ProductoController,stockBajo(int),65,3,1,1,0
+ProductoController,obtener(Long),76,3,1,1,0
+ProductoController,crear(ProductoRequest),86,3,1,1,0
+ProductoController,"actualizar(Long, ProductoRequest)",95,3,2,1,0
+ProductoController,eliminar(Long),106,3,1,1,0
+ProductoMapper,toEntity(ProductoRequest),23,1,1,1,0
+ProductoMapper,toResponse(Producto),25,1,1,1,0
+ProductoMapper,"actualizar(ProductoRequest, Producto)",30,1,2,1,0
+ProductoRepository,findAll(Sort),21,1,1,1,0
+ProductoRepository,findAll(Pageable),29,,,1,0
+ProductoRepository,"findByCategoriaId(Long, Sort)",33,1,2,1,0
+ProductoRepository,"findByCategoriaId(Long, Pageable)",36,1,2,1,0
+ProductoRepository,"findByNombreContainingIgnoreCase(String, Pageable)",40,1,2,1,0
+ProductoRepository,"findByCategoriaIdAndNombreContainingIgnoreCase(Long, String, Pageable)",43,1,3,1,0
+ProductoRepository,countByCategoriaId(Long),47,1,1,1,0
+ProductoRepository,buscarStockBajo(int),58,,,1,0
+ProductoService,listar(),10,1,0,1,0
+ProductoService,obtener(Long),11,1,1,1,0
+ProductoService,crear(ProductoRequest),12,1,1,1,0
+ProductoService,"actualizar(Long, ProductoRequest)",13,1,2,1,0
+ProductoService,eliminar(Long),14,1,1,1,0
+ProductoService,listarPorCategoria(Long),15,1,1,1,0
+ProductoService,"buscar(String, Long, Pageable)",21,1,3,1,0
+ProductoService,listarStockBajo(int),24,1,1,1,0
+ProductoService,"descontarStock(Long, Integer)",31,1,2,1,0
+ProductoService,"reponerStock(Long, Integer)",37,1,2,1,0
+ProductoServiceImpl,listar(),37,3,0,1,0
+ProductoServiceImpl,listarPorCategoria(Long),43,4,1,1,0
+ProductoServiceImpl,"buscar(String, Long, Pageable)",50,12,3,4,6
+ProductoServiceImpl,listarStockBajo(int),69,3,1,1,0
+ProductoServiceImpl,obtener(Long),75,3,1,1,0
+ProductoServiceImpl,crear(ProductoRequest),81,7,1,1,0
+ProductoServiceImpl,"actualizar(Long, ProductoRequest)",92,7,2,1,0
+ProductoServiceImpl,eliminar(Long),102,11,1,3,1
+ProductoServiceImpl,"descontarStock(Long, Integer)",123,8,2,3,1
+ProductoServiceImpl,"reponerStock(Long, Integer)",140,5,2,1,0
+ProductoServiceImpl,buscarOFallar(Long),146,3,1,1,0
+ProductoServiceImpl,buscarCategoriaOFallar(Long),151,3,1,1,0
+RespuestaErrorJson,"escribir(ObjectMapper, HttpServletRequest, HttpServletResponse, HttpStatus, String)",23,7,5,1,0
+RolRepository,findByNombreIn(Collection<String>),10,1,1,1,0
+SalesBackendApplication,main(String[]),9,3,1,1,0
+SecurityConfig,passwordEncoder(),47,3,0,1,0
+SecurityConfig,jwtAuthenticationConverter(),57,13,0,1,4
+SecurityConfig,bearerTokenResolver(),78,4,0,1,2
+SecurityConfig,"securityFilterChain(HttpSecurity, JwtAuthenticationConverter, BearerTokenResolver, ObjectMapper)",84,6,4,1,0
+UsuarioDetailsService,loadUserByUsername(String),25,4,1,1,0
+UsuarioRepository,findByUsername(String),12,1,1,1,0
+UsuarioRepository,"findByUsernameOrEmail(String, String)",16,1,2,1,0
+UsuarioRepository,existsByUsernameIgnoreCase(String),18,1,1,1,0
+UsuarioRepository,existsByEmailIgnoreCase(String),20,1,1,1,0
+Venta,agregarDetalle(DetalleVenta),63,4,1,1,0
+VentaCacheConfig,cacheDelReporte(Duration),20,5,1,1,0
+VentaController,"listar(EstadoVenta, LocalDate, LocalDate)",48,,,1,0
+VentaController,"reporte(LocalDate, LocalDate)",62,3,2,1,0
+VentaController,"topProductos(LocalDate, LocalDate, int)",72,,,1,0
+VentaController,obtener(Long),86,3,1,1,0
+VentaController,"crear(VentaRequest, Authentication)",99,3,2,1,0
+VentaController,anular(Long),114,3,1,1,0
+VentaMapper,toResponse(Venta),17,1,1,1,0
+VentaMapper,toDetalleResponse(DetalleVenta),19,1,1,1,0
+VentaRepository,findAll(Sort),29,1,1,1,0
+VentaRepository,findById(Long),33,1,1,1,0
+VentaRepository,"buscar(EstadoVenta, LocalDateTime, LocalDateTime, Sort)",42,,,1,0
+VentaRepository,"agregar(EstadoVenta, LocalDateTime, LocalDateTime)",53,,,1,0
+VentaRepository,"resumir(EstadoVenta, LocalDateTime, LocalDateTime)",65,,,1,0
+VentaRepository,"topProductos(EstadoVenta, LocalDateTime, LocalDateTime, Pageable)",83,,,1,0
+VentaService,"buscar(EstadoVenta, LocalDate, LocalDate)",17,1,3,1,0
+VentaService,obtener(Long),19,1,1,1,0
+VentaService,"crear(VentaRequest, String)",24,1,2,1,0
+VentaService,anular(Long),31,1,1,1,0
+VentaService,"reporte(LocalDate, LocalDate)",34,1,2,1,0
+VentaService,"topProductos(LocalDate, LocalDate, int)",37,1,3,1,0
+VentaServiceImpl,"buscar(EstadoVenta, LocalDate, LocalDate)",49,4,3,1,0
+VentaServiceImpl,"reporte(LocalDate, LocalDate)",63,9,2,1,0
+VentaServiceImpl,"topProductos(LocalDate, LocalDate, int)",75,4,3,1,0
+VentaServiceImpl,obtener(Long),83,4,1,1,0
+VentaServiceImpl,"crear(VentaRequest, String)",98,16,2,2,1
+VentaServiceImpl,anular(Long),126,12,1,4,2
+VentaServiceImpl,crearDetalle(DetalleVentaRequest),145,11,1,1,0
+VentaServiceImpl,"validarRango(LocalDate, LocalDate)",158,5,2,5,2
+VentaServiceImpl,inicioDe(LocalDate),166,3,1,2,1
+VentaServiceImpl,finDe(LocalDate),171,3,1,2,1

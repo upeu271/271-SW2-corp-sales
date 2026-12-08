@@ -1,0 +1,32 @@
+clase,linea,regla,mensaje
+AuthServiceImpl,34,ClassFanOutComplexity,La complejidad Fan-Out de clase es 24 (máxima permitida es 20).
+Categoria,24,MagicNumber,'80' es un número mágico.
+Categoria,27,MagicNumber,'200' es un número mágico.
+CategoriaRequest,9,MagicNumber,'80' es un número mágico.
+CategoriaRequest,12,MagicNumber,'200' es un número mágico.
+CorsConfig,30,MagicNumber,'3600' es un número mágico.
+DetalleVenta,40,MagicNumber,'120' es un número mágico.
+DetalleVenta,46,MagicNumber,'10' es un número mágico.
+DetalleVenta,49,MagicNumber,'12' es un número mágico.
+JwtKeyConfig,36,ClassFanOutComplexity,La complejidad Fan-Out de clase es 23 (máxima permitida es 20).
+JwtKeyConfig,57,MagicNumber,'2048' es un número mágico.
+Producto,29,MagicNumber,'120' es un número mágico.
+Producto,32,MagicNumber,'10' es un número mágico.
+ProductoController,31,ClassFanOutComplexity,La complejidad Fan-Out de clase es 24 (máxima permitida es 20).
+ProductoController,53,MagicNumber,'10' es un número mágico.
+ProductoRequest,16,MagicNumber,'120' es un número mágico.
+RegistroRequest,19,MagicNumber,'150' es un número mágico.
+RegistroRequest,23,MagicNumber,'120' es un número mágico.
+RegistroRequest,27,MagicNumber,'8' es un número mágico.
+RegistroRequest,27,MagicNumber,'72' es un número mágico.
+Rol,25,MagicNumber,'30' es un número mágico.
+Usuario,30,MagicNumber,'50' es un número mágico.
+Usuario,33,MagicNumber,'150' es un número mágico.
+Usuario,37,MagicNumber,'100' es un número mágico.
+Usuario,40,MagicNumber,'120' es un número mágico.
+Venta,38,MagicNumber,'20' es un número mágico.
+Venta,41,MagicNumber,'12' es un número mágico.
+Venta,48,MagicNumber,'50' es un número mágico.
+VentaController,33,ClassFanOutComplexity,La complejidad Fan-Out de clase es 25 (máxima permitida es 20).
+VentaController,78,MagicNumber,'50' es un número mágico.
+VentaServiceImpl,33,ClassFanOutComplexity,La complejidad Fan-Out de clase es 26 (máxima permitida es 20).

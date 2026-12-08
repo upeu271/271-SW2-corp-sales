@@ -1,0 +1,8 @@
+id,tipo,ubicacion,metrica,valor,umbral,herramienta
+CS-01,Alto acoplamiento,AuthServiceImpl,CBO,24,> 20,CK
+CS-02,Alto acoplamiento,ProductoController,CBO,25,> 20,CK
+CS-03,Alto acoplamiento,ProductoServiceImpl,CBO,21,> 20,CK
+CS-04,Alto acoplamiento,VentaController,CBO,26,> 20,CK
+CS-05,Alto acoplamiento,VentaServiceImpl,CBO,27,> 20,CK
+CS-06,Código duplicado,ErroresHttpHandler:136-143 y GlobalExceptionHandler:114-121,tokens repetidos,53,>= 50,CPD
+CS-07,Método largo,AuthServiceImpl.registrar(RegistroRequest),líneas del método,24,> 20,CK
