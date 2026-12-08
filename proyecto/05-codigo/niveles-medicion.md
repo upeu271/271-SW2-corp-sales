@@ -21,7 +21,7 @@
 |---|---|---|:---:|:---:|---|
 | Complejidad ciclomática (CC) | PMD | método | ≤ 5 | ≤ 10 | McCabe (1976); Watson y McCabe (1996), NIST SP 500-235 |
 | Complejidad cognitiva | PMD | método | ≤ 7 | ≤ 15 | Campbell (2018), SonarSource |
-| Líneas por método (NCSS) | PMD | método | ≤ 10 | ≤ 20 | Decisión del equipo auditor |
+| Líneas por método (líneas de código, columna `loc`) | CK | método | ≤ 10 | ≤ 20 | Decisión del equipo auditor |
 | Acoplamiento entre objetos (CBO) | CK | clase | ≤ 14 | ≤ 20 | Checkstyle `ClassFanOutComplexity` (máximo por defecto 20) |
 | Métodos ponderados por clase (WMC) | CK | clase | ≤ 10 | ≤ 20 | Decisión del equipo auditor |
 | Falta de cohesión (LCOM) | CK | clase | ≤ 20 | ≤ 50 | Decisión del equipo auditor |
