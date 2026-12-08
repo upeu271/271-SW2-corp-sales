@@ -12,6 +12,9 @@
 
 ## 1. Resultado
 
+> Para el frontend se reúne evidencia de **funcionamiento** (pruebas, compilación, presupuesto, dependencias, guardas), no métricas de
+> código: estas siguen excluidas por el [enunciado de trabajo](../02-gestion-29110/enunciado-trabajo.md) §3.
+
 **14 de 20 criterios se cumplen (70 %).** El frontend cumple sus 7 criterios; los incumplimientos están
 en el backend y en el proceso de pruebas, y coinciden con los vetos de la valoración de la semana 9 (corrección funcional y seguridad).
 
