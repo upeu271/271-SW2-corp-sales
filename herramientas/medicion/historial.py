@@ -14,7 +14,8 @@ Uso (desde la raíz del repositorio):
   --repo  por defecto clona en una carpeta temporal https://github.com/upeu271/271-LP2-corp-sales.git
           (repositorio público); también acepta la ruta de un clon local.
 
-Escribe historial-commits.csv (un commit por fila) y metricas-proceso.csv (una semana por fila).
+Escribe historial-commits.csv (un commit por fila), metricas-proceso.csv (una semana por fila) y
+resumen-proceso.csv (las cifras del proyecto).
 Las reglas para clasificar cada commit están en clasificacion-commits.json: son explícitas para que
 cualquiera pueda revisarlas y discutirlas (una métrica vale lo que vale su regla de conteo).
 """
