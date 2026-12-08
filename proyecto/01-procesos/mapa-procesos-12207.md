@@ -23,7 +23,7 @@ evaluación: solo dice si hay o no hay rastro del proceso. La valoración con cr
 |---|---|
 | ✅ **Evidenciado** | Hay un artefacto o un registro que muestra que el proceso se ejecutó |
 | 🟡 **Parcial** | Hay rastro, pero incompleto (falta un registro, una aprobación o una parte del proceso) |
-| ❌ **Sin evidencia** | El proceso debió ejecutarse y no se encontró ningún registro |
+| ❌ **Sin evidencia** | El proceso debió ejecutarse y no se encontró ningún registro de que se ejecutara |
 | ➖ **No aplica** | El proceso no corresponde al alcance del proyecto (se justifica) |
 
 **Fuentes de evidencia**
@@ -42,11 +42,11 @@ flowchart TB
         A["6.1 Acuerdo<br/>2 procesos<br/>🟡 1 · ➖ 1"]
         O["6.2 Habilitación organizacional<br/>5 procesos<br/>🟡 2 · ➖ 3"]
         P["6.3 Proyecto<br/>7 procesos<br/>✅ 3 · 🟡 4"]
-        T["6.4 Técnicos<br/>11 procesos<br/>✅ 4 · 🟡 2 · ➖ 5"]
+        T["6.4 Técnicos<br/>11 procesos<br/>✅ 5 · 🟡 2 · ➖ 4"]
     end
     subgraph SW["Procesos específicos del software (cláusula 7)"]
         I["7.1 Implementación de software<br/>7 procesos<br/>✅ 6 · 🟡 1"]
-        S["7.2 Soporte del software<br/>8 procesos<br/>✅ 3 · 🟡 3 · ❌ 2"]
+        S["7.2 Soporte del software<br/>8 procesos<br/>✅ 3 · 🟡 4 · ❌ 1"]
         R["7.3 Reutilización<br/>3 procesos<br/>➖ 3"]
     end
     A --> P --> T --> I
@@ -103,8 +103,8 @@ la medición existe, pero nadie definió **qué** medir ni **para qué** (no hay
 | 6.4.4 Implementación | El sistema completo se construye (ver 7.1) | LP2 | ✅ |
 | 6.4.5 Integración del sistema | Pila completa con Docker Compose y prueba de humo | LP2 `deploy/compose.yml`, `deploy/smoke.sh` | 🟡 |
 | 6.4.6 Pruebas de calificación del sistema | Casos de prueba ejecutados contra los requerimientos | SW1 [`08-pruebas/reporte-ejecucion.md`](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/08-pruebas/reporte-ejecucion.md) | 🟡 |
-| 6.4.7 Instalación del software | Imágenes Docker; no hay instalación en el minimarket | LP2 `sales-backend/Dockerfile`, `sales-frontend/Dockerfile` | ➖ |
-| 6.4.8 Soporte a la aceptación del software | Acta de aceptación y capacitación | SW1 [`10-integrador/acta-aceptacion.md`](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/10-integrador/acta-aceptacion.md), [`09-entrega/capacitacion.md`](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/09-entrega/capacitacion.md) | ➖ |
+| 6.4.7 Instalación del software | No se instaló en el minimarket dentro del proyecto; las imágenes Docker de LP2 (`sales-backend/Dockerfile`, `sales-frontend/Dockerfile`) solo preparan una instalación futura | — | ➖ |
+| 6.4.8 Soporte a la aceptación del software | Acta de aceptación firmada por la patrocinadora y capacitación de los usuarios | SW1 [`10-integrador/acta-aceptacion.md`](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/10-integrador/acta-aceptacion.md), [`09-entrega/capacitacion.md`](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/09-entrega/capacitacion.md) | ✅ |
 | 6.4.9 Operación del software | El sistema no está en producción | — | ➖ |
 | 6.4.10 Mantenimiento del software | Aún no hay mantenimiento: el proyecto termina en la entrega | — | ➖ |
 | 6.4.11 Retiro del software | No corresponde | — | ➖ |
@@ -138,10 +138,13 @@ cubren el flujo principal de venta, pero no todos los requerimientos no funciona
 | 7.2.5 Validación del software | Sprint Review con la patrocinadora | SW1 [`05-scrum/sprint-01/sprint-review.md`](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/05-scrum/sprint-01/sprint-review.md) | 🟡 |
 | 7.2.6 Revisión del software | Pull requests con plantilla de revisión en SW1; no hay registros de revisión del código en LP2 | SW1 `.github/pull_request_template.md` | 🟡 |
 | 7.2.7 Auditoría del software | Auditoría de la configuración (AC-01 a AC-16) en SW1; **nunca** una auditoría del producto | SW1 [`06-openup/auditoria-configuracion.md`](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/06-openup/auditoria-configuracion.md) | 🟡 |
-| 7.2.8 Resolución de problemas del software | Registro de defectos de las pruebas, pero sin seguimiento de su cierre | SW1 [`08-pruebas/registro-defectos.csv`](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/08-pruebas/registro-defectos.csv) | ❌ |
+| 7.2.8 Resolución de problemas del software | Registro de defectos con causa, corrección y cierre, pero solo para los 3 defectos de la ejecución final de pruebas (SW1, semana 15); las correcciones hechas durante la construcción en LP2 no tienen registro | SW1 [`08-pruebas/registro-defectos.csv`](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/08-pruebas/registro-defectos.csv) | 🟡 |
 
-*Por qué sin evidencia:* 7.2.3 no tiene ningún registro (nadie distinto de los desarrolladores revisó la calidad);
-en 7.2.8 los defectos se registran, pero no hay evidencia de análisis de causa ni de cierre. **Estos dos vacíos justifican esta auditoría.**
+*Por qué sin evidencia:* 7.2.3 no tiene ningún registro (nadie distinto de los desarrolladores revisó la calidad).
+*Por qué parciales:* 7.2.5 valida con la patrocinadora solo en las Sprint Review, sin criterios de validación del producto final;
+7.2.6 tiene una plantilla de revisión en SW1, pero ningún registro de revisión del código de LP2; 7.2.7 auditó la configuración, nunca el producto;
+7.2.8 registra problemas solo al final (3 defectos de la semana 15), no durante la construcción, donde hubo 5 correcciones sin registro.
+**El vacío de 7.2.3 y la cobertura parcial de 7.2.8 justifican esta auditoría.**
 
 ### 7.3 Procesos de reutilización del software
 
@@ -158,13 +161,13 @@ en 7.2.8 los defectos se registran, pero no hay evidencia de análisis de causa 
 | 6.1 Acuerdo | 2 | 0 | 1 | 0 | 1 |
 | 6.2 Habilitación organizacional | 5 | 0 | 2 | 0 | 3 |
 | 6.3 Proyecto | 7 | 3 | 4 | 0 | 0 |
-| 6.4 Técnicos | 11 | 4 | 2 | 0 | 5 |
+| 6.4 Técnicos | 11 | 5 | 2 | 0 | 4 |
 | 7.1 Implementación del software | 7 | 6 | 1 | 0 | 0 |
-| 7.2 Soporte del software | 8 | 3 | 3 | 2 | 0 |
+| 7.2 Soporte del software | 8 | 3 | 4 | 1 | 0 |
 | 7.3 Reutilización | 3 | 0 | 0 | 0 | 3 |
-| **Total** | **43** | **16** | **13** | **2** | **12** |
+| **Total** | **43** | **17** | **14** | **1** | **11** |
 
-De los 31 procesos que aplican, 16 tienen evidencia completa (52 %), 13 parcial y 2 ninguna.
+De los 32 procesos que aplican, 17 tienen evidencia completa (53 %), 14 parcial y 1 ninguna.
 
 **Lectura del equipo:** el proyecto es fuerte en lo **técnico** (construir y probar) y débil en lo que **asegura** la calidad
 (aseguramiento independiente, resolución de problemas, medición con propósito). Esa es la pregunta de la auditoría:
@@ -179,7 +182,7 @@ La edición internacional vigente reorganiza los procesos en **4 grupos y 30 pro
 | 6.3 Procesos del proyecto | 6.3 Procesos de gestión técnica, que agregan **Aseguramiento de la calidad** (6.3.8) |
 | 7.1 Implementación del software (7 procesos) | Integrados en los 14 procesos técnicos (definición de requisitos, arquitectura, diseño, implementación, integración, **verificación**, transición, **validación**…) |
 | 7.2.3 Aseguramiento de la calidad del software | 6.3.8 Aseguramiento de la calidad |
-| 7.2.6 Revisión y 7.2.7 Auditoría del software | Se absorben en verificación, validación y aseguramiento de la calidad |
+| 7.2.6 Revisión y 7.2.7 Auditoría del software | Ya no son procesos separados; la correspondencia exacta está en el anexo de equivalencias de la 2017 (PENDIENTE: confirmar en el anexo a qué procesos pasan) |
 | 7.3 Reutilización | Desaparece como grupo |
 
 ## 6. Preguntas abiertas para la semana 2
