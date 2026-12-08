@@ -15,7 +15,7 @@
 | OU1-02 | MC-13 «≥ 70 % de las prácticas revisadas» no dice **qué** prácticas: con cualquier selección se puede cumplir la meta | Equipo par | Mayor (meta no verificable) | MC-13 fija el conjunto: prácticas específicas de **REQM, PP, PMC, CM, PPQA y MA** (nivel 2) y de **RD, TS, PI, VER y VAL** (Ingeniería, nivel 3); se agrega MC-15 para separar la madurez de gestión de la de ingeniería |
 | OU1-03 | El Charter no dice cuánto cuesta la auditoría ni quién recibe qué información | Docente | Menor | Nuevas secciones §8 «Esfuerzo» (400 horas-persona, del plan §5) y §9 «Interesados y comunicación» |
 | OU1-04 | Iván diseña la matriz de valoración **y** ejecuta la refactorización que luego se valora con esa matriz: riesgo de juzgar su propio trabajo | Equipo par | Mayor (independencia) | La valoración de la refactorización (semana 9) la hace Gabriel; Iván solo aporta los datos. Se agrega el riesgo RA-06 |
-| OU1-05 | La exposición mostró la métrica de lead time (18.1 min) sin advertir que no es válida | Docente | Menor (comunicación) | El guion de la Unidad II muestra siempre la cifra **junto con** la observación OBS-01 |
+| OU1-05 | El guion advertía que el lead time (18.1 min) no es válido, pero la **diapositiva** mostraba la cifra sola: quien solo mire la lámina se lleva un dato engañoso | Docente | Menor (comunicación) | Toda cifra no válida se muestra escrita **junto con** su advertencia (OBS-01), en la lámina y en el informe |
 
 **Resultado:** aprobado con observaciones. Las 5 observaciones quedan levantadas en el [Charter v1.1](project-charter.md) del 14/04/2027.
 
