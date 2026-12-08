@@ -27,7 +27,7 @@ VETO = {"Corrección funcional", "Confidencialidad"}
 
 
 def leer(ruta):
-    with open(ruta, encoding="utf-8") as f:
+    with open(ruta, encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 
