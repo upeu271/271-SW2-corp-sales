@@ -26,3 +26,4 @@ Cada rama `semana-NN` deja esta carpeta tal como queda al final de esa sesión. 
 | 9 | [`06-valoracion/`](06-valoracion/resultados-valoracion.md) | Valoración por característica y subcaracterística (script `herramientas/calidad/valorar.py`) y resultados |
 | 10 | [`07-avance/`](07-avance/reporte-avance-u2.md) | Reporte integrado de avance de la Unidad II y [guion de exposición](07-avance/guion-exposicion-u2.md) |
 | 11 | [`08-madurez-cmmi/`](08-madurez-cmmi/mapeo-cmmi.md) | Mapeo del proyecto a CMMI-DEV v1.3 (niveles 2 e Ingeniería) con equivalencias a V3.0 |
+| 12 | [`09-auditoria/`](09-auditoria/plan-auditoria.md) | Plan de auditoría (SCAMPI clase C), [checklist de gestión](09-auditoria/checklist-gestion.md) (48 prácticas CMMI + 12 criterios 29110 PM) y [entrevista](09-auditoria/entrevista-gestion.md) |

@@ -1,0 +1,13 @@
+id,actividad,criterio,cumple,evidencia
+PM-01,PM.1,Existe un enunciado de trabajo que inicia el proyecto,Sí,02-requerimientos/enunciado-trabajo.md
+PM-02,PM.1,El plan del proyecto se elaboró a partir del enunciado y el cliente lo revisó y aceptó,Sí,Charter aprobado por la patrocinadora; plan OpenUP
+PM-03,PM.1,"El plan define tareas, duración, recursos, riesgos y estrategia de control de versiones",Sí,"Charter §5–§10, EDT, riesgos.csv, plan-gcs.md"
+PM-04,PM.1,El equipo se comprometió con el plan (SI.1),Sí,Firmas del acta del equipo
+PM-05,PM.2,El avance se registra en un registro del estado de avance,Sí,"burndown.csv, metricas.md, horas-por-persona.md"
+PM-06,PM.2,"Las solicitudes de cambio se reciben, analizan y deciden",Sí,registro-cambios.csv SC-001 a SC-003
+PM-07,PM.2,"Hay reuniones de revisión con el equipo y con el cliente, con registro",Sí,"dailies.md, sprint-review.md"
+PM-08,PM.3,El avance se evalúa contra el plan y se toman acciones correctivas,Parcial,Retrospectivas; acciones sin responsable ni fecha de cierre (PMC SP 2.2–2.3)
+PM-09,PM.3,Los riesgos se siguen durante el proyecto,Parcial,riesgos.csv solo con el estado final (PMC SP 1.3)
+PM-10,PM.3,Los productos de trabajo se mantienen consistentes entre sí,No,RV-01: el Charter v1.3 contradice la matriz (13 RF) y la decisión DA-05 (REQM SP 1.5)
+PM-11,PM.4,El producto se entrega con su configuración y documentación,Sí,"09-entrega/manual-tecnico.md, manual-usuario.md, rama semana-16"
+PM-12,PM.4,El cliente acepta formalmente el producto,Sí,10-integrador/acta-aceptacion.md
