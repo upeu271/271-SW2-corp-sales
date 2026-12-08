@@ -137,7 +137,6 @@ public class VentaServiceImpl implements VentaService {
         return ventaMapper.toResponse(venta);
     }
 
-    /** Regla de negocio: un rango al revés no es un rango vacío, es un error del cliente (400). */
     /**
      * Una línea de la venta: valida el producto, descuenta el stock y fija el precio vigente.
      * Refactorización RF-03 (SW2, semana 8): se extrajo de crear(), que tenía 24 líneas (CS-11).
@@ -155,6 +154,7 @@ public class VentaServiceImpl implements VentaService {
         return detalle;
     }
 
+    /** Regla de negocio: un rango al revés no es un rango vacío, es un error del cliente (400). */
     private static void validarRango(LocalDate desde, LocalDate hasta) {
         if (desde != null && hasta != null && desde.isAfter(hasta)) {
             throw new SolicitudInvalidaException("La fecha 'desde' (" + desde
