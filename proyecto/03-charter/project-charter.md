@@ -71,7 +71,8 @@ auditoría: Rosa la aprobó y el informe final responderá fila por fila. Versi�
 | MC-14 | Auditoría | Calidad del informe | Hallazgos completos (criterio, evidencia, impacto, riesgo) | 100 % | Revisión cruzada | 15, 16 |
 
 > Las metas de MC-05 a MC-08 vienen de [`niveles.json`](../../herramientas/medicion/niveles.json), donde cada umbral cita su origen.
-> Ya sabemos (semana 2) que **MC-10 no se cumple hoy**: IN-01-D1 es un defecto mayor abierto. La matriz no se ajusta al resultado:
+> Ya sabemos que **dos metas no se cumplen hoy**: MC-01 (el mapa de la semana 1 da 53 % de procesos con evidencia completa, la meta es 70 %)
+> y MC-10 (IN-01-D1, semana 2, es un defecto mayor abierto). La matriz no se ajusta al resultado:
 > el resultado se compara con la matriz.
 
 ## 7. Riesgos principales
