@@ -1,0 +1,3624 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · Calidad y madurez del software: NTP ISO/IEC 12207, ISO/IEC 29110, ISO/IEC 25010, CMMI y SCAMPI">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-03-iso29110-gestion-proyecto.html">
+      
+      
+        <link rel="prev" href="semana-02-iso12207-metricas-aseguramiento.html">
+      
+      
+        <link rel="next" href="semana-04-iso29110-implementacion-software.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software II · Sistema de Ventas - S3 · ISO/IEC 29110: Gestión del Proyecto</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-3-isoiec-29110-gestion-del-proyecto" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software II · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S3 · ISO/IEC 29110: Gestión del Proyecto
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software II · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sistema-auditado.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema auditado y mediciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de conformación del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-inspeccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de inspección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-revision.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de revisión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/checklist-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/comparacion-pares.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación por pares de características de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/criterios-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criterios de valoración de métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/deuda-tecnica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de deuda técnica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de trabajo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-metrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de métrica de proceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-refactorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/guion-sustentacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guion de sustentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/inventario-code-smells.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventario de code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-procesos-12207.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-calidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/modelo-calidad-25010.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de calidad del producto (ISO/IEC 25010:2023)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/niveles-medicion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Niveles de medición de las métricas de código
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/observaciones-levantamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observaciones y su levantamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-proyecto-29110.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan del proyecto (ISO/IEC 29110)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-auditoria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema que resuelve la auditoría (o el desarrollo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-implementacion-si.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de Implementación de Software (SI) aplicado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-seguimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de seguimiento (estado de avance)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/reporte-avance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporte integrado de avance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/resultados-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resultados de la valoración de calidad (ISO/IEC 25010)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-iso12207-modelamiento-procesos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-iso12207-metricas-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · ISO/IEC 29110: Gestión del Proyecto
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-03-iso29110-gestion-proyecto.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · ISO/IEC 29110: Gestión del Proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-calcular-antes-de-construir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Calcular antes de construir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-existe-la-isoiec-29110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Por qué existe la ISO/IEC 29110?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dos-procesos-gestionar-y-construir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dos procesos: gestionar y construir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-cuatro-actividades-de-pm-con-sus-entradas-y-salidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las cuatro actividades de PM con sus entradas y salidas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles-del-perfil-basico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles del perfil Básico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#productos-de-trabajo-de-pm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Productos de trabajo de PM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-nuevo-de-la-edicion-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lo nuevo de la edición 2025
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-el-enunciado-de-trabajo-entrada-de-pm1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · El enunciado de trabajo (entrada de PM.1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-plan-del-proyecto-salida-de-pm1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El plan del proyecto (salida de PM.1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-registro-de-seguimiento-y-la-evaluacion-pm3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El registro de seguimiento y la evaluación PM.3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-la-reunion-de-aprobacion-del-plan-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «La reunión de aprobación del plan» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-entradas-y-salidas-de-memoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Entradas y salidas de memoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-cuando-replanificar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · ¿Cuándo replanificar?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-audita-el-plan-del-equipo-faro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Audita el plan del Equipo Faro
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-iso29110-implementacion-software.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · ISO/IEC 29110: Implementación de Software (ingeniería)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-06-iso25010-modelo-calidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · ISO/IEC 25010: modelo de calidad, características internas y externas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-07-iso25010-metricas-code-smells.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · ISO/IEC 25010: métricas de código fuente y code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-08-iso25010-valoracion-refactorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · ISO/IEC 25010: criterios de valoración y refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-09-iso25010-evaluacion-resultados.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · ISO/IEC 25010: evaluación del software y documentación de resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-10-evaluacion-unidad-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · De corazón, aunque nadie revise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Balanzas justas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Calcular antes de construir
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Sobre la roca, antes de la lluvia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · El oído que escucha la corrección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Lo primero, primero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Examinar nuestros caminos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Renovar por dentro y comprobarlo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Hablar verdad con el prójimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · A mitad del camino
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-calcular-antes-de-construir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Calcular antes de construir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-existe-la-isoiec-29110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Por qué existe la ISO/IEC 29110?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dos-procesos-gestionar-y-construir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dos procesos: gestionar y construir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-cuatro-actividades-de-pm-con-sus-entradas-y-salidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las cuatro actividades de PM con sus entradas y salidas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles-del-perfil-basico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles del perfil Básico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#productos-de-trabajo-de-pm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Productos de trabajo de PM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-nuevo-de-la-edicion-2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lo nuevo de la edición 2025
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-el-enunciado-de-trabajo-entrada-de-pm1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · El enunciado de trabajo (entrada de PM.1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-plan-del-proyecto-salida-de-pm1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El plan del proyecto (salida de PM.1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-registro-de-seguimiento-y-la-evaluacion-pm3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El registro de seguimiento y la evaluación PM.3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-la-reunion-de-aprobacion-del-plan-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «La reunión de aprobación del plan» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-entradas-y-salidas-de-memoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Entradas y salidas de memoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-cuando-replanificar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · ¿Cuándo replanificar?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-audita-el-plan-del-equipo-faro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Audita el plan del Equipo Faro
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW2-corp-sales/raw/main/docs/curso/sesiones/semana-03-iso29110-gestion-proyecto.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-3-isoiec-29110-gestion-del-proyecto">Semana 3 · ISO/IEC 29110: Gestión del Proyecto<a class="headerlink" href="#semana-3-isoiec-29110-gestion-del-proyecto" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Calidad en los procesos de desarrollo de software</td>
+<td style="text-align: center;">3 de 16</td>
+<td>29/03–04/04/2027</td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-02"><code>semana-02</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-03"><code>semana-03</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 1 h autónoma</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-calcular-antes-de-construir">🙏 Meditación (3–5 min) · Calcular antes de construir<a class="headerlink" href="#meditacion-35-min-calcular-antes-de-construir" title="Permanent link">&para;</a></h2>
+<p><strong>Dimensión del carácter:</strong> Ejecución</p>
+<p><strong>Lectura:</strong> Lucas 14:28-30</p>
+<p><strong>Idea central del pasaje:</strong> Jesús pone el ejemplo de alguien que quiere levantar una torre: lo sensato es sentarse primero a calcular el costo y ver si alcanza para terminarla. Quien pone los cimientos sin hacer esa cuenta se queda a medias y se expone a la burla de los demás.</p>
+<p>Hoy aprenderás que la ISO/IEC 29110 empieza la gestión de un proyecto con una actividad muy parecida a la de ese constructor: sentarse, leer el enunciado de trabajo y calcular. ¿Cuántas tareas son? ¿Quién hace cada una? ¿Cuántas horas tenemos de verdad? ¿Qué puede salir mal? El Equipo Faro hizo esa cuenta y obtuvo 400 horas-persona y cinco riesgos antes de medir una sola línea de código. Planificar no es burocracia ni desconfianza: es respeto por el trabajo que viene y por las personas que dependen de él. Pero el pasaje también enseña algo sobre la ejecución: el constructor no calcula una vez y se olvida. Cada semana el equipo compara lo planificado con lo real, como cuando descubrió que ya iba 6 horas por encima. Ejecutar con carácter es terminar lo que empiezas, y para terminar hay que saber, a tiempo, cuánto te falta.</p>
+<p><strong>Para dialogar:</strong> ¿Qué proyecto (académico o personal) dejaste a medias por no calcular bien el costo al inicio? ¿Qué cuenta habrías hecho distinta?</p>
+<p><strong>Aplicación práctica:</strong> Esta semana anota cada día, en dos minutos, las horas reales que dedicas al proyecto del curso y compáralas el domingo con las que planificaste.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>En las semanas 1 y 2 miraste los procesos del Sistema de Ventas <strong>desde fuera</strong>: el mapa de la 12207 y las métricas de proceso.
+Hoy te toca <strong>gestionar tu propio proyecto</strong> con una norma pensada para equipos pequeños como el tuyo: la <strong>ISO/IEC 29110</strong>,
+proceso de <strong>Gestión del Proyecto</strong> (PM) del perfil Básico.</p>
+<p>Al terminar la sesión, tu equipo tendrá en su repositorio <strong>tres productos de trabajo</strong> de la 29110:</p>
+<ol>
+<li>El <strong>enunciado de trabajo</strong>: qué pide el cliente, qué se entrega, qué queda fuera y con qué restricciones. Es la entrada de PM.1.</li>
+<li>El <strong>plan del proyecto</strong>: roles, tareas, calendario, esfuerzo, riesgos, control de versiones y entrega. Es la salida de PM.1.</li>
+<li>El <strong>registro del estado de avance</strong>: lo planificado frente a lo real, semana a semana, con su evaluación. Es lo que alimenta PM.2 y PM.3.</li>
+</ol>
+<p>¿Para qué sirve? El producto de la Unidad 1 es un <strong>Project Charter fundamentado en la 12207 y la 29110</strong>. El Charter de la próxima semana
+resume, en una página que firma el patrocinador, lo que hoy dejas planificado: sin enunciado y sin plan, el Charter es una lista de deseos.</p>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Caso <strong>hipotético</strong> (lo armamos para la clase), pero muy común en equipos pequeños:</p>
+<blockquote>
+<p>Tres egresados aceptan hacer el sistema de pedidos de una panadería. El acuerdo es un mensaje de WhatsApp: «un sistema para tomar pedidos,
+lo necesito en dos meses». No escriben qué incluye ni cómo se aceptará. Trabajan mucho y nadie anota horas. En la semana 6 la dueña pregunta
+por el reparto a domicilio, que <strong>ella</strong> daba por incluido. El equipo hace cuentas por primera vez: lleva el doble de horas de las que
+imaginaba y le falta la mitad del trabajo. Nadie sabe desde cuándo van atrasados.</p>
+</blockquote>
+<p>En parejas, durante <strong>6 minutos</strong>:</p>
+<ol>
+<li>¿En qué <strong>momento exacto</strong> se pudo evitar la discusión del reparto a domicilio? ¿Con qué documento?</li>
+<li>¿En qué semana se habría notado el atraso si alguien hubiera comparado horas planificadas y reales cada semana?</li>
+<li>Si fueran la dueña, ¿qué tendría que haber <strong>firmado</strong> para que la entrega tuviera un final claro?</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Las tres respuestas son productos de trabajo de la ISO/IEC 29110: el <strong>enunciado de trabajo</strong> (qué incluye y qué no), el <strong>registro del estado
+de avance</strong> evaluado cada semana (PM.2 y PM.3) y el <strong>registro de aceptación</strong> del cierre (PM.4). Hoy verás cómo el Equipo Faro los usa
+en su propio proyecto y descubrirás que, a la semana 3, ya va <strong>6 horas por encima</strong> de lo planificado.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<h3 id="por-que-existe-la-isoiec-29110">¿Por qué existe la ISO/IEC 29110?<a class="headerlink" href="#por-que-existe-la-isoiec-29110" title="Permanent link">&para;</a></h3>
+<p>Normas como la 12207 (43 procesos) o modelos como CMMI se pensaron para organizaciones con muchos proyectos y personas dedicadas a la calidad.
+La mayoría de las empresas de software del mundo son <strong>muy pequeñas</strong>: un puñado de personas, un solo producto, sin un área de procesos.
+Para ellas aplicar la 12207 completa es como usar el manual de un aeropuerto para organizar un taxi. La ISO/IEC 29110 toma lo esencial y lo
+convierte en <strong>dos procesos</strong> y una lista corta de productos de trabajo.</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+<th>Confianza (ver <a href="../fuentes.html">fuentes</a>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué es una <strong>VSE</strong> (<em>Very Small Entity</em>, entidad muy pequeña)</td>
+<td>Empresa, organización, departamento o proyecto de <strong>hasta 25 personas</strong></td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>Visión general de la serie</td>
+<td><strong>ISO/IEC 29110-1-1:2024</strong>, <em>Overview</em></td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>Guía del perfil Básico</td>
+<td><strong>ISO/IEC 29110-5-1-2:2025</strong>, <em>Software engineering guidelines for the generic Basic profile</em>; reemplaza al informe técnico (TR) de 2011</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>Perfiles de la serie</td>
+<td><strong>Entry</strong> (de entrada), <strong>Basic</strong> (Básico), <strong>Intermediate</strong> (Intermedio) y <strong>Advanced</strong> (Avanzado); el Básico es el segundo</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>A quién se dirige el perfil Básico</td>
+<td>VSE que desarrolla <strong>un solo producto</strong> con <strong>un solo equipo</strong>, sin software crítico de seguridad, con un acuerdo externo o interno</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>En el Perú</td>
+<td>El TR 29110-5-1-2 fue traducido al español y adoptado como norma técnica peruana</td>
+<td>Verificado (secundaria); el código de la NTP queda PENDIENTE</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Desde 2025 la parte 5-1-2 ya no es un <em>Technical Report</em> sino una <strong>norma internacional</strong>, y su título ya no dice «Management and engineering guide».
+Si citas el TR de 2011, di que es la edición anterior.</p>
+</div>
+<h3 id="dos-procesos-gestionar-y-construir">Dos procesos: gestionar y construir<a class="headerlink" href="#dos-procesos-gestionar-y-construir" title="Permanent link">&para;</a></h3>
+<p>El perfil Básico tiene solo dos procesos. En la edición 2025 son la cláusula 6 y la cláusula 7. Los nombres de las actividades se verificaron en
+fuentes secundarias basadas en el TR de 2011 (Laporte, O'Connor y García Paucar, 2015); los nombres en español son traducción del curso.</p>
+<table>
+<thead>
+<tr>
+<th>Proceso</th>
+<th>Para qué</th>
+<th>Actividades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PM</strong> · Gestión del Proyecto (<em>Project Management</em>)</td>
+<td>Llevar el proyecto de forma sistemática para cumplir sus objetivos de calidad, tiempo y costo</td>
+<td>PM.1 Planificación del proyecto · PM.2 Ejecución del plan del proyecto · PM.3 Evaluación y control del proyecto · PM.4 Cierre del proyecto</td>
+</tr>
+<tr>
+<td><strong>SI</strong> · Implementación de Software (<em>Software Implementation</em>)</td>
+<td>Analizar, diseñar, construir, integrar y probar el software según los requisitos</td>
+<td>SI.1 Inicio de la implementación · SI.2 Análisis de requisitos del software · SI.3 Diseño arquitectónico y detallado · SI.4 Construcción del software · SI.5 Integración y pruebas del software · SI.6 Entrega del producto</td>
+</tr>
+</tbody>
+</table>
+<p>Hoy es PM; la próxima semana, SI.</p>
+<h3 id="las-cuatro-actividades-de-pm-con-sus-entradas-y-salidas">Las cuatro actividades de PM con sus entradas y salidas<a class="headerlink" href="#las-cuatro-actividades-de-pm-con-sus-entradas-y-salidas" title="Permanent link">&para;</a></h3>
+<p>Explicado con nuestras palabras, a partir de la descripción del perfil Básico en Laporte et al. (2015) y del caso guía:</p>
+<table>
+<thead>
+<tr>
+<th>Actividad</th>
+<th>Qué se hace</th>
+<th>Entra</th>
+<th>Sale</th>
+<th>En el caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PM.1</strong> Planificación del proyecto</td>
+<td>Definir alcance, tareas, responsables, calendario, recursos, esfuerzo y riesgos; el <strong>cliente revisa y acepta</strong> el plan</td>
+<td>Enunciado de trabajo</td>
+<td><strong>Plan del proyecto</strong> aceptado</td>
+<td>Plan v1.0, aprobado por Rosa el 02/04/2027</td>
+</tr>
+<tr>
+<td><strong>PM.2</strong> Ejecución del plan del proyecto</td>
+<td>Hacer las tareas según el plan y <strong>registrar el avance</strong></td>
+<td>Plan del proyecto</td>
+<td><strong>Registro del estado de avance</strong></td>
+<td><code>registro-seguimiento.csv</code>, una fila por tarea y semana</td>
+</tr>
+<tr>
+<td><strong>PM.3</strong> Evaluación y control del proyecto</td>
+<td>Comparar lo real con lo planificado y decidir: seguir, corregir o replanificar</td>
+<td>Plan + registro del estado de avance</td>
+<td>Evaluación y acciones (si hacen falta)</td>
+<td>+6 h (+8 %): menor al umbral del 10 %, se mantiene el plan</td>
+</tr>
+<tr>
+<td><strong>PM.4</strong> Cierre del proyecto</td>
+<td>Entregar los productos finales y <strong>obtener la aceptación</strong> del cliente</td>
+<td>Configuración del software (lo que construyó SI)</td>
+<td><strong>Registro de aceptación</strong></td>
+<td>Informe E-05 y acta firmada por Rosa (semana 16)</td>
+</tr>
+</tbody>
+</table>
+<p>Tres objetivos de PM que vale la pena memorizar: el plan se elabora <strong>a partir del enunciado de trabajo</strong> y lo <strong>acepta el cliente</strong>; el avance
+se <strong>monitorea contra el plan</strong> y queda en el registro del estado de avance; las <strong>solicitudes de cambio</strong> se reciben y se analizan.</p>
+<pre class="mermaid"><code>flowchart LR
+    SOW["Enunciado de trabajo&lt;br/&gt;del cliente"] --&gt; PM1["PM.1&lt;br/&gt;Planificación"]
+    PM1 --&gt; PLAN["Plan del proyecto&lt;br/&gt;aceptado por el cliente"]
+    PLAN --&gt; PM2["PM.2&lt;br/&gt;Ejecución del plan"]
+    PLAN --&gt; SI["Proceso SI&lt;br/&gt;SI.1 a SI.6"]
+    PM2 --&gt; REG["Registro del estado&lt;br/&gt;de avance"]
+    REG --&gt; PM3["PM.3&lt;br/&gt;Evaluación y control"]
+    PM3 -- "desviación aceptable" --&gt; PM2
+    PM3 -. "desviación grande: replanificar" .-&gt; PM1
+    SI --&gt; CONF["Configuración del software&lt;br/&gt;productos terminados"]
+    CONF --&gt; PM4["PM.4&lt;br/&gt;Cierre"]
+    PM3 -- "proyecto terminado" --&gt; PM4
+    PM4 --&gt; ACE["Registro de aceptación"]</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>PM y SI no van uno detrás del otro: <strong>corren en paralelo</strong>. El plan de PM.1 guía las actividades de SI (en SI.1 el equipo se compromete con el plan),
+y lo que SI termina vuelve a PM para el cierre. PM es el «tablero de control» y SI es «el motor».
+PENDIENTE: contrastar la lista completa de entradas y salidas de cada actividad con la cláusula 6 de la ISO/IEC 29110-5-1-2:2025 (la vista previa pública no llega a ese texto).</p>
+</div>
+<h3 id="roles-del-perfil-basico">Roles del perfil Básico<a class="headerlink" href="#roles-del-perfil-basico" title="Permanent link">&para;</a></h3>
+<p>El perfil Básico define <strong>siete roles</strong>. Un rol no es una persona: una persona puede tener varios roles y un rol puede repartirse.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th style="text-align: center;">Sigla</th>
+<th>Responsabilidad, en corto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente (<em>Customer</em>)</td>
+<td style="text-align: center;">CUS</td>
+<td>Entrega el enunciado de trabajo, acepta el plan y acepta el producto</td>
+</tr>
+<tr>
+<td>Gerente del proyecto (<em>Project Manager</em>)</td>
+<td style="text-align: center;">PM</td>
+<td>Planifica, da seguimiento, evalúa, gestiona cambios y cierra</td>
+</tr>
+<tr>
+<td>Líder técnico (<em>Technical Leader</em>)</td>
+<td style="text-align: center;">TL</td>
+<td>Dirige la parte técnica y apoya la planificación</td>
+</tr>
+<tr>
+<td>Analista (<em>Analyst</em>)</td>
+<td style="text-align: center;">—</td>
+<td>Requisitos y análisis</td>
+</tr>
+<tr>
+<td>Diseñador (<em>Designer</em>)</td>
+<td style="text-align: center;">—</td>
+<td>Diseño de la solución</td>
+</tr>
+<tr>
+<td>Programador (<em>Programmer</em>)</td>
+<td style="text-align: center;">—</td>
+<td>Construcción y pruebas unitarias</td>
+</tr>
+<tr>
+<td>Equipo de trabajo (<em>Work Team</em>)</td>
+<td style="text-align: center;">—</td>
+<td>Todos los que ejecutan las tareas</td>
+</tr>
+</tbody>
+</table>
+<p>PENDIENTE: verificar las siglas de Analista, Diseñador, Programador y Equipo de trabajo. La edición 2025 agrega roles condicionales
+(por ejemplo, uno de pruebas en el Anexo B); sus nombres exactos aún no se verificaron.</p>
+<h3 id="productos-de-trabajo-de-pm">Productos de trabajo de PM<a class="headerlink" href="#productos-de-trabajo-de-pm" title="Permanent link">&para;</a></h3>
+<p>El perfil Básico usa <strong>22 productos de trabajo</strong> entre PM y SI (TR de 2011, verificado en fuente secundaria). Los que aparecen en el proceso PM:</p>
+<table>
+<thead>
+<tr>
+<th>Producto de trabajo</th>
+<th>¿Lo tiene el Equipo Faro a la semana 3?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enunciado de trabajo</td>
+<td>✅ <code>enunciado-trabajo.md</code></td>
+</tr>
+<tr>
+<td>Plan del proyecto</td>
+<td>✅ <code>plan-proyecto.md</code></td>
+</tr>
+<tr>
+<td>Registro del estado de avance</td>
+<td>✅ <code>registro-seguimiento.csv</code> y <code>seguimiento.md</code></td>
+</tr>
+<tr>
+<td>Repositorio del proyecto y respaldo del repositorio</td>
+<td>✅ el repositorio de GitHub; el respaldo está planificado (clon de Julia cada viernes)</td>
+</tr>
+<tr>
+<td>Registro de reunión, resultados de verificación</td>
+<td>Parcial: actas de revisión e inspección de la semana 2</td>
+</tr>
+<tr>
+<td>Registro de correcciones, solicitud de cambio</td>
+<td>Todavía no hubo correcciones ni cambios</td>
+</tr>
+<tr>
+<td>Configuración del software, registro de aceptación</td>
+<td>Llegan en la semana 16 (PM.4)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lo-nuevo-de-la-edicion-2025">Lo nuevo de la edición 2025<a class="headerlink" href="#lo-nuevo-de-la-edicion-2025" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Pasa de informe técnico a <strong>norma internacional</strong> y reformula muchas tareas para que se entiendan mejor.</li>
+<li>Agrega <strong>tareas condicionales</strong> para productos que el cliente pide de forma opcional (reemplazan la marca «Optional» del TR, que era ambigua).</li>
+<li>Agrega anexos: <strong>A</strong> proceso de soporte del producto, <strong>B</strong> tareas adicionales de pruebas, <strong>C</strong> accesibilidad, <strong>D</strong> seguridad, <strong>E</strong> paquetes de despliegue.</li>
+<li>Alinea sus términos con la ISO/IEC/IEEE 12207 y la ISO/IEC/IEEE 15289.</li>
+</ul>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 3:</strong> <a href="https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-03/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-03/index.html"><code>docs/interactivo/semana-03/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>El Equipo Faro tiene una auditoría de 16 semanas por delante. También es un <strong>proyecto</strong>, con cliente (Rosa), entregables y riesgos, así que
+se gestiona con la 29110. Todo lo de hoy está en la carpeta <code>proyecto/02-gestion-29110/</code> de la rama <code>semana-03</code>.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>fetch<span class="w"> </span>origin
+git<span class="w"> </span>diff<span class="w"> </span>semana-02<span class="w"> </span>semana-03<span class="w"> </span>--stat<span class="w"> </span>--<span class="w"> </span>proyecto/<span class="w">   </span><span class="c1"># 4 archivos nuevos en 02-gestion-29110/</span>
+</code></pre></div>
+<h3 id="bloque-a-el-enunciado-de-trabajo-entrada-de-pm1">Bloque A · El enunciado de trabajo (entrada de PM.1)<a class="headerlink" href="#bloque-a-el-enunciado-de-trabajo-entrada-de-pm1" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-03/proyecto/02-gestion-29110/enunciado-trabajo.md"><code>enunciado-trabajo.md</code></a>.
+Lo recolectaron Fernanda y Julia a partir del problema de la auditoría de la semana 2.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica las partes: <strong>cliente</strong> (Rosa), <strong>proveedor</strong> (Equipo Faro), producto a entregar (informe de auditoría con plan de acción y sustentación)
+  y <strong>objetivo</strong>: que Rosa decida, con información objetiva, si amplía el sistema a una segunda tienda y qué debe corregirse antes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el <strong>alcance</strong> en dos columnas. Fíjate en tres exclusiones que evitan malentendidos como el de la panadería:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>No incluye</th>
+<th>¿Qué discusión evita?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Certificación formal en la ISO/IEC 29110</td>
+<td>Que Rosa espere un «sello»</td>
+</tr>
+<tr>
+<td>Métricas de código del frontend Angular</td>
+<td>Que se reclame por no medir el frontend (es una limitación declarada)</td>
+</tr>
+<tr>
+<td>Corrección de todos los defectos encontrados</td>
+<td>Que el auditor termine programando el sistema del Equipo Puente</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa las <strong>cuatro fuentes de información base</strong>: código (<code>sistema-auditado/</code>), historial de LP2 (57 commits), artefactos de SW1 y entrevistas
+  (Unidad 3). Esa es la «información base» que pide la actividad autónoma de hoy.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee los <strong>cinco entregables</strong> con su semana y su criterio de aceptación:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Entregable</th>
+<th style="text-align: center;">Semana</th>
+<th>Criterio de aceptación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01</td>
+<td>Project Charter de la auditoría</td>
+<td style="text-align: center;">4 (corregido en 5)</td>
+<td>Aprobado por la patrocinadora y el docente</td>
+</tr>
+<tr>
+<td>E-02</td>
+<td>Evaluación de calidad del producto</td>
+<td style="text-align: center;">9 (control en 10)</td>
+<td>Cada cifra reproducible con <code>medir.sh</code></td>
+</tr>
+<tr>
+<td>E-03</td>
+<td>Checklists de auditoría llenos con evidencias</td>
+<td style="text-align: center;">12–14</td>
+<td>Cada valoración con su evidencia enlazada</td>
+</tr>
+<tr>
+<td>E-04</td>
+<td>Registro de hallazgos con impacto, riesgo y plan de acción</td>
+<td style="text-align: center;">15</td>
+<td>Cada hallazgo con criterio incumplido y evidencia</td>
+</tr>
+<tr>
+<td>E-05</td>
+<td>Informe final (APA 7, Word y PDF) y sustentación</td>
+<td style="text-align: center;">16</td>
+<td>Cumple la rúbrica del curso y APA 7</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Termina con las <strong>restricciones y supuestos</strong>: 16 semanas, independencia (no se tocan los artefactos del Equipo Puente), confidencialidad
+  y un supuesto que puede fallar: el Equipo Puente responde en 3 días hábiles. Ese supuesto reaparece como riesgo RA-01 en el plan.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Toma el entregable E-02 y explica por qué «cada cifra reproducible con <code>medir.sh</code>» es un buen criterio de aceptación
+y «la evaluación está bien hecha» no lo sería. (Uno se comprueba con un sí o un no ejecutando un script; el otro depende de la opinión de quien revisa.)</p>
+</div>
+<h3 id="bloque-b-el-plan-del-proyecto-salida-de-pm1">Bloque B · El plan del proyecto (salida de PM.1)<a class="headerlink" href="#bloque-b-el-plan-del-proyecto-salida-de-pm1" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-03/proyecto/02-gestion-29110/plan-proyecto.md"><code>plan-proyecto.md</code></a>.
+Lo elaboró Fernanda (gerente del proyecto), lo revisó Gabriel (líder técnico) y lo <strong>aprobó Rosa (cliente) el 02/04/2027</strong>: así se cumple el
+objetivo de PM.1 de que el cliente acepte el plan.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la nota del encabezado: las secciones siguen la guía del TR de 2011 y quedó un <code>PENDIENTE</code> para contrastarlas con la cláusula 9 de la 2025.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira cómo el equipo <strong>reinterpreta los roles</strong> en un proyecto donde no se construye un sistema nuevo:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Rol 29110</th>
+<th>Quién</th>
+<th>Qué hace en la auditoría</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente (CUS)</td>
+<td>Rosa</td>
+<td>Aprueba el plan y el Charter, recibe el informe y decide</td>
+</tr>
+<tr>
+<td>Gerente del proyecto (PM)</td>
+<td>Fernanda</td>
+<td>Planifica, da seguimiento, conduce entrevistas y cierra</td>
+</tr>
+<tr>
+<td>Líder técnico (TL)</td>
+<td>Gabriel</td>
+<td>Herramientas de medición, scripts y reportes</td>
+</tr>
+<tr>
+<td>Analista</td>
+<td>Helena</td>
+<td>Analiza procesos (12207, 29110, CMMI) y redacta los criterios de auditoría</td>
+</tr>
+<tr>
+<td>Diseñador</td>
+<td>Iván</td>
+<td>Diseña el modelo de calidad y la matriz de valoración (25010)</td>
+</tr>
+<tr>
+<td>Programador</td>
+<td>Iván</td>
+<td>Ejecuta las refactorizaciones de la semana 8 con las pruebas en verde</td>
+</tr>
+<tr>
+<td>Equipo de trabajo</td>
+<td>Los cinco</td>
+<td>Revisión cruzada de todos los productos</td>
+</tr>
+</tbody>
+</table>
+<p>Julia queda con un rol de apoyo que la 29110 no nombra (registro de evidencias y formato APA 7). Está bien: la norma define roles mínimos, no prohíbe otros.
+- [ ] Cuenta las tareas: son <strong>16</strong> (T-01 a T-16), <strong>una por semana</strong>, cada una con responsable, entregable y forma de verificarla.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-03:proyecto/02-gestion-29110/plan-proyecto.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"^| T-"</span><span class="w">     </span><span class="c1"># 16</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Abre el diagrama de Gantt del plan en GitHub (se dibuja solo) y comprueba que están las 16 tareas (algunas agrupadas, como T-06 a T-09) y ubica los hitos E-01 (12/04), E-02 (17/05), E-03 (20/06), E-04 (24/06) y E-05 (30/06, el día de la sustentación).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Rehaz el cálculo del <strong>esfuerzo</strong>: 5 personas × (2 h de práctica + 1 h autónoma + 2 h de equipo) × 16 semanas = 5 × 5 × 16 = <strong>400 horas-persona</strong>.
+  El plan (§5) lo reparte en <strong>25 horas-persona por tarea</strong> (400 ÷ 16): contra esa cifra compara el registro de seguimiento.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa los <strong>riesgos</strong> y su exposición (probabilidad × impacto, escala de 1 a 5):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Riesgo</th>
+<th style="text-align: center;">Prob.</th>
+<th style="text-align: center;">Impacto</th>
+<th style="text-align: center;">Exposición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RA-01</td>
+<td>El Equipo Puente no responde a tiempo las solicitudes de evidencia</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>12</strong></td>
+</tr>
+<tr>
+<td>RA-02</td>
+<td>Una herramienta de medición no se puede ejecutar (JDK, Docker)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr>
+<td>RA-03</td>
+<td>Sesgo del auditor: juzgar sin evidencia</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr>
+<td>RA-04</td>
+<td>La refactorización rompe el sistema</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr>
+<td>RA-05</td>
+<td>Falta de tiempo en las semanas de evaluación</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-03:proyecto/02-gestion-29110/plan-proyecto.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"^| RA-"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'|'</span><span class="w"> </span><span class="s1">'{print $2, $6}'</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cierra con las secciones 7 a 9: <strong>control de versiones</strong> (una rama por semana, commits en imperativo, respaldo cada viernes),
+  <strong>instrucciones de entrega</strong> (informe en Word y PDF, sustentación el 30/06/2027, acta firmada) y <strong>seguimiento</strong>, que incluye el <strong>criterio de control</strong> de PM.3:
+  se replanifica si la desviación acumulada del esfuerzo <strong>supera el 10 %</strong> de las horas planificadas a la fecha o si un entregable se atrasa <strong>más de una semana</strong>.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> RA-01 y RA-05 empatan con exposición 12. Si solo pudieras atender uno esta semana, ¿cuál eliges y por qué?
+Pista: mira cuál de los dos tiene una respuesta que se puede empezar <strong>hoy</strong> y cuál depende de otro equipo.</p>
+</div>
+<h3 id="bloque-c-el-registro-de-seguimiento-y-la-evaluacion-pm3">Bloque C · El registro de seguimiento y la evaluación PM.3<a class="headerlink" href="#bloque-c-el-registro-de-seguimiento-y-la-evaluacion-pm3" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-03/proyecto/02-gestion-29110/registro-seguimiento.csv"><code>registro-seguimiento.csv</code></a>
+y <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-03/proyecto/02-gestion-29110/seguimiento.md"><code>seguimiento.md</code></a>.
+Julia registra (PM.2) y Fernanda evalúa cada miércoles (PM.3).</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las tres filas del registro:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Semana</th>
+<th>Tarea</th>
+<th style="text-align: center;">Plan (h)</th>
+<th style="text-align: center;">Real (h)</th>
+<th style="text-align: center;">Desviación</th>
+<th>Causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>T-01 Conformar el equipo y mapear procesos 12207</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">+2 h</td>
+<td>Buscar evidencias en dos repositorios tomó más de lo previsto</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>T-02 Medir el proceso e instrumentar el aseguramiento</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">+5 h</td>
+<td>El historial de LP2 obligó a definir reglas de clasificación de commits</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>T-03 Formular el enunciado de trabajo y el plan</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">−1 h</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Calcula tú la desviación acumulada con la terminal (columnas 6 y 7 del CSV):</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-03:proyecto/02-gestion-29110/registro-seguimiento.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F,<span class="w"> </span><span class="s1">'NR&gt;1 {p+=$6; r+=$7} END {printf "plan=%d real=%d desv=%+d h (%+.0f %%)\n", p, r, r-p, (r-p)*100/p}'</span>
+<span class="c1"># plan=75 real=81 desv=+6 h (+8 %)</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara con el estado que reporta <code>seguimiento.md</code> al 02/04/2027, tras la aprobación del plan: <strong>3 de 16 tareas terminadas</strong>, 75 h planificadas, 81 h reales, <strong>+6 h (+8 %)</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la <strong>evaluación PM.3</strong>: la desviación es menor al <strong>10 %</strong> que fija el criterio de control del plan (§9); la causa principal (+5 h en T-02) ya quedó
+  resuelta en <code>clasificacion-commits.json</code> y no se repetirá. Decisión: <strong>se mantiene el plan</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Haz el ejercicio de control: ¿cuántas horas reales podría tomar T-04 (plan 25 h) sin superar el umbral? Con 4 tareas el plan acumulado es 100 h
+  y el 10 % son 10 h; ya se llevan +6 h, así que T-04 podría tomar como máximo <strong>29 h</strong> (desviación +10 %, que no <em>supera</em> el umbral). Con 30 h
+  la desviación sería +11 % y habría que replanificar. Pruébalo en el tablero de la explicación interactiva.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> El criterio de control del plan (§9) tiene <strong>dos</strong> condiciones. Imagina que en la semana 5 la desviación acumulada es solo +4 %,
+pero el Charter corregido (E-01 v1.1) se entrega 8 días tarde. ¿Qué decide PM.3? (Replanificar: se cumple la segunda condición. Por eso el criterio
+se escribe en PM.1, antes de ver los datos, y no se inventa durante la evaluación.)</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Hoy produces los tres productos de PM para <strong>tu</strong> proyecto. Usen las plantillas de la semana:
+<a href="../../plantillas/enunciado-trabajo.html">enunciado de trabajo</a>, <a href="../../plantillas/plan-proyecto-29110.html">plan del proyecto 29110</a> y
+<a href="../../plantillas/registro-seguimiento.html">registro de seguimiento</a> (con su <a href="../../plantillas/csv/registro-seguimiento.csv">CSV vacío</a>).</p>
+<p><strong>🔎 Ruta de auditoría.</strong> Su proyecto es <strong>la auditoría misma</strong>, como el Equipo Faro.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Escriban el enunciado de trabajo con su patrocinador como cliente. Tomen el problema de la semana 2 como punto de partida y
+  recolecten las fuentes de información base (código, historial, gestión, entrevistas) con su enlace o su forma de acceso.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Escriban el plan: asignen los siete roles (reinterpretados como en el caso guía), las 16 tareas con responsable y verificación,
+  el esfuerzo con su cálculo y al menos cinco riesgos con exposición.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Abran el registro de seguimiento y llenen las filas de las semanas 1 a 3 con sus horas <strong>reales</strong> (no las inventen: si no las anotaron,
+  estímenlas y escriban «estimado» en la columna de desviación).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Escriban en el plan el <strong>umbral de desviación</strong> que aceptarán sin replanificar y hagan la primera evaluación PM.3.</li>
+</ul>
+<p><strong>🛠️ Ruta de desarrollo.</strong> Su proyecto es el <strong>sistema</strong> que van a construir; los roles 29110 se usan tal como los define la norma.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Pidan al patrocinador la información base y escriban el enunciado de trabajo: necesidad, producto, alcance (incluye / no incluye),
+  entregables con criterio de aceptación y restricciones.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Escriban el plan: Cliente, Gerente del proyecto, Líder técnico, Analista, Diseñador, Programador y Equipo de trabajo con nombre;
+  tareas organizadas según las actividades SI.1 a SI.6 (las detallarán la próxima semana); calendario, esfuerzo y riesgos del producto
+  <strong>y</strong> del proyecto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Definan la estrategia de control de versiones (ramas, revisiones por pull request, respaldo) y cómo se entregará el software.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Abran el registro de seguimiento con las tareas de las semanas 1 a 3 y fijen el umbral de control.</li>
+</ul>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+<th style="text-align: center;">Ruta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/02-gestion-29110/enunciado-trabajo.md</code></td>
+<td>Cliente, proveedor, producto, objetivo, alcance incluye/no incluye, fuentes de información base, entregables con criterio de aceptación, restricciones y supuestos</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/02-gestion-29110/plan-proyecto.md</code></td>
+<td>Roles 29110, tareas con responsable y verificación, Gantt, recursos, esfuerzo con cálculo, riesgos con exposición, control de versiones, entrega, <strong>umbral de control</strong> y aprobación del cliente</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/02-gestion-29110/registro-seguimiento.csv</code></td>
+<td>Una fila por tarea y semana, con horas planificadas y reales</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/02-gestion-29110/seguimiento.md</code></td>
+<td>Estado a la fecha, desviación acumulada en horas y en % y la evaluación PM.3 con su decisión</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-la-reunion-de-aprobacion-del-plan-25-min">🤝 Dinámica de equipo: «La reunión de aprobación del plan» (25 min)<a class="headerlink" href="#dinamica-de-equipo-la-reunion-de-aprobacion-del-plan-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> vivir PM.1 como pasa en la realidad: el plan no está listo hasta que el <strong>cliente</strong> lo acepta. Se juega con el plan de su equipo
+(o con el del caso guía, si aún no tienen el suyo).</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente (CUS)</td>
+<td>1 integrante</td>
+<td>Hace de patrocinador exigente: pregunta por alcance, fechas, costo y qué pasa si algo falla</td>
+</tr>
+<tr>
+<td>Gerente del proyecto (PM)</td>
+<td>1 integrante</td>
+<td>Presenta el plan y responde; puede comprometer cambios, no inventar cifras</td>
+</tr>
+<tr>
+<td>Líder técnico (TL)</td>
+<td>1 integrante</td>
+<td>Responde lo técnico: herramientas, esfuerzo de las tareas difíciles</td>
+</tr>
+<tr>
+<td>Analista y diseñador</td>
+<td>1 integrante</td>
+<td>Defiende el alcance: lo que entra y lo que no</td>
+</tr>
+<tr>
+<td>Secretario (equipo de trabajo)</td>
+<td>1 integrante</td>
+<td>Escribe el registro de reunión: preguntas, respuestas y cambios acordados</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(3 min)</strong> El cliente lee en silencio el enunciado y el plan y prepara <strong>cinco preguntas</strong>, al menos una de cada tipo: alcance, calendario,
+   esfuerzo, riesgo y aceptación.</li>
+<li><strong>(12 min)</strong> Reunión. El PM presenta en 2 minutos; luego el cliente pregunta. Cada respuesta debe señalar <strong>una sección del plan</strong>. Si no existe,
+   el secretario anota un cambio al plan.</li>
+<li><strong>(5 min)</strong> El cliente decide: <strong>aprueba</strong>, <strong>aprueba con cambios</strong> o <strong>no aprueba</strong>, y lo justifica.</li>
+<li><strong>(5 min)</strong> El equipo aplica los cambios y sube la nueva versión del plan con el registro de reunión.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Un buen cliente no es el que aprueba rápido, sino el que encuentra la pregunta que el plan no responde. En el caso guía,
+¿qué pasa si Rosa pregunta «¿y si el Equipo Puente no les entrega nada?»? La respuesta está en RA-01.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>¿Cuál es la diferencia entre el enunciado de trabajo y el plan del proyecto?</b></summary>
+<p>El enunciado lo «dicta» el <strong>cliente</strong>: qué necesita, qué espera recibir y con qué límites. El plan lo escribe el <strong>equipo</strong> para responder a ese
+enunciado: quién hace qué, cuándo, con cuánto esfuerzo y qué riesgos ve. Por eso el enunciado es la <strong>entrada</strong> de PM.1 y el plan, su <strong>salida</strong>.
+Si tu plan contradice al enunciado (por ejemplo, entregas algo que el enunciado excluye), uno de los dos está mal.</p>
+</details>
+<details>
+<summary><b>En una auditoría no hay programador. ¿Dejo el rol vacío?</b></summary>
+<p>No. Reinterprétalo y explícalo, como el caso guía: el «programador» es quien hace las refactorizaciones demostrativas; el «diseñador», quien diseña
+el modelo de calidad. Si de verdad un rol no tiene contenido en tu proyecto, escríbelo con su justificación. Un rol sin dueño y sin explicación
+es una pregunta segura del docente.</p>
+</details>
+<details>
+<summary><b>No anotamos las horas de las semanas 1 y 2</b></summary>
+<p>Estímenlas con lo que sí tienen (fechas de commits, actas, mensajes del grupo) y márquenlas como <strong>estimadas</strong> en el registro. Desde hoy, anoten
+horas reales cada semana. Un registro honesto con dos filas estimadas vale más que uno «perfecto» inventado: si un auditor lo compara con los
+commits, lo descubrirá.</p>
+</details>
+<details>
+<summary><b>¿Cómo calculo el porcentaje de desviación?</b></summary>
+<p>Desviación % = (horas reales acumuladas − horas planificadas acumuladas) ÷ horas planificadas acumuladas × 100. Usa las tareas que ya tienen
+horas reales. En el caso guía: (81 − 75) ÷ 75 × 100 = 8 %. No dividas entre las 400 h del proyecto completo: eso esconde el atraso.</p>
+</details>
+<details>
+<summary><b>El Gantt en Mermaid no se dibuja</b></summary>
+<p>Revisa tres cosas: que la primera línea sea <code>gantt</code>, que <code>dateFormat YYYY-MM-DD</code> coincida con tus fechas y que cada tarea tenga un identificador
+único si la usas en <code>after</code>. Un carácter <code>:</code> o <code>#</code> dentro del nombre de la tarea también rompe el diagrama. Copia el bloque del plan del caso
+guía y cámbialo de a poco.</p>
+</details>
+<details>
+<summary><b>¿Necesitamos certificarnos en la ISO/IEC 29110?</b></summary>
+<p>No. El curso usa la norma como <strong>guía</strong> y como <strong>criterio de auditoría</strong>. La certificación es un proceso formal con un organismo evaluador.
+El caso guía lo deja escrito en el enunciado de trabajo: «No incluye: certificación formal en la ISO/IEC 29110».</p>
+</details>
+<h2 id="retos-por-niveles">🏅 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-entradas-y-salidas-de-memoria">🥉 Básico · Entradas y salidas de memoria<a class="headerlink" href="#basico-entradas-y-salidas-de-memoria" title="Permanent link">&para;</a></h3>
+<p>Sin mirar, dibuja el flujo PM.1 → PM.2 → PM.3 → PM.4 y escribe sobre cada flecha el producto de trabajo que pasa. Agrega dónde se conecta SI.</p>
+<details>
+<summary>Pista</summary>
+<p>Enunciado de trabajo → PM.1 → plan del proyecto → PM.2 → registro del estado de avance → PM.3 → (vuelve a PM.2, o a PM.1 si hay que replanificar)
+→ PM.4 → registro de aceptación. El plan baja a SI y la configuración del software sube de SI a PM.4. Compáralo con el diagrama de la explicación interactiva.</p>
+</details>
+<h3 id="intermedio-cuando-replanificar">🥈 Intermedio · ¿Cuándo replanificar?<a class="headerlink" href="#intermedio-cuando-replanificar" title="Permanent link">&para;</a></h3>
+<p>Imagina que T-04 tomó 32 h. Calcula la nueva desviación acumulada y redacta la evaluación PM.3 que escribiría Fernanda: causa, decisión y acción.</p>
+<details>
+<summary>Pista</summary>
+<p>Plan acumulado: 4 × 25 = 100 h. Real: 81 + 32 = 113 h. Desviación: +13 h, <strong>+13 %</strong>, por encima del 10 %. Una evaluación buena no dice solo
+«replanificar»: dice <strong>qué</strong> se replanifica (¿se reduce el alcance de una tarea? ¿se redistribuyen horas de la semana 5?) y quién debe aprobarlo
+(el cliente, si cambia un entregable).</p>
+</details>
+<h3 id="avanzado-audita-el-plan-del-equipo-faro">🥇 Avanzado · Audita el plan del Equipo Faro<a class="headerlink" href="#avanzado-audita-el-plan-del-equipo-faro" title="Permanent link">&para;</a></h3>
+<p>Revisa el plan del caso guía como si fueras el auditor: busca al menos <strong>dos</strong> cosas que un cliente exigente o un auditor observaría
+(algo que no se pueda medir, una respuesta a un riesgo que no se pueda verificar, una tarea demasiado grande para controlarla). Para cada una, cita la sección y propone la corrección.</p>
+<details>
+<summary>Pista</summary>
+<p>Pregúntate si el registro de seguimiento permite comprobar <strong>las dos</strong> condiciones del criterio de control (¿tiene una columna con la fecha
+comprometida de cada entregable?), si las barras agrupadas del Gantt (T-06 a T-09, T-12 a T-14) dejan ver el atraso de una tarea y si la respuesta
+de RA-05 («el informe se llena desde la semana 3») se puede verificar con algún archivo. Escribe cada observación como un hecho con evidencia, no como opinión.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿Qué es una VSE y qué perfil de la 29110 usa el curso?</b></summary>
+<p>Una entidad muy pequeña (empresa, organización, departamento o proyecto) de <strong>hasta 25 personas</strong>. El curso usa el perfil <strong>Básico</strong>
+(el segundo de cuatro: Entry, Basic, Intermediate y Advanced), descrito en la ISO/IEC 29110-5-1-2:2025, pensado para un solo equipo que desarrolla un solo producto.</p>
+</details>
+<details>
+<summary><b>2. Nombra las cuatro actividades de PM y el producto de trabajo principal que sale de PM.1 y de PM.2.</b></summary>
+<p>PM.1 Planificación del proyecto, PM.2 Ejecución del plan del proyecto, PM.3 Evaluación y control del proyecto y PM.4 Cierre del proyecto.
+De PM.1 sale el <strong>plan del proyecto</strong> (aceptado por el cliente); de PM.2, el <strong>registro del estado de avance</strong>.</p>
+</details>
+<details>
+<summary><b>3. ¿Cómo se relacionan los procesos PM y SI?</b></summary>
+<p>Corren en paralelo. El plan del proyecto (PM.1) guía las actividades de SI, y en SI.1 el equipo se compromete con él. Lo que SI produce
+(la configuración del software) vuelve a PM.4 para entregarlo y obtener la aceptación del cliente.</p>
+</details>
+<details>
+<summary><b>4. ¿Cuál es la desviación del Equipo Faro a la semana 3 y qué decidió en PM.3?</b></summary>
+<p>75 h planificadas y 81 reales: <strong>+6 h, +8 %</strong>. Como es menor al umbral del 10 %, <strong>mantiene el plan</strong>. La causa principal (+5 h en T-02)
+quedó resuelta con las reglas de <code>clasificacion-commits.json</code>.</p>
+</details>
+<details>
+<summary><b>5. ¿Cómo reinterpreta el Equipo Faro los roles de la 29110 en una auditoría?</b></summary>
+<p>Rosa es la cliente; Fernanda, gerente del proyecto; Gabriel, líder técnico (herramientas de medición); Helena, analista (procesos y criterios);
+Iván, diseñador (modelo de calidad) y programador (refactorizaciones); los cinco son el equipo de trabajo. Julia tiene un rol de apoyo que la norma
+no nombra: evidencias y APA 7.</p>
+</details>
+<h2 id="actividad-autonoma-1-h">🏠 Actividad autónoma (1 h)<a class="headerlink" href="#actividad-autonoma-1-h" title="Permanent link">&para;</a></h2>
+<p><strong>Recolección de la información base (enunciado de trabajo).</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/02-gestion-29110/enunciado-trabajo.md</code> completo, con la tabla de <strong>fuentes de información base</strong>: para cada fuente, qué aporta y
+  el enlace o la forma de acceso (ruta de auditoría: código, historial, gestión y entrevistas; ruta de desarrollo: entrevista con el patrocinador,
+  documentos del proceso actual, ejemplos de datos).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Al menos <strong>una conversación</strong> con el patrocinador (presencial o virtual) resumida en un registro de reunión de media página: fecha, asistentes,
+  preguntas y respuestas, acuerdos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La sección <strong>«No incluye»</strong> con al menos tres exclusiones que el patrocinador haya confirmado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tus horas de la semana anotadas en <code>registro-seguimiento.csv</code>.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar qué es una VSE, por qué existe la ISO/IEC 29110 y qué partes y perfiles usa el curso.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Nombrar los procesos PM y SI y las cuatro actividades de PM con sus entradas y salidas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Escribir un enunciado de trabajo con alcance, entregables y criterios de aceptación verificables.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Armar un plan del proyecto con roles 29110, tareas, Gantt, esfuerzo y riesgos con exposición.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Calcular la desviación acumulada del esfuerzo y decidir en PM.3 si se mantiene el plan o se replanifica.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-03-gestion-29110
+git<span class="w"> </span>add<span class="w"> </span>proyecto/02-gestion-29110
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Agrega el enunciado de trabajo, el plan del proyecto y el registro de seguimiento 29110"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-03-gestion-29110<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p><strong>La próxima semana:</strong> pasas del tablero de control al motor. Verás el proceso de <strong>Implementación de Software</strong> (SI.1 a SI.6) de la 29110,
+diseñarás con él el proceso de trabajo de tu equipo y elaborarás el <strong>Project Charter</strong> (E-01), que resume en una página el enunciado y el plan de hoy.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

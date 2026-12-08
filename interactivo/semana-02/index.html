@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 2 · Métricas de proceso y aseguramiento de la calidad · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre una inspección formal real (IN-01), calcula lead time, cycle time y densidad de defectos con el historial de LP2, descubre por qué el lead time engaña e inspecciona tú el descuento de stock.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .pequeno { font-size: .85rem; color: var(--texto-suave); }
+    .controles { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-end; margin-bottom: .75rem; }
+    .controles .campo { margin: 0; min-width: 150px; flex: 1 1 150px; }
+    .controles .campo input { max-width: 100%; }
+    .calc th, .calc td { white-space: nowrap; }
+    .calc td input { min-height: 34px; padding: .2rem .35rem; font-size: .85rem; }
+    .calc td input[type="number"] { width: 4.5rem; }
+    .calc td input[type="datetime-local"] { width: 13.2rem; font: inherit; font-size: .82rem; border: 1px solid var(--borde);
+      border-radius: 8px; background: var(--superficie); color: var(--texto); min-height: 34px; padding: .2rem .35rem; }
+    .calc td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: .85rem; }
+    .calc td.sem { font-weight: 700; }
+    .calc tr.lote td.ct { color: var(--error); font-weight: 700; }
+    .resumen-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .5rem; margin: .75rem 0; }
+    .cifra { border: 1px solid var(--borde); border-left-width: 5px; border-radius: 10px; padding: .5rem .6rem; background: var(--superficie); }
+    .cifra.ok { border-left-color: var(--ok); } .cifra.aviso { border-left-color: var(--aviso); } .cifra.error { border-left-color: var(--error); }
+    .cifra b { display: block; font-size: 1.3rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .cifra span { font-size: .8rem; color: var(--texto-suave); display: block; }
+    .grafico-marco { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .grafico-marco .grafico { min-width: 560px; }
+    .grafico .banda { fill: var(--ok-suave); stroke: var(--ok); stroke-width: 1; }
+    .grafico .plan { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 6 4; }
+    .grafico .barra { fill: var(--acento); }
+    .grafico .barra.fuera { fill: var(--error); }
+    .engano { margin-top: 1rem; }
+    .archivo { overflow-wrap: anywhere; }
+    [data-escala][aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+    .codigo-insp { list-style: none; margin: 0 0 .75rem; padding: .4rem 0; background: var(--codigo-fondo); border-radius: 8px; overflow-x: auto; }
+    .codigo-insp li { margin: 0; }
+    .codigo-insp button { display: flex; width: 100%; min-width: max-content; gap: .6rem; text-align: left; font-family: var(--mono); font-size: .8rem;
+      line-height: 1.45; padding: .05rem .6rem; border: 0; border-left: 4px solid transparent; background: transparent; color: var(--codigo-texto); cursor: pointer; white-space: pre; }
+    .codigo-insp button .ln { color: #8b98a8; min-width: 2.2rem; text-align: right; user-select: none; }
+    .codigo-insp button:hover { background: rgb(255 255 255 / 6%); }
+    .codigo-insp button[aria-pressed="true"] { border-left-color: #e3b341; background: rgb(227 179 65 / 18%); }
+    .codigo-insp button.revelada { border-left-color: #ff7b72; }
+    .codigo-insp button.revelada[aria-pressed="true"] { border-left-color: #4ac27f; }
+    .lista-defectos { margin: .5rem 0 0; padding-left: 1.1rem; }
+    .lista-defectos li { margin-bottom: .4rem; }
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Semana 2 · <span data-dato="fecha"></span></span>
+      <h1>Métricas de proceso e instrumentos de aseguramiento de la calidad</h1>
+      <p>El historial del Sistema de Ventas dice que el equipo entregaba cada 18 minutos. ¿Es cierto? Recorre la inspección que encontró un defecto que 124 pruebas no vieron, calcula tú las métricas de proceso con los datos reales de LP2 y descubre por qué un número correcto puede engañar.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-02</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Una inspección formal, paso a paso: IN-01</h2>
+      <p class="bajada">La revisión RV-01 del Charter dejó una duda: con tres cajas vendiendo a la vez, ¿se cumple «0 ventas con stock insuficiente»? El Equipo Faro lo comprobó con una inspección de código. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de las etapas de una inspección (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 250" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Etapas de una inspección formal</title>
+            <desc id="svg-desc">Seis etapas en fila: planificación, preparación, reunión, registro, corrección y seguimiento. Una flecha de regreso va de seguimiento a reunión: la reinspección. Encima de planificación está el origen, la observación RV-01-O3.</desc>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="16" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>IN</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Calculadora ===================== -->
+    <section id="calculadora" aria-labelledby="t-calc">
+      <h2 id="t-calc">2. Calculadora de métricas de proceso</h2>
+      <p class="bajada">Cada fila es una entrega (una semana). Edita las fechas del primer y del último commit, los commits y las correcciones, y mira cómo cambian el <em>cycle time</em>, el <em>lead time</em> y la densidad de defectos según las fichas MP-01 a MP-04 del Equipo Faro. Empieza con los datos reales de <code>metricas-proceso.csv</code>.</p>
+
+      <div class="tarjeta">
+        <div class="controles">
+          <div class="campo">
+            <label for="preset">Datos</label>
+            <select id="preset" data-preset>
+              <option value="lp2">Datos reales de LP2 por semana (metricas-proceso.csv)</option>
+              <option value="vacio">Tu proyecto: tabla en blanco</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="kloc">Tamaño del producto (KLOC)</label>
+            <input id="kloc" type="number" min="0.01" step="0.01" value="5.88" data-kloc>
+          </div>
+          <div class="campo">
+            <label for="dias">Días entre entregas según el plan</label>
+            <input id="dias" type="number" min="1" step="1" value="7" data-dias>
+          </div>
+        </div>
+        <div class="acciones" style="margin-bottom:.75rem">
+          <button class="boton chico" type="button" data-accion="agregar">+ Agregar entrega</button>
+          <button class="boton chico" type="button" data-accion="quitar">− Quitar la última</button>
+          <button class="boton chico" type="button" data-accion="cargar">↺ Volver a cargar los datos elegidos</button>
+        </div>
+
+        <div class="tabla-marco" role="region" aria-label="Tabla de entregas (desliza horizontalmente)" tabindex="0">
+          <table class="tabla calc">
+            <caption class="pequeno" style="text-align:left;caption-side:bottom;padding-top:.4rem">Cycle time = último commit − primer commit de la entrega. Lead time = último commit de la entrega − último commit de la entrega anterior. En rojo, entregas con varios commits y cycle time 0 (commits en lote).</caption>
+            <thead>
+              <tr><th scope="col">Entrega</th><th scope="col">Primer commit</th><th scope="col">Último commit</th><th scope="col">Commits</th><th scope="col">Correcciones</th><th scope="col" class="centro">Cycle time (min)</th><th scope="col" class="centro">Lead time (min)</th></tr>
+            </thead>
+            <tbody data-filas></tbody>
+          </table>
+        </div>
+
+        <div class="resumen-cifras" data-cifras aria-live="polite"></div>
+
+        <button class="boton primario" type="button" data-accion="engano" aria-expanded="false" aria-controls="panel-engano">🔎 ¿Por qué el lead time es engañoso?</button>
+
+        <div id="panel-engano" class="engano oculto">
+          <div class="acciones" role="group" aria-label="Escala del gráfico" style="margin-bottom:.5rem">
+            <button class="boton chico" type="button" aria-pressed="true" data-escala="plan">Escala del plan</button>
+            <button class="boton chico" type="button" aria-pressed="false" data-escala="zoom">Escala ampliada</button>
+          </div>
+          <div>
+            <div class="grafico-marco" role="region" aria-label="Gráfico de lead time por entrega frente al plan (desliza horizontalmente)" tabindex="0">
+              <svg class="grafico" viewBox="0 0 640 270" role="img" aria-labelledby="g-titulo g-desc" data-grafico>
+                <title id="g-titulo">Lead time por entrega frente al plan</title>
+                <desc id="g-desc" data-grafico-desc>Barras del lead time de cada entrega y franja verde del rango aceptable del plan.</desc>
+                <g data-capa></g>
+              </svg>
+            </div>
+          </div>
+          <div data-engano-texto aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Mini-inspección ===================== -->
+    <section id="inspeccion" aria-labelledby="t-insp">
+      <h2 id="t-insp">3. Inspecciona tú: registro de venta y descuento de stock</h2>
+      <p class="bajada">Son las 44 líneas que inspeccionó el Equipo Faro en IN-01 (código real de <code>sistema-auditado/</code>). Con el checklist en la mano (CA-08 corrección, incluida la concurrencia · CA-10 mantenibilidad · CA-11 pruebas · CA-12 datos sensibles), marca las líneas donde ves un defecto y responde la pregunta de pruebas. Luego compara con el registro de IN-01.</p>
+
+      <div class="tarjeta">
+        <p class="archivo">ventas/venta/service/VentaServiceImpl.java · método <code>crear</code>, líneas 95–127</p>
+        <ul class="codigo-insp" data-codigo="venta" aria-label="Líneas de VentaServiceImpl.crear; pulsa una línea para marcarla"></ul>
+        <p class="archivo">catalogo/producto/service/ProductoServiceImpl.java · método <code>descontarStock</code>, líneas 121–131</p>
+        <ul class="codigo-insp" data-codigo="producto" aria-label="Líneas de ProductoServiceImpl.descontarStock; pulsa una línea para marcarla"></ul>
+
+        <fieldset class="campo">
+          <legend>CA-11: el sistema tiene 124 pruebas que pasan. ¿Alguna ejecuta dos ventas al mismo tiempo?</legend>
+          <div class="opciones" data-pregunta-pruebas>
+            <label><input type="radio" name="pruebas" value="si"> Sí, VentaRollbackIT lo cubre</label>
+            <label><input type="radio" name="pruebas" value="no"> No: las pruebas de stock son secuenciales</label>
+            <label><input type="radio" name="pruebas" value="nose"> No lo puedo saber</label>
+          </div>
+        </fieldset>
+
+        <div class="acciones">
+          <button class="boton primario" type="button" data-accion="comparar">Comparar con IN-01</button>
+          <button class="boton chico" type="button" data-accion="limpiar-insp">Borrar mis marcas</button>
+        </div>
+        <div data-insp-resultado aria-live="polite" style="margin-top:.75rem"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Norma: NTP-ISO/IEC 12207:2016, que adopta la ISO/IEC 12207:2008 (6.3.7 Medición, 7.2.3 Aseguramiento de la calidad, 7.2.4 Verificación, 7.2.6 Revisión). Los nombres en español son traducción del curso. Caso guía ficticio; sistema auditado y su historial, reales.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 2;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    function chip(clase, texto) { return '<span class="chip ' + clase + '">' + texto + '</span>'; }
+
+    // ---------------- 1. Recorrido de la inspección ----------------
+    // Fuente: proyecto/01-procesos/aseguramiento/acta-inspeccion-01.md y acta-revision-01.md (rama semana-02).
+    var NODOS = [
+      { id: 'plan', x: 80, t: 'Planificación', s: '44 líneas · checklist' },
+      { id: 'prep', x: 228, t: 'Preparación', s: '4 × 30 min' },
+      { id: 'reun', x: 376, t: 'Reunión', s: '5 × 45 min' },
+      { id: 'reg', x: 524, t: 'Registro', s: '5 defectos' },
+      { id: 'corr', x: 672, t: 'Corrección', s: 'el autor' },
+      { id: 'seg', x: 820, t: 'Seguimiento', s: 'reinspección' }
+    ];
+    var Y = 120;
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var nodosSvg = {};
+    NODOS.forEach(function (n, i) {
+      if (i > 0) gF.appendChild(s('path', { class: 'flecha ida', 'data-f': n.id, d: 'M' + (NODOS[i - 1].x + 66) + ' ' + Y + ' H' + (n.x - 66) }));
+    });
+    gF.appendChild(s('path', { class: 'flecha vuelta', 'data-f': 'vuelta', d: 'M820 146 V200 H376 V146', 'stroke-dasharray': '6 5' }));
+    var rv = s('text', { x: 598, y: 218, class: 'rotulo', 'text-anchor': 'middle' }); rv.textContent = 'reinspección de D1 y D2 tras la corrección'; gF.appendChild(rv);
+    gF.appendChild(s('path', { class: 'flecha ida', 'data-f': 'plan', d: 'M80 52 V94' }));
+    var og = s('g', { class: 'nodo', 'data-n': 'origen' });
+    og.appendChild(s('rect', { x: 10, y: 14, width: 140, height: 38, rx: 10 }));
+    var ot = s('text', { x: 80, y: 38 }); ot.textContent = 'Origen: RV-01-O3'; og.appendChild(ot);
+    gN.appendChild(og); nodosSvg.origen = og;
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - 66, y: Y - 26, width: 132, height: 52, rx: 10 }));
+      var t = s('text', { x: n.x, y: Y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: Y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'Origen y planificación', nodo: 'plan', extra: 'origen', color: 'var(--acento)', txt: 'IN',
+        html: '<p>La revisión RV-01 marcó el objetivo OE-2 del Charter («<strong>0</strong> ventas registradas con stock insuficiente») como no verificado con <strong>ventas simultáneas</strong> en 3 cajas (RV-01-O3, mayor). Una revisión de documentos no puede responder eso: hay que leer el código.</p><p><strong>Fernanda, la moderadora,</strong> planifica: elige 44 líneas (<code>VentaServiceImpl.crear</code>, 95–127, y <code>ProductoServiceImpl.descontarStock</code>, 121–131), los ítems de código del checklist (CA-04 y CA-08 a CA-12) y reparte los roles.</p>' },
+      { titulo: 'Preparación individual', nodo: 'prep', color: 'var(--acento)', txt: 'IN',
+        html: '<p>El 23/03/2027 Iván, Julia, Gabriel y Helena leen el código <strong>por su cuenta</strong>, 30 minutos cada uno, y anota posibles defectos. Es lo que distingue una inspección de una revisión: nadie llega a la reunión a leer por primera vez. La moderadora no se prepara como inspectora: verifica que los demás lo hicieron.</p><p>' + chip('acento', '4 personas × 30 min = 120 min') + '</p>' },
+      { titulo: 'Reunión moderada', nodo: 'reun', color: 'var(--acento)', txt: 'IN',
+        html: '<p>El 24/03/2027, 45 minutos. <strong>Iván, el lector,</strong> parafrasea cada bloque («aquí se lee el stock, aquí se compara, aquí se escribe…»). <strong>Gabriel y Helena,</strong> inspectores, preguntan «¿y si…?» en cada línea. No se discute cómo corregir: solo se encuentra.</p><p>El autor (Equipo Puente) no está: en una auditoría sus respuestas se piden <strong>por escrito</strong>.</p><p>' + chip('acento', '5 personas × 45 min = 225 min') + '</p>' },
+      { titulo: 'Registro: el defecto que nadie había visto', nodo: 'reg', color: 'var(--error)', txt: 'D1',
+        html: '<p><strong>Julia, la registradora,</strong> anota cada defecto con ubicación, ítem, clase y severidad. El principal:</p><p><strong>IN-01-D1</strong> ' + chip('error', 'Mayor · lógica y concurrencia') + ' <code>descontarStock</code> lee el stock, lo compara y escribe el nuevo valor sin bloqueo (<code>@Lock</code>) ni control de versión (<code>@Version</code> no existe en ninguna entidad). Dos cajas venden la última unidad: ambas leen <code>stock = 1</code>, ambas pasan la validación, ambas escriben <code>0</code>. <strong>Dos ventas con una sola unidad.</strong></p><p class="pequeno">Además: D2 sin pruebas concurrentes (mayor), D3 y D4 de mantenibilidad y diseño (menores), D5 usuario vendedor en el log INFO (trivial).</p>' },
+      { titulo: 'Registro: las métricas de la propia inspección', nodo: 'reg', color: 'var(--acento)', txt: 'Σ',
+        html: '<p>Una inspección también se mide, para saber si fue lo bastante cuidadosa:</p><ul><li>Esfuerzo total: 120 + 225 = <strong>345 min</strong> (5.75 horas-persona).</li><li>Defectos: <strong>5</strong> (2 mayores, 2 menores, 1 trivial).</li><li>Densidad: 5 / 44 líneas = <strong>113.6 defectos/KLOC</strong>.</li><li>Tasa: 44 líneas / 0.75 h = <strong>58.7 líneas por hora</strong>.</li></ul><p class="pequeno">Compara: la densidad del historial (MP-02) es 0.85 correcciones/KLOC. No se contradicen: el historial cuenta lo que alguien corrigió; la inspección, lo que se encontró leyendo despacio.</p>' },
+      { titulo: 'Corrección: le toca al autor', nodo: 'corr', color: 'var(--aviso)', txt: '✎',
+        html: '<p>Los defectos los corrige <strong>el autor</strong>, no los inspectores. En la auditoría el Equipo Faro no toca el código del Equipo Puente: le entrega el registro y pide su respuesta por escrito.</p><p>Los defectos menores (D3, D4) pasan al inventario de mantenibilidad de la Unidad 2.</p>' },
+      { titulo: 'Seguimiento y decisión de salida', nodo: 'seg', color: 'var(--ok)', txt: '↺', vuelta: true,
+        html: '<p><strong>Decisión de la moderadora:</strong> ' + chip('aviso', 'reinspección requerida para D1 y D2') + ' después de la corrección. D1 queda como <strong>candidato a hallazgo</strong>: el producto no garantiza el objetivo OE-2 con tres cajas.</p><p><strong>¿Por qué la inspección lo encontró y las 124 pruebas no?</strong> Las pruebas verifican los casos que alguien pensó; ninguna ejecuta ventas simultáneas. La inspección obliga a preguntar «¿y si dos personas ejecutan esto al mismo tiempo?».</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    var ORDEN_N = NODOS.map(function (n) { return n.id; });
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var idx = ORDEN_N.indexOf(paso.nodo);
+        Object.keys(nodosSvg).forEach(function (k) {
+          var activo = k === paso.nodo || k === paso.extra;
+          nodosSvg[k].classList.toggle('activo', activo);
+          nodosSvg[k].classList.toggle('visitado', !activo && (k === 'origen' || ORDEN_N.indexOf(k) < idx));
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) {
+          var id = f.getAttribute('data-f');
+          f.classList.toggle('activa', id === 'vuelta' ? !!paso.vuelta : ORDEN_N.indexOf(id) <= idx);
+        });
+        paquete.setAttribute('transform', 'translate(' + (n.x + 52) + ',' + (Y - 34) + ')');
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+        textoP.style.fill = 'var(--superficie)';
+      }
+    });
+
+    // ---------------- 2. Calculadora de métricas ----------------
+    // Fuente: proyecto/01-procesos/metricas-proceso/datos/metricas-proceso.csv (rama semana-02),
+    // generado con herramientas/medicion/historial.py. Fechas del committer, zona -05:00.
+    // [semana, inicio, fin, commits, correcciones]
+    var LP2 = [
+      [1, '2026-12-07T11:03:46', '2026-12-07T15:08:42', 9, 0],
+      [2, '2026-12-07T16:29:09', '2026-12-07T16:29:09', 6, 0],
+      [3, '2026-12-07T16:36:24', '2026-12-07T16:36:25', 3, 0],
+      [4, '2026-12-07T16:43:42', '2026-12-07T16:43:43', 3, 0],
+      [5, '2026-12-07T16:56:35', '2026-12-07T16:56:35', 5, 1],
+      [6, '2026-12-07T17:01:37', '2026-12-07T17:01:37', 1, 0],
+      [7, '2026-12-07T17:08:20', '2026-12-07T17:08:20', 3, 0],
+      [8, '2026-12-07T17:24:22', '2026-12-07T17:24:22', 3, 1],
+      [9, '2026-12-07T17:31:44', '2026-12-07T17:43:56', 2, 0],
+      [10, '2026-12-07T18:05:32', '2026-12-07T18:05:40', 2, 0],
+      [11, '2026-12-07T18:16:29', '2026-12-07T18:26:12', 2, 0],
+      [12, '2026-12-07T18:29:11', '2026-12-07T18:29:11', 1, 0],
+      [13, '2026-12-07T18:46:54', '2026-12-07T18:57:41', 7, 1],
+      [14, '2026-12-07T19:10:00', '2026-12-07T19:37:58', 8, 2],
+      [15, '2026-12-07T19:39:40', '2026-12-07T19:39:40', 1, 0],
+      [16, '2026-12-07T19:39:40', '2026-12-07T19:39:40', 1, 0]
+    ];
+    var KLOC_LP2 = 5.88; // resumen-proceso.csv, kloc_producto
+
+    var CLAVE = 's02-calculadora';
+    var filasEl = document.querySelector('[data-filas]');
+    var cifrasEl = document.querySelector('[data-cifras]');
+    var preset = document.querySelector('[data-preset]');
+    var klocEl = document.querySelector('[data-kloc]');
+    var diasEl = document.querySelector('[data-dias]');
+    var filas = [];
+
+    function datosDe(p) {
+      if (p === 'vacio') return [1, 2, 3].map(function (n) { return { n: 'E' + n, ini: '', fin: '', c: 0, k: 0 }; });
+      return LP2.map(function (r) { return { n: 'S' + r[0], ini: r[1], fin: r[2], c: r[3], k: r[4] }; });
+    }
+    function cargar(p) {
+      filas = datosDe(p);
+      if (p === 'lp2') klocEl.value = KLOC_LP2;
+      guardar(); dibujarFilas(); calcular();
+    }
+    function guardar() { Curso.almacen.guardar(CLAVE, { preset: preset.value, kloc: klocEl.value, dias: diasEl.value, filas: filas }); }
+
+    function fecha(v) { if (!v) return null; var d = new Date(v); return isNaN(d.getTime()) ? null : d; }
+    function r1(x) { return Math.round(x * 10) / 10; }
+    function minutos(a, b) { return r1((b - a) / 60000); }
+    // Formato del curso: punto decimal y espacio como separador de miles (10 080; 18.1).
+    function fmt(x, dec) {
+      if (x === null || x === undefined || isNaN(x)) return '—';
+      var t = Number(x).toFixed(dec === undefined ? 1 : dec).split('.');
+      t[0] = t[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+      return t.join('.');
+    }
+
+    function metricas() {
+      var plan = Math.max(1, Number(diasEl.value) || 7) * 24 * 60;
+      var res = filas.map(function (f, i) {
+        var a = fecha(f.ini), b = fecha(f.fin);
+        var ct = a && b ? minutos(a, b) : null;
+        var prev = i > 0 ? fecha(filas[i - 1].fin) : null;
+        var lt = prev && b ? minutos(prev, b) : null;
+        return { ct: ct, lt: lt, lote: ct === 0 && Number(f.c) >= 2 };
+      });
+      var cts = res.map(function (r) { return r.ct; }).filter(function (x) { return x !== null; });
+      var lts = res.map(function (r) { return r.lt; }).filter(function (x) { return x !== null; });
+      var prom = function (l) { return l.length ? r1(l.reduce(function (s, x) { return s + x; }, 0) / l.length) : null; };
+      var inicios = filas.map(function (f) { return fecha(f.ini); }).filter(Boolean);
+      var fines = filas.map(function (f) { return fecha(f.fin); }).filter(Boolean);
+      var dur = inicios.length && fines.length ? (Math.max.apply(null, fines) - Math.min.apply(null, inicios)) / 3600000 : null;
+      var corr = filas.reduce(function (s, f) { return s + (Number(f.k) || 0); }, 0);
+      var commits = filas.reduce(function (s, f) { return s + (Number(f.c) || 0); }, 0);
+      var kloc = Number(klocEl.value);
+      return { plan: plan, filas: res, ctProm: prom(cts), ltProm: prom(lts), ltMax: lts.length ? Math.max.apply(null, lts) : null,
+        dur: dur, corr: corr, commits: commits, kloc: kloc, dens: kloc > 0 ? Math.round(corr / kloc * 100) / 100 : null,
+        lotes: res.filter(function (r) { return r.lote; }).length, maxCorr: Math.max.apply(null, filas.map(function (f) { return Number(f.k) || 0; }).concat([0])) };
+    }
+
+    function entrada(tipo, valor, etiqueta, alCambiar, extra) {
+      var at = { type: tipo, value: valor, 'aria-label': etiqueta };
+      Object.keys(extra || {}).forEach(function (k) { at[k] = extra[k]; });
+      var i = el('input', at);
+      i.addEventListener('input', function () { alCambiar(i.value); guardar(); calcular(); });
+      return i;
+    }
+
+    function dibujarFilas() {
+      filasEl.innerHTML = '';
+      filas.forEach(function (f, i) {
+        var tr = el('tr');
+        tr.appendChild(el('td', { class: 'sem', texto: f.n }));
+        tr.appendChild(el('td', {}, [entrada('datetime-local', f.ini, 'Primer commit de ' + f.n, function (v) { f.ini = v; }, { step: '1' })]));
+        tr.appendChild(el('td', {}, [entrada('datetime-local', f.fin, 'Último commit de ' + f.n, function (v) { f.fin = v; }, { step: '1' })]));
+        tr.appendChild(el('td', {}, [entrada('number', f.c, 'Commits de ' + f.n, function (v) { f.c = Number(v) || 0; }, { min: '0', step: '1' })]));
+        tr.appendChild(el('td', {}, [entrada('number', f.k, 'Correcciones de ' + f.n, function (v) { f.k = Number(v) || 0; }, { min: '0', step: '1' })]));
+        tr.appendChild(el('td', { class: 'num ct', 'data-ct': String(i) }));
+        tr.appendChild(el('td', { class: 'num', 'data-lt': String(i) }));
+        filasEl.appendChild(tr);
+      });
+    }
+
+    function cifra(valor, etiqueta, clase) {
+      return el('div', { class: 'cifra ' + (clase || '') }, [el('b', { texto: valor }), el('span', { texto: etiqueta })]);
+    }
+
+    function calcular() {
+      var m = metricas();
+      m.filas.forEach(function (r, i) {
+        var ct = filasEl.querySelector('[data-ct="' + i + '"]'), lt = filasEl.querySelector('[data-lt="' + i + '"]');
+        ct.textContent = fmt(r.ct); lt.textContent = i === 0 ? '—' : fmt(r.lt);
+        ct.parentNode.classList.toggle('lote', r.lote);
+      });
+      var bajo = m.plan * 0.8, alto = m.plan * 1.2;
+      var ltOk = m.ltProm !== null && m.ltProm >= bajo && m.ltProm <= alto;
+      var corrClase = m.maxCorr >= 3 ? 'error' : (m.maxCorr === 2 ? 'aviso' : 'ok');
+      var densClase = m.dens === null ? '' : (m.dens < 1 ? 'ok' : (m.dens <= 3 ? 'aviso' : 'error'));
+      cifrasEl.innerHTML = '';
+      cifrasEl.appendChild(cifra(fmt(m.ltProm) + ' min', 'MP-04 lead time promedio · plan ' + fmt(bajo, 0) + '–' + fmt(alto, 0) + ' min', m.ltProm === null ? '' : (ltOk ? 'ok' : 'error')));
+      cifrasEl.appendChild(cifra(fmt(m.ctProm) + ' min', 'MP-03 cycle time promedio · ' + m.lotes + ' entrega(s) en lote', m.ctProm === null ? '' : (m.lotes ? 'error' : '')));
+      cifrasEl.appendChild(cifra(String(m.corr), 'MP-01 correcciones · máximo ' + m.maxCorr + ' en una entrega', corrClase));
+      cifrasEl.appendChild(cifra(fmt(m.dens, 2), 'MP-02 correcciones/KLOC (' + m.corr + ' / ' + fmt(m.kloc, 2) + ')', densClase));
+      cifrasEl.appendChild(cifra(m.dur === null ? '—' : fmt(m.dur) + ' h', 'Duración total del historial (' + m.commits + ' commits)', m.dur !== null && m.dur * 60 < m.plan ? 'error' : ''));
+      if (!panelEngano.classList.contains('oculto')) dibujarEngano();
+    }
+
+    preset.addEventListener('change', function () { cargar(preset.value); });
+    klocEl.addEventListener('input', function () { guardar(); calcular(); });
+    diasEl.addEventListener('input', function () { guardar(); calcular(); });
+    document.querySelector('[data-accion="cargar"]').addEventListener('click', function () { cargar(preset.value); });
+    document.querySelector('[data-accion="agregar"]').addEventListener('click', function () {
+      var ult = filas[filas.length - 1];
+      filas.push({ n: 'E' + (filas.length + 1), ini: ult ? ult.fin : '', fin: ult ? ult.fin : '', c: 1, k: 0 });
+      guardar(); dibujarFilas(); calcular();
+    });
+    document.querySelector('[data-accion="quitar"]').addEventListener('click', function () {
+      if (filas.length > 1) { filas.pop(); guardar(); dibujarFilas(); calcular(); }
+    });
+
+    // ---- ¿Por qué el lead time es engañoso? ----
+    var panelEngano = document.getElementById('panel-engano');
+    var btnEngano = document.querySelector('[data-accion="engano"]');
+    var grafico = document.querySelector('[data-grafico]');
+    var gDesc = document.querySelector('[data-grafico-desc]');
+    var textoEngano = document.querySelector('[data-engano-texto]');
+    var escala = 'plan';
+    btnEngano.addEventListener('click', function () {
+      var abrir = panelEngano.classList.contains('oculto');
+      panelEngano.classList.toggle('oculto', !abrir);
+      btnEngano.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      if (abrir) dibujarEngano();
+    });
+    var botonesEscala = panelEngano.querySelectorAll('[data-escala]');
+    botonesEscala.forEach(function (b) {
+      b.addEventListener('click', function () {
+        escala = b.getAttribute('data-escala');
+        botonesEscala.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        dibujarEngano();
+      });
+    });
+
+    function dibujarEngano() {
+      var m = metricas();
+      var lts = m.filas.map(function (r, i) { return { n: filas[i].n, v: r.lt }; }).slice(1);
+      var capa = grafico.querySelector('[data-capa]');
+      while (capa.firstChild) capa.removeChild(capa.firstChild);
+      var X0 = 56, X1 = 625, Y0 = 230, Y1 = 20;
+      var maxReal = Math.max.apply(null, lts.map(function (x) { return x.v || 0; }).concat([1]));
+      var tope = escala === 'plan' ? Math.max(m.plan * 1.25, maxReal) : Math.max(10, Math.ceil(maxReal * 1.15 / 10) * 10);
+      var y = function (v) { return Y0 - (Math.min(v, tope) / tope) * (Y0 - Y1); };
+      // rejilla y eje
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
+        var v = tope * f, yy = y(v);
+        capa.appendChild(s('line', { x1: X0, x2: X1, y1: yy, y2: yy, class: 'rejilla' }));
+        var t = s('text', { x: X0 - 6, y: yy + 4, 'text-anchor': 'end', class: 'tenue' }); t.textContent = fmt(v, 0); capa.appendChild(t);
+      });
+      var bajo = m.plan * 0.8, alto = m.plan * 1.2;
+      if (escala === 'plan') {
+        capa.appendChild(s('rect', { x: X0, width: X1 - X0, y: y(alto), height: y(bajo) - y(alto), class: 'banda', opacity: '.8' }));
+        capa.appendChild(s('line', { x1: X0, x2: X1, y1: y(m.plan), y2: y(m.plan), class: 'plan' }));
+        var tp = s('text', { x: X1 - 4, y: y(alto) - 6, 'text-anchor': 'end' }); tp.textContent = 'Plan: ' + fmt(m.plan, 0) + ' min (franja ± 20 %)'; capa.appendChild(tp);
+      }
+      capa.appendChild(s('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, class: 'eje' }));
+      var paso = (X1 - X0) / Math.max(1, lts.length), ancho = Math.max(6, paso * 0.6);
+      lts.forEach(function (x, i) {
+        var cx = X0 + paso * i + paso / 2;
+        if (x.v !== null) {
+          var dentro = x.v >= bajo && x.v <= alto;
+          var hh = Math.max(0, Y0 - y(x.v));
+          capa.appendChild(s('rect', { x: cx - ancho / 2, y: Y0 - hh, width: ancho, height: hh, class: 'barra' + (dentro ? '' : ' fuera') }));
+          if (escala === 'zoom') { var tv = s('text', { x: cx, y: Y0 - hh - 4, 'text-anchor': 'middle', 'font-size': '10' }); tv.textContent = fmt(x.v); capa.appendChild(tv); }
+        }
+        var tl = s('text', { x: cx, y: Y0 + 16, 'text-anchor': 'middle', class: 'tenue', 'font-size': '11' }); tl.textContent = x.n; capa.appendChild(tl);
+      });
+      var te = s('text', { x: X0, y: 262, class: 'tenue', 'font-size': '11' });
+      te.textContent = escala === 'plan' ? 'Minutos. Las barras rojas están fuera del rango del plan (casi invisibles a esta escala).' : 'Minutos. Escala ampliada: ahora sí se ven las barras.';
+      capa.appendChild(te);
+      gDesc.textContent = 'Lead time de ' + lts.length + ' entregas; promedio ' + fmt(m.ltProm) + ' minutos frente a un plan de ' + fmt(m.plan, 0) + ' minutos.';
+
+      var pct = m.ltProm !== null ? m.ltProm / m.plan * 100 : null;
+      var html = '';
+      if (m.ltProm === null) {
+        html = '<div class="estado aviso"><span class="icono">ℹ️</span><div><strong>Faltan fechas.</strong> Llena el último commit de al menos dos entregas para calcular el lead time.</div></div>';
+      } else if (m.ltProm >= bajo && m.ltProm <= alto && m.lotes === 0) {
+        html = '<div class="estado ok"><span class="icono">✅</span><div><strong>Este lead time es coherente con el plan.</strong> Promedio ' + fmt(m.ltProm) + ' min (' + fmt(pct, 0) + ' % del plan) y ninguna entrega con commits en lote. Aun así, revisa la limitación de MP-04: en un proyecto real el lead time empieza cuando <em>se pide</em> el cambio.</div></div>';
+      } else {
+        html = '<div class="estado error"><span class="icono">⚠️</span><div><strong>El número es correcto, pero no mide lo que creemos.</strong> ' +
+          'El lead time promedio es <b>' + fmt(m.ltProm) + ' min</b>: el <b>' + fmt(pct, 2) + ' %</b> de los ' + fmt(m.plan, 0) + ' min del plan. ' +
+          (m.dur !== null ? 'Toda la historia ocupa <b>' + fmt(m.dur) + ' horas</b> (' + m.commits + ' commits) para ' + filas.length + ' entregas planificadas en ' + fmt(filas.length * m.plan / 1440, 0) + ' días. ' : '') +
+          (m.lotes ? '<b>' + m.lotes + '</b> entregas con varios commits tienen cycle time 0: se registraron en lote. ' : '') +
+          '</div></div>' +
+          '<p><b>Lectura del auditor (OBS-01):</b> las marcas de tiempo no corresponden al cronograma declarado; el historial sirve como evidencia del <em>contenido</em> de cada entrega, pero no del <em>ritmo</em> del proceso. Criterio: 6.3.7 Medición pide datos válidos para la necesidad de información.</p>' +
+          '<p class="pequeno">Prueba: cambia las fechas para que cada entrega termine 7 días después de la anterior y mira cómo cambia el veredicto. Eso es lo que el historial <em>debería</em> mostrar si el equipo hubiera seguido el plan.</p>';
+      }
+      textoEngano.innerHTML = html;
+    }
+
+    (function iniciarCalc() {
+      var g = Curso.almacen.leer(CLAVE, null);
+      if (g && g.filas && g.filas.length) {
+        preset.value = g.preset || 'lp2'; klocEl.value = g.kloc || KLOC_LP2; diasEl.value = g.dias || 7; filas = g.filas;
+        dibujarFilas(); calcular();
+      } else { cargar('lp2'); }
+    })();
+
+    // ---------------- 3. Mini-inspección ----------------
+    // Fuente: sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/service/VentaServiceImpl.java (95–127)
+    // y .../catalogo/producto/service/ProductoServiceImpl.java (121–131). Defectos: acta-inspeccion-01.md (rama semana-02).
+    var COD_VENTA = [
+      '@Override',
+      '@CacheEvict(value = REPORTE, allEntries = true)',
+      '@Transactional',
+      'public VentaResponse crear(VentaRequest request, String vendedor) {',
+      '    Venta venta = new Venta();',
+      '    venta.setFecha(LocalDateTime.now());',
+      '    venta.setEstado(EstadoVenta.REGISTRADA);',
+      '    venta.setVendedor(vendedor);',
+      '',
+      '    BigDecimal total = BigDecimal.ZERO;',
+      '    for (DetalleVentaRequest linea : request.detalles()) {',
+      '        ProductoResponse producto = productoService.obtener(linea.productoId()); // 404 si no existe',
+      '        productoService.descontarStock(linea.productoId(), linea.cantidad()); // 409 si no alcanza',
+      '',
+      '        BigDecimal subtotal = producto.precio().multiply(BigDecimal.valueOf(linea.cantidad()));',
+      '',
+      '        DetalleVenta detalle = new DetalleVenta();',
+      '        detalle.setProductoId(producto.id());',
+      '        detalle.setNombreProducto(producto.nombre());',
+      '        detalle.setCantidad(linea.cantidad());',
+      '        detalle.setPrecioUnitario(producto.precio()); // precio vigente, no el que mande el cliente',
+      '        detalle.setSubtotal(subtotal);',
+      '        venta.agregarDetalle(detalle);',
+      '',
+      '        total = total.add(subtotal);',
+      '    }',
+      '    venta.setTotal(total);',
+      '',
+      '    venta = ventaRepository.save(venta); // cascade = ALL: INSERT de VENTAS y de cada DETALLE_VENTAS',
+      '    log.info("Venta registrada id={} vendedor={} lineas={} total={}", venta.getId(), vendedor,',
+      '            venta.getDetalles().size(), total);',
+      '    return ventaMapper.toResponse(venta);',
+      '}'
+    ];
+    var COD_PRODUCTO = [
+      '@Override',
+      '@Transactional',
+      'public void descontarStock(Long id, Integer cantidad) {',
+      '    Producto producto = buscarOFallar(id);',
+      '    if (producto.getStock() < cantidad) {',
+      '        throw new StockInsuficienteException("Stock insuficiente para " + producto.getNombre()',
+      '                + ": disponible " + producto.getStock() + ", solicitado " + cantidad);',
+      '    }',
+      '    producto.setStock(producto.getStock() - cantidad);',
+      '    log.debug("Stock descontado productoId={} cantidad={} nuevoStock={}", id, cantidad, producto.getStock());',
+      '}'
+    ];
+    // Líneas que cuentan como «encontrado» para cada defecto (archivo, desde, hasta).
+    var DEFECTOS = [
+      { id: 'IN-01-D1', sev: 'Mayor', clase: 'error', f: 'producto', de: 124, a: 129, txt: 'Actualización perdida con ventas simultáneas: lee el stock, lo compara y escribe el nuevo valor sin bloqueo ni @Version. Dos cajas pueden vender la misma última unidad (contradice OE-2). Ítem CA-08.' },
+      { id: 'IN-01-D2', sev: 'Mayor', clase: 'error', f: 'pruebas', txt: 'Ninguna prueba ejecuta ventas concurrentes: VentaRollbackIT es secuencial, por eso D1 pasa desapercibido. Ítem CA-11.' },
+      { id: 'IN-01-D3', sev: 'Menor', clase: 'aviso', f: 'venta', de: 98, a: 98, txt: 'crear mezcla tres responsabilidades: cabecera, construcción de cada detalle y cálculo del total (se marca en la firma del método). Ítem CA-10.' },
+      { id: 'IN-01-D4', sev: 'Menor', clase: 'aviso', f: 'venta', de: 106, a: 107, txt: 'Por cada línea se llama a obtener y luego a descontarStock, que vuelve a buscar el producto: dos búsquedas por línea. Ítem CA-10.' },
+      { id: 'IN-01-D5', sev: 'Trivial', clase: '', f: 'venta', de: 124, a: 125, txt: 'El log INFO registra el usuario vendedor de cada venta; se acepta si los logs están protegidos. Ítem CA-12.' }
+    ];
+    var CLAVE_I = 's02-inspeccion';
+    var marcas = Curso.almacen.leer(CLAVE_I, {});
+    function pintarCodigo(nombre, lineas, desde) {
+      var ul = document.querySelector('[data-codigo="' + nombre + '"]');
+      ul.innerHTML = '';
+      lineas.forEach(function (t, i) {
+        var n = desde + i, clave = nombre + ':' + n;
+        var b = el('button', { type: 'button', 'aria-pressed': marcas[clave] ? 'true' : 'false', 'data-clave': clave,
+          'aria-label': 'Línea ' + n + ': ' + (t.trim() || 'en blanco') });
+        b.appendChild(el('span', { class: 'ln', 'aria-hidden': 'true', texto: String(n) }));
+        b.appendChild(el('span', { texto: t || ' ' }));
+        b.addEventListener('click', function () {
+          marcas[clave] = !marcas[clave];
+          if (!marcas[clave]) delete marcas[clave];
+          b.setAttribute('aria-pressed', marcas[clave] ? 'true' : 'false');
+          Curso.almacen.guardar(CLAVE_I, marcas);
+        });
+        ul.appendChild(el('li', {}, [b]));
+      });
+    }
+    pintarCodigo('venta', COD_VENTA, 95);
+    pintarCodigo('producto', COD_PRODUCTO, 121);
+    var resultadoI = document.querySelector('[data-insp-resultado]');
+
+    document.querySelector('[data-accion="comparar"]').addEventListener('click', function () {
+      var resp = document.querySelector('input[name="pruebas"]:checked');
+      var claves = Object.keys(marcas);
+      var cubiertas = {};
+      var encontrados = DEFECTOS.map(function (d) {
+        if (d.f === 'pruebas') return !!resp && resp.value === 'no';
+        var ok = false;
+        for (var n = d.de; n <= d.a; n++) { if (marcas[d.f + ':' + n]) { ok = true; cubiertas[d.f + ':' + n] = true; } }
+        return ok;
+      });
+      var extra = claves.filter(function (c) { return !cubiertas[c]; });
+      document.querySelectorAll('.codigo-insp button').forEach(function (b) {
+        var c = b.getAttribute('data-clave').split(':'), n = Number(c[1]);
+        b.classList.toggle('revelada', DEFECTOS.some(function (d) { return d.f === c[0] && n >= d.de && n <= d.a; }));
+      });
+      var total = encontrados.filter(Boolean).length;
+      var mayores = encontrados.filter(function (x, i) { return x && DEFECTOS[i].sev === 'Mayor'; }).length;
+      var html = '<div class="estado ' + (encontrados[0] ? 'ok' : 'aviso') + '"><span class="icono">' + (encontrados[0] ? '🎯' : '🔍') + '</span><div><strong>Encontraste ' + total + ' de 5 defectos de IN-01 (' + mayores + ' de 2 mayores).</strong> ' +
+        (encontrados[0] ? 'Viste el defecto que 124 pruebas no ven: la concurrencia en descontarStock.' : 'El defecto mayor está en descontarStock. Pregúntate: ¿qué pasa si dos cajas ejecutan las líneas 124 a 129 al mismo tiempo?') +
+        ' Tu densidad: ' + total + ' / 44 líneas = ' + fmt(total / 44 * 1000) + ' defectos/KLOC (IN-01: 113.6).</div></div>';
+      html += '<ul class="lista-defectos">' + DEFECTOS.map(function (d, i) {
+        return '<li>' + (encontrados[i] ? '✅' : '⬜') + ' <strong>' + d.id + '</strong> ' + chip(d.clase, d.sev) + ' ' +
+          (d.f === 'pruebas' ? '(pregunta de pruebas)' : '(' + (d.f === 'venta' ? 'VentaServiceImpl' : 'ProductoServiceImpl') + ', línea' + (d.de === d.a ? ' ' + d.de : 's ' + d.de + '–' + d.a) + ')') +
+          ': ' + esc(d.txt) + '</li>';
+      }).join('') + '</ul>';
+      if (extra.length) html += '<p class="pequeno">Marcaste ' + extra.length + ' línea(s) que IN-01 no registró como defecto. No las descartes: discútelas con tu equipo. Una inspección también puede encontrar lo que otra no vio.</p>';
+      html += '<p class="pequeno">En el código, el borde izquierdo rojo señala las líneas de un defecto registrado que no marcaste; el verde, las que sí marcaste.</p>';
+      resultadoI.innerHTML = html;
+    });
+    document.querySelector('[data-accion="limpiar-insp"]').addEventListener('click', function () {
+      marcas = {}; Curso.almacen.borrar(CLAVE_I);
+      document.querySelectorAll('.codigo-insp button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.classList.remove('revelada'); });
+      document.querySelectorAll('input[name="pruebas"]').forEach(function (r) { r.checked = false; });
+      resultadoI.innerHTML = '';
+    });
+
+    // ---------------- 4. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué diferencia al <em>lead time</em> del <em>cycle time</em>?',
+          opciones: ['Son la misma métrica con distinto nombre', 'El lead time empieza cuando se pide el cambio (o en la entrega anterior); el cycle time, cuando se empieza a trabajar', 'El cycle time incluye la espera y el lead time no', 'El lead time solo se mide en Scrum'],
+          correcta: 1, explicacion: 'El lead time incluye la espera desde el pedido; el cycle time solo el trabajo activo. Por eso el lead time no debería ser menor que el cycle time.' },
+        { texto: 'El historial de LP2 da un lead time promedio de 18.1 minutos con un plan de una entrega por semana. ¿Qué concluye el Equipo Faro?',
+          opciones: ['El equipo fue unas 557 veces más rápido de lo planificado', 'La métrica no es válida: los 57 commits ocurrieron en 8.6 horas de un día (OBS-01)', 'Hay un error en historial.py', 'El plan estaba mal hecho'],
+          correcta: 1, explicacion: 'El número es correcto, pero describe cómo se registró el historial, no el ritmo del equipo. Se registra como observación con el criterio de 6.3.7 Medición.' },
+        { texto: '¿Qué campo de la ficha de métrica dice cuándo <strong>no</strong> confiar en el número?',
+          opciones: ['Propósito', 'Fórmula', 'Umbral', 'Limitación'],
+          correcta: 3, explicacion: 'La limitación. Por ejemplo, MP-02 solo cuenta los defectos que alguien corrigió: una densidad baja puede significar pocas búsquedas.' },
+        { texto: 'Con 5 correcciones y un producto de 5.88 KLOC, ¿cuánto vale la densidad de defectos (MP-02)?',
+          opciones: ['0.85 correcciones/KLOC', '1.18 correcciones/KLOC', '5.88 correcciones/KLOC', '113.6 defectos/KLOC'],
+          correcta: 0, explicacion: '5 / 5.88 ≈ 0.85, en verde según la ficha (< 1). 113.6 es la densidad de la inspección IN-01 (5 defectos en 44 líneas).' },
+        { texto: '¿Qué tiene una inspección que no tiene una revisión como RV-01?',
+          opciones: ['Un checklist', 'Un acta', 'Preparación individual obligatoria, roles fijos y métricas del propio proceso', 'Participación del autor'],
+          correcta: 2, explicacion: 'Las dos usan checklist y dejan registro. La inspección añade preparación individual, roles (moderador, lector, registrador, inspectores, autor), métricas y decisión de salida con seguimiento.' },
+        { texto: 'En una inspección, ¿qué hace el <strong>lector</strong>?',
+          opciones: ['Corrige los defectos', 'Lee el producto en voz alta parafraseando qué hace cada bloque', 'Decide si se acepta el producto', 'Anota los defectos'],
+          correcta: 1, explicacion: 'El lector parafrasea (Iván en IN-01). Corrige el autor, decide la moderadora (Fernanda) y anota la registradora (Julia).' },
+        { texto: '¿Por qué las 124 pruebas del sistema no detectaron IN-01-D1?',
+          opciones: ['Porque las pruebas estaban desactivadas', 'Porque ninguna prueba ejecuta ventas simultáneas: verifican los casos que alguien pensó', 'Porque el defecto está en el frontend', 'Porque JaCoCo no mide la concurrencia'],
+          correcta: 1, explicacion: 'Es el defecto IN-01-D2: VentaRollbackIT es secuencial. La inspección obliga a preguntar «¿y si dos personas ejecutan esto a la vez?».' },
+        { texto: 'IN-01 inspeccionó 44 líneas en una reunión de 45 minutos. ¿Cuál es su tasa de inspección?',
+          opciones: ['44 líneas por hora', '58.7 líneas por hora', '113.6 líneas por hora', '345 líneas por hora'],
+          correcta: 1, explicacion: '44 / 0.75 h = 58.7 líneas por hora. Si una inspección va mucho más rápido y encuentra poco, probablemente no miró con cuidado.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3597 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · Calidad y madurez del software: NTP ISO/IEC 12207, ISO/IEC 29110, ISO/IEC 25010, CMMI y SCAMPI">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-06-iso25010-modelo-calidad.html">
+      
+      
+        <link rel="prev" href="semana-05-evaluacion-unidad-1.html">
+      
+      
+        <link rel="next" href="semana-07-iso25010-metricas-code-smells.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software II · Sistema de Ventas - S6 · ISO/IEC 25010: modelo de calidad, características internas y externas</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-6-isoiec-25010-modelo-de-calidad-caracteristicas-internas-y-externas" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software II · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S6 · ISO/IEC 25010: modelo de calidad, características internas y externas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software II · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sistema-auditado.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema auditado y mediciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de conformación del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-inspeccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de inspección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-revision.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de revisión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/checklist-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/comparacion-pares.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación por pares de características de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/criterios-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criterios de valoración de métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/deuda-tecnica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de deuda técnica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de trabajo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-metrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de métrica de proceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-refactorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/guion-sustentacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guion de sustentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/inventario-code-smells.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventario de code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-procesos-12207.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-calidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/modelo-calidad-25010.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de calidad del producto (ISO/IEC 25010:2023)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/niveles-medicion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Niveles de medición de las métricas de código
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/observaciones-levantamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observaciones y su levantamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-proyecto-29110.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan del proyecto (ISO/IEC 29110)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-auditoria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema que resuelve la auditoría (o el desarrollo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-implementacion-si.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de Implementación de Software (SI) aplicado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-seguimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de seguimiento (estado de avance)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/reporte-avance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporte integrado de avance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/resultados-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resultados de la valoración de calidad (ISO/IEC 25010)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-iso12207-modelamiento-procesos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-iso12207-metricas-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-iso29110-gestion-proyecto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · ISO/IEC 29110: Gestión del Proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-iso29110-implementacion-software.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · ISO/IEC 29110: Implementación de Software (ingeniería)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · ISO/IEC 25010: modelo de calidad, características internas y externas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-06-iso25010-modelo-calidad.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · ISO/IEC 25010: modelo de calidad, características internas y externas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-lo-primero-primero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Lo primero, primero
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-familia-square-que-norma-hace-que" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La familia SQuaRE: qué norma hace qué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-9-caracteristicas-y-sus-40-subcaracteristicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las 9 características y sus 40 subcaracterísticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-cambio-respecto-a-2011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué cambió respecto a 2011
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caracteristicas-internas-y-externas-dos-formas-de-mirar-el-mismo-producto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Características internas y externas: dos formas de mirar el mismo producto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#priorizar-comparacion-por-pares-y-regla-de-corte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priorizar: comparación por pares y regla de corte
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#del-modelo-a-la-medicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Del modelo a la medición
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-recorrer-las-9-caracteristicas-con-el-sistema-de-ventas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Recorrer las 9 características con el Sistema de Ventas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-la-comparacion-por-pares-con-el-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · La comparación por pares con el script
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-del-modelo-a-las-filas-de-la-matriz-mc-05-a-mc-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Del modelo a las filas de la matriz (MC-05 a MC-12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-el-tribunal-de-los-pares-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «El tribunal de los pares» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-las-nueve-y-sus-cambios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Las nueve y sus cambios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-que-decision-rompe-el-corte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · ¿Qué decisión rompe el corte?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-una-fila-para-una-subcaracteristica-sin-meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Una fila para una subcaracterística sin meta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-07-iso25010-metricas-code-smells.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · ISO/IEC 25010: métricas de código fuente y code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-08-iso25010-valoracion-refactorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · ISO/IEC 25010: criterios de valoración y refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-09-iso25010-evaluacion-resultados.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · ISO/IEC 25010: evaluación del software y documentación de resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-10-evaluacion-unidad-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · De corazón, aunque nadie revise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Balanzas justas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Calcular antes de construir
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Sobre la roca, antes de la lluvia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · El oído que escucha la corrección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Lo primero, primero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Examinar nuestros caminos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Renovar por dentro y comprobarlo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Hablar verdad con el prójimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · A mitad del camino
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-lo-primero-primero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Lo primero, primero
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-familia-square-que-norma-hace-que" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La familia SQuaRE: qué norma hace qué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-9-caracteristicas-y-sus-40-subcaracteristicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las 9 características y sus 40 subcaracterísticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-cambio-respecto-a-2011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué cambió respecto a 2011
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caracteristicas-internas-y-externas-dos-formas-de-mirar-el-mismo-producto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Características internas y externas: dos formas de mirar el mismo producto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#priorizar-comparacion-por-pares-y-regla-de-corte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priorizar: comparación por pares y regla de corte
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#del-modelo-a-la-medicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Del modelo a la medición
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-recorrer-las-9-caracteristicas-con-el-sistema-de-ventas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Recorrer las 9 características con el Sistema de Ventas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-la-comparacion-por-pares-con-el-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · La comparación por pares con el script
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-del-modelo-a-las-filas-de-la-matriz-mc-05-a-mc-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Del modelo a las filas de la matriz (MC-05 a MC-12)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-el-tribunal-de-los-pares-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «El tribunal de los pares» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-las-nueve-y-sus-cambios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Las nueve y sus cambios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-que-decision-rompe-el-corte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · ¿Qué decisión rompe el corte?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-una-fila-para-una-subcaracteristica-sin-meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Una fila para una subcaracterística sin meta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW2-corp-sales/raw/main/docs/curso/sesiones/semana-06-iso25010-modelo-calidad.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-6-isoiec-25010-modelo-de-calidad-caracteristicas-internas-y-externas">Semana 6 · ISO/IEC 25010: modelo de calidad, características internas y externas<a class="headerlink" href="#semana-6-isoiec-25010-modelo-de-calidad-caracteristicas-internas-y-externas" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Calidad del software con ISO/IEC 25010</td>
+<td style="text-align: center;">6 de 16</td>
+<td>19/04–25/04/2027</td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-05"><code>semana-05</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-06"><code>semana-06</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 1 h autónoma</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-lo-primero-primero">🙏 Meditación (3–5 min) · Lo primero, primero<a class="headerlink" href="#meditacion-35-min-lo-primero-primero" title="Permanent link">&para;</a></h2>
+<p><strong>Dimensión del carácter:</strong> Firmeza de propósito</p>
+<p><strong>Lectura:</strong> Mateo 6:33</p>
+<p><strong>Idea central del pasaje:</strong> En medio de una enseñanza sobre la ansiedad por la comida, la ropa y el mañana, Jesús invita a buscar primero el reino de Dios y su justicia, con la promesa de que lo demás llegará por añadidura. No niega que las otras necesidades existan: les da su lugar.</p>
+<p>Querer todo a la vez es una forma elegante de no decidir nada. Un modelo de calidad que promete las nueve características con el mismo esfuerzo termina sin medir bien ninguna. Por eso el Equipo Faro se sentó con Rosa a hacer 36 comparaciones, una por una, y escribió la razón de cada elección. Así quedó claro qué va primero: que el sistema cobre bien, que nadie anule ventas sin permiso, que funcione todos los días. Lo demás no se desprecia; se declara como limitación y espera su turno. Tener firmeza de propósito no es terquedad: es saber qué buscas primero y sostenerlo cuando aparece algo más vistoso. En tu aprendizaje pasa igual: si todo es urgente, nada avanza. Elegir es también renunciar, y hacerlo por escrito te protege de cambiar de rumbo con cada distracción.</p>
+<p><strong>Para dialogar:</strong> Si tuvieras que comparar de dos en dos lo que ocupa tu semana, ¿qué quedaría arriba del 70 %? ¿Coincide con lo que dices que es lo más importante?</p>
+<p><strong>Aplicación práctica:</strong> Escribe las tres prioridades de tu semana en orden y, junto a cada una, la razón en una línea; el viernes revisa si tu tiempo siguió ese orden.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>Empieza la <strong>Unidad 2</strong>. En la Unidad 1 tu equipo dejó un Charter con una matriz de calidad: filas de proceso, de producto y de madurez.
+Hoy te concentras en el <strong>producto</strong> y respondes una pregunta que la matriz daba por resuelta: de las <strong>9 características</strong> de la
+ISO/IEC 25010:2023, ¿cuáles importan de verdad para <strong>este</strong> sistema y <strong>este</strong> patrocinador, y en qué orden?</p>
+<p>Al terminar la sesión, tu equipo tendrá <strong>tres artefactos</strong> en <code>proyecto/04-calidad-25010/</code>:</p>
+<ol>
+<li>La <strong>comparación por pares</strong> (<code>comparacion-pares.csv</code>): las 9 características comparadas de dos en dos, 36 decisiones, cada una con su razón.</li>
+<li>La <strong>prioridad</strong> (<code>prioridad-caracteristicas.csv</code>): pesos y ranking calculados con un script, no a mano, y la <strong>regla de corte del 70 %</strong>.</li>
+<li>El <strong>modelo de calidad</strong> (<code>modelo-calidad.md</code>): las características que pasaron el corte, bajadas a subcaracterísticas, preguntas sobre tu sistema,
+   métricas y las filas de la matriz que las medirán.</li>
+</ol>
+<p>¿Para qué sirve? El producto de la Unidad 2 es el <strong>avance del proyecto con la evaluación de calidad según la ISO/IEC 25010</strong> (control del 17/05/2027).
+Sin modelo no hay evaluación: en la semana 7 fijarás niveles y medirás el código, en la 8 valorarás y refactorizarás, y en la 9 documentarás
+los resultados. Todo eso mide <strong>lo que hoy decidas que importa</strong>.</p>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Lee este caso. Es <strong>hipotético</strong> (lo armamos para la clase), pero el error es muy común.</p>
+<blockquote>
+<p>Un equipo construye el sistema de citas de una clínica pequeña. Se propone «hacerlo de calidad» y elige lo que sabe medir mejor: optimiza
+las consultas hasta que cada pantalla responde en <strong>menos de 200 ms</strong>, lo instala en tres sistemas operativos y pule la interfaz.
+El informe final muestra gráficos impecables de rendimiento. A la segunda semana de uso, la clínica descubre que el sistema <strong>asigna dos pacientes
+al mismo médico a la misma hora</strong> cuando dos recepcionistas reservan a la vez, y que cualquier recepcionista puede borrar el historial de una cita sin dejar rastro.
+La directora pregunta: «¿Quién decidió que lo importante era la velocidad?».</p>
+</blockquote>
+<p>En grupos de tres, durante <strong>7 minutos</strong>:</p>
+<ol>
+<li>¿Qué características de calidad midió el equipo y cuáles <strong>debió</strong> medir? Usa los nombres de la tabla de la teoría.</li>
+<li>¿Qué pregunta le faltó hacer a la directora <strong>antes</strong> de medir?</li>
+<li>Si tuvieran que convencer al equipo con un método, no con una opinión, ¿cómo decidirían qué característica va primero?</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>El equipo midió bien, pero midió <strong>lo que no importaba</strong>: optimizó eficiencia de desempeño y flexibilidad, y descuidó la corrección funcional
+(citas duplicadas) y la responsabilidad (borrados sin rastro). Un modelo de calidad empieza por <strong>priorizar con el patrocinador</strong> y dejar escritas
+las razones. Hoy verás cómo lo hizo el Equipo Faro con Rosa: 36 comparaciones, un script y una regla de corte.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<h3 id="la-familia-square-que-norma-hace-que">La familia SQuaRE: qué norma hace qué<a class="headerlink" href="#la-familia-square-que-norma-hace-que" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+<th>Confianza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Norma del curso</td>
+<td><strong>ISO/IEC 25010:2023</strong>, 2.ª edición (publicada el 15/11/2023), <em>Product quality model</em></td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>Qué define</td>
+<td>El modelo de calidad del <strong>producto</strong>: 9 características divididas en 40 subcaracterísticas</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>Qué reemplaza</td>
+<td>A la ISO/IEC 25010:2011; lo hace junto con la 1.ª edición de la ISO/IEC 25002 y la 1.ª de la ISO/IEC 25019</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>ISO/IEC 25002 (1.ª ed.)</td>
+<td>Visión general de los modelos de calidad y de cómo usarlos</td>
+<td>Verificado</td>
+</tr>
+<tr>
+<td>ISO/IEC 25019:2023</td>
+<td>El modelo de <strong>calidad en uso</strong> (tres características), que en 2011 estaba dentro de la 25010</td>
+<td>Verificado (los nombres de sus tres características: <code>PENDIENTE: verificar</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>La <strong>calidad en uso</strong> ya no es parte de la 25010: pasó a la ISO/IEC 25019:2023. Si un texto te habla de «la 25010 con sus dos modelos, producto y
+uso», describe la edición de 2011. En el curso evaluamos el <strong>producto</strong>. Los nombres de las tres características de la 25019 no están verificados
+en <a href="../fuentes.html">fuentes</a>; no los cites como dato de la norma.</p>
+</div>
+<h3 id="las-9-caracteristicas-y-sus-40-subcaracteristicas">Las 9 características y sus 40 subcaracterísticas<a class="headerlink" href="#las-9-caracteristicas-y-sus-40-subcaracteristicas" title="Permanent link">&para;</a></h3>
+<p>Los nombres en español son la <strong>traducción del curso</strong> del <a href="../fuentes.html">glosario</a>; cuando cites la norma, da también el nombre en inglés.
+La columna «qué pregunta» está escrita con nuestras palabras.</p>
+<table>
+<thead>
+<tr>
+<th>Característica (curso)</th>
+<th>En inglés</th>
+<th>Qué pregunta, en una línea</th>
+<th>Subcaracterísticas (curso)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adecuación funcional</td>
+<td><em>Functional suitability</em></td>
+<td>¿Hace lo que debe, completo y correcto?</td>
+<td>completitud funcional · corrección funcional · pertinencia funcional</td>
+</tr>
+<tr>
+<td>Eficiencia de desempeño</td>
+<td><em>Performance efficiency</em></td>
+<td>¿Responde a tiempo con los recursos que tiene?</td>
+<td>comportamiento temporal · utilización de recursos · capacidad</td>
+</tr>
+<tr>
+<td>Compatibilidad</td>
+<td><em>Compatibility</em></td>
+<td>¿Convive e intercambia información con otros sistemas?</td>
+<td>coexistencia · interoperabilidad</td>
+</tr>
+<tr>
+<td>Capacidad de interacción</td>
+<td><em>Interaction capability</em></td>
+<td>¿Las personas pueden usarlo bien, aprenderlo y no equivocarse?</td>
+<td>reconocibilidad de adecuación · aprendizaje · operabilidad · protección contra errores del usuario · involucramiento del usuario · inclusividad · asistencia al usuario · autodescriptividad</td>
+</tr>
+<tr>
+<td>Fiabilidad</td>
+<td><em>Reliability</em></td>
+<td>¿Funciona sin fallar, está disponible y se recupera?</td>
+<td>ausencia de fallos · disponibilidad · tolerancia a fallos · recuperabilidad</td>
+</tr>
+<tr>
+<td>Seguridad</td>
+<td><em>Security</em></td>
+<td>¿Protege la información y deja rastro de quién hizo qué?</td>
+<td>confidencialidad · integridad · no repudio · responsabilidad (rendición de cuentas) · autenticidad · resistencia</td>
+</tr>
+<tr>
+<td>Mantenibilidad</td>
+<td><em>Maintainability</em></td>
+<td>¿Se puede entender, cambiar y probar sin romperlo?</td>
+<td>modularidad · reusabilidad · analizabilidad · modificabilidad · capacidad de prueba</td>
+</tr>
+<tr>
+<td>Flexibilidad</td>
+<td><em>Flexibility</em></td>
+<td>¿Se adapta, crece, se instala o se reemplaza en otro entorno?</td>
+<td>adaptabilidad · escalabilidad · instalabilidad · reemplazabilidad</td>
+</tr>
+<tr>
+<td>Protección</td>
+<td><em>Safety</em></td>
+<td>¿Evita poner en peligro a personas, bienes o el entorno?</td>
+<td>restricción operativa · identificación de riesgos · a prueba de fallos · advertencia de peligro · integración segura</td>
+</tr>
+</tbody>
+</table>
+<p>Cuenta: 3 + 3 + 2 + 8 + 4 + 6 + 5 + 4 + 5 = <strong>40</strong>. Ojo con dos palabras parecidas: <strong>seguridad</strong> (<em>security</em>, la información) y
+<strong>protección</strong> (<em>safety</em>, las personas y el entorno).</p>
+<h3 id="que-cambio-respecto-a-2011">Qué cambió respecto a 2011<a class="headerlink" href="#que-cambio-respecto-a-2011" title="Permanent link">&para;</a></h3>
+<p>Resumen del prólogo oficial (ver <a href="../fuentes.html">fuentes</a> §3.2). Lo demás, con nombres y definiciones «más precisos», está en el Anexo A de la norma.</p>
+<table>
+<thead>
+<tr>
+<th>Cambio</th>
+<th>2011</th>
+<th>2023</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Renombrada</td>
+<td>Usabilidad (<em>usability</em>)</td>
+<td><strong>Capacidad de interacción</strong></td>
+</tr>
+<tr>
+<td>Renombrada</td>
+<td>Portabilidad (<em>portability</em>)</td>
+<td><strong>Flexibilidad</strong></td>
+</tr>
+<tr>
+<td>Nueva característica</td>
+<td>—</td>
+<td><strong>Protección</strong> (<em>safety</em>), con sus 5 subcaracterísticas</td>
+</tr>
+<tr>
+<td>Subcaracterísticas nuevas</td>
+<td>—</td>
+<td><strong>inclusividad</strong> y <strong>autodescriptividad</strong> (capacidad de interacción), <strong>resistencia</strong> (seguridad), <strong>escalabilidad</strong> (flexibilidad)</td>
+</tr>
+<tr>
+<td>Reemplazadas</td>
+<td>Estética de la interfaz de usuario · Madurez</td>
+<td><strong>Involucramiento del usuario</strong> · <strong>Ausencia de fallos</strong></td>
+</tr>
+<tr>
+<td>Dividida</td>
+<td>Accesibilidad</td>
+<td><strong>Inclusividad</strong> + <strong>asistencia al usuario</strong></td>
+</tr>
+<tr>
+<td>Sacada de la norma</td>
+<td>Modelo de calidad en uso</td>
+<td>Pasa a la <strong>ISO/IEC 25019:2023</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="caracteristicas-internas-y-externas-dos-formas-de-mirar-el-mismo-producto">Características internas y externas: dos formas de mirar el mismo producto<a class="headerlink" href="#caracteristicas-internas-y-externas-dos-formas-de-mirar-el-mismo-producto" title="Permanent link">&para;</a></h3>
+<p>El sílabo habla de características <strong>internas</strong> y <strong>externas</strong>. En la práctica del curso las usamos así:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mirada interna</th>
+<th>Mirada externa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué observa</td>
+<td>El producto <strong>por dentro</strong>, sin ejecutarlo: código, configuración, repositorio</td>
+<td>El producto <strong>funcionando</strong>: su comportamiento al ejecutarlo</td>
+</tr>
+<tr>
+<td>Ejemplos del caso</td>
+<td>Complejidad (PMD), acoplamiento (CK), duplicación (CPD), advertencias SpotBugs, secretos en el repositorio</td>
+<td>Pruebas automatizadas que fallan, defectos en reglas de negocio con ventas simultáneas</td>
+</tr>
+<tr>
+<td>Cuándo sirve</td>
+<td>Desde el primer commit, barata y repetible</td>
+<td>Cuando hay algo que ejecutar; se acerca más a lo que vive el usuario</td>
+</tr>
+<tr>
+<td>Riesgo</td>
+<td>Un buen número interno no garantiza buen comportamiento</td>
+<td>Llega tarde y cuesta más corregir</td>
+</tr>
+</tbody>
+</table>
+<p>Una buena evaluación <strong>combina</strong> las dos: la mantenibilidad se mira casi siempre por dentro; la fiabilidad y la corrección funcional, sobre todo funcionando.
+La cobertura (JaCoCo) queda en medio: ejecuta las pruebas, pero mide qué líneas del código se tocaron.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>PENDIENTE: verificar cómo nombra la familia SQuaRE vigente (ISO/IEC 25010:2023 y la norma de medición ISO/IEC 25023) las medidas internas y externas.</code>
+La distinción de la tabla es una lectura práctica del curso, no una cita de la norma.</p>
+</div>
+<h3 id="priorizar-comparacion-por-pares-y-regla-de-corte">Priorizar: comparación por pares y regla de corte<a class="headerlink" href="#priorizar-comparacion-por-pares-y-regla-de-corte" title="Permanent link">&para;</a></h3>
+<p>Discutir nueve características a la vez termina en «todas son importantes». La <strong>comparación por pares</strong> obliga a elegir de a dos:</p>
+<ol>
+<li>Escribe <strong>una pregunta</strong> con el contexto del patrocinador y úsala en las 36 comparaciones (9 × 8 / 2 = 36).</li>
+<li>En cada par, gana una (1 punto) o empatan (0.5 cada una). Escribe la <strong>razón</strong>.</li>
+<li><strong>Peso</strong> = puntos ÷ 36. Ordena de mayor a menor peso (en empate, queda primero la que aparece antes en el archivo).</li>
+<li><strong>Regla de corte del 70 %:</strong> baja por el ranking sumando pesos y detente cuando el acumulado llegue al 70 % o más. Esas características
+   entran al modelo; las demás se declaran como <strong>limitación</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Ventaja</th>
+<th>Cuidado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cada decisión es pequeña y se puede defender con una razón</td>
+<td>Muchos empates aplanan el ranking: úsalos solo si de verdad no puedes elegir</td>
+</tr>
+<tr>
+<td>El resultado se recalcula con un script: cualquiera lo reproduce</td>
+<td>El 70 % es una <strong>regla del curso y del equipo</strong>, no de la norma: decláralo así</td>
+</tr>
+<tr>
+<td>Las razones quedan escritas y se pueden auditar</td>
+<td>Un corte muy justo es <strong>frágil</strong>: revisa qué decisión lo cambiaría (sensibilidad)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="del-modelo-a-la-medicion">Del modelo a la medición<a class="headerlink" href="#del-modelo-a-la-medicion" title="Permanent link">&para;</a></h3>
+<p>Un modelo de calidad no termina en una lista de características: baja hasta algo que se pueda medir.</p>
+<pre class="mermaid"><code>flowchart LR
+    C["Contexto: Rosa, 3 cajas, segunda tienda"] --&gt; P["36 comparaciones por pares"]
+    P --&gt; S["priorizar.py: pesos y ranking"]
+    S --&gt; K{"Acumulado mayor o igual a 70 %"}
+    K --&gt;|"entran"| CH["4 características"]
+    K --&gt;|"quedan fuera"| L["Limitaciones del informe"]
+    CH --&gt; SC["Subcaracterísticas"]
+    SC --&gt; Q["Preguntas sobre el Sistema de Ventas"]
+    Q --&gt; M["Métricas o evidencias"]
+    M --&gt; MC["Filas MC-05 a MC-12 de la matriz"]</code></pre>
+<p>La cadena completa es: <strong>característica → subcaracterística → pregunta sobre tu sistema → métrica o evidencia → fila de la matriz (meta e instrumento)</strong>.
+Si una pregunta no llega a una fila con meta, decláralo: se valorará con evidencia manual o quedará sin meta.</p>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 6:</strong> <a href="https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-06/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-06/index.html"><code>docs/interactivo/semana-06/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>Con el Charter v1.1 aprobado, el <em>Equipo Faro</em> dedicó la semana 6 a la tarea <strong>T-06 Modelo de calidad y priorización 25010</strong>. Iván (producto 25010)
+elaboró el modelo, Helena lo revisó y Rosa lo validó el <strong>21/04/2027</strong>. Todo está en la rama <code>semana-06</code>. Primero mira qué cambió:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>diff<span class="w"> </span>semana-05<span class="w"> </span>semana-06<span class="w"> </span>--stat
+<span class="c1">#  herramientas/calidad/priorizar.py                     (nuevo)</span>
+<span class="c1">#  proyecto/04-calidad-25010/modelo-calidad.md           (nuevo)</span>
+<span class="c1">#  proyecto/04-calidad-25010/comparacion-pares.csv       (nuevo, 36 pares)</span>
+<span class="c1">#  proyecto/04-calidad-25010/prioridad-caracteristicas.csv (nuevo)</span>
+<span class="c1">#  proyecto/02-gestion-29110/registro-seguimiento.csv    (+1 fila: T-06)</span>
+<span class="c1">#  proyecto/README.md                                    (+1 fila)</span>
+</code></pre></div>
+<h3 id="bloque-a-recorrer-las-9-caracteristicas-con-el-sistema-de-ventas">Bloque A · Recorrer las 9 características con el Sistema de Ventas<a class="headerlink" href="#bloque-a-recorrer-las-9-caracteristicas-con-el-sistema-de-ventas" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-06/proyecto/04-calidad-25010/modelo-calidad.md"><code>modelo-calidad.md</code></a>.
+Su encabezado fija el <strong>contexto de uso</strong>: una tienda con <strong>3 cajas</strong>, <strong>4 vendedores</strong> y una gerente, con una <strong>segunda tienda</strong> prevista.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Antes de mirar el ranking, recorre las 9 características y responde cada pregunta pensando en el minimarket. Las respuestas salen de las
+  razones de <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-06/proyecto/04-calidad-25010/comparacion-pares.csv"><code>comparacion-pares.csv</code></a>
+  y de artefactos anteriores:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Pregunta para el Sistema de Ventas</th>
+<th>Lo que dice la evidencia del caso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adecuación funcional</td>
+<td>¿Calcula bien totales y stock, también con ventas simultáneas?</td>
+<td>IN-01-D1 (semana 2): dos cajas pueden vender la última unidad; MC-10 ya está en rojo</td>
+</tr>
+<tr>
+<td>Eficiencia de desempeño</td>
+<td>¿Las 3 cajas responden rápido en hora punta?</td>
+<td>Importa, pero las pruebas de carga están <strong>fuera del alcance</strong> del Charter</td>
+</tr>
+<tr>
+<td>Compatibilidad</td>
+<td>¿Comparte datos o equipo con otros sistemas de la tienda?</td>
+<td>«El sistema no convive con otros sistemas de la tienda»: no hay integraciones</td>
+</tr>
+<tr>
+<td>Capacidad de interacción</td>
+<td>¿Los vendedores lo usan sin errores?</td>
+<td>La interfaz ya pasó pruebas de usabilidad en SW1 (RNF-04)</td>
+</tr>
+<tr>
+<td>Fiabilidad</td>
+<td>¿Funciona todos los días y un error no deja la venta a medias?</td>
+<td>«Una caja caída detiene la venta; una caja lenta no»</td>
+</tr>
+<tr>
+<td>Seguridad</td>
+<td>¿Alguien puede anular ventas sin permiso? ¿Hay secretos expuestos?</td>
+<td>Hay anulaciones y roles; «hay una clave privada versionada en LP2»</td>
+</tr>
+<tr>
+<td>Mantenibilidad</td>
+<td>¿Se podrá cambiar el código para la segunda tienda?</td>
+<td>«La segunda tienda exigirá cambios»</td>
+</tr>
+<tr>
+<td>Flexibilidad</td>
+<td>¿Se podrá instalar en otro equipo?</td>
+<td>«La segunda tienda se instalará en otro equipo»</td>
+</tr>
+<tr>
+<td>Protección</td>
+<td>¿Puede dañar a una persona o al entorno?</td>
+<td>«No hay riesgo físico para personas»</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Marca las preguntas que <strong>cambiarían de respuesta</strong> con la segunda tienda (eficiencia de desempeño y flexibilidad, por ejemplo). Ahí está la
+  tensión de la priorización: lo que importa hoy frente a lo que importará mañana.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Busca en el encabezado del modelo la nota sobre la <strong>calidad en uso</strong>: el Equipo Faro aclara que evalúa el <strong>producto</strong> y que la calidad en uso
+  pasó a la ISO/IEC 25019:2023.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comprueba que el modelo usa los nombres de 2023: capacidad de interacción (no usabilidad), flexibilidad (no portabilidad), ausencia de fallos
+  (no madurez) y que incluye <strong>protección</strong>, aunque salga última.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Elige una característica que el Equipo Faro <strong>no</strong> va a evaluar y escribe una situación realista del minimarket en la que
+sí importaría. ¿Qué tendría que cambiar en el contexto para que subiera en el ranking? (Ejemplo: si la segunda tienda compartiera la base de datos
+con la primera, la <strong>compatibilidad</strong> y la <strong>escalabilidad</strong> dejarían de ser «casi no se ejerce».)</p>
+</div>
+<h3 id="bloque-b-la-comparacion-por-pares-con-el-script">Bloque B · La comparación por pares con el script<a class="headerlink" href="#bloque-b-la-comparacion-por-pares-con-el-script" title="Permanent link">&para;</a></h3>
+<p>Ahora reproduce la priorización. El script está en la rama <code>semana-06</code> (en <code>main</code> todavía no):</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-06
+head<span class="w"> </span>-3<span class="w"> </span>proyecto/04-calidad-25010/comparacion-pares.csv
+<span class="c1"># a,b,ganador,razon</span>
+<span class="c1"># Adecuación funcional,Eficiencia de desempeño,Adecuación funcional,Una venta mal calculada cuesta más que una venta lenta</span>
+<span class="c1"># Adecuación funcional,Compatibilidad,Adecuación funcional,El sistema no convive con otros sistemas de la tienda</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la cabecera de <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-06/herramientas/calidad/priorizar.py"><code>priorizar.py</code></a> (53 líneas).
+  Encuentra las tres reglas: el script <strong>rechaza</strong> el archivo si falta o se repite un par, reparte 1 punto por comparación (0.5 si hay empate) y
+  calcula <code>peso = puntos / número de comparaciones</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecuta el script hacia un archivo temporal y compáralo con el que está versionado:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>herramientas/calidad/priorizar.py<span class="w"> </span>proyecto/04-calidad-25010/comparacion-pares.csv<span class="w"> </span>/tmp/prioridad-s06.csv
+<span class="c1"># 1. Adecuación funcional          7.5 pts   20.8 %  acum  20.8 %</span>
+<span class="c1"># 2. Seguridad                       7 pts   19.4 %  acum  40.3 %</span>
+<span class="c1"># 3. Fiabilidad                    6.5 pts   18.1 %  acum  58.3 %</span>
+<span class="c1"># 4. Mantenibilidad                  5 pts   13.9 %  acum  72.2 %</span>
+<span class="c1"># 5. Eficiencia de desempeño         3 pts    8.3 %  acum  80.6 %</span>
+<span class="c1"># 6. Capacidad de interacción        3 pts    8.3 %  acum  88.9 %</span>
+<span class="c1"># 7. Flexibilidad                    3 pts    8.3 %  acum  97.2 %</span>
+<span class="c1"># 8. Compatibilidad                0.5 pts    1.4 %  acum  98.6 %</span>
+<span class="c1"># 9. Protección                    0.5 pts    1.4 %  acum 100.0 %</span>
+diff<span class="w"> </span>/tmp/prioridad-s06.csv<span class="w"> </span>proyecto/04-calidad-25010/prioridad-caracteristicas.csv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"reproducible"</span>
+</code></pre></div>
+<p>Si <code>diff</code> no imprime diferencias, el ranking del modelo <strong>sale del script</strong>, no de una hoja de cálculo editada a mano.
+- [ ] Cuenta los empates: <code>grep -c ",empate," proyecto/04-calidad-25010/comparacion-pares.csv</code> da <strong>6</strong> de 36. Uno de ellos es
+  <em>Adecuación funcional – Seguridad</em>: «cobrar bien y que nadie anule ventas sin permiso pesan igual para Rosa (OE-2 y OE-4 del Charter de SW1)».
+- [ ] Aplica la <strong>regla de corte</strong>: 20.8 → 40.3 → 58.3 → <strong>72.2 %</strong>. Al llegar a Mantenibilidad el acumulado pasa el 70 %, así que entran
+  <strong>4 características</strong>. Eficiencia de desempeño, capacidad de interacción y flexibilidad empatan en 8.3 % y quedan fuera, declaradas como limitación.
+- [ ] Lee las razones de la columna <code>razon</code> como un auditor: ¿cuáles citan algo <strong>verificable</strong> (OE-2, RNF-04, «5 correcciones del historial», una frase
+  de Rosa) y cuáles son solo «Ídem» o «No hay riesgo físico»? Las segundas son razonables, pero más débiles ante una objeción.
+- [ ] Haz el <strong>análisis de sensibilidad</strong> de una decisión. Supón que Rosa cambia de opinión en <em>Eficiencia de desempeño – Mantenibilidad</em>
+  («la segunda tienda tendrá más cajas y la rapidez importará más que poder cambiar el código»):</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>proyecto/04-calidad-25010/comparacion-pares.csv<span class="w"> </span>/tmp/pares-sens.csv
+sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">'s/^Eficiencia de desempeño,Mantenibilidad,Mantenibilidad,/Eficiencia de desempeño,Mantenibilidad,Eficiencia de desempeño,/'</span><span class="w"> </span>/tmp/pares-sens.csv
+python3<span class="w"> </span>herramientas/calidad/priorizar.py<span class="w"> </span>/tmp/pares-sens.csv<span class="w"> </span>/tmp/prioridad-sens.csv
+<span class="c1"># 4. Eficiencia de desempeño         4 pts   11.1 %  acum  69.4 %</span>
+<span class="c1"># 5. Mantenibilidad                  4 pts   11.1 %  acum  80.6 %</span>
+</code></pre></div>
+<p>Con <strong>una sola</strong> decisión distinta, el acumulado de cuatro características baja a 69.4 % y entra una <strong>quinta</strong>. Eficiencia de desempeño queda
+  cuarta porque empata con Mantenibilidad y aparece antes en el archivo. El corte del caso es <strong>frágil</strong>: 72.2 % está a solo 2.2 puntos del umbral,
+  menos de lo que vale un par (2.8 %). Por eso las razones de las decisiones sobre las cuatro primeras son las que el Equipo Faro debe poder defender.
+- [ ] Vuelve a la rama del curso cuando termines: <code>git switch main</code>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Explica con números por qué <em>Compatibilidad</em> y <em>Protección</em> tienen 0.5 puntos cada una. (Perdieron todas sus comparaciones
+salvo la que jugaron <strong>entre ellas</strong>, que fue empate: «ninguna de las dos se ejerce en este contexto».) Luego responde: ¿por qué la regla del 70 %
+se declara como decisión del equipo y no como requisito de la 25010?</p>
+</div>
+<h3 id="bloque-c-del-modelo-a-las-filas-de-la-matriz-mc-05-a-mc-12">Bloque C · Del modelo a las filas de la matriz (MC-05 a MC-12)<a class="headerlink" href="#bloque-c-del-modelo-a-las-filas-de-la-matriz-mc-05-a-mc-12" title="Permanent link">&para;</a></h3>
+<p>Vuelve a <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-06/proyecto/04-calidad-25010/modelo-calidad.md"><code>modelo-calidad.md</code></a> §2 y
+abre al lado la <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-06/proyecto/03-charter/matriz-calidad.csv">matriz de calidad</a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recorre la cadena <strong>característica → subcaracterística → pregunta → métrica → fila</strong> para las ocho filas de producto:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Fila</th>
+<th>Característica: subcaracterística</th>
+<th>Métrica</th>
+<th>Meta</th>
+<th>Instrumento</th>
+<th>Mirada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MC-05</td>
+<td>Mantenibilidad: modificabilidad</td>
+<td>Métodos con complejidad ciclomática &gt; 10</td>
+<td>0</td>
+<td><code>medir.sh</code> (PMD)</td>
+<td>Interna</td>
+</tr>
+<tr>
+<td>MC-06</td>
+<td>Mantenibilidad: modularidad</td>
+<td>Clases con CBO &gt; 20</td>
+<td>≤ 2</td>
+<td><code>medir.sh</code> (CK)</td>
+<td>Interna</td>
+</tr>
+<tr>
+<td>MC-07</td>
+<td>Mantenibilidad: reusabilidad</td>
+<td>Densidad de código duplicado</td>
+<td>&lt; 3 %</td>
+<td><code>medir.sh</code> (CPD)</td>
+<td>Interna</td>
+</tr>
+<tr>
+<td>MC-08</td>
+<td>Mantenibilidad: capacidad de prueba</td>
+<td>Cobertura de líneas / ramas</td>
+<td>≥ 80 % / ≥ 70 %</td>
+<td><code>medir.sh</code> (JaCoCo)</td>
+<td>En medio</td>
+</tr>
+<tr>
+<td>MC-09</td>
+<td>Fiabilidad: ausencia de fallos</td>
+<td>Pruebas automatizadas que fallan</td>
+<td>0</td>
+<td><code>medir.sh</code> (Maven)</td>
+<td>Externa</td>
+</tr>
+<tr>
+<td>MC-10</td>
+<td>Adecuación funcional: corrección funcional</td>
+<td>Defectos mayores abiertos en reglas de negocio</td>
+<td>0</td>
+<td>Inspección y pruebas</td>
+<td>Externa (y revisión del código)</td>
+</tr>
+<tr>
+<td>MC-11</td>
+<td>Seguridad: confidencialidad</td>
+<td>Secretos versionados en el repositorio</td>
+<td>0</td>
+<td>Revisión del repositorio</td>
+<td>Interna</td>
+</tr>
+<tr>
+<td>MC-12</td>
+<td>Seguridad: integridad</td>
+<td>Advertencias SpotBugs de prioridad alta</td>
+<td>0</td>
+<td><code>medir.sh</code> (SpotBugs)</td>
+<td>Interna</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comprueba que las <strong>cuatro</strong> características que pasaron el corte tienen al menos una fila, y que <strong>ninguna</strong> fila mide una característica que
+  quedó fuera. El modelo y la matriz están alineados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cuenta en el §2 del modelo las subcaracterísticas elegidas: <strong>12</strong> (2 de adecuación funcional, 3 de seguridad, 2 de fiabilidad y 5 de
+  mantenibilidad). Mantenibilidad tiene más filas que su peso (13.9 %) porque es la que mejor se mide con herramientas: eso se explica, no se esconde.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira la última columna del §2, «Fila de la matriz con meta». <strong>Cuatro</strong> subcaracterísticas no tienen fila propia: <em>completitud funcional</em>,
+  <em>responsabilidad</em> y <em>tolerancia a fallos</em> dicen «— (evidencia manual)» y <em>analizabilidad</em> dice «— (sin meta)». La nota bajo la tabla lo explica:
+  se valoran con evidencia manual en la semana 9 o quedan sin meta, y las ocho filas MC-05 a MC-12 son las metas de producto que el Charter
+  comprometió con Rosa. Pregúntate <strong>por qué</strong> esas cuatro no tienen fila: ¿falta un instrumento repetible, una meta que pueda fallar, o las dos cosas?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el §3, <strong>limitaciones</strong>: solo el backend tiene métricas de código (el frontend se revisa con checklist en la semana 14), sin pruebas de carga
+  la eficiencia de desempeño queda fuera aunque la segunda tienda la haga más importante, y un CBO alto <strong>no es un defecto</strong> por sí mismo: es una señal.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa el costo: <code>git show semana-06:proyecto/02-gestion-29110/registro-seguimiento.csv | tail -1</code> muestra T-06 con <strong>25 h planificadas y 26 reales
+  (+1 h)</strong>. Acumulado de T-01 a T-06: <strong>150 h planificadas y 157 reales (+7 h)</strong>.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> La matriz MC-05 a MC-12 se escribió en la <strong>semana 4</strong> y la priorización es de la <strong>semana 6</strong>, y las dos coinciden.
+¿Es una confirmación o un riesgo de que la priorización se haya hecho para justificar la matriz? Escribe en tres líneas qué evidencia del caso lo
+aclara (pista: las razones con fuente verificable y la validación de Rosa) y qué harías tú para evitar ese sesgo en tu proyecto.</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con <strong>tu proyecto</strong>. Usa la <a href="../../plantillas/comparacion-pares.html">plantilla de comparación por pares</a> con su
+<a href="../../plantillas/csv/comparacion-pares.csv">CSV de 36 pares sin decidir</a> y la <a href="../../plantillas/modelo-calidad-25010.html">plantilla del modelo de calidad</a>.
+Copia <code>herramientas/calidad/priorizar.py</code> de la rama <code>semana-06</code> del curso a tu repositorio.</p>
+<p><strong>🔎 Ruta de auditoría.</strong> Priorizas para el patrocinador <strong>del sistema auditado</strong>, no para tu equipo.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Escribe el contexto de uso del sistema auditado en una línea y la pregunta de comparación. Sácalos de su Charter, sus requisitos o una entrevista.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Decide los 36 pares con una razón cada uno; cita al menos <strong>10</strong> razones verificables (objetivo, requisito, hallazgo, frase del patrocinador).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Ejecuta <code>priorizar.py</code>, versiona el CSV de prioridad y aplica el corte del 70 %. Haz el análisis de sensibilidad de <strong>una</strong> decisión.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Escribe el modelo: dos o más subcaracterísticas por característica priorizada, con pregunta, métrica y fila de la matriz. Si una
+  pregunta no tiene fila, agrega la fila a la matriz (nueva versión del Charter) o decláralo como limitación.</li>
+</ul>
+<p><strong>🛠️ Ruta de desarrollo.</strong> Construyes <strong>tu propio</strong> modelo de calidad para <strong>tu producto</strong>: es el compromiso de calidad que tu sistema debe demostrar.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Escribe el contexto de uso de tu producto (usuarios, cantidad, dónde se usa, qué cambio viene) y la pregunta de comparación con tu cliente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Decide los 36 pares <strong>con tu cliente</strong> o con sus palabras documentadas; no priorices lo que te resulta más fácil de construir.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Ejecuta <code>priorizar.py</code> y aplica el corte. Para cada característica que entra, define qué <strong>construirás</strong> para cumplirla (por ejemplo,
+  registro de auditoría para la responsabilidad, pruebas de rollback para la tolerancia a fallos).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> En el modelo, cada métrica debe poder correr en tu CI o en una revisión repetible, con su fila en la matriz de calidad.</li>
+</ul>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+<th style="text-align: center;">Ruta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/04-calidad-25010/comparacion-pares.csv</code></td>
+<td>36 pares con <code>ganador</code> válido y razón en cada fila</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/04-calidad-25010/prioridad-caracteristicas.csv</code></td>
+<td>Salida de <code>priorizar.py</code> (no editada a mano)</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/04-calidad-25010/modelo-calidad.md</code></td>
+<td>Contexto, priorización con corte del 70 %, características → subcaracterísticas → preguntas → métricas → filas MC, limitaciones</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>herramientas/calidad/priorizar.py</code></td>
+<td>Copia del script del curso</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/03-charter/matriz-calidad.csv</code></td>
+<td>Filas de producto alineadas con el modelo (nueva versión si cambió)</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/02-gestion-29110/registro-seguimiento.csv</code></td>
+<td>Fila de la semana 6 con horas plan y reales</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-el-tribunal-de-los-pares-25-min">🤝 Dinámica de equipo: «El tribunal de los pares» (25 min)<a class="headerlink" href="#dinamica-de-equipo-el-tribunal-de-los-pares-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> que cada decisión de la comparación por pares resista una objeción <strong>antes</strong> de llevarla al patrocinador.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Patrocinador(a)</td>
+<td>1 integrante</td>
+<td>Habla con las palabras del patrocinador real (Charter, entrevista); decide los pares dudosos</td>
+</tr>
+<tr>
+<td>Abogado(a) del diablo</td>
+<td>1 integrante</td>
+<td>Defiende siempre la característica que perdió: «¿y si mañana pasa X?»</td>
+</tr>
+<tr>
+<td>Escribano(a)</td>
+<td>1 integrante</td>
+<td>Escribe en el CSV la decisión y la razón; rechaza razones como «porque sí» o «Ídem» sin antecedente</td>
+</tr>
+<tr>
+<td>Operador(a) del script</td>
+<td>1 integrante</td>
+<td>Corre <code>priorizar.py</code> después de cada bloque de 9 pares y anuncia cómo va el ranking</td>
+</tr>
+<tr>
+<td>Juez(a) de sensibilidad</td>
+<td>1 integrante</td>
+<td>Al final, busca la decisión que más cambia el corte y pide defenderla de nuevo</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(15 min)</strong> Decidan los 36 pares en cuatro bloques de 9. Máximo 25 segundos por par; si no hay acuerdo, el patrocinador decide y el escribano anota la duda.</li>
+<li><strong>(5 min)</strong> Corran el script, apliquen el corte del 70 % y comparen con el ranking del Equipo Faro: ¿cuántas características entraron?</li>
+<li><strong>(5 min)</strong> El juez de sensibilidad elige la decisión más frágil (la que mete o saca una característica del corte) y el equipo la reescribe con una
+   razón verificable.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Si el abogado del diablo gana más de 5 pares, su objeción merece quedar en las <strong>limitaciones</strong> del modelo.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>El script dice «Faltan o se repiten comparaciones»</b></summary>
+<p>Debe haber exactamente <strong>36</strong> filas de datos, una por cada par posible, sin repetir. Si borraste o duplicaste una fila, vuelve a partir del
+<a href="../../plantillas/csv/comparacion-pares.csv">CSV de la plantilla</a>. También pasa si escribiste mal un nombre en <code>a</code> o <code>b</code> (por ejemplo, «Adecuacion»
+sin tilde): el script lo toma como una característica nueva.</p>
+</details>
+<details>
+<summary><b>El script dice «Ganador inválido»</b></summary>
+<p>En <code>ganador</code> solo valen el texto <strong>idéntico</strong> de la columna <code>a</code>, el de la <code>b</code> o la palabra <code>empate</code> en minúsculas. Una celda vacía, un espacio de más
+en medio del nombre o «Empate» con mayúscula fallan.</p>
+</details>
+<details>
+<summary><b>Nos salieron muchos empates y el ranking quedó plano</b></summary>
+<p>Cada empate reparte el punto y acerca los pesos. Si tienes más de 8 o 9 empates en 36 pares, vuelve a la <strong>pregunta de comparación</strong>: probablemente
+es demasiado general. El Equipo Faro preguntó «para Rosa <strong>y su segunda tienda</strong>», y con ese contexto pudo decidir 30 de los 36 pares.</p>
+</details>
+<details>
+<summary><b>¿«Usabilidad» o «capacidad de interacción»? ¿«Portabilidad» o «flexibilidad»?</b></summary>
+<p>En la ISO/IEC 25010:2023 son <strong>capacidad de interacción</strong> y <strong>flexibilidad</strong>. Usabilidad y portabilidad son de 2011. Usa siempre los nombres del
+glosario de <a href="../fuentes.html">fuentes</a> y da el nombre en inglés la primera vez.</p>
+</details>
+<details>
+<summary><b>Nuestro sistema no tiene riesgo físico: ¿quitamos «protección»?</b></summary>
+<p>No la quites del modelo: compárala como las demás. Saldrá abajo, como en el caso guía (0.5 puntos), y quedará escrito <strong>por qué</strong> no se evalúa.
+Un auditor puede preguntar por ella; la razón «no hay riesgo físico» ya responde.</p>
+</details>
+<h2 id="retos-por-niveles">🏅 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-las-nueve-y-sus-cambios">🥉 Básico · Las nueve y sus cambios<a class="headerlink" href="#basico-las-nueve-y-sus-cambios" title="Permanent link">&para;</a></h3>
+<p>Sin mirar, escribe las 9 características de la ISO/IEC 25010:2023 y marca las <strong>tres</strong> que no existían con ese nombre en 2011. Luego nombra las
+cuatro subcaracterísticas <strong>nuevas</strong> fuera de protección.</p>
+<details>
+<summary>Pista</summary>
+<p>Las tres: capacidad de interacción (era usabilidad), flexibilidad (era portabilidad) y protección (nueva). Las cuatro nuevas subcaracterísticas
+están en una característica de interacción, una de seguridad y una de flexibilidad. Revisa la tabla «Qué cambió respecto a 2011».</p>
+</details>
+<h3 id="intermedio-que-decision-rompe-el-corte">🥈 Intermedio · ¿Qué decisión rompe el corte?<a class="headerlink" href="#intermedio-que-decision-rompe-el-corte" title="Permanent link">&para;</a></h3>
+<p>Con el CSV del Equipo Faro, encuentra una decisión que, al cambiarla, saque a <strong>Mantenibilidad</strong> del cuarto lugar sin que salga del corte, y otra que
+no cambie nada del corte. Comprueba las dos con <code>priorizar.py</code> sobre una copia en <code>/tmp</code>.</p>
+<details>
+<summary>Pista</summary>
+<p>Cualquier punto que pierda una de las cuatro primeras baja el acumulado de 72.2 % por debajo del 70 % y mete una quinta característica: prueba
+<em>Eficiencia de desempeño – Mantenibilidad</em> (bloque B). Para no cambiar nada, cambia una decisión <strong>entre</strong> características que ya quedaron fuera,
+por ejemplo <em>Compatibilidad – Protección</em>. La página interactiva de la semana marca qué decisiones son críticas.</p>
+</details>
+<h3 id="avanzado-una-fila-para-una-subcaracteristica-sin-meta">🥇 Avanzado · Una fila para una subcaracterística sin meta<a class="headerlink" href="#avanzado-una-fila-para-una-subcaracteristica-sin-meta" title="Permanent link">&para;</a></h3>
+<p>En el modelo, la pregunta «¿queda registrado quién anuló cada venta?» (seguridad: responsabilidad) no tiene fila en la matriz: se valora con
+«— (evidencia manual)». Propón una fila nueva para ella con métrica, meta que pueda fallar, instrumento repetible, responsable y semana, explica si la
+mirada es interna o externa, y argumenta si vale la pena agregarla o si la evidencia manual basta.</p>
+<details>
+<summary>Pista</summary>
+<p>Piensa en algo que se pueda comprobar en el código sin pruebas de carga ni de penetración (están fuera del alcance): por ejemplo, el porcentaje de
+operaciones de anulación que registran usuario y fecha, revisado en el código y con una prueba de integración que lo compruebe. Recuerda que
+cambiar la matriz exige una nueva versión y la aprobación de Rosa.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿Cuántas características y subcaracterísticas tiene la ISO/IEC 25010:2023, y dónde quedó la calidad en uso?</b></summary>
+<p><strong>9 características</strong> y <strong>40 subcaracterísticas</strong> de calidad del producto. La calidad en uso salió de la 25010 y pasó a la <strong>ISO/IEC 25019:2023</strong>;
+la ISO/IEC 25002 da la visión general de los modelos.</p>
+</details>
+<details>
+<summary><b>2. Nombra tres cambios de la 25010:2023 frente a la de 2011.</b></summary>
+<p>Usabilidad pasó a <strong>capacidad de interacción</strong> y portabilidad a <strong>flexibilidad</strong>; se agregó la característica <strong>protección</strong> (<em>safety</em>); se agregaron
+inclusividad, autodescriptividad, resistencia y escalabilidad; estética de la interfaz y madurez fueron reemplazadas por involucramiento del usuario y
+ausencia de fallos; accesibilidad se dividió en inclusividad y asistencia al usuario.</p>
+</details>
+<details>
+<summary><b>3. En la comparación por pares, ¿cómo se calcula el peso y qué dice la regla de corte?</b></summary>
+<p>Cada una de las 36 comparaciones reparte 1 punto (o 0.5 a cada una si empatan); <strong>peso = puntos ÷ 36</strong>. La regla de corte toma las características
+en orden hasta que el acumulado llegue al <strong>70 %</strong> o más; las demás se declaran como limitación. El 70 % es una regla del curso, no de la norma.</p>
+</details>
+<details>
+<summary><b>4. ¿Qué características priorizó el Equipo Faro y con qué acumulado?</b></summary>
+<p>Adecuación funcional (20.8 %), seguridad (19.4 %), fiabilidad (18.1 %) y mantenibilidad (13.9 %): <strong>72.2 %</strong>. Eficiencia de desempeño, capacidad de
+interacción y flexibilidad empataron en 8.3 % y quedaron fuera como limitación; compatibilidad y protección sacaron 1.4 % cada una.</p>
+</details>
+<details>
+<summary><b>5. ¿Qué diferencia hay entre mirar el producto por dentro (interna) y funcionando (externa)? Da un ejemplo de cada una del caso.</b></summary>
+<p>La mirada interna observa el producto sin ejecutarlo (código, configuración): por ejemplo, métodos con complejidad ciclomática &gt; 10 (MC-05, PMD).
+La externa observa su comportamiento al ejecutarlo: por ejemplo, pruebas automatizadas que fallan (MC-09, Maven). Una evaluación seria combina las dos.</p>
+</details>
+<h2 id="actividad-autonoma-1-h">🏠 Actividad autónoma (1 h)<a class="headerlink" href="#actividad-autonoma-1-h" title="Permanent link">&para;</a></h2>
+<p><strong>Desarrollo del proyecto del semestre: el modelo de calidad de tu proyecto.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/04-calidad-25010/comparacion-pares.csv</code> con los 36 pares decididos y una razón en cada fila (al menos 10 verificables).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/04-calidad-25010/prioridad-caracteristicas.csv</code> generado con <code>priorizar.py</code> y el comando exacto que usaste en el modelo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/04-calidad-25010/modelo-calidad.md</code> v1.0 con contexto de uso, corte del 70 %, al menos dos subcaracterísticas por característica
+  priorizada (pregunta, métrica y fila MC) y limitaciones.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un párrafo de <strong>sensibilidad</strong>: qué decisión cambiaría el corte y por qué la mantienes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La validación del patrocinador (comentario en el pull request o acta) y la fila de la semana 6 en <code>registro-seguimiento.csv</code>.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Nombrar las 9 características de la ISO/IEC 25010:2023, sus subcaracterísticas y lo que cambió frente a 2011.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar por qué la calidad en uso ya no está en la 25010 y en qué norma quedó.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir la mirada interna de la externa al elegir una métrica.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Priorizar características con comparación por pares, reproducir el ranking con un script y aplicar la regla de corte del 70 %.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisar la sensibilidad de una priorización y bajar el modelo a subcaracterísticas, métricas y filas de la matriz de calidad.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-06-modelo-calidad
+git<span class="w"> </span>add<span class="w"> </span>proyecto/04-calidad-25010<span class="w"> </span>herramientas/calidad<span class="w"> </span>proyecto/03-charter<span class="w"> </span>proyecto/02-gestion-29110/registro-seguimiento.csv
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Agrega la comparación por pares, la prioridad y el modelo de calidad 25010"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-06-modelo-calidad<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p><strong>La próxima semana:</strong> semana 7, <em>ISO/IEC 25010: métricas de código fuente y code smells</em>. Fijarás los <strong>niveles</strong> de cada métrica y medirás el
+código con <code>medir.sh</code> contra las filas MC-05 a MC-12; buscarás duplicación, alta complejidad, acoplamiento y falta de cohesión, los olores que más
+dañan la <strong>mantenibilidad</strong>, la cuarta característica de tu corte en el caso guía. Llega con el modelo en el repositorio: cada medición
+de la semana 7 debe poder señalar la subcaracterística que mide.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

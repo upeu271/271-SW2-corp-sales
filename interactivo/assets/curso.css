@@ -182,7 +182,7 @@ pre {
 .diagrama-marco { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .diagrama-marco .diagrama { min-width: 680px; }
 .diagrama { width: 100%; height: auto; display: block; }
-.diagrama .nodo rect { fill: var(--superficie-2); stroke: var(--borde); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+.diagrama .nodo rect { fill: var(--superficie-2); stroke: var(--borde); stroke-width: 1.5; transition: stroke .3s; }
 .diagrama .nodo text { fill: var(--texto); font-family: var(--fuente); font-size: 13px; text-anchor: middle; }
 .diagrama .nodo .sub { fill: var(--texto-suave); font-size: 11px; }
 .diagrama .nodo.activo rect { fill: var(--acento-suave); stroke: var(--acento); stroke-width: 2.5; }

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 10 · Evaluación de la Unidad II · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Repasa la Unidad II del modelo 25010 al reporte de avance, ensaya el control de avance con un cronómetro por bloques y preguntas del jurado, autoevalúate con la rúbrica y decide si cada candidato CH-01 a CH-07 es hallazgo, observación o mejora.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .reloj { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin-bottom: .5rem; }
+    .reloj .grande { font-family: var(--mono); font-size: clamp(2rem, 8vw, 3rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .reloj .fase { font-weight: 600; }
+    .linea-tiempo { position: relative; display: flex; height: 22px; border-radius: 6px; overflow: hidden; border: 1px solid var(--borde); margin: .5rem 0 1.4rem; }
+    .linea-tiempo .seg { height: 100%; background: var(--superficie-2); border-right: 1px solid var(--borde); }
+    .linea-tiempo .seg.hecho { background: var(--acento-suave); }
+    .linea-tiempo .seg.actual { background: var(--acento); }
+    .linea-tiempo .seg.preg { background: var(--aviso-suave); }
+    .linea-tiempo .seg.preg.actual { background: var(--aviso); }
+    .linea-tiempo .aguja { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--texto); border-radius: 2px; transition: left .25s linear; }
+    .marcas-tiempo { position: relative; height: 1rem; margin-top: -1.3rem; margin-bottom: .6rem; font-size: .72rem; color: var(--texto-suave); }
+    .marcas-tiempo span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .bloque-actual { border-left: 5px solid var(--acento); }
+    .bloque-actual.preg { border-left-color: var(--aviso); }
+    .bloque-actual dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem .75rem; margin: .5rem 0 0; }
+    .bloque-actual dt { font-weight: 700; color: var(--texto-suave); font-size: .88rem; }
+    .bloque-actual dd { margin: 0; }
+    .lista-bloques { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+    .lista-bloques button { width: 100%; text-align: left; font: inherit; font-size: .88rem; padding: .4rem .6rem; border-radius: 8px;
+      border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; display: flex; gap: .5rem; }
+    .lista-bloques button:hover { border-color: var(--acento); }
+    .lista-bloques button.hecho { color: var(--texto-suave); }
+    .lista-bloques button[aria-current="true"] { border-color: var(--acento); background: var(--acento-suave); font-weight: 600; }
+    .lista-bloques .min { font-family: var(--mono); min-width: 4.2rem; flex-shrink: 0; }
+    .controles { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 1rem; }
+    .controles label { font-size: .9rem; font-weight: 600; }
+    .pregunta-jurado { font-size: 1.1rem; font-weight: 600; margin: .3rem 0 .6rem; }
+    .respuesta-modelo { border-left: 4px solid var(--ok); background: var(--ok-suave); padding: .6rem .8rem; border-radius: 0 8px 8px 0; }
+    .criterio { border: 1px solid var(--borde); border-radius: 10px; padding: .6rem .8rem; margin: 0 0 .75rem; }
+    .criterio legend { font-weight: 700; padding: 0 .3rem; }
+    .niveles { display: grid; gap: .35rem; }
+    .niveles label { display: flex; gap: .5rem; align-items: flex-start; border: 1px solid var(--borde); border-radius: 8px; padding: .4rem .6rem; cursor: pointer; font-size: .9rem; }
+    .niveles label:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); }
+    .niveles input { margin-top: .3rem; accent-color: var(--acento); flex-shrink: 0; }
+    .niveles .pts { font-weight: 700; min-width: 3.2rem; flex-shrink: 0; }
+    .total-rubrica { position: sticky; top: 4.2rem; }
+    .total-rubrica .cifra-total { font-size: 2.4rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .cand { border: 1px solid var(--borde); border-left: 5px solid var(--borde); border-radius: 10px; padding: .75rem; margin-bottom: .75rem; background: var(--superficie); }
+    .cand.acierto { border-left-color: var(--ok); }
+    .cand.defendible { border-left-color: var(--aviso); }
+    .cand.fallo { border-left-color: var(--error); }
+    .cand h3 { font-size: 1rem; margin: 0 0 .35rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+    .cand .botones-tipo { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+    .cand .botones-tipo button[aria-pressed="true"] { border-color: var(--acento); background: var(--acento-suave); }
+    .tipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .6rem; margin: .5rem 0 1rem; }
+    .tipos div { border: 1px solid var(--borde); border-radius: 10px; padding: .55rem .7rem; font-size: .9rem; background: var(--superficie-2); }
+    .tipos strong { display: block; margin-bottom: .2rem; }
+    .diagrama .nodo.atenuado rect { stroke-dasharray: 5 4; opacity: .6; }
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); }
+    @media (max-width: 820px) { .total-rubrica { position: static; } }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Semana 10 · Evaluación · <span data-dato="fecha"></span></span>
+      <h1>Evaluación de la Unidad II: control de avance con la ISO/IEC 25010</h1>
+      <p>Repasa en nueve pasos cómo el Equipo Faro fue del modelo de calidad al reporte de avance. Luego ensaya tu exposición: cronómetro de 15 minutos por los bloques del guion real, preguntas del jurado con respuestas modelo, autoevaluación con la rúbrica y un ejercicio con los siete candidatos a hallazgo: ¿hallazgo, observación o mejora?</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de la evaluación</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-10</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El recorrido de la Unidad II, paso a paso</h2>
+      <p class="bajada">Del modelo de calidad a un puntaje que se puede defender y a los candidatos que pasan a la Unidad III. Datos reales de las ramas <code>semana-06</code> a <code>semana-10</code>. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del recorrido de la Unidad II (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 270" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Recorrido de la Unidad II: de las semanas 6 a 9 al producto de la unidad</title>
+            <desc id="svg-desc">Fila superior, de izquierda a derecha: semana 6 modelo de calidad, semana 7 medición e inventario de code smells, semana 8 valoración y refactorización, semana 9 resultados. Fila inferior, de derecha a izquierda: semana 10 control de avance, siete candidatos a hallazgo, producto de la Unidad II y, atenuada, la Unidad III.</desc>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete transform="translate(182,30)">
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>S6</text>
+            </g>
+          </svg>
+        </div>
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador ===================== -->
+    <section id="simulador" aria-labelledby="t-simulador">
+      <h2 id="t-simulador">2. Simulador de exposición de la Unidad II</h2>
+      <p class="bajada">Ensaya como el Equipo Faro el 17/05/2027: 15 minutos de exposición y 10 de preguntas. Usa el guion real del caso, practica respuestas, calcula tu puntaje con la rúbrica y decide qué es cada uno de los siete candidatos a hallazgo.</p>
+
+      <div class="pestanas" role="tablist" aria-label="Partes del simulador">
+        <button role="tab" aria-selected="true" aria-controls="panel-reloj" id="tab-reloj" type="button">⏱️ Cronómetro por bloques</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-jurado" id="tab-jurado" type="button">🎲 Preguntas del jurado</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-rubrica" id="tab-rubrica" type="button">📊 Autoevaluación con la rúbrica</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-clasif" id="tab-clasif" type="button">🔎 ¿Hallazgo, observación o mejora?</button>
+      </div>
+
+      <!-- 2a. Cronómetro -->
+      <div id="panel-reloj" role="tabpanel" aria-labelledby="tab-reloj">
+        <div class="tarjeta">
+          <div class="reloj">
+            <span class="grande" data-reloj aria-label="Tiempo transcurrido">00:00</span>
+            <span class="fase" data-fase>Exposición · 15:00 por delante</span>
+          </div>
+          <div class="linea-tiempo" data-linea aria-hidden="true"></div>
+          <div class="marcas-tiempo" aria-hidden="true">
+            <span style="left:0%;transform:none">0</span>
+            <span style="left:52%">13</span>
+            <span style="left:60%">15</span>
+            <span style="left:100%;transform:translateX(-100%)">25 min</span>
+          </div>
+          <p class="pequeno">Minuto 13: tarjeta del docente · minuto 15: se corta la exposición y empiezan las preguntas (franja amarilla).</p>
+          <div class="controles">
+            <button class="boton primario" type="button" data-reloj-accion="iniciar">▶ Iniciar</button>
+            <button class="boton" type="button" data-reloj-accion="siguiente">⏭ Siguiente bloque</button>
+            <button class="boton" type="button" data-reloj-accion="reiniciar">↺ Reiniciar</button>
+            <label for="velocidad">Velocidad</label>
+            <select id="velocidad" data-velocidad>
+              <option value="1">×1 (tiempo real)</option>
+              <option value="10">×10 (ensayo rápido)</option>
+              <option value="60">×60 (1 s = 1 min)</option>
+            </select>
+          </div>
+          <div class="estado aviso oculto" data-aviso-reloj role="status"></div>
+          <p class="oculto" data-anuncio aria-live="polite"></p>
+          <div class="rejilla-2">
+            <div class="tarjeta bloque-actual" data-bloque-actual></div>
+            <div>
+              <h3>Guion del Equipo Faro</h3>
+              <ol class="lista-bloques" data-lista-bloques aria-label="Bloques del guion; elige uno para saltar a su inicio"></ol>
+              <p class="pequeno">Fuente: <code>proyecto/07-avance/guion-exposicion-u2.md</code> (rama <code>semana-10</code>). Los cinco exponen; si alguien falta, toma su bloque quien expone el siguiente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2b. Preguntas del jurado -->
+      <div id="panel-jurado" role="tabpanel" aria-labelledby="tab-jurado" class="oculto">
+        <div class="tarjeta">
+          <div class="controles">
+            <label for="filtro-tema">Tema</label>
+            <select id="filtro-tema" data-filtro-tema>
+              <option value="">Todos los temas</option>
+            </select>
+            <button class="boton primario" type="button" data-jurado="otra">🎲 Pregunta al azar</button>
+            <button class="boton" type="button" data-jurado="reiniciar">↺ Reiniciar banco</button>
+          </div>
+          <p class="pequeno" data-jurado-contador aria-live="polite"></p>
+          <div data-jurado-area aria-live="polite">
+            <p class="bajada">Pulsa «Pregunta al azar». Responde en voz alta en menos de un minuto, citando un archivo y una cifra con su fecha; luego compara con la respuesta modelo.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2c. Rúbrica -->
+      <div id="panel-rubrica" role="tabpanel" aria-labelledby="tab-rubrica" class="oculto">
+        <div class="rejilla-2">
+          <form class="tarjeta" data-rubrica aria-label="Autoevaluación con la rúbrica de la Unidad II"></form>
+          <div class="tarjeta total-rubrica" aria-live="polite">
+            <h3>Tu puntaje</h3>
+            <p class="cifra-total" data-total>— / 20</p>
+            <div class="medidor" aria-hidden="true"><span data-medidor style="width:0%"></span></div>
+            <div data-veredicto style="margin-top:.75rem"></div>
+            <button class="boton chico" type="button" data-accion="borrar-rubrica">↺ Borrar mi autoevaluación</button>
+            <p class="pequeno">Rúbrica de la guía de la semana 10 (20 puntos). El producto de la unidad vale el 20 % de la nota final y la nota mínima del curso es 13; la distribución por criterio es una propuesta del curso.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2d. ¿Hallazgo, observación o mejora? -->
+      <div id="panel-clasif" role="tabpanel" aria-labelledby="tab-clasif" class="oculto">
+        <div class="tarjeta">
+          <p>El reporte de avance acumula siete <strong>candidatos a hallazgo</strong>. Antes de la Unidad III, decide qué es cada uno y compara con el razonamiento de la guía. Al final hay dos casos de contraste del registro de deuda técnica.</p>
+          <div class="tipos" aria-label="Convención del curso">
+            <div><strong>🔴 Hallazgo</strong>Hay un criterio identificable (norma, objetivo del Charter de SW1, meta de la matriz) y evidencia verificable de que no se cumple.</div>
+            <div><strong>🟡 Observación</strong>Hay una señal con evidencia, pero todavía no alcanza para afirmar un incumplimiento: falta confirmar.</div>
+            <div><strong>🟢 Oportunidad de mejora</strong>No se incumple ningún criterio; el producto o el proceso podrían hacerse mejor.</div>
+          </div>
+          <p class="pequeno">Convención de trabajo del curso, no texto de una norma. Pregunta clave: ¿puedo nombrar el criterio que no se cumple y tengo evidencia que otro pueda verificar?</p>
+          <div data-candidatos></div>
+          <p class="puntaje" data-clasif-puntaje aria-live="polite"></p>
+          <button class="boton chico" type="button" data-accion="borrar-clasif">↺ Borrar mis respuestas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz de repaso</h2>
+      <p class="bajada">Ocho preguntas de toda la unidad. La retroalimentación es inmediata y tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Normas: ISO/IEC 25010:2023 (modelo de calidad del producto) e ISO/IEC 29110-5-1-2:2025, perfil Básico. Explicaciones propias; nombres en español traducidos por el curso.
+      Datos del caso guía: ramas <code>semana-06</code> a <code>semana-10</code>, en especial <code>proyecto/04-calidad-25010/</code>, <code>05-codigo/</code>, <code>06-valoracion/</code> y <code>07-avance/</code> (organización y equipos ficticios; sistema auditado real).
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 10;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // =====================================================================
+    // 1. Recorrido de la Unidad II
+    // Fuentes (rama semana-10): proyecto/04-calidad-25010/modelo-calidad.md y prioridad-caracteristicas.csv;
+    // 05-codigo/niveles-medicion.md, reporte-medicion-antes.md, inventario-code-smells.md, criterios-valoracion.md,
+    // refactorizaciones.md, comparacion-antes-despues.md, deuda-tecnica.md; 06-valoracion/resultados-valoracion.md;
+    // 07-avance/reporte-avance-u2.md y guion-exposicion-u2.md; 02-gestion-29110/seguimiento.md y registro-seguimiento.csv.
+    // =====================================================================
+    var NODOS = [
+      { id: 's6', x: 110, y: 60, t: 'S6 · Modelo 25010', s: '4 características · 72.2 %' },
+      { id: 's7', x: 330, y: 60, t: 'S7 · Medición', s: '11 smells · CC máx. 7' },
+      { id: 's8', x: 550, y: 60, t: 'S8 · Valoración y RF', s: '11 → 6 smells · 124 ✔' },
+      { id: 's9', x: 780, y: 60, t: 'S9 · Resultados', s: 'global 6.05' },
+      { id: 'av', x: 780, y: 205, t: 'S10 · Control de avance', s: '9 de 16 · +8.4 %' },
+      { id: 'ch', x: 550, y: 205, t: 'Candidatos', s: 'CH-01 a CH-07' },
+      { id: 'pu', x: 330, y: 205, t: 'Producto U2', s: 'E-02 + reporte' },
+      { id: 'u3', x: 110, y: 205, t: 'Unidad III', s: 'CMMI · SCAMPI', atenuado: true }
+    ];
+    var FLECHAS = [
+      { id: 's7', d: 'M195 60 H245' }, { id: 's8', d: 'M415 60 H465' }, { id: 's9', d: 'M635 60 H695' },
+      { id: 'av', d: 'M780 86 V179' }, { id: 'ch', d: 'M695 205 H635' }, { id: 'pu', d: 'M465 205 H415' }, { id: 'u3', d: 'M245 205 H195' }
+    ];
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    FLECHAS.forEach(function (f) { gF.appendChild(s('path', { class: 'flecha ida', 'data-f': f.id, d: f.d })); });
+    var rot1 = s('text', { x: 20, y: 135, class: 'rotulo' }); rot1.textContent = 'Semanas 6 a 9 · se evalúa el producto con la 25010'; gF.appendChild(rot1);
+    var rot2 = s('text', { x: 20, y: 262, class: 'rotulo' }); rot2.textContent = 'Semana 10 · se controla el avance y se presenta el producto'; gF.appendChild(rot2);
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' + (n.atenuado ? ' atenuado' : ''), 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - 85, y: n.y - 26, width: 170, height: 52, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+    function chip(clase, texto) { return '<span class="chip ' + clase + '">' + texto + '</span>'; }
+
+    var PASOS = [
+      { titulo: 'Semana 6 · ¿Qué calidad importa para Rosa?', nodo: 's6', txt: 'S6', color: 'var(--acento)',
+        html: '<p>Iván compara las <strong>9 características</strong> de la ISO/IEC 25010:2023 de dos en dos (36 comparaciones) pensando en la segunda tienda. Pesos: adecuación funcional 20.8 %, seguridad 19.4 %, fiabilidad 18.1 %, mantenibilidad 13.9 %.</p><p>' + chip('acento', 'Regla de corte ≥ 70 %') + ' quedan 4 características (72.2 %) y 12 subcaracterísticas, cada una con su fila en la matriz. Rosa lo valida el 21/04/2027.</p>' },
+      { titulo: 'Semana 7 · Umbrales primero, medición después', nodo: 's7', txt: 'S7', color: 'var(--acento)',
+        html: '<p>Gabriel fija los niveles (26/04) y luego mide (28/04) con <code>medir.sh</code>: 74 clases, 2 198 líneas, 124 pruebas que pasan. Complejidad ciclomática máxima <strong>7</strong>, duplicación <strong>0.32 %</strong>, cobertura 85.8 % de líneas y <strong>60.3 %</strong> de ramas.</p><p>' + chip('error', '6 clases con CBO > 20') + ' la complejidad no es el problema; el acoplamiento sí.</p>' },
+      { titulo: 'Semana 7 · Inventario y prioridad', nodo: 's7', txt: 'CS', color: 'var(--aviso)',
+        html: '<p>Entran al inventario los elementos que pasan el nivel aceptable: <strong>11 code smells</strong> (CS-01 a CS-11). <code>GlobalExceptionHandler</code> concentra 4. Prioridad = impacto × (4 − esfuerzo): CS-09 (duplicado) da 9.</p><p>' + chip('aviso', 'IN-01-D1 no es un smell') + ' el defecto de concurrencia tiene CC 1, no está duplicado y está cubierto: medir no reemplaza inspeccionar.</p>' },
+      { titulo: 'Semana 8 · Criterios y refactorización', nodo: 's8', txt: 'S8', color: 'var(--acento)',
+        html: '<p>Iván escribe la función de valoración 0–10, la escala y la <strong>regla de veto</strong>, y ejecuta RF-01 a RF-03 con las 124 pruebas en verde. Resultado: 11 → <strong>6 smells</strong>, duplicación 0 %, WMC máximo 26 → 18.</p><p>' + chip('aviso', 'Smell nuevo') + ' la primera medición «después» encontró <code>construir()</code> repetido (53 tokens); se corrigió en <code>b14c5d2</code>. Y el CBO de <code>VentaServiceImpl</code> subió de 26 a 27.</p>' },
+      { titulo: 'Semana 9 · El puntaje y su evidencia', nodo: 's9', txt: 'S9', color: 'var(--error)',
+        html: '<p>Gabriel valora (no Iván, por OU1-04): adecuación funcional <strong>5.00</strong> (veto), seguridad <strong>3.33</strong>, fiabilidad <strong>7.50</strong>, mantenibilidad <strong>9.54</strong>. Calidad global <strong>6.05, mínimamente aceptable</strong>.</p><p>' + chip('error', 'Seguridad inaceptable') + ' confidencialidad 0.0 (clave y contraseña versionadas) y responsabilidad 0.0 (las anulaciones no guardan quién ni por qué). Cuatro de ocho metas de producto se cumplen.</p>' },
+      { titulo: 'Semana 9 · ¿Cuánto mejoró la refactorización?', nodo: 's9', txt: 'Δ', color: 'var(--aviso)',
+        html: '<p>Mantenibilidad 9.45 → 9.54; calidad global <strong>6.04 → 6.05</strong>. La refactorización mejoró lo que podía mejorar y casi no movió el total.</p><p>La lección: los problemas que importan para la segunda tienda <strong>no están en la estructura del código</strong>, sino en la concurrencia, los secretos y la trazabilidad de las anulaciones. Eso requiere cambios de comportamiento con sus propias pruebas.</p>' },
+      { titulo: 'Semana 10 · Control de avance (PM.3)', nodo: 'av', txt: '⏱', color: 'var(--aviso)',
+        html: '<p>Al 17/05/2027: <strong>9 de 16 tareas</strong>, 225 horas planificadas y 244 reales: <strong>+19 h (+8.4 %)</strong>, bajo el 10 % del criterio de control. Mayor desviación: T-08 (+6 h) por el smell nuevo.</p><p>' + chip('ok', 'RA-02 ocurrió y se resolvió') + ' CK exigía JDK 25 o superior. El seguimiento, cerrado el 19/05 con T-10, da 250 / 267 h (+6.8 %): misma historia, otra fecha.</p>' },
+      { titulo: 'Siete candidatos a hallazgo', nodo: 'ch', txt: '7', color: 'var(--error)',
+        html: '<p>CH-01 a CH-03 vienen de la Unidad I (aseguramiento, historial de git, Charter de SW1); CH-04 es IN-01-D1; CH-05 y CH-06 salen de la valoración (secretos y anulaciones); CH-07, de la cobertura de ramas.</p><p>' + chip('aviso', '¿Hallazgo, observación o mejora?') + ' decídelo en la cuarta pestaña del simulador antes de la Unidad III.</p>' },
+      { titulo: 'El producto de la Unidad II', nodo: 'pu', txt: '✔', color: 'var(--ok)',
+        html: '<p><strong>E-02 Evaluación de calidad del producto</strong> (modelo, mediciones, smells, refactorización y valoración) más el <strong>reporte integrado de avance</strong> y el <strong>guion de exposición</strong>: 15 minutos en 8 bloques (los cinco integrantes exponen) y 10 de preguntas.</p><p>Siguiente parada: la Unidad III, con el mapeo a CMMI (S11) y las auditorías de gestión, ingeniería y producto (S12 a S14), donde se confirman los candidatos.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    var ORDEN_NODOS = NODOS.map(function (n) { return n.id; });
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) {
+          var dest = f.getAttribute('data-f');
+          f.classList.toggle('activa', ORDEN_NODOS.indexOf(dest) <= ORDEN_NODOS.indexOf(paso.nodo));
+        });
+        paquete.setAttribute('transform', 'translate(' + (n.x + 72) + ',' + (n.y - 30) + ')');
+        circulo.style.fill = paso.color;
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2a. Cronómetro por bloques
+    // Fuente: proyecto/07-avance/guion-exposicion-u2.md (rama semana-10).
+    // =====================================================================
+    var BLOQUES = [
+      { ini: 0, fin: 2, quien: 'Fernanda', dice: 'Estado del proyecto: 9 de 16 tareas, +8.4 % de esfuerzo (225 h planificadas, 244 reales al 17/05), bajo el 10 % del criterio de control.', muestra: 'Reporte integrado de avance §1 (07-avance/reporte-avance-u2.md)' },
+      { ini: 2, fin: 4, quien: 'Iván', dice: 'Por qué estas 4 características: comparación por pares con Rosa; suman 72.2 % del peso.', muestra: 'Modelo de calidad §1 (04-calidad-25010/modelo-calidad.md)' },
+      { ini: 4, fin: 6, quien: 'Gabriel', dice: 'Medición «antes»: complejidad baja (CC máx. 7), acoplamiento alto (6 clases con CBO > 20); los umbrales y su origen.', muestra: 'Reporte de medición y niveles (05-codigo/)' },
+      { ini: 6, fin: 8, quien: 'Iván', dice: 'Refactorización: RF-01 a RF-03 con las 124 pruebas en verde, y el smell nuevo que reveló la medición «después».', muestra: 'Fichas RF y comparación antes/después (05-codigo/)' },
+      { ini: 8, fin: 10, quien: 'Gabriel', dice: 'Valoración: 6.05 global; seguridad 3.33; la refactorización solo movió 0.01 puntos.', muestra: 'Resultados de valoración §1–§3 (06-valoracion/resultados-valoracion.md)' },
+      { ini: 10, fin: 12, quien: 'Helena', dice: 'Del producto a los procesos: qué revisará la Unidad III (CMMI, checklists, entrevistas).', muestra: 'Reporte de avance §5' },
+      { ini: 12, fin: 14, quien: 'Julia', dice: 'Candidatos a hallazgo CH-01 a CH-07: de qué evidencia sale cada uno.', muestra: 'Reporte de avance §3' },
+      { ini: 14, fin: 15, quien: 'Fernanda', dice: 'Cierre: qué le decimos a Rosa hoy.', muestra: 'Reporte de avance §1' },
+      { ini: 15, fin: 25, quien: 'Todos', dice: 'Preguntas del docente y del equipo evaluador par. Responde quien expuso esa parte; el relator anota cada observación literal, sin discutirla.', muestra: 'Borrador de observaciones-u2.md', preg: true }
+    ];
+    var TOTAL = 25 * 60, TARJETA = 13 * 60, CORTE = 15 * 60;
+    var reloj = { t: 0, corriendo: false, vel: 1, ultimo: 0, id: null, bloque: -1, hitos: {} };
+    var $reloj = document.querySelector('[data-reloj]');
+    var $fase = document.querySelector('[data-fase]');
+    var $linea = document.querySelector('[data-linea]');
+    var $actual = document.querySelector('[data-bloque-actual]');
+    var $lista = document.querySelector('[data-lista-bloques]');
+    var $aviso = document.querySelector('[data-aviso-reloj]');
+    var $anuncio = document.querySelector('[data-anuncio]');
+    var $btnIni = document.querySelector('[data-reloj-accion="iniciar"]');
+    var $vel = document.querySelector('[data-velocidad]');
+
+    function mmss(seg) {
+      seg = Math.max(0, Math.floor(seg));
+      return String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0');
+    }
+    function minTxt(b) { return b.ini + '–' + b.fin + ' min'; }
+
+    var segs = BLOQUES.map(function (b) {
+      var d = el('div', { class: 'seg' + (b.preg ? ' preg' : '') });
+      d.style.width = ((b.fin - b.ini) / 25 * 100) + '%';
+      $linea.appendChild(d);
+      return d;
+    });
+    var aguja = el('div', { class: 'aguja' });
+    $linea.appendChild(aguja);
+    var itemsLista = BLOQUES.map(function (b) {
+      var btn = el('button', { type: 'button', 'aria-label': 'Saltar al bloque ' + minTxt(b) + ', ' + b.quien },
+        [el('span', { class: 'min', texto: minTxt(b) }), el('span', { texto: b.quien + ' · ' + b.dice.split(':')[0].split('.')[0] })]);
+      btn.addEventListener('click', function () { reloj.t = b.ini * 60; reloj.hitos = {}; marcarHitosPasados(); dibujarReloj(); });
+      $lista.appendChild(el('li', {}, [btn]));
+      return btn;
+    });
+
+    function indiceBloque(t) {
+      for (var i = 0; i < BLOQUES.length; i++) if (t < BLOQUES[i].fin * 60) return i;
+      return BLOQUES.length - 1;
+    }
+    function marcarHitosPasados() {
+      // Al saltar, no se repiten los avisos que ya quedaron atrás.
+      if (reloj.t >= TARJETA) reloj.hitos.tarjeta = true;
+      if (reloj.t >= CORTE) reloj.hitos.corte = true;
+      $aviso.classList.add('oculto');
+    }
+    function avisar(texto, clase) {
+      $aviso.className = 'estado ' + clase;
+      $aviso.innerHTML = texto;
+    }
+
+    function dibujarReloj() {
+      var t = reloj.t, i = indiceBloque(t), b = BLOQUES[i];
+      $reloj.textContent = mmss(t);
+      if (t < CORTE) $fase.textContent = 'Exposición · quedan ' + mmss(CORTE - t);
+      else if (t < TOTAL) $fase.textContent = 'Preguntas · quedan ' + mmss(TOTAL - t);
+      else $fase.textContent = 'Control de avance terminado';
+      segs.forEach(function (sg, j) { sg.classList.toggle('hecho', j < i || t >= TOTAL); sg.classList.toggle('actual', j === i && t < TOTAL); });
+      aguja.style.left = 'calc(' + (t / TOTAL * 100) + '% - 1px)';
+      itemsLista.forEach(function (btn, j) {
+        if (j === i) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current');
+        btn.classList.toggle('hecho', j < i);
+      });
+      var restan = b.fin * 60 - t;
+      $actual.classList.toggle('preg', !!b.preg);
+      $actual.innerHTML = '<h3>Bloque ' + (i + 1) + ' de ' + BLOQUES.length + ' · ' + esc(minTxt(b)) + '</h3>' +
+        '<p class="pequeno">Quedan <strong>' + mmss(restan) + '</strong> en este bloque.</p>' +
+        '<dl><dt>Quién habla</dt><dd><strong>' + esc(b.quien) + '</strong></dd>' +
+        '<dt>Qué dice</dt><dd>' + esc(b.dice) + '</dd>' +
+        '<dt>Qué muestra</dt><dd>' + esc(b.muestra) + '</dd></dl>';
+      if (i !== reloj.bloque) {
+        reloj.bloque = i;
+        $anuncio.textContent = 'Bloque ' + (i + 1) + ', ' + minTxt(b) + ': habla ' + b.quien + '.';
+      }
+      if (t >= TARJETA && !reloj.hitos.tarjeta) {
+        reloj.hitos.tarjeta = true;
+        avisar('<span class="icono">🟨</span><div><strong>Minuto 13: tarjeta del docente.</strong> Quedan 2 minutos de exposición: termina los candidatos a hallazgo y pasa al cierre con Rosa.</div>', 'aviso');
+        $anuncio.textContent = 'Minuto 13: quedan 2 minutos de exposición.';
+      }
+      if (t >= CORTE && !reloj.hitos.corte) {
+        reloj.hitos.corte = true;
+        avisar('<span class="icono">⛔</span><div><strong>Minuto 15: se corta la exposición.</strong> Empiezan los 10 minutos de preguntas. Practícalas en la pestaña «Preguntas del jurado».</div>', 'error');
+        $anuncio.textContent = 'Minuto 15: fin de la exposición; empiezan las preguntas.';
+      }
+      if (t >= TOTAL) {
+        avisar('<span class="icono">🏁</span><div><strong>Fin del control de avance (25 min).</strong> Ahora el relator ordena las observaciones; el levantamiento es tu actividad autónoma.</div>', 'ok');
+      }
+    }
+
+    function detener() {
+      reloj.corriendo = false;
+      if (reloj.id) { clearInterval(reloj.id); reloj.id = null; }
+      $btnIni.textContent = reloj.t >= TOTAL ? '▶ Iniciar' : (reloj.t > 0 ? '▶ Continuar' : '▶ Iniciar');
+    }
+    function tic() {
+      var ahora = Date.now();
+      reloj.t = Math.min(TOTAL, reloj.t + (ahora - reloj.ultimo) / 1000 * reloj.vel);
+      reloj.ultimo = ahora;
+      dibujarReloj();
+      if (reloj.t >= TOTAL) detener();
+    }
+    $btnIni.addEventListener('click', function () {
+      if (reloj.corriendo) { detener(); return; }
+      if (reloj.t >= TOTAL) { reloj.t = 0; reloj.hitos = {}; $aviso.classList.add('oculto'); }
+      reloj.corriendo = true;
+      reloj.ultimo = Date.now();
+      reloj.id = setInterval(tic, 250);
+      $btnIni.textContent = '⏸ Pausar';
+    });
+    document.querySelector('[data-reloj-accion="siguiente"]').addEventListener('click', function () {
+      var i = indiceBloque(reloj.t);
+      reloj.t = Math.min(TOTAL, BLOQUES[i].fin * 60);
+      reloj.ultimo = Date.now();
+      dibujarReloj();
+      if (reloj.t >= TOTAL) detener();
+    });
+    document.querySelector('[data-reloj-accion="reiniciar"]').addEventListener('click', function () {
+      detener(); reloj.t = 0; reloj.hitos = {}; $aviso.classList.add('oculto'); dibujarReloj(); $btnIni.textContent = '▶ Iniciar';
+    });
+    $vel.addEventListener('change', function () { reloj.vel = Number($vel.value) || 1; });
+    dibujarReloj();
+
+    // =====================================================================
+    // 2b. Banco de preguntas del jurado
+    // Las cuatro primeras vienen de proyecto/07-avance/guion-exposicion-u2.md, «Preguntas que preparamos»;
+    // el resto, de los artefactos de las ramas semana-06 a semana-10 citados en el recorrido.
+    // =====================================================================
+    var BANCO = [
+      { tema: 'Refactorización', quien: 'Iván', p: 'Si la mantenibilidad es excelente, ¿para qué refactorizar?',
+        r: 'Para demostrar el proceso completo y porque GlobalExceptionHandler era la clase más corregida del historial (3 de las 5 correcciones fueron del manejo de errores). El resultado mostró que el riesgo estaba en otra parte: concurrencia, secretos y anulaciones.' },
+      { tema: 'Valoración', quien: 'Gabriel', p: '¿La regla de veto no es arbitraria?',
+        r: 'Es explícita y se escribió en los criterios de valoración (semana 8) antes de valorar (semana 9). Sin ella, un promedio esconde un defecto que hace vender sin stock.' },
+      { tema: 'Valoración', quien: 'Gabriel', p: '¿Por qué los secretos cuentan si es una clave de desarrollo?',
+        r: 'Porque dev-private.pem está en un repositorio público: cualquiera puede firmar tokens válidos para un entorno que use esa clave. Además la contraseña 123456 está en application-dev.yml. Son 2 secretos frente a la meta 0 de MC-11.' },
+      { tema: 'Avance', quien: 'Fernanda', p: '¿Qué harían con +8.4 % de desviación?',
+        r: 'Nada todavía: está bajo el 10 % del criterio de control del plan. Sí adelantamos la preparación de las entrevistas de la Unidad III una semana, que es la respuesta prevista para RA-01.' },
+      { tema: '25010', quien: 'Iván', p: 'La 25010 tiene 9 características. ¿Por qué solo evalúan 4?',
+        r: 'La priorización por pares con Rosa (36 comparaciones) y la regla de corte escrita: se evalúan, en orden, las que suman al menos 70 %. Las 4 primeras suman 72.2 %. Las que quedan fuera se declaran como limitación.' },
+      { tema: '25010', quien: 'Iván', p: '¿Dónde está la calidad en uso en su modelo?',
+        r: 'No está: en la edición 2023 la calidad en uso pasó a la ISO/IEC 25019:2023. La 25010:2023 es el modelo de calidad del producto, con 9 características y 40 subcaracterísticas.' },
+      { tema: 'Métricas', quien: 'Gabriel', p: '¿No eligieron los umbrales para que el sistema salga bien?',
+        r: 'Se fijaron antes de medir (niveles del 26/04, medición del 28/04) y cada uno declara su origen: McCabe y NIST para la complejidad, Checkstyle para el CBO, el pom.xml para las ramas. Los que son decisión del equipo lo dicen.' },
+      { tema: 'Métricas', quien: 'Gabriel', p: '¿Por qué IN-01-D1 no aparece en el inventario de code smells?',
+        r: 'Porque no es un smell sino un defecto de corrección funcional. Las métricas no lo ven (CC 1, sin duplicación, cubierto por pruebas). Se corrige cambiando el comportamiento, no refactorizando: es el candidato CH-04.' },
+      { tema: 'Métricas', quien: 'Gabriel', p: 'Seis controllers y services con CBO > 20: ¿son todos problemas reales?',
+        r: 'No todos. En ProductoController y VentaController parte del CBO son anotaciones de Spring que CK cuenta como dependencias: se documentan como falso positivo parcial (DT-04). En los services y en GlobalExceptionHandler las dependencias son reales.' },
+      { tema: 'Refactorización', quien: 'Iván', p: '¿Cómo demuestran que no cambiaron el comportamiento?',
+        r: 'Las 124 pruebas (104 unitarias y 20 de integración) pasan antes y después, cada refactorización tiene sus commits y la medición «después» usa el mismo comando que la «antes».' },
+      { tema: 'Refactorización', quien: 'Iván', p: '¿Qué empeoró con la refactorización?',
+        r: 'RF-03 acortó VentaServiceImpl.crear de 24 a 16 líneas, pero el CBO de la clase subió de 26 a 27 y su LCOM de 6 a 13. Además el sistema creció 2 clases y 22 líneas. Refactorizar es elegir; lo mostramos en la comparación.' },
+      { tema: 'Valoración', quien: 'Gabriel', p: '¿Por qué seguridad 3.33 si SpotBugs no tiene avisos de prioridad alta?',
+        r: 'SpotBugs solo alimenta la integridad (10). La confidencialidad es 0 por los secretos versionados y la responsabilidad es 0 porque las anulaciones no guardan quién ni por qué: (10 + 0 + 0) / 3 = 3.33.' },
+      { tema: 'Valoración', quien: 'Gabriel', p: 'La calidad global pasó de 6.04 a 6.05. ¿Fue tiempo perdido?',
+        r: 'No: la mantenibilidad subió de 9.45 a 9.54 y quedaron 6 smells de 11. Lo que muestra el 0.01 es que el riesgo para la segunda tienda no está en la estructura del código, y eso orienta la Unidad III.' },
+      { tema: 'Avance', quien: 'Fernanda', p: 'El reporte dice 9 de 16 tareas y el seguimiento 10 de 16. ¿Cuál es correcto?',
+        r: 'Los dos, en su fecha. El reporte es del 17/05 con T-10 en curso (225 / 244 h, +8.4 %); el seguimiento se cerró el 19/05 con T-10 terminada (250 / 267 h, +6.8 %).' },
+      { tema: 'Avance', quien: 'Fernanda', p: '¿Algún riesgo del plan llegó a ocurrir?',
+        r: 'RA-02: CK exigía JDK 25 o superior en la semana 7. Se resolvió y quedó documentado en medir.sh; costó parte de las +4 h de T-07. RA-04 (romper el sistema) no ocurrió: 124 pruebas en verde.' },
+      { tema: 'Avance', quien: 'Fernanda', p: '¿Por qué CH-02 es un candidato y no un hallazgo?',
+        r: 'Es la observación OBS-01: el historial no sirve para medir el ritmo (57 commits en 8.6 horas de un día), pero eso no prueba aún que el proceso no se siguió. Se confirmará o descartará en la auditoría de gestión de la semana 12.' }
+    ];
+    var $tema = document.querySelector('[data-filtro-tema]');
+    var $area = document.querySelector('[data-jurado-area]');
+    var $contador = document.querySelector('[data-jurado-contador]');
+    var TEMAS = ['25010', 'Métricas', 'Refactorización', 'Valoración', 'Avance'];
+    TEMAS.forEach(function (t) { $tema.appendChild(el('option', { value: t, texto: t })); });
+    var hechas = Curso.almacen.leer('s10-jurado', []);
+
+    function contar() {
+      var pool = BANCO.filter(function (q) { return !$tema.value || q.tema === $tema.value; });
+      var vistas = pool.filter(function (q) { return hechas.indexOf(BANCO.indexOf(q)) >= 0; }).length;
+      $contador.textContent = 'Practicaste ' + vistas + ' de ' + pool.length + ' preguntas' + ($tema.value ? ' del tema ' + $tema.value : '') + '.';
+    }
+    function mostrarPregunta() {
+      var pool = BANCO.map(function (q, i) { return i; }).filter(function (i) { return !$tema.value || BANCO[i].tema === $tema.value; });
+      var nuevas = pool.filter(function (i) { return hechas.indexOf(i) < 0; });
+      var origen = nuevas.length ? nuevas : pool;
+      var i = origen[Math.floor(Math.random() * origen.length)];
+      var q = BANCO[i];
+      if (hechas.indexOf(i) < 0) { hechas.push(i); Curso.almacen.guardar('s10-jurado', hechas); }
+      var resp = el('div', { class: 'respuesta-modelo oculto', id: 'resp-jurado' }, [
+        el('p', { html: '<strong>Respuesta modelo</strong> (responde ' + esc(q.quien) + '): ' + esc(q.r) })
+      ]);
+      var btn = el('button', { type: 'button', class: 'boton', 'aria-expanded': 'false', 'aria-controls': 'resp-jurado', texto: '👁 Mostrar respuesta modelo' });
+      btn.addEventListener('click', function () {
+        var abierta = resp.classList.toggle('oculto') === false;
+        btn.setAttribute('aria-expanded', abierta ? 'true' : 'false');
+        btn.textContent = abierta ? '🙈 Ocultar respuesta modelo' : '👁 Mostrar respuesta modelo';
+      });
+      $area.innerHTML = '';
+      $area.appendChild(el('p', {}, [el('span', { class: 'chip acento', texto: q.tema })]));
+      $area.appendChild(el('p', { class: 'pregunta-jurado', texto: '«' + q.p + '»' }));
+      $area.appendChild(el('p', { class: 'pequeno', texto: (nuevas.length ? '' : 'Ya practicaste todas las de este tema; se repite una. ') + 'Responde en voz alta en menos de un minuto y cita un archivo del repositorio.' }));
+      $area.appendChild(el('div', { class: 'controles' }, [btn]));
+      $area.appendChild(resp);
+      contar();
+    }
+    document.querySelector('[data-jurado="otra"]').addEventListener('click', mostrarPregunta);
+    document.querySelector('[data-jurado="reiniciar"]').addEventListener('click', function () {
+      hechas = []; Curso.almacen.borrar('s10-jurado'); contar();
+      $area.innerHTML = '<p class="bajada">Banco reiniciado. Pulsa «Pregunta al azar».</p>';
+    });
+    $tema.addEventListener('change', contar);
+    contar();
+
+    // =====================================================================
+    // 2c. Autoevaluación con la rúbrica
+    // Fuente: rúbrica de docs/curso/sesiones/semana-10-evaluacion-unidad-2.md (20 puntos; propuesta del curso).
+    // Peso del producto (20 %) y nota mínima (13): curso/calendario.json.
+    // =====================================================================
+    var RUBRICA = [
+      { id: 'c1', nombre: '1. Modelo de calidad y priorización', max: 3, niveles: [
+        [3, 'Excelente', 'Edición 2023; priorización reproducible con razones; regla de corte; limitaciones; validado con el cliente.'],
+        [2, 'Bueno', 'Modelo completo, pero sin razones de la priorización o sin validación.'],
+        [1, 'En proceso', 'Características elegidas sin priorizar o con nombres de la 25010:2011.'],
+        [0, 'Inicial', 'Sin modelo.']] },
+      { id: 'c2', nombre: '2. Niveles, mediciones y code smells', max: 4, niveles: [
+        [4, 'Excelente', 'Umbrales con origen fijados antes de medir; medición reproducible; reporte contra la matriz; inventario priorizado con fórmula.'],
+        [3, 'Bueno', 'Falta el origen de algún umbral o la priorización no tiene fórmula.'],
+        [2, 'En proceso', 'Mediciones sin datos crudos o sin niveles.'],
+        [1, 'Inicial', 'Números de una herramienta sin interpretar (0 si no hay mediciones).']] },
+      { id: 'c3', nombre: '3. Valoración, refactorización y deuda técnica', max: 4, niveles: [
+        [4, 'Excelente', 'Función, escala, agregación y veto escritos antes; fichas RF con commit y pruebas; medición «después» que muestra también lo que empeoró; deuda registrada.'],
+        [3, 'Bueno', 'Falta la medición «después» de alguna refactorización o la deuda no tiene principal.'],
+        [2, 'En proceso', 'Refactorización sin pruebas antes y después.'],
+        [1, 'Inicial', 'Sin criterios de valoración (0 si tampoco hay refactorización).']] },
+      { id: 'c4', nombre: '4. Evaluación y resultados', max: 4, niveles: [
+        [4, 'Excelente', 'Puntajes por subcaracterística con evidencia, por característica y global; respuesta a la matriz; valoró alguien independiente; limitaciones.'],
+        [3, 'Bueno', 'Falta la respuesta a la matriz o las limitaciones.'],
+        [2, 'En proceso', 'Puntaje global sin el detalle que lo explica.'],
+        [1, 'Inicial', 'Valoración sin evidencia (0 si no hay valoración).']] },
+      { id: 'c5', nombre: '5. Control de avance', max: 2, niveles: [
+        [2, 'Excelente', 'Seguimiento al día que coincide con el reporte; desviación con acción; riesgos actualizados; candidatos a hallazgo trazados.'],
+        [1, 'Bueno', 'Falta el estado de los riesgos o los candidatos no tienen origen.'],
+        [0, 'Inicial', 'Sin reporte de avance.']] },
+      { id: 'c6', nombre: '6. Exposición y respuestas', max: 3, niveles: [
+        [3, 'Excelente', 'En tiempo; todos exponen mostrando el repositorio; responden con evidencia y fecha.'],
+        [2, 'Bueno', 'Se pasan del tiempo o un integrante no expone.'],
+        [1, 'En proceso', 'Leen diapositivas o una cifra se presenta sin su advertencia.'],
+        [0, 'Inicial', 'No exponen.']] }
+    ];
+    var $form = document.querySelector('[data-rubrica]');
+    var $total = document.querySelector('[data-total]');
+    var $medidor = document.querySelector('[data-medidor]');
+    var $veredicto = document.querySelector('[data-veredicto]');
+    function misNotas() { return Curso.almacen.leer('s10-rubrica', {}); }
+
+    RUBRICA.forEach(function (c) {
+      var fs = el('fieldset', { class: 'criterio' });
+      fs.appendChild(el('legend', { texto: c.nombre + ' · ' + c.max + ' pts' }));
+      var cont = el('div', { class: 'niveles' });
+      c.niveles.forEach(function (n, j) {
+        var idr = c.id + '-' + j;
+        var input = el('input', { type: 'radio', name: c.id, id: idr, value: String(n[0]) });
+        var lab = el('label', { for: idr }, [input, el('span', { class: 'pts', texto: n[0] + ' pts' }),
+          el('span', { html: '<strong>' + esc(n[1]) + '.</strong> ' + esc(n[2]) })]);
+        cont.appendChild(lab);
+      });
+      fs.appendChild(cont);
+      $form.appendChild(fs);
+    });
+    (function restaurar() {
+      var r = misNotas();
+      Object.keys(r).forEach(function (k) {
+        var inp = $form.querySelector('input[name="' + k + '"][id="' + k + '-' + r[k] + '"]');
+        if (inp) inp.checked = true;
+      });
+    })();
+
+    function calcular() {
+      var suma = 0, faltan = [], bajos = [], guardar = {};
+      RUBRICA.forEach(function (c) {
+        var sel = $form.querySelector('input[name="' + c.id + '"]:checked');
+        if (!sel) { faltan.push(c.nombre); return; }
+        guardar[c.id] = sel.id.split('-')[1];
+        var v = Number(sel.value);
+        suma += v;
+        if (v < c.max) bajos.push({ c: c, v: v });
+      });
+      Curso.almacen.guardar('s10-rubrica', guardar);
+      $total.textContent = (faltan.length === RUBRICA.length ? '—' : suma) + ' / 20';
+      $medidor.style.width = (suma / 20 * 100) + '%';
+      $medidor.parentNode.classList.toggle('excede', suma < 13 && faltan.length === 0);
+      if (faltan.length) {
+        $veredicto.innerHTML = '<p class="pequeno">Te falta valorar ' + faltan.length + ' criterio' + (faltan.length > 1 ? 's' : '') + '. Sé honesto: valora con la evidencia que hay hoy en tu repositorio, no con la que piensas subir.</p>';
+        return;
+      }
+      var aporte = (suma / 20 * 20 * 0.2).toFixed(1);
+      var ok = suma >= 13;
+      var html = '<div class="estado ' + (ok ? 'ok' : 'error') + '"><span class="icono">' + (ok ? '✅' : '⚠️') + '</span><div><strong>' +
+        (ok ? 'Por encima de la nota mínima (13).' : 'Por debajo de la nota mínima (13).') + '</strong> Con ' + suma + ' / 20, el producto aportaría ' + aporte +
+        ' de los 4 puntos que vale en la nota final (20 % de 20).</div></div>';
+      if (bajos.length) {
+        bajos.sort(function (a, b) { return (b.c.max - b.v) - (a.c.max - a.v); });
+        html += '<p><strong>Dónde ganar puntos antes de exponer:</strong></p><ul>' + bajos.map(function (x) {
+          return '<li>' + esc(x.c.nombre) + ': ' + x.v + ' de ' + x.c.max + ' (pierdes ' + (x.c.max - x.v) + ')</li>';
+        }).join('') + '</ul>';
+      } else {
+        html += '<p>Nivel excelente en los seis criterios. Comprueba cada casilla de la lista de verificación de la guía antes de confiarte.</p>';
+      }
+      $veredicto.innerHTML = html;
+    }
+    $form.addEventListener('change', calcular);
+    $form.addEventListener('submit', function (e) { e.preventDefault(); });
+    document.querySelector('[data-accion="borrar-rubrica"]').addEventListener('click', function () {
+      Curso.almacen.borrar('s10-rubrica'); $form.reset(); calcular();
+    });
+    calcular();
+
+    // =====================================================================
+    // 2d. ¿Hallazgo, observación o mejora?
+    // Candidatos: proyecto/07-avance/reporte-avance-u2.md §3 (rama semana-10). Criterios y evidencias:
+    // mapa-procesos-12207.md, reporte-metricas-proceso.md (OBS-01), acta-revision-01.md, acta-inspeccion-01.md,
+    // 06-valoracion/resultados-valoracion.md y evidencias-manuales.csv, 03-charter/matriz-calidad.csv,
+    // 05-codigo/niveles-medicion.md. Contrastes: 05-codigo/deuda-tecnica.csv (DT-05 y DT-06).
+    // La clasificación es el razonamiento de la guía (convención del curso), que se confirmará en S12 a S15.
+    // =====================================================================
+    var CAND = [
+      { id: 'CH-01', origen: 'Mapa de procesos · S1', tipo: 'hallazgo',
+        texto: 'Sin aseguramiento de la calidad independiente (12207, proceso 7.2.3).',
+        porque: 'Criterio: el proceso 7.2.3 de la 12207. Evidencia: el mapa no encuentra plan ni registros de revisión independiente; es el único ❌. Se confirmará con entrevistas en la auditoría de gestión (S12).' },
+      { id: 'CH-02', origen: 'Métricas de proceso · S2', tipo: 'observacion', alt: 'hallazgo',
+        texto: 'El historial de git no sirve para medir el ritmo del proceso (OBS-01).',
+        porque: 'El propio reporte la llama observación OBS-01 y dice que «se confirmará o descartará». Los 57 commits en 8.6 horas prueban que el historial no describe el ritmo, pero no prueban todavía que el proceso no se siguió.',
+        defensa: 'Decir «hallazgo» es defendible si citas 6.3.7 Medición (los datos deben ser válidos para la necesidad de información); aun así, falta pedir al Equipo Puente otra evidencia del ritmo en S12.' },
+      { id: 'CH-03', origen: 'Revisión RV-01 · S2', tipo: 'hallazgo',
+        texto: 'El Charter de SW1 no refleja la decisión del servidor local ni los 13 RF.',
+        porque: 'Criterio: coherencia entre artefactos (ítem CA-05). Evidencia: el Charter cita 12 RF cuando la línea base tiene 13 y presupuesta un servidor en la nube cuando DA-05 eligió uno local. En RV-01 se llamaron «observaciones» porque así se llaman en una revisión; en la auditoría, con criterio y evidencia, son hallazgo.' },
+      { id: 'CH-04', origen: 'Inspección IN-01 · S2', tipo: 'hallazgo',
+        texto: 'Venta concurrente de la última unidad (IN-01-D1) sin prueba que lo detecte (IN-01-D2).',
+        porque: 'Hallazgo mayor. Criterios: OE-2 del Charter de SW1 («0 ventas con stock insuficiente») y MC-10 (0 defectos mayores abiertos). Evidencia: lectura línea por línea, sin @Version ni @Lock, y ninguna prueba de ventas concurrentes. Corrección funcional: 0.0.' },
+      { id: 'CH-05', origen: 'Valoración · S9', tipo: 'hallazgo',
+        texto: 'Clave privada y contraseña versionadas.',
+        porque: 'Hallazgo mayor. Criterio: MC-11, 0 secretos versionados (confidencialidad). Evidencia: dev-private.pem en el repositorio público de LP2 y la contraseña 123456 en application-dev.yml. Confidencialidad: 0.0.' },
+      { id: 'CH-06', origen: 'Valoración · S9', tipo: 'hallazgo',
+        texto: 'Las anulaciones no registran usuario ni motivo (OE-4 de SW1).',
+        porque: 'Criterio: OE-4 del Charter de SW1, «100 % de anulaciones con usuario y motivo». Evidencia: PATCH /ventas/{id}/anular recibe solo el id y la entidad Venta no guarda quién ni por qué. Responsabilidad: 0.0.' },
+      { id: 'CH-07', origen: 'Medición · S7', tipo: 'hallazgo', alt: 'mejora',
+        texto: 'Cobertura de ramas 60.3 % frente a la meta de 70 %.',
+        porque: 'Hallazgo menor. La meta MC-08 de la matriz, aprobada por Rosa, no se cumple, y la regla de la Unidad I es informarlo, no mover la meta. Es menor: queda en el nivel aceptable (vale 7.41) y el umbral del pom.xml del sistema (55 %) sí se cumple.',
+        defensa: 'Decir «mejora» es defendible si citas que el umbral propio del Equipo Puente (pom.xml, 55 %) se cumple y que ya está como deuda DT-08; lo que no vale es ocultarlo.' },
+      { id: 'DT-06', origen: 'Contraste · deuda técnica', tipo: 'mejora', contraste: true,
+        texto: '26 números mágicos (Checkstyle) en configuración y servicios.',
+        porque: 'No incumple ninguna meta de la matriz ni un objetivo del Equipo Puente. Moverlos a constantes con nombre o a application.yml mejora la analizabilidad: es deuda de prioridad baja (3 h).' },
+      { id: 'DT-05', origen: 'Contraste · deuda técnica', tipo: 'mejora', contraste: true,
+        texto: 'AuthServiceImpl.registrar tiene 24 líneas (método largo).',
+        porque: 'Ninguna meta fija las líneas por método y la autenticación casi no cambia (interés bajo, 1 h). Extraer la validación del usuario es una mejora, no un hallazgo.' }
+    ];
+    var NOMBRE = { hallazgo: 'hallazgo', observacion: 'observación', mejora: 'oportunidad de mejora' };
+    var $cand = document.querySelector('[data-candidatos]');
+    var $clasP = document.querySelector('[data-clasif-puntaje]');
+    function misClas() { return Curso.almacen.leer('s10-clasif', {}); }
+    function resultado(c, r) { return !r ? '' : (r === c.tipo ? 'acierto' : (r === c.alt ? 'defendible' : 'fallo')); }
+    function dibujarCand() {
+      var r = misClas();
+      $cand.innerHTML = '';
+      CAND.forEach(function (c, i) {
+        var res = resultado(c, r[c.id]);
+        var caja = el('div', { class: 'cand' + (res ? ' ' + res : '') });
+        caja.appendChild(el('h3', { id: 'cand-' + i, html: esc(c.id) + ' <span class="chip' + (c.contraste ? '' : ' acento') + '">' + esc(c.origen) + '</span>' }));
+        caja.appendChild(el('p', { texto: c.texto }));
+        var grupo = el('div', { class: 'botones-tipo', role: 'group', 'aria-labelledby': 'cand-' + i });
+        [['hallazgo', '🔴 Hallazgo'], ['observacion', '🟡 Observación'], ['mejora', '🟢 Mejora']].forEach(function (op) {
+          var b = el('button', { type: 'button', class: 'boton chico', 'aria-pressed': r[c.id] === op[0] ? 'true' : 'false', texto: op[1] });
+          b.addEventListener('click', function () {
+            var rr = misClas(); rr[c.id] = op[0]; Curso.almacen.guardar('s10-clasif', rr);
+            dibujarCand();
+            var f = $cand.querySelectorAll('.cand')[i].querySelector('[aria-pressed="true"]');
+            if (f) f.focus();
+          });
+          grupo.appendChild(b);
+        });
+        caja.appendChild(grupo);
+        if (res) {
+          var clase = res === 'acierto' ? 'ok' : (res === 'defendible' ? 'aviso' : 'error');
+          var icono = res === 'acierto' ? '✅' : (res === 'defendible' ? '🤔' : '❌');
+          var cab = res === 'acierto' ? 'Coincides con la guía: ' + NOMBRE[c.tipo] + '.'
+            : (res === 'defendible' ? 'Defendible, pero la guía lo trata como ' + NOMBRE[c.tipo] + '.' : 'La guía lo trata como ' + NOMBRE[c.tipo] + '.');
+          var extra = res === 'defendible' && c.defensa ? '<br><em>Cuándo vale tu respuesta:</em> ' + esc(c.defensa) : '';
+          caja.appendChild(el('div', { class: 'estado ' + clase, html:
+            '<span class="icono">' + icono + '</span><div><strong>' + esc(cab) + '</strong> ' + esc(c.porque) + extra + '</div>' }));
+        }
+        $cand.appendChild(caja);
+      });
+      var resp = CAND.filter(function (c) { return r[c.id]; });
+      var aciertos = resp.filter(function (c) { return r[c.id] === c.tipo; }).length;
+      var defend = resp.filter(function (c) { return r[c.id] === c.alt; }).length;
+      $clasP.textContent = 'Clasificaste ' + resp.length + ' de ' + CAND.length + ' · Coincidencias: ' + aciertos + (defend ? ' · Defendibles: ' + defend : '') +
+        (resp.length === CAND.length ? (aciertos + defend === CAND.length ? ' · ¡Criterio de auditor calibrado! 🎉' : ' · Recuerda: lo decide el criterio que no se cumple y la evidencia, no lo grave que suene.') : '');
+    }
+    document.querySelector('[data-accion="borrar-clasif"]').addEventListener('click', function () {
+      Curso.almacen.borrar('s10-clasif'); dibujarCand();
+    });
+    dibujarCand();
+
+    Curso.pestanas(document.querySelector('.pestanas'));
+
+    // =====================================================================
+    // 3. Quiz de repaso (cifras de las ramas semana-06 a semana-10)
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Cuántas características y subcaracterísticas tiene la ISO/IEC 25010:2023 y dónde quedó la calidad en uso?',
+          opciones: ['8 y 31; la calidad en uso sigue en la 25010', '9 y 40; la calidad en uso pasó a la ISO/IEC 25019', '9 y 40; la calidad en uso pasó a la ISO/IEC 25002', '4 y 12; las demás son opcionales'],
+          correcta: 1, explicacion: 'La edición 2023 tiene 9 características y 40 subcaracterísticas (se agrega protección; usabilidad y portabilidad pasan a capacidad de interacción y flexibilidad). La calidad en uso está en la 25019:2023.' },
+        { texto: 'En la priorización por pares del caso, ¿por qué se evalúan solo 4 características?',
+          opciones: ['Porque la norma exige evaluar 4', 'Porque las demás no aplican a un backend', 'Porque la regla de corte escrita evalúa las que, en orden, suman al menos el 70 % del peso: 4 suman 72.2 %', 'Porque Rosa eligió las 4 que prefería'],
+          correcta: 2, explicacion: 'Adecuación funcional (20.8 %), seguridad (19.4 %), fiabilidad (18.1 %) y mantenibilidad (13.9 %) suman 72.2 %. Las que quedan fuera se declaran como limitación.' },
+        { texto: '¿Por qué el Equipo Faro fijó los niveles de medición antes de medir?',
+          opciones: ['Para que el resultado no influya en el criterio', 'Porque la herramienta lo exige', 'Para que el sistema salga mejor', 'Porque la 25010 define los umbrales'],
+          correcta: 0, explicacion: 'Niveles del 26/04 y medición del 28/04. La 25010 define qué característica medir, no cuánto es suficiente: por eso cada umbral declara su origen.' },
+        { texto: 'IN-01-D1 (dos cajas venden la última unidad) no aparece en el inventario de code smells. ¿Por qué?',
+          opciones: ['Porque está en el frontend', 'Porque es un defecto de corrección funcional, no un smell: las métricas no lo ven y se corrige cambiando el comportamiento', 'Porque la refactorización ya lo corrigió', 'Porque su complejidad ciclomática es mayor que 10'],
+          correcta: 1, explicacion: 'El método tiene CC 1, no está duplicado y está cubierto. RF-03 tocó VentaServiceImpl.crear, pero el defecto sigue ahí: es el candidato CH-04.' },
+        { texto: 'Prioridad = impacto × (4 − esfuerzo). CS-09 (duplicado) tiene impacto 3 y esfuerzo 1. ¿Qué prioridad obtiene?',
+          opciones: ['3', '4', '6', '9'],
+          correcta: 3, explicacion: '3 × (4 − 1) = 9: la más alta del inventario. Por eso fue la primera refactorización, RF-01.' },
+        { texto: 'La seguridad tiene integridad 10.0, confidencialidad 0.0 y responsabilidad 0.0. ¿Cuál es su puntaje?',
+          opciones: ['10.00', '5.00', '3.33', '0.00 por la regla de veto'],
+          correcta: 2, explicacion: 'Promedio de sus subcaracterísticas: (10 + 0 + 0) / 3 = 3.33, nivel inaceptable. El veto solo impide subir por encima de «mínimamente aceptable»; aquí el promedio ya está por debajo.' },
+        { texto: 'La refactorización llevó la calidad global de 6.04 a 6.05. ¿Qué concluye el caso guía?',
+          opciones: ['Que la refactorización estuvo mal hecha', 'Que hay que cambiar los pesos', 'Que el riesgo para la segunda tienda no está en la estructura del código, sino en concurrencia, secretos y anulaciones', 'Que la mantenibilidad empeoró'],
+          correcta: 2, explicacion: 'La mantenibilidad subió de 9.45 a 9.54 y los smells bajaron de 11 a 6. Lo que pesa en el global son reglas de negocio y seguridad: eso requiere cambios de comportamiento.' },
+        { texto: 'Al 17/05/2027 hay 225 horas planificadas y 244 reales. El criterio de control del plan es replanificar si la desviación acumulada supera el 10 %. ¿Qué corresponde?',
+          opciones: ['Replanificar: la desviación es de 19 %', 'Mantener el plan: +19 h son +8.4 %, bajo el 10 %, con una acción preventiva para RA-01', 'Reducir las horas reales en el registro', 'Cerrar el proyecto antes'],
+          correcta: 1, explicacion: '(244 − 225) / 225 = 8.4 %. No se replanifica, pero el reporte decide preparar las entrevistas de la Unidad III con una semana de anticipación.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

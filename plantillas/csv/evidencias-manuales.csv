@@ -1,0 +1,8 @@
+﻿id,descripcion,valor,fuente
+defectos_mayores_abiertos,Defectos mayores abiertos en reglas de negocio,,
+requisitos_must,Requerimientos Must de la línea base,,
+requisitos_must_con_prueba_que_pasa,Requerimientos Must con un caso de prueba que pasa,,
+secretos_versionados,Secretos versionados en los repositorios del producto,,
+operaciones_sensibles_sin_registro,Operaciones sensibles sin registro de usuario y motivo,,
+escenarios_criticos_sin_prueba,Escenarios críticos sin prueba automatizada,,
+pruebas_rollback,Pruebas de recuperación ante error a mitad de una operación,,

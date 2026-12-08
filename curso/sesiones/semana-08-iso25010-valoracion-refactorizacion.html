@@ -1,0 +1,3690 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · Calidad y madurez del software: NTP ISO/IEC 12207, ISO/IEC 29110, ISO/IEC 25010, CMMI y SCAMPI">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-08-iso25010-valoracion-refactorizacion.html">
+      
+      
+        <link rel="prev" href="semana-07-iso25010-metricas-code-smells.html">
+      
+      
+        <link rel="next" href="semana-09-iso25010-evaluacion-resultados.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software II · Sistema de Ventas - S8 · ISO/IEC 25010: criterios de valoración y refactorización</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-8-isoiec-25010-criterios-de-valoracion-y-refactorizacion" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software II · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S8 · ISO/IEC 25010: criterios de valoración y refactorización
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software II · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sistema-auditado.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema auditado y mediciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de conformación del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-inspeccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de inspección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-revision.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de revisión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/checklist-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/comparacion-pares.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación por pares de características de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/criterios-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criterios de valoración de métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/deuda-tecnica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de deuda técnica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de trabajo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-metrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de métrica de proceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-refactorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/guion-sustentacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guion de sustentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/inventario-code-smells.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventario de code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-procesos-12207.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-calidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/modelo-calidad-25010.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de calidad del producto (ISO/IEC 25010:2023)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/niveles-medicion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Niveles de medición de las métricas de código
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/observaciones-levantamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observaciones y su levantamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-proyecto-29110.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan del proyecto (ISO/IEC 29110)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-auditoria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema que resuelve la auditoría (o el desarrollo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-implementacion-si.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de Implementación de Software (SI) aplicado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-seguimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de seguimiento (estado de avance)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/reporte-avance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporte integrado de avance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/resultados-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resultados de la valoración de calidad (ISO/IEC 25010)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-iso12207-modelamiento-procesos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-iso12207-metricas-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-iso29110-gestion-proyecto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · ISO/IEC 29110: Gestión del Proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-iso29110-implementacion-software.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · ISO/IEC 29110: Implementación de Software (ingeniería)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-06-iso25010-modelo-calidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · ISO/IEC 25010: modelo de calidad, características internas y externas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-07-iso25010-metricas-code-smells.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · ISO/IEC 25010: métricas de código fuente y code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · ISO/IEC 25010: criterios de valoración y refactorización
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-08-iso25010-valoracion-refactorizacion.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · ISO/IEC 25010: criterios de valoración y refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-renovar-por-dentro-y-comprobarlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Renovar por dentro y comprobarlo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#de-la-medicion-a-la-valoracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De la medición a la valoración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-cuatro-funciones-de-valoracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las cuatro funciones de valoración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactorizar-cambiar-la-forma-no-lo-que-hace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refactorizar: cambiar la forma, no lo que hace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tecnicas-de-refactorizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Técnicas de refactorización
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactorizar-no-es-corregir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refactorizar no es corregir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deuda-tecnica-lo-que-no-se-corrige-tambien-se-gestiona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deuda técnica: lo que no se corrige también se gestiona
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-criterios-de-valoracion-de-la-cifra-a-la-puntuacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Criterios de valoración: de la cifra a la puntuación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-las-tres-refactorizaciones-commit-por-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Las tres refactorizaciones, commit por commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-medir-despues-la-comparacion-y-el-smell-que-nadie-esperaba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Medir después: la comparación y el smell que nadie esperaba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-el-registro-de-deuda-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · El registro de deuda técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-refactorizacion-con-arbitro-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «Refactorización con árbitro» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-valora-tres-metricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Valora tres métricas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-disena-un-introduce-parameter-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Diseña un Introduce Parameter Object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-paga-dt-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Paga DT-05
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-09-iso25010-evaluacion-resultados.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · ISO/IEC 25010: evaluación del software y documentación de resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-10-evaluacion-unidad-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · De corazón, aunque nadie revise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Balanzas justas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Calcular antes de construir
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Sobre la roca, antes de la lluvia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · El oído que escucha la corrección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Lo primero, primero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Examinar nuestros caminos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Renovar por dentro y comprobarlo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Hablar verdad con el prójimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · A mitad del camino
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-renovar-por-dentro-y-comprobarlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Renovar por dentro y comprobarlo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#de-la-medicion-a-la-valoracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De la medición a la valoración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-cuatro-funciones-de-valoracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las cuatro funciones de valoración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactorizar-cambiar-la-forma-no-lo-que-hace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refactorizar: cambiar la forma, no lo que hace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tecnicas-de-refactorizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Técnicas de refactorización
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactorizar-no-es-corregir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refactorizar no es corregir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deuda-tecnica-lo-que-no-se-corrige-tambien-se-gestiona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deuda técnica: lo que no se corrige también se gestiona
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-criterios-de-valoracion-de-la-cifra-a-la-puntuacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Criterios de valoración: de la cifra a la puntuación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-las-tres-refactorizaciones-commit-por-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Las tres refactorizaciones, commit por commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-medir-despues-la-comparacion-y-el-smell-que-nadie-esperaba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Medir después: la comparación y el smell que nadie esperaba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-el-registro-de-deuda-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · El registro de deuda técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-refactorizacion-con-arbitro-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «Refactorización con árbitro» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-valora-tres-metricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Valora tres métricas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-disena-un-introduce-parameter-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Diseña un Introduce Parameter Object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-paga-dt-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Paga DT-05
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW2-corp-sales/raw/main/docs/curso/sesiones/semana-08-iso25010-valoracion-refactorizacion.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-8-isoiec-25010-criterios-de-valoracion-y-refactorizacion">Semana 8 · ISO/IEC 25010: criterios de valoración y refactorización<a class="headerlink" href="#semana-8-isoiec-25010-criterios-de-valoracion-y-refactorizacion" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Calidad del software con ISO/IEC 25010</td>
+<td style="text-align: center;">8 de 16</td>
+<td>03/05–09/05/2027</td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-07"><code>semana-07</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-08"><code>semana-08</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 1 h autónoma</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-renovar-por-dentro-y-comprobarlo">🙏 Meditación (3–5 min) · Renovar por dentro y comprobarlo<a class="headerlink" href="#meditacion-35-min-renovar-por-dentro-y-comprobarlo" title="Permanent link">&para;</a></h2>
+<p><strong>Dimensión del carácter:</strong> Ejecución</p>
+<p><strong>Lectura:</strong> Romanos 12:2</p>
+<p><strong>Idea central del pasaje:</strong> Pablo invita a no amoldarse a la forma de pensar de este tiempo, sino a dejarse transformar por la renovación de la mente. Esa renovación tiene un fruto práctico: poder comprobar qué es lo bueno, lo agradable y lo perfecto que Dios quiere.</p>
+<p>Hay una frase que sostiene mucho código malo: «funciona, no lo toques». Es amoldarse. Esta semana el Equipo Faro hizo lo contrario con el Sistema de Ventas: cambió la forma por dentro (separó clases, extrajo métodos) sin cambiar lo que el sistema hace por fuera, y antes de dar el paso siguiente lo <strong>comprobó</strong> con 124 pruebas en verde. Fíjate en el orden del pasaje: primero la renovación y después la capacidad de comprobar. Un cambio que no se puede verificar es solo una opinión. Y la renovación no es un golpe de una vez: el equipo hizo un commit por refactorización, midió y descubrió que había dejado un duplicado nuevo, y lo corrigió. Ejecutar bien es eso: pasos pequeños, honestos, comprobados. En tu aprendizaje autónomo pasa igual: no basta con «ya lo entiendo»; renueva tu forma de trabajar y ponla a prueba con evidencia.</p>
+<p><strong>Para dialogar:</strong> ¿Qué parte de tu forma de trabajar sigue en «funciona, no lo toques», y qué prueba te daría confianza para cambiarla?</p>
+<p><strong>Aplicación práctica:</strong> Esta semana haz una sola refactorización en tu código, con las pruebas en verde antes y después, en un commit propio que diga qué cambiaste y cómo lo comprobaste.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>La <a href="semana-07-iso25010-metricas-code-smells.html">semana pasada</a> tu equipo <strong>midió</strong> el código y armó un inventario priorizado de <em>code smells</em>. Hoy haces dos cosas con esas cifras:</p>
+<ol>
+<li><strong>Valorarlas.</strong> Un CBO de 27 o una cobertura de ramas de 60.3 % no se pueden sumar entre sí. Los <strong>criterios de valoración</strong> convierten cada
+   métrica en una <strong>puntuación de 0 a 10</strong> comparable, con una escala de interpretación y una <strong>regla de veto</strong>. Con ellos, la semana 9 podrá
+   agregar las puntuaciones por subcaracterística y característica de la ISO/IEC 25010:2023.</li>
+<li><strong>Mejorar el código sin romperlo.</strong> <strong>Refactorizas</strong> los <em>smells</em> de mayor prioridad: cambias la estructura <strong>sin cambiar el comportamiento</strong>,
+   con las pruebas en verde antes y después, un commit por refactorización, y vuelves a medir para demostrar el efecto.</li>
+</ol>
+<p>Al terminar, tu equipo tendrá en su repositorio: los <strong>criterios de valoración</strong>, las <strong>fichas de refactorización</strong>, la <strong>comparación antes/después</strong>
+y el <strong>registro de deuda técnica</strong> (lo que decidiste no corregir todavía, con su costo). Todo eso alimenta el producto de la Unidad 2: el avance
+del proyecto integrador con la <strong>evaluación de calidad según la ISO/IEC 25010</strong>.</p>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Lee este caso <strong>hipotético</strong> (lo armamos para la clase; las dos trampas son reales y frecuentes).</p>
+<blockquote>
+<p>Un equipo recibe la orden de «limpiar el código antes de la auditoría». En un solo commit de 1 400 líneas cambia nombres, separa tres clases
+y, de paso, «arregla» un cálculo de descuento que le parecía raro. El analizador estático ahora muestra 40 % menos avisos y el jefe celebra.
+Dos semanas después, los clientes con tarjeta de fidelidad pagan de más: el cálculo «raro» era una regla de negocio. Nadie sabe qué línea
+del commit gigante lo causó, y deshacerlo borraría también lo bueno.</p>
+</blockquote>
+<p>En grupos de tres, durante <strong>7 minutos</strong>:</p>
+<ol>
+<li>¿Ese commit era una <strong>refactorización</strong>? ¿Qué parte sí y qué parte no?</li>
+<li>¿Qué <strong>evidencia</strong> debieron tener antes de tocar el código y después de cada cambio?</li>
+<li>«40 % menos avisos» ¿prueba que el código mejoró? ¿Qué otra cifra mirarían?</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Refactorizar es cambiar la <strong>estructura</strong> sin cambiar el <strong>comportamiento</strong>. Cambiar un cálculo es corregir (o romper) una regla de negocio: eso
+es otra cosa y necesita su propio análisis. Y sin pruebas en verde antes y después, «no cambió nada» es una opinión. Hoy verás cómo el
+Equipo Faro refactorizó tres <em>smells</em> del Sistema de Ventas en <strong>commits separados</strong>, con <strong>124 pruebas</strong> como red, y cómo la medición «después»
+le mostró un problema que <strong>él mismo</strong> había introducido.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<h3 id="de-la-medicion-a-la-valoracion">De la medición a la valoración<a class="headerlink" href="#de-la-medicion-a-la-valoracion" title="Permanent link">&para;</a></h3>
+<p>La ISO/IEC 25010:2023 dice <strong>qué</strong> características y subcaracterísticas mirar (por ejemplo, Mantenibilidad: modularidad, reusabilidad,
+analizabilidad, modificabilidad y capacidad de prueba), pero no <strong>cuánto</strong> es suficiente ni cómo juntar números distintos. Eso lo decide el
+equipo evaluador y lo <strong>declara antes de valorar</strong>, igual que los umbrales de la semana 7.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Pregunta</th>
+<th>Ejemplo del caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medir</td>
+<td>¿Cuánto vale la métrica?</td>
+<td>Cobertura de ramas = 60.3 % (JaCoCo)</td>
+</tr>
+<tr>
+<td>Nivel</td>
+<td>¿Es bueno, aceptable o inaceptable?</td>
+<td>Bueno ≥ 70 %, aceptable ≥ 55 % (<code>niveles.json</code>) → 🟡 aceptable</td>
+</tr>
+<tr>
+<td><strong>Valorar</strong></td>
+<td>¿Qué puntuación de 0 a 10 le corresponde?</td>
+<td>6 + 4 × (60.3 − 55)/(70 − 55) = <strong>7.4</strong></td>
+</tr>
+<tr>
+<td>Agregar</td>
+<td>¿Cuánto vale la subcaracterística y la característica?</td>
+<td>Promedios y pesos (semana 9)</td>
+</tr>
+<tr>
+<td>Decidir</td>
+<td>¿Qué le decimos a Rosa?</td>
+<td>Escala de interpretación y regla de veto</td>
+</tr>
+</tbody>
+</table>
+<h3 id="las-cuatro-funciones-de-valoracion">Las cuatro funciones de valoración<a class="headerlink" href="#las-cuatro-funciones-de-valoracion" title="Permanent link">&para;</a></h3>
+<p>B es el umbral <strong>bueno</strong> y A el <strong>aceptable</strong> (los de <code>niveles.json</code>). Todas devuelven un número entre 0 y 10.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de métrica</th>
+<th>Puntuación</th>
+<th>Para qué métricas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proporción</strong> de elementos que cumplen</td>
+<td><code>10 × cumplen / medidos</code></td>
+<td>Clases con CBO ≤ 20, métodos con ≤ 20 líneas</td>
+</tr>
+<tr>
+<td><strong>Menos es mejor</strong></td>
+<td>10 si v ≤ B · <code>10 − 4 × (v − B)/(A − B)</code> si B &lt; v ≤ A · <code>6 × A / v</code> si v &gt; A</td>
+<td>Densidad de duplicación</td>
+</tr>
+<tr>
+<td><strong>Más es mejor</strong></td>
+<td>10 si v ≥ B · <code>6 + 4 × (v − A)/(B − A)</code> si A ≤ v &lt; B · <code>6 × v / A</code> si v &lt; A</td>
+<td>Cobertura de líneas y de ramas</td>
+</tr>
+<tr>
+<td><strong>Cero o nada</strong></td>
+<td>10 si el conteo es 0 · 0 si es 1 o más</td>
+<td>Pruebas que fallan, secretos, defectos mayores</td>
+</tr>
+</tbody>
+</table>
+<p>Fíjate en el diseño: en el tramo entre B y A la puntuación baja de 10 a 6 de forma lineal; por debajo de lo aceptable cae <strong>debajo de 6</strong>.
+Así, el umbral aceptable coincide con el borde inferior de «Mínimamente aceptable» en la escala:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Puntuación</th>
+<th>Nivel</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">9.0 – 10</td>
+<td>Excelente</td>
+<td>Cumple la meta con margen</td>
+</tr>
+<tr>
+<td style="text-align: center;">7.0 – 8.9</td>
+<td>Satisfactorio</td>
+<td>Cumple o casi; vigilar</td>
+</tr>
+<tr>
+<td style="text-align: center;">5.0 – 6.9</td>
+<td>Mínimamente aceptable</td>
+<td>Requiere un plan de mejora</td>
+</tr>
+<tr>
+<td style="text-align: center;">0 – 4.9</td>
+<td>Inaceptable</td>
+<td>Debe corregirse antes de crecer a la segunda tienda</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Regla de veto.</strong> Un promedio puede esconder un defecto grave. Si una métrica de tipo «cero o nada» falla en <strong>corrección funcional</strong> o en
+<strong>confidencialidad</strong>, la característica no puede quedar por encima de «Mínimamente aceptable», aunque el promedio dé más. Nueve métricas
+excelentes no compensan vender dos veces la última unidad (IN-01-D1).</p>
+</div>
+<h3 id="refactorizar-cambiar-la-forma-no-lo-que-hace">Refactorizar: cambiar la forma, no lo que hace<a class="headerlink" href="#refactorizar-cambiar-la-forma-no-lo-que-hace" title="Permanent link">&para;</a></h3>
+<p><strong>Refactorizar</strong> es mejorar la estructura interna del código <strong>sin cambiar su comportamiento observable</strong>. Se hace en pasos pequeños y cada paso
+se comprueba. Las reglas que siguió el Equipo Faro (y que seguirás tú):</p>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pruebas en verde <strong>antes</strong> de empezar</td>
+<td>Si ya fallan, no sabrás si la falla es tuya</td>
+</tr>
+<tr>
+<td>Un <strong>commit por refactorización</strong></td>
+<td>Si algo se rompe, se revierte solo ese paso; el historial cuenta qué se hizo</td>
+</tr>
+<tr>
+<td>Pruebas en verde <strong>después</strong> de cada commit</td>
+<td>Es la evidencia de que el comportamiento no cambió</td>
+</tr>
+<tr>
+<td><strong>Medir</strong> después con el mismo comando</td>
+<td>Demuestra el efecto y detecta <em>smells</em> nuevos</td>
+</tr>
+<tr>
+<td>No mezclar con correcciones de defectos</td>
+<td>Corregir <strong>cambia</strong> el comportamiento: es otra decisión, con otra evidencia</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    V["Pruebas en verde: 124"] --&gt; R["Refactorizar: un commit"]
+    R --&gt; P["Pruebas otra vez"]
+    P --&gt;|"fallan"| X["Revertir el commit"]
+    X --&gt; R
+    P --&gt;|"verdes"| M["Medir con medir.sh"]
+    M --&gt;|"smell nuevo"| C["Corregir: otro commit"]
+    C --&gt; P
+    M --&gt;|"sin smells nuevos"| D["Comparar antes y después y registrar la deuda"]</code></pre>
+<h3 id="tecnicas-de-refactorizacion">Técnicas de refactorización<a class="headerlink" href="#tecnicas-de-refactorizacion" title="Permanent link">&para;</a></h3>
+<p>Los nombres vienen del catálogo clásico de refactorizaciones de Martin Fowler (<em>Refactoring</em>); se usan en inglés porque así aparecen en los IDE.</p>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Smell que ataca</th>
+<th>Qué haces</th>
+<th>En el caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Extract Method</em></td>
+<td>Método largo</td>
+<td>Sacas un trozo con sentido propio a un método con nombre</td>
+<td>RF-03: <code>crearDetalle</code> sale de <code>VentaServiceImpl.crear</code></td>
+</tr>
+<tr>
+<td><em>Extract Class</em></td>
+<td>Clase grande, baja cohesión, código duplicado entre clases</td>
+<td>Mueves un grupo de responsabilidades a una clase nueva</td>
+<td>RF-01: <code>CuerpoError</code>; RF-02: <code>ErroresHttpHandler</code></td>
+</tr>
+<tr>
+<td><em>Move Method</em></td>
+<td>Un método vive en la clase equivocada o está repetido en dos</td>
+<td>Lo llevas a la clase que tiene sus datos o que todos usan</td>
+<td>Corrección de RF-02: <code>construir()</code> pasa a <code>CuerpoError.respuesta()</code></td>
+</tr>
+<tr>
+<td><em>Replace Magic Number with Symbolic Constant</em></td>
+<td>Números sin nombre</td>
+<td>Creas una constante con nombre (o lo pasas a configuración)</td>
+<td>DT-06: 26 números mágicos, como <code>3600</code> en <code>CorsConfig</code></td>
+</tr>
+<tr>
+<td><em>Introduce Parameter Object</em></td>
+<td>Los mismos parámetros viajan juntos</td>
+<td>Los agrupas en un objeto</td>
+<td><code>buscar</code>, <code>reporte</code> y <code>topProductos</code> reciben <code>(desde, hasta)</code> (lectura del curso, no está en el inventario)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="refactorizar-no-es-corregir">Refactorizar no es corregir<a class="headerlink" href="#refactorizar-no-es-corregir" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Refactorización</th>
+<th>Corrección de un defecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comportamiento observable</td>
+<td><strong>No cambia</strong></td>
+<td><strong>Cambia</strong> (a propósito)</td>
+</tr>
+<tr>
+<td>Pruebas existentes</td>
+<td>Pasan igual, sin tocarlas</td>
+<td>Se agrega una prueba que fallaba y ahora pasa</td>
+</tr>
+<tr>
+<td>Ejemplo del caso</td>
+<td>RF-01 a RF-03</td>
+<td>IN-01-D1: dos cajas venden la última unidad; corregirlo exige un bloqueo o <code>@Version</code></td>
+</tr>
+<tr>
+<td>Dónde se registra</td>
+<td>Ficha de refactorización</td>
+<td>Hallazgo y plan de acción (Unidad 3)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="deuda-tecnica-lo-que-no-se-corrige-tambien-se-gestiona">Deuda técnica: lo que no se corrige también se gestiona<a class="headerlink" href="#deuda-tecnica-lo-que-no-se-corrige-tambien-se-gestiona" title="Permanent link">&para;</a></h3>
+<p>La <strong>deuda técnica</strong> es el costo futuro de una decisión cómoda de hoy (la metáfora la propuso Ward Cunningham). Tiene dos partes:</p>
+<ul>
+<li><strong>Principal:</strong> las horas que cuesta corregirla.</li>
+<li><strong>Interés:</strong> cuánto encarece <strong>cada cambio</strong> mientras no se paga. Una clase que casi no cambia cobra poco interés; la clase central de las ventas cobra mucho.</li>
+</ul>
+<p>No toda la deuda se paga: se <strong>prioriza</strong> por interés y se registra con su estado (pagada, abierta o aceptada) para que sea una <strong>decisión visible</strong>
+y no un olvido. En la ISO/IEC 25010 la deuda de código afecta sobre todo a la Mantenibilidad, pero también puede tocar Fiabilidad o Seguridad
+(por ejemplo, la falta de pruebas de concurrencia).</p>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 8:</strong> <a href="https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-08/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-08/index.html"><code>docs/interactivo/semana-08/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>Con el inventario de la semana 7 (11 <em>smells</em>, tres de ellos priorizados para refactorizar), el <em>Equipo Faro</em> dedicó la semana 8 a la tarea
+<strong>T-08 Criterios de valoración y refactorización</strong>. Iván diseñó los criterios y ejecutó las refactorizaciones; Gabriel las valoró (por la
+observación OU1-04 de independencia: quien refactoriza no se califica a sí mismo). Primero mira qué cambió:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>diff<span class="w"> </span>semana-07<span class="w"> </span>semana-08<span class="w"> </span>--stat<span class="w"> </span>--<span class="w"> </span>proyecto/
+<span class="c1">#  proyecto/05-codigo/criterios-valoracion.md          (nuevo)</span>
+<span class="c1">#  proyecto/05-codigo/refactorizaciones.md             (nuevo: RF-01 a RF-03)</span>
+<span class="c1">#  proyecto/05-codigo/comparacion-antes-despues.md     (nuevo)</span>
+<span class="c1">#  proyecto/05-codigo/deuda-tecnica.md y .csv          (nuevos)</span>
+<span class="c1">#  proyecto/05-codigo/medicion-despues/                (nueva medición completa)</span>
+<span class="c1">#  proyecto/05-codigo/medicion-despues-intento-1/      (la medición que encontró el smell nuevo)</span>
+<span class="c1">#  proyecto/02-gestion-29110/registro-seguimiento.csv  (+1 fila: T-08)</span>
+</code></pre></div>
+<h3 id="bloque-a-criterios-de-valoracion-de-la-cifra-a-la-puntuacion">Bloque A · Criterios de valoración: de la cifra a la puntuación<a class="headerlink" href="#bloque-a-criterios-de-valoracion-de-la-cifra-a-la-puntuacion" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-08/proyecto/05-codigo/criterios-valoracion.md"><code>criterios-valoracion.md</code></a> (versión 1.0, 05/05/2027).</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica la <strong>base</strong> del documento: los niveles de medición (semana 7) y el modelo de calidad (semana 6). Los criterios no inventan umbrales:
+  usan los B y A de <code>niveles.json</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recalcula a mano los cuatro ejemplos de la sección 1 con las fórmulas de la teoría:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Dato del caso</th>
+<th>Cálculo</th>
+<th style="text-align: center;">Puntuación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proporción</td>
+<td>44 de las 50 clases con CBO en <code>medicion-antes/clases.csv</code> tienen CBO ≤ 20</td>
+<td>10 × 44 / 50</td>
+<td style="text-align: center;"><strong>8.8</strong></td>
+</tr>
+<tr>
+<td>Menos es mejor</td>
+<td>Duplicación 0.32 % con B = 3</td>
+<td>v ≤ B</td>
+<td style="text-align: center;"><strong>10</strong></td>
+</tr>
+<tr>
+<td>Más es mejor</td>
+<td>Ramas 60.3 % con B = 70, A = 55</td>
+<td>6 + 4 × 5.3 / 15</td>
+<td style="text-align: center;"><strong>7.4</strong></td>
+</tr>
+<tr>
+<td>Cero o nada</td>
+<td>1 defecto mayor abierto (IN-01-D1)</td>
+<td>conteo ≥ 1</td>
+<td style="text-align: center;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comprueba la proporción con los datos crudos (de las 74 clases de <code>clases.csv</code>, CK mide 50; las demás no tienen CBO):</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-08:proyecto/05-codigo/medicion-antes/clases.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
+<span class="s2">import csv, sys</span>
+<span class="s2">f = [r for r in csv.DictReader(sys.stdin) if r['cbo']]</span>
+<span class="s2">ok = sum(int(r['cbo']) &lt;= 20 for r in f)</span>
+<span class="s2">print(ok, 'de', len(f), '-&gt;', round(10 * ok / len(f), 1))"</span>
+<span class="c1"># 44 de 50 -&gt; 8.8</span>
+</code></pre></div>
+<p>Cambia <code>medicion-antes</code> por <code>medicion-despues</code> y repite: obtendrás <strong>47 de 52 → 9.0</strong>. La misma función, aplicada antes y después, muestra la mejora.
+- [ ] Lee la sección 3, <strong>Agregación</strong>: subcaracterística = promedio de sus métricas; característica = promedio de sus subcaracterísticas; calidad
+  global = suma ponderada de las <strong>4 características evaluadas</strong> con los pesos de la priorización por pares de la semana 6, normalizados:
+  20.8 + 19.4 + 18.1 + 13.9 = 72.2 → <strong>28.8 %</strong> Adecuación funcional, <strong>26.9 %</strong> Seguridad, <strong>25.1 %</strong> Fiabilidad y <strong>19.3 %</strong> Mantenibilidad.
+- [ ] Lee la <strong>regla de veto</strong> y aplícala a MC-10: con IN-01-D1 abierto, Adecuación funcional no podrá pasar de «Mínimamente aceptable» en la semana 9,
+  dé lo que dé el promedio.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Valora la cobertura de <strong>líneas</strong> de la medición «después» (85.7 %, B = 80, A = 70) y la densidad de duplicación del
+<strong>intento 1</strong> (0.36 %, B = 3, A = 5). ¿En qué nivel de la escala queda cada una? (Las dos dan <strong>10</strong>: Excelente. Ojo: la duplicación del intento 1
+puntúa 10 aunque había un <em>smell</em> nuevo. La valoración del sistema y el inventario de <em>smells</em> miran cosas distintas; necesitas los dos.)</p>
+</div>
+<h3 id="bloque-b-las-tres-refactorizaciones-commit-por-commit">Bloque B · Las tres refactorizaciones, commit por commit<a class="headerlink" href="#bloque-b-las-tres-refactorizaciones-commit-por-commit" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-08/proyecto/05-codigo/refactorizaciones.md"><code>refactorizaciones.md</code></a>.
+La regla está en la cabecera: <strong>las 124 pruebas (104 unitarias + 20 de integración) deben pasar antes y después; un commit por refactorización</strong>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lista los commits que tocaron el sistema auditado (en orden, el más reciente arriba):</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>semana-07..semana-08<span class="w"> </span>--<span class="w"> </span>sistema-auditado/
+<span class="c1"># 3a7af8c Devuelve el javadoc de validarRango a su método y aclara las semanas de LP2 en ErroresHttpHandler</span>
+<span class="c1"># 179a85e Corrige el cierre de clase de los dos handlers de errores</span>
+<span class="c1"># b14c5d2 RF-02: lleva la respuesta de error a CuerpoError.respuesta</span>
+<span class="c1"># b242875 RF-03: extrae crearDetalle de VentaServiceImpl.crear</span>
+<span class="c1"># b407185 RF-02: separa los errores del protocolo HTTP en ErroresHttpHandler</span>
+<span class="c1"># bdc1753 RF-01: extrae CuerpoError para el formato único de los errores de la API</span>
+</code></pre></div>
+<p>Cada mensaje dice <strong>qué</strong> refactorización es. <code>179a85e</code> solo arregla el formato del cierre de las dos clases (<code>}}</code> → <code>}</code> en dos líneas) y <code>3a7af8c</code> solo toca comentarios: RF-03 había dejado el javadoc de <code>validarRango</code> encima de <code>crearDetalle</code>. Hasta un cambio de comentarios va en su propio commit y con las pruebas en verde.
+- [ ] <strong>RF-01 · Extract Class</strong> (CS-09, código duplicado de 75 tokens). Mira el diff:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>bdc1753<span class="w"> </span>--stat
+git<span class="w"> </span>show<span class="w"> </span>bdc1753<span class="w"> </span>--<span class="w"> </span><span class="s1">'*RespuestaErrorJson.java'</span>
+</code></pre></div>
+<p>Antes, <code>GlobalExceptionHandler</code> y <code>RespuestaErrorJson</code> armaban <strong>cada uno</strong> el mapa <code>{timestamp, status, error, message, path}</code>. Ahora los dos
+  llaman a <code>CuerpoError.crear(status, mensaje, path)</code>. El JSON que recibe el frontend es <strong>idéntico</strong>: eso es lo que comprueban las pruebas.
+- [ ] <strong>RF-02 · Extract Class</strong> (CS-02 CBO 26, CS-07 LCOM 136, CS-08 WMC 26 en <code>GlobalExceptionHandler</code>). Los <strong>8 handlers del protocolo HTTP</strong>
+  (400 de parámetros y JSON, 404 de ruta, 405, 415) pasan a <code>ErroresHttpHandler</code>:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>b407185<span class="w"> </span>--stat
+git<span class="w"> </span>show<span class="w"> </span>semana-08:sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/exception/ErroresHttpHandler.java<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="m">28</span>,38p
+</code></pre></div>
+<p>Lee el comentario sobre <code>@Order(Ordered.HIGHEST_PRECEDENCE)</code>: Spring prueba los <code>@RestControllerAdvice</code> en orden, y <code>GlobalExceptionHandler</code>
+  tiene un handler de <code>Exception</code> que <strong>también</strong> sabría atender un 405. Sin la prioridad, podría responder 500 en lugar de 405: el
+  comportamiento cambiaría. Por eso la prueba de integración <code>ErroresHttpIT</code> comprueba 400, 404, 405 y 415 de punta a punta.
+- [ ] <strong>RF-03 · Extract Method</strong> (CS-11, <code>VentaServiceImpl.crear</code> con 24 líneas):</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>b242875
+</code></pre></div>
+<p><code>crearDetalle(linea)</code> valida el producto, descuenta el stock y fija el precio vigente; <code>crear</code> arma la cabecera y suma. Resultado: <code>crear</code> baja
+  de <strong>24 a 16 líneas</strong> y <code>crearDetalle</code> tiene <strong>11</strong>. Lo que <strong>no</strong> cambia: el defecto IN-01-D1 sigue ahí, porque corregirlo cambia el comportamiento.
+- [ ] <strong>Corre las pruebas tú mismo</strong> en tu clon (necesitas JDK 21; en Windows define <code>JAVA_HOME</code> a mano y usa <code>mvnw.cmd</code>):</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-08
+<span class="nb">cd</span><span class="w"> </span>sistema-auditado/sales-backend
+<span class="nv">JAVA_HOME</span><span class="o">=</span><span class="k">$(</span>/usr/libexec/java_home<span class="w"> </span>-v<span class="w"> </span><span class="m">21</span><span class="k">)</span><span class="w"> </span>./mvnw<span class="w"> </span><span class="nb">test</span><span class="w">      </span><span class="c1"># macOS; en Linux: JAVA_HOME=/ruta/al/jdk-21 ./mvnw test</span>
+<span class="c1"># Resultado esperado: Tests run: 104, Failures: 0, Errors: 0, Skipped: 0 · BUILD SUCCESS</span>
+<span class="nb">cd</span><span class="w"> </span>../..
+herramientas/medicion/medir.sh<span class="w"> </span>/tmp/mi-medicion<span class="w"> </span>--integracion<span class="w">   </span><span class="c1"># Docker: + 20 pruebas de integración y la medición completa</span>
+</code></pre></div>
+<p>Para ver la red de seguridad en acción, vuelve a <code>semana-07</code> y corre lo mismo: también 104 en verde. <strong>Mismas pruebas, mismo resultado, otra
+  estructura.</strong> Revisa con <code>git diff semana-07 semana-08 --stat -- sistema-auditado/sales-backend/src/test</code>: no se tocó <strong>ninguna</strong> prueba.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> ¿Por qué el Equipo Faro hizo un commit por refactorización (y uno más para cada arreglo) y no uno solo? Responde pensando en qué pasaría si <code>ErroresHttpIT</code> fallara después
+de RF-02. (Con un commit por refactorización se revierte solo <code>b407185</code>; RF-01 y RF-03 quedan intactos y el historial explica cada paso.)</p>
+</div>
+<h3 id="bloque-c-medir-despues-la-comparacion-y-el-smell-que-nadie-esperaba">Bloque C · Medir después: la comparación y el smell que nadie esperaba<a class="headerlink" href="#bloque-c-medir-despues-la-comparacion-y-el-smell-que-nadie-esperaba" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-08/proyecto/05-codigo/comparacion-antes-despues.md"><code>comparacion-antes-despues.md</code></a>.
+«Antes» y «después» salen del <strong>mismo comando</strong> (<code>medir.sh &lt;salida&gt; --integracion</code>); si no, la comparación no vale.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara los dos resúmenes desde la terminal:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>diff<span class="w"> </span>&lt;<span class="o">(</span>git<span class="w"> </span>show<span class="w"> </span>semana-08:proyecto/05-codigo/medicion-antes/resumen.csv<span class="o">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>&lt;<span class="o">(</span>git<span class="w"> </span>show<span class="w"> </span>semana-08:proyecto/05-codigo/medicion-despues/resumen.csv<span class="o">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Antes</th>
+<th style="text-align: right;">Después</th>
+<th style="text-align: center;">Cambio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code smells</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;"><strong>6</strong></td>
+<td style="text-align: center;">✅ −5</td>
+</tr>
+<tr>
+<td>Clases con CBO &gt; 20</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: center;">✅ −1</td>
+</tr>
+<tr>
+<td>WMC máximo</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;"><strong>18</strong></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>CBO máximo</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: center;">🔺 +1 (<code>VentaServiceImpl</code>)</td>
+</tr>
+<tr>
+<td>Bloques duplicados / densidad</td>
+<td style="text-align: right;">1 / 0.32 %</td>
+<td style="text-align: right;"><strong>0 / 0 %</strong></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Métodos con más de 20 líneas</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Avisos de Checkstyle</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: center;">✅ −1</td>
+</tr>
+<tr>
+<td>Pruebas que pasan</td>
+<td style="text-align: right;">124 de 124</td>
+<td style="text-align: right;"><strong>124 de 124</strong></td>
+<td style="text-align: center;">= comportamiento intacto</td>
+</tr>
+<tr>
+<td>Cobertura de líneas / ramas</td>
+<td style="text-align: right;">85.8 % / 60.3 %</td>
+<td style="text-align: right;">85.7 % / 60.3 %</td>
+<td style="text-align: center;">=</td>
+</tr>
+<tr>
+<td>Clases / LOC</td>
+<td style="text-align: right;">74 / 2 198</td>
+<td style="text-align: right;">76 / 2 220</td>
+<td style="text-align: center;">+2 clases, +22 líneas</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ahora mira la <strong>primera</strong> medición «después», la que hicieron justo tras <code>b407185</code> y <code>b242875</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-08:proyecto/05-codigo/medicion-despues-intento-1/smells.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Código
+<span class="c1"># CS-06,Código duplicado,ErroresHttpHandler:136-143 y GlobalExceptionHandler:114-121,tokens repetidos,53,&gt;= 50,CPD</span>
+</code></pre></div>
+<p>Al separar la clase, el método privado <code>construir()</code> quedó <strong>copiado en los dos handlers</strong> (53 tokens). RF-02 resolvía cuatro <em>smells</em> y creaba
+  uno nuevo: el intento 1 tenía <strong>7</strong> <em>smells</em>, densidad 0.36 %. La corrección <code>b14c5d2</code> movió el método a <code>CuerpoError.respuesta()</code> (<em>Move Method</em>)
+  y la segunda medición dio <strong>6</strong> <em>smells</em> y <strong>0</strong> duplicados. <strong>Sin medir después, no lo habrían visto.</strong> Por eso T-08 costó +6 h (31 frente a 25)
+  y la acción del registro de seguimiento dice: «Medir siempre después de refactorizar».
+- [ ] Lee la tabla de <strong>clases tocadas</strong>. <code>GlobalExceptionHandler</code> pasó de 168 LOC, WMC 26, CBO 26 y LCOM 136 a dos clases de menos de 100 líneas
+  con CBO 16 cada una: salió del inventario en sus <strong>cuatro</strong> <em>smells</em>.
+- [ ] Lee la <strong>lectura</strong> de la sección 3, la parte incómoda: RF-03 bajó el método largo pero <strong>subió</strong> el CBO de <code>VentaServiceImpl</code> de 26 a 27 y su LCOM de
+  6 a 13 (una dependencia más y un método que no comparte atributos). <strong>Refactorizar es elegir:</strong> el método se lee mejor y la clase sigue siendo un problema.
+  Y el tamaño total <strong>creció</strong>: menos líneas no es la meta; responsabilidades claras sí.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> La cobertura de ramas no cambió (60.3 %). ¿Es un fallo de la refactorización? (No: refactorizar no agrega pruebas, solo
+reorganiza el código. MC-08 sigue sin cumplirse y eso va a la deuda técnica como DT-08, no a la cuenta de RF-01 a RF-03.)</p>
+</div>
+<h3 id="bloque-d-el-registro-de-deuda-tecnica">Bloque D · El registro de deuda técnica<a class="headerlink" href="#bloque-d-el-registro-de-deuda-tecnica" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-08/proyecto/05-codigo/deuda-tecnica.md"><code>deuda-tecnica.md</code></a> y su
+<a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-08/proyecto/05-codigo/deuda-tecnica.csv"><code>deuda-tecnica.csv</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Suma el principal por estado desde la terminal:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-08:proyecto/05-codigo/deuda-tecnica.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F,<span class="w"> </span><span class="s1">'NR&gt;1 {h[$9]+=$7; n[$9]++} END {for (e in h) print e, n[e], "ítems", h[e], "h"}'</span>
+<span class="c1"># Pagada 3 ítems 5.5 h  ·  Abierta 7 ítems 44 h  ·  Aceptada 2 ítems 2 h</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las columnas de una fila: <code>origen</code> (el <em>smell</em> o la herramienta), <code>caracteristica_25010</code>, <strong><code>interes</code></strong>, <strong><code>principal_horas</code></strong>, <code>prioridad</code>,
+  <code>estado</code> y <code>decision</code>. La prioridad sale del interés, no del tamaño:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Deuda</th>
+<th>Interés</th>
+<th style="text-align: right;">Principal</th>
+<th style="text-align: center;">Prioridad</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DT-03</td>
+<td><code>VentaServiceImpl</code> con CBO 27</td>
+<td>Alto: la venta es el proceso central</td>
+<td style="text-align: right;">10 h</td>
+<td style="text-align: center;"><strong>Alta</strong></td>
+<td>Separar el registro de la anulación y el reporte</td>
+</tr>
+<tr>
+<td>DT-09</td>
+<td>No hay pruebas de ventas concurrentes</td>
+<td>Alto: oculta IN-01-D1</td>
+<td style="text-align: right;">4 h</td>
+<td style="text-align: center;"><strong>Alta</strong></td>
+<td>Prueba con dos hilos que venden la última unidad</td>
+</tr>
+<tr>
+<td>DT-08</td>
+<td>Cobertura de ramas 60.3 % (meta 70 %)</td>
+<td>Medio: ramas de error sin probar</td>
+<td style="text-align: right;">12 h</td>
+<td style="text-align: center;">Media</td>
+<td>Pruebas de las ramas de error de los services</td>
+</tr>
+<tr>
+<td>DT-01</td>
+<td><code>AuthServiceImpl</code> con CBO 24</td>
+<td>Bajo: la autenticación casi no cambia</td>
+<td style="text-align: right;">6 h</td>
+<td style="text-align: center;">Baja</td>
+<td>Aceptada hasta la segunda tienda</td>
+</tr>
+<tr>
+<td>DT-04</td>
+<td>Controllers con CBO 25 y 26</td>
+<td>Bajo: parte del CBO son anotaciones de Spring</td>
+<td style="text-align: right;">0 h</td>
+<td style="text-align: center;">Baja</td>
+<td>Falso positivo parcial documentado</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa que <strong>DT-09 es deuda de Fiabilidad</strong>, no de Mantenibilidad: la deuda técnica no es solo «código feo».</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en la nota del final: los IDs de los <em>smells</em> «después» cambian porque <code>resumir.py</code> los <strong>renumera</strong> en cada medición (CS-06 «antes» era
+  <code>VentaServiceImpl</code>; CS-06 «después» es <code>AuthServiceImpl.registrar</code>). La columna <code>origen</code> conserva el ID original para no perder la trazabilidad.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa el costo acumulado en el registro de seguimiento: de T-01 a T-08, <strong>200 h planificadas y 217 reales (+17 h, +8.5 %)</strong>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-08:proyecto/02-gestion-29110/registro-seguimiento.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1
+</code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control D.</strong> IN-01-D1 no aparece como deuda técnica ni como refactorización. ¿Dónde está y por qué? (Es un <strong>defecto</strong>: corregirlo cambia
+el comportamiento. Se reporta como hallazgo y pesa en la regla de veto. Lo que sí está en la deuda es DT-09: la <strong>falta de la prueba</strong> que lo haría visible.)</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con <strong>tu proyecto</strong>. Partes del inventario de <em>smells</em> y de la medición «antes» de la semana 7.</p>
+<p><strong>🔎 Ruta de auditoría.</strong> No tocas el repositorio del equipo auditado: trabajas sobre <strong>tu copia</strong> del sistema (como <code>sistema-auditado/</code> del caso guía).</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Escribe los criterios con la <a href="../../plantillas/criterios-valoracion.html">plantilla de criterios de valoración</a>: para cada métrica de tu
+  matriz de calidad, su función (proporción, menos es mejor, más es mejor, cero o nada), sus umbrales B y A y un ejemplo calculado con tu medición
+  «antes». Incluye la escala, la agregación con los pesos de tu priorización de la semana 6 y la regla de veto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Elige <strong>2 o 3 smells</strong> de prioridad alta de tu inventario y refactorízalos en tu copia, con la <a href="../../plantillas/ficha-refactorizacion.html">plantilla de ficha de
+  refactorización</a>: pruebas en verde antes, un commit por refactorización, pruebas en verde después.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Mide <strong>después</strong> con el mismo comando y guarda la salida en <code>medicion-despues/</code>. Si aparece un <em>smell</em> nuevo, corrígelo en otro commit,
+  guarda la medición que lo mostró y cuéntalo en la ficha.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Escribe la comparación antes/después (sistema y clases tocadas) e incluye lo que <strong>empeoró</strong>, si algo empeoró.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>5.</strong> Registra la deuda que no pagarás con la <a href="../../plantillas/deuda-tecnica.html">plantilla de registro de deuda técnica</a> y su
+  <a href="../../plantillas/csv/deuda-tecnica.csv">CSV vacío</a>.</li>
+</ul>
+<p><strong>🛠️ Ruta de desarrollo.</strong> Refactorizas <strong>tu propio</strong> código: es la mejor forma de aprender a hacerlo con red.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Define los criterios de valoración de las métricas de código que prometiste en tu matriz de calidad (misma plantilla).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Elige <strong>1 o 2 smells</strong> de tu código (un método largo, una clase con demasiadas responsabilidades, un duplicado). Si no tienes pruebas
+  que cubran esa parte, <strong>escríbelas primero</strong>, en un commit aparte: sin red no se refactoriza.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Refactoriza con pruebas en verde antes y después, <strong>un commit por refactorización</strong> con el ID de la ficha en el mensaje
+  (por ejemplo, <code>RF-01: extrae calcularSubtotal de Pedido.cerrar</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Mide antes y después con la misma herramienta (la de tu CI) y llena la ficha y la comparación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>5.</strong> Registra en la deuda técnica lo que decidiste dejar para después, con su interés.</li>
+</ul>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+<th style="text-align: center;">Ruta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/05-codigo/criterios-valoracion.md</code></td>
+<td>Función de cada métrica con B y A, escala, agregación con pesos y regla de veto</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/05-codigo/refactorizaciones.md</code></td>
+<td>Una ficha por refactorización: smell, técnica, commit, pruebas antes/después, efecto</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td>Commits <code>RF-NN: …</code></td>
+<td>Uno por refactorización, con las pruebas en verde</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/05-codigo/medicion-despues/</code></td>
+<td>Salida del mismo comando de medición que «antes»</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/05-codigo/comparacion-antes-despues.md</code></td>
+<td>Tabla del sistema y de las clases tocadas, con lo que mejoró y lo que empeoró</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/05-codigo/deuda-tecnica.md</code> y <code>.csv</code></td>
+<td>Ítems con origen, interés, principal, prioridad, estado y decisión</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/02-gestion-29110/registro-seguimiento.csv</code></td>
+<td>Fila de la semana 8 con horas plan y reales</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-refactorizacion-con-arbitro-25-min">🤝 Dinámica de equipo: «Refactorización con árbitro» (25 min)<a class="headerlink" href="#dinamica-de-equipo-refactorizacion-con-arbitro-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> hacer <strong>una</strong> refactorización real en vivo, con evidencia, y que nadie la apruebe sin pruebas.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conductor(a)</td>
+<td>1 integrante</td>
+<td>Escribe el código; solo él o ella toca el teclado</td>
+</tr>
+<tr>
+<td>Navegante</td>
+<td>1 integrante</td>
+<td>Dice qué técnica aplicar y vigila que el paso sea pequeño</td>
+</tr>
+<tr>
+<td>Árbitro de pruebas</td>
+<td>1 integrante</td>
+<td>Corre las pruebas antes y después; si algo falla, ordena revertir</td>
+</tr>
+<tr>
+<td>Medidor(a)</td>
+<td>1 integrante</td>
+<td>Mide la clase o el método antes y después y anota las cifras</td>
+</tr>
+<tr>
+<td>Registrador(a) de deuda</td>
+<td>1 integrante</td>
+<td>Anota lo que no se alcanzó a refactorizar, con interés y principal</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(5 min)</strong> Elijan el <em>smell</em> de mayor prioridad que se pueda refactorizar en 10 minutos. El árbitro corre las pruebas: deben estar en verde.</li>
+<li><strong>(10 min)</strong> El conductor refactoriza siguiendo al navegante. Al terminar, el árbitro corre las pruebas. Verde: commit. Rojo: <code>git restore .</code> y otro intento más pequeño.</li>
+<li><strong>(5 min)</strong> El medidor compara antes y después; el registrador anota en la deuda lo que quedó pendiente.</li>
+<li><strong>(5 min)</strong> Roten: ¿la refactorización subió alguna métrica, como el CBO de RF-03? ¿Vale la pena igual?</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>El árbitro tiene la última palabra: un cambio sin pruebas en verde <strong>no entra</strong>, por bonito que se vea.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b><code>./mvnw: Permission denied</code> o «JAVA_HOME is not defined correctly»</b></summary>
+<p>Dale permiso de ejecución con <code>chmod +x mvnw</code>. Si Maven usa otra versión de Java, define <code>JAVA_HOME</code> solo para ese comando:
+<code>JAVA_HOME=$(/usr/libexec/java_home -v 21) ./mvnw test</code> en macOS, o la ruta de tu JDK 21 en Linux. En Windows: <code>set JAVA_HOME=C:\ruta\jdk-21</code> y <code>mvnw.cmd test</code>.
+<code>medir.sh</code> busca el JDK 21 por su cuenta (variable <code>JAVA21</code>).</p>
+</details>
+<details>
+<summary><b>Después de refactorizar falla una prueba</b></summary>
+<p>Cambiaste el comportamiento, o la prueba dependía de un detalle interno. No «arregles» la prueba para que pase: revierte el commit
+(<code>git revert &lt;hash&gt;</code> o, si no hiciste commit, <code>git restore .</code>) y vuelve a intentarlo en un paso más pequeño. Si la prueba probaba un detalle interno
+(un método privado, por ejemplo), anótalo como observación: es deuda de las pruebas.</p>
+</details>
+<details>
+<summary><b>La medición «después» muestra un smell que antes no estaba</b></summary>
+<p>Te pasó lo mismo que al Equipo Faro en el intento 1: al separar una clase, quedó un método copiado en las dos. Guarda esa medición (es evidencia),
+corrige en un commit aparte (<em>Move Method</em> a una clase que todos usen, como <code>CuerpoError.respuesta()</code>) y mide otra vez. Cuéntalo en la ficha:
+es una lección, no una vergüenza.</p>
+</details>
+<details>
+<summary><b>La refactorización mejoró una métrica pero empeoró otra</b></summary>
+<p>Es normal: RF-03 bajó <code>crear</code> de 24 a 16 líneas y subió el CBO de <code>VentaServiceImpl</code> de 26 a 27. Escríbelo en la comparación y explica por qué
+la decisión sigue valiendo la pena (o no). Esconderlo sería maquillar el informe.</p>
+</details>
+<details>
+<summary><b>No tengo Docker para <code>--integracion</code></b></summary>
+<p>Sin <code>--integracion</code>, <code>medir.sh</code> corre solo las pruebas unitarias y la cobertura sale de ellas. Sirve para practicar, pero <strong>no la compares</strong> con una
+medición hecha con integración: «antes» y «después» deben salir del mismo comando. Declara en la comparación qué comando usaste.</p>
+</details>
+<details>
+<summary><b>¿Corregir un defecto de concurrencia es una refactorización?</b></summary>
+<p>No. Corregir IN-01-D1 (con <code>@Version</code> o un bloqueo) <strong>cambia</strong> lo que pasa cuando dos cajas venden la última unidad: una de las dos ventas debe
+fallar. Eso es una corrección, con su propia prueba que hoy falla. Va al plan de acción de los hallazgos, no a las fichas de refactorización.</p>
+</details>
+<details>
+<summary><b>Mi puntuación salió mayor que 10 o negativa</b></summary>
+<p>Revisa el tramo: cada función tiene tres casos según dónde cae el valor respecto a B y A. En «menos es mejor», B es <strong>menor</strong> que A; en «más es
+mejor», B es <strong>mayor</strong> que A (cobertura: B = 80, A = 70). Si los inviertes, el tramo intermedio sale fuera de rango.</p>
+</details>
+<h2 id="retos-por-niveles">🏅 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-valora-tres-metricas">🥉 Básico · Valora tres métricas<a class="headerlink" href="#basico-valora-tres-metricas" title="Permanent link">&para;</a></h3>
+<p>Con los criterios del caso guía, valora: (a) cobertura de ramas 52 %; (b) densidad de duplicación 4 %; (c) 2 pruebas que fallan. Di el nivel de cada una.</p>
+<details>
+<summary>Pista</summary>
+<p>(a) Más es mejor, v &lt; A = 55: 6 × 52 / 55 = 5.7, Mínimamente aceptable. (b) Menos es mejor, B = 3 &lt; 4 ≤ A = 5: 10 − 4 × 1 / 2 = 8.0, Satisfactorio.
+(c) Cero o nada: 0, Inaceptable, y si la característica es corrección funcional, activa la regla de veto.</p>
+</details>
+<h3 id="intermedio-disena-un-introduce-parameter-object">🥈 Intermedio · Diseña un <em>Introduce Parameter Object</em><a class="headerlink" href="#intermedio-disena-un-introduce-parameter-object" title="Permanent link">&para;</a></h3>
+<p>En <code>VentaServiceImpl</code>, los métodos <code>buscar</code>, <code>reporte</code> y <code>topProductos</code> reciben <code>(desde, hasta)</code> y los tres llaman a <code>validarRango(desde, hasta)</code> y a
+<code>inicioDe</code>/<code>finDe</code>. Esboza la clase <code>RangoFechas</code> (atributos, constructor, métodos) y explica qué prueba existente te daría la red para hacerlo.</p>
+<details>
+<summary>Pista</summary>
+<p>Un <code>record RangoFechas(LocalDate desde, LocalDate hasta)</code> puede validar en su constructor y ofrecer <code>inicio()</code> y <code>fin()</code>. Cuidado: si mueves la
+validación, el mensaje y el código 400 deben ser <strong>los mismos</strong>. Tu red ya existe: <code>VentaConsultaControllerTest</code> tiene
+<code>listar_conDesdePosteriorAHasta_devuelve400</code> y <code>topProductos_conRangoAlReves_devuelve400</code>, que comprueban el mensaje exacto.</p>
+</details>
+<h3 id="avanzado-paga-dt-05">🥇 Avanzado · Paga DT-05<a class="headerlink" href="#avanzado-paga-dt-05" title="Permanent link">&para;</a></h3>
+<p>En <strong>tu clon</strong> del repositorio del curso, refactoriza <code>AuthServiceImpl.registrar</code> (24 líneas, DT-05: «Extraer la validación del usuario») con las
+104 pruebas en verde antes y después, en un commit <code>RF-04: …</code>, y mide con <code>medir.sh</code>. ¿Cuántos <em>smells</em> quedan? ¿Subió alguna métrica?</p>
+<details>
+<summary>Pista</summary>
+<p><em>Extract Method</em>: separa la validación (usuario o correo repetido) de la creación del usuario. Corre <code>./mvnw test</code> antes de tocar nada, y después
+<code>medir.sh /tmp/rf04</code>; compara <code>smells.csv</code> con <code>medicion-despues/smells.csv</code>. Si bajó a 5 <em>smells</em>, no olvides mover DT-05 a «Pagada».</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿Qué es refactorizar y qué evidencia demuestra que una refactorización no cambió el comportamiento?</b></summary>
+<p>Mejorar la estructura interna del código sin cambiar su comportamiento observable. La evidencia es que <strong>las mismas pruebas</strong>, sin modificarlas,
+pasan antes y después de cada commit: en el caso guía, 124 de 124 (104 unitarias + 20 de integración).</p>
+</details>
+<details>
+<summary><b>2. Valora una cobertura de ramas de 60.3 % con B = 70 y A = 55. ¿Qué función usas y en qué nivel queda?</b></summary>
+<p>«Más es mejor», tramo A ≤ v &lt; B: 6 + 4 × (60.3 − 55)/(70 − 55) = <strong>7.4</strong>, Satisfactorio. Cumple el mínimo aceptable pero no la meta de MC-08.</p>
+</details>
+<details>
+<summary><b>3. ¿Qué técnica se usó en RF-01, RF-02 y RF-03, y qué se hizo con el smell nuevo?</b></summary>
+<p>RF-01 y RF-02: <em>Extract Class</em> (<code>CuerpoError</code> y <code>ErroresHttpHandler</code>). RF-03: <em>Extract Method</em> (<code>crearDetalle</code>). El smell nuevo (el método <code>construir()</code>
+duplicado en los dos handlers, 53 tokens) se corrigió moviéndolo a <code>CuerpoError.respuesta()</code> en el commit <code>b14c5d2</code>.</p>
+</details>
+<details>
+<summary><b>4. ¿Para qué sirve la regla de veto?</b></summary>
+<p>Para que un promedio alto no esconda un defecto grave: si falla una métrica de «cero o nada» en corrección funcional o confidencialidad, la característica
+no puede quedar por encima de «Mínimamente aceptable». Con IN-01-D1 abierto, Adecuación funcional queda limitada así.</p>
+</details>
+<details>
+<summary><b>5. ¿Qué es la deuda técnica y por qué DT-03 tiene prioridad alta?</b></summary>
+<p>El costo futuro de una decisión cómoda de hoy: un <strong>principal</strong> (horas para corregirla) y un <strong>interés</strong> (cuánto encarece cada cambio mientras no se paga).
+DT-03 es <code>VentaServiceImpl</code> con CBO 27, la clase del proceso central de ventas: cada cambio que pida la segunda tienda pasará por ella.</p>
+</details>
+<h2 id="actividad-autonoma-1-h">🏠 Actividad autónoma (1 h)<a class="headerlink" href="#actividad-autonoma-1-h" title="Permanent link">&para;</a></h2>
+<p><strong>Desarrollo del proyecto del semestre: refactorización con evidencia.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-codigo/criterios-valoracion.md</code> con la función, B y A de <strong>cada</strong> métrica de producto de tu matriz y un ejemplo calculado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Al menos <strong>una</strong> refactorización terminada por integrante del equipo, en su propio commit <code>RF-NN: …</code>, con su ficha en <code>refactorizaciones.md</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La salida de la ejecución de las pruebas antes y después (o el enlace al CI) que muestre el mismo número de pruebas en verde.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>medicion-despues/</code> y <code>comparacion-antes-despues.md</code>, con al menos una línea sobre lo que <strong>no</strong> mejoró.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>deuda-tecnica.csv</code> con 5 o más ítems y su prioridad, y la fila de la semana 8 en <code>registro-seguimiento.csv</code>.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Convertir una métrica en una puntuación de 0 a 10 con la función que le corresponde, e interpretarla en la escala.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar la agregación ponderada y por qué existe la regla de veto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Refactorizar con pruebas en verde antes y después, un commit por refactorización, y elegir la técnica según el <em>smell</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comparar antes y después con el mismo comando, incluyendo lo que empeoró.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir una refactorización de una corrección de defecto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Registrar la deuda técnica con su principal, su interés y una decisión.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-08-refactorizacion
+git<span class="w"> </span>add<span class="w"> </span>proyecto/05-codigo<span class="w"> </span>proyecto/02-gestion-29110/registro-seguimiento.csv
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Agrega los criterios de valoración, las fichas de refactorización, la comparación y la deuda técnica"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-08-refactorizacion<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p>(Los commits <code>RF-NN</code> del código van <strong>antes</strong>, uno por refactorización, en la misma rama.)</p>
+<p><strong>La próxima semana:</strong> <a href="semana-09-iso25010-evaluacion-resultados.html">semana 9, <strong>evaluación del software y documentación de resultados</strong></a>. Con los criterios de hoy valorarás <strong>todas</strong> las métricas
+de la matriz, las agregarás por subcaracterística y característica con los pesos de la semana 6 y aplicarás la regla de veto. Trae tu medición
+«después» y tus criterios en el repositorio.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

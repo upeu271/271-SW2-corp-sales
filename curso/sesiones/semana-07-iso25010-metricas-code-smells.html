@@ -1,0 +1,3749 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · Calidad y madurez del software: NTP ISO/IEC 12207, ISO/IEC 29110, ISO/IEC 25010, CMMI y SCAMPI">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-07-iso25010-metricas-code-smells.html">
+      
+      
+        <link rel="prev" href="semana-06-iso25010-modelo-calidad.html">
+      
+      
+        <link rel="next" href="semana-08-iso25010-valoracion-refactorizacion.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software II · Sistema de Ventas - S7 · ISO/IEC 25010: métricas de código fuente y code smells</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-7-isoiec-25010-metricas-de-codigo-fuente-y-code-smells" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software II · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S7 · ISO/IEC 25010: métricas de código fuente y code smells
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software II · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sistema-auditado.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema auditado y mediciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de conformación del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-inspeccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de inspección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-revision.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de revisión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/checklist-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/comparacion-pares.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación por pares de características de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/criterios-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criterios de valoración de métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/deuda-tecnica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de deuda técnica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de trabajo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-metrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de métrica de proceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-refactorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/guion-sustentacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guion de sustentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/inventario-code-smells.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventario de code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-procesos-12207.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-calidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/modelo-calidad-25010.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de calidad del producto (ISO/IEC 25010:2023)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/niveles-medicion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Niveles de medición de las métricas de código
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/observaciones-levantamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observaciones y su levantamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-proyecto-29110.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan del proyecto (ISO/IEC 29110)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-auditoria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema que resuelve la auditoría (o el desarrollo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-implementacion-si.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de Implementación de Software (SI) aplicado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-seguimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de seguimiento (estado de avance)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/reporte-avance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporte integrado de avance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/resultados-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resultados de la valoración de calidad (ISO/IEC 25010)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-iso12207-modelamiento-procesos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-iso12207-metricas-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-iso29110-gestion-proyecto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · ISO/IEC 29110: Gestión del Proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-iso29110-implementacion-software.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · ISO/IEC 29110: Implementación de Software (ingeniería)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-06-iso25010-modelo-calidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · ISO/IEC 25010: modelo de calidad, características internas y externas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · ISO/IEC 25010: métricas de código fuente y code smells
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-07-iso25010-metricas-code-smells.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · ISO/IEC 25010: métricas de código fuente y code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-examinar-nuestros-caminos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Examinar nuestros caminos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#de-la-caracteristica-a-la-metrica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De la característica a la métrica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-metricas-una-por-una" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las métricas, una por una
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#niveles-de-medicion-el-umbral-se-fija-antes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Niveles de medición: el umbral se fija antes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-smells-sintomas-no-defectos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code smells: síntomas, no defectos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-pipeline-de-medicion-del-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El pipeline de medición del caso guía
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-ejecutar-la-medicion-y-leer-el-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Ejecutar la medición y leer el resumen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-los-niveles-y-su-origen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Los niveles y su origen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-inventario-y-su-priorizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El inventario y su priorización
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-interpretar-lo-que-las-metricas-dicen-y-lo-que-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · Interpretar: lo que las métricas dicen y lo que no
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-abogado-del-codigo-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «Abogado del código» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-calcula-la-complejidad-a-mano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Calcula la complejidad a mano
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-prioriza-un-smell-nuevo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Prioriza un smell nuevo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-rebaja-el-cbo-de-un-controller-sin-tocar-el-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Rebaja el CBO de un controller sin tocar el código
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-08-iso25010-valoracion-refactorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · ISO/IEC 25010: criterios de valoración y refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-09-iso25010-evaluacion-resultados.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · ISO/IEC 25010: evaluación del software y documentación de resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-10-evaluacion-unidad-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · De corazón, aunque nadie revise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Balanzas justas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Calcular antes de construir
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Sobre la roca, antes de la lluvia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · El oído que escucha la corrección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Lo primero, primero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Examinar nuestros caminos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Renovar por dentro y comprobarlo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Hablar verdad con el prójimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · A mitad del camino
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-examinar-nuestros-caminos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Examinar nuestros caminos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#de-la-caracteristica-a-la-metrica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De la característica a la métrica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#las-metricas-una-por-una" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las métricas, una por una
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#niveles-de-medicion-el-umbral-se-fija-antes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Niveles de medición: el umbral se fija antes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-smells-sintomas-no-defectos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code smells: síntomas, no defectos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-pipeline-de-medicion-del-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El pipeline de medición del caso guía
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-ejecutar-la-medicion-y-leer-el-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Ejecutar la medición y leer el resumen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-los-niveles-y-su-origen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Los niveles y su origen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-inventario-y-su-priorizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El inventario y su priorización
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-interpretar-lo-que-las-metricas-dicen-y-lo-que-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · Interpretar: lo que las métricas dicen y lo que no
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-abogado-del-codigo-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «Abogado del código» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-calcula-la-complejidad-a-mano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Calcula la complejidad a mano
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-prioriza-un-smell-nuevo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Prioriza un smell nuevo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-rebaja-el-cbo-de-un-controller-sin-tocar-el-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Rebaja el CBO de un controller sin tocar el código
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW2-corp-sales/raw/main/docs/curso/sesiones/semana-07-iso25010-metricas-code-smells.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-7-isoiec-25010-metricas-de-codigo-fuente-y-code-smells">Semana 7 · ISO/IEC 25010: métricas de código fuente y code smells<a class="headerlink" href="#semana-7-isoiec-25010-metricas-de-codigo-fuente-y-code-smells" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Calidad del software con ISO/IEC 25010</td>
+<td style="text-align: center;">7 de 16</td>
+<td>26/04–02/05/2027</td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-06"><code>semana-06</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-07"><code>semana-07</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 1 h autónoma</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-examinar-nuestros-caminos">🙏 Meditación (3–5 min) · Examinar nuestros caminos<a class="headerlink" href="#meditacion-35-min-examinar-nuestros-caminos" title="Permanent link">&para;</a></h2>
+<p><strong>Dimensión del carácter:</strong> Constancia en el esfuerzo</p>
+<p><strong>Lectura:</strong> Lamentaciones 3:40</p>
+<p><strong>Idea central del pasaje:</strong> En medio de la ruina de Jerusalén, el autor invita al pueblo a revisar con cuidado su manera de vivir, ponerla a prueba y volver a Dios. Examinarse no es para hundirse en la culpa: es el primer paso para volver al camino.</p>
+<p>Esta semana el Equipo Faro midió el código del Sistema de Ventas y tuvo que mirar números que no siempre son cómodos: seis clases con acoplamiento excesivo, una cobertura de ramas que no llega a la meta, once <em>code smells</em>. Hubiera sido fácil elegir umbrales que dejaran todo en verde. En cambio, fijó los niveles <strong>antes</strong> de medir y escribió de dónde sale cada uno. Examinarse con honestidad empieza así: con una regla que no se acomoda al resultado. Pero el pasaje no se queda en el diagnóstico; termina en «volvamos». Medir una vez no cambia nada: lo que mejora un sistema, y también a una persona, es volver a medir, corregir y medir otra vez, semana tras semana. Esa es la constancia: no un gran esfuerzo aislado, sino el hábito de revisar tu propio trabajo sin esperar a que otro lo haga por ti.</p>
+<p><strong>Para dialogar:</strong> ¿Qué parte de tu trabajo prefieres no medir porque sospechas que el número no te va a gustar?</p>
+<p><strong>Aplicación práctica:</strong> Esta semana mide tu propio código (o tu propio avance del proyecto) con una regla que fijes <strong>antes</strong> de mirar el resultado, y anota una sola mejora concreta para volver a medirla en la semana 14.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>La <a href="semana-06-iso25010-modelo-calidad.html">semana pasada</a> tu equipo construyó su <strong>modelo de calidad</strong> con la ISO/IEC 25010:2023 y priorizó las características. En el caso guía,
+la <strong>mantenibilidad</strong> quedó en cuarto lugar (13.9 % del peso) con cinco subcaracterísticas: modularidad, reusabilidad, analizabilidad,
+modificabilidad y capacidad de prueba. Hoy las <strong>mides</strong> en el código fuente.</p>
+<p>Al terminar la sesión, tu equipo tendrá <strong>tres artefactos</strong> en su repositorio:</p>
+<ol>
+<li>Los <strong>niveles de medición</strong>: para cada métrica de código, qué valor es bueno, aceptable o inaceptable, y <strong>de dónde sale</strong> cada umbral.
+   Se escriben <strong>antes</strong> de medir.</li>
+<li>El <strong>reporte de la medición «antes»</strong>: tamaño, complejidad, acoplamiento, cohesión, duplicación y cobertura del código, con los datos
+   crudos de las herramientas y el comando para reproducirlos.</li>
+<li>El <strong>inventario de code smells</strong>: cada elemento que pasó el nivel aceptable, asociado a una subcaracterística de mantenibilidad y
+   <strong>priorizado</strong> por impacto y esfuerzo.</li>
+</ol>
+<p>¿Para qué sirve? El producto de la Unidad 2 es la <strong>evaluación de la calidad del producto</strong> (entregable E-02). Esta medición es la línea base
+«antes»: en la semana 8 refactorizarás los smells de mayor prioridad y en la semana 14 volverás a medir con <strong>los mismos niveles</strong> para
+demostrar la mejora con números.</p>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Mira estos dos métodos <strong>reales</strong> del Sistema de Ventas, medidos con PMD por el Equipo Faro
+(<a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/proyecto/05-codigo/medicion-antes/metodos.csv"><code>metodos.csv</code></a>):</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th style="text-align: center;">Líneas</th>
+<th style="text-align: center;">Complejidad ciclomática</th>
+<th style="text-align: center;">¿Cubierto por pruebas?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AuthServiceImpl.registrar</code></td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;"><strong>7</strong> (el máximo del sistema)</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td><code>ProductoServiceImpl.descontarStock</code></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+</tbody>
+</table>
+<p>En parejas, durante <strong>5 minutos</strong>:</p>
+<ol>
+<li>Si solo pudieras revisar <strong>uno</strong> de los dos antes de abrir la segunda tienda, ¿cuál elegirías mirando solo los números?</li>
+<li><code>descontarStock</code> es el método donde la inspección de la semana 2 encontró <strong>IN-01-D1</strong>: dos cajas pueden vender a la vez la última unidad
+   porque el stock se lee y se escribe sin bloqueo. ¿Alguna columna de la tabla te lo habría avisado?</li>
+<li>Entonces, ¿para qué sirven las métricas de código?</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ninguna métrica ve IN-01-D1: el método es corto, simple y está cubierto por las pruebas. Las métricas de código no encuentran defectos de
+<strong>corrección</strong>; encuentran código <strong>difícil de mantener</strong>, donde es más probable que el próximo cambio introduzca uno. Por eso el reporte del
+Equipo Faro termina con una frase que conviene recordar: <strong>«Medir no reemplaza inspeccionar.»</strong></p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<h3 id="de-la-caracteristica-a-la-metrica">De la característica a la métrica<a class="headerlink" href="#de-la-caracteristica-a-la-metrica" title="Permanent link">&para;</a></h3>
+<p>La ISO/IEC 25010:2023 define <strong>qué</strong> característica de calidad mirar, pero no fija <strong>cuánto</strong> es suficiente ni con qué herramienta medirla.
+Las métricas de código son <strong>indicadores</strong> de las subcaracterísticas de mantenibilidad (nombres del <a href="../fuentes.html">glosario del curso</a>;
+en inglés, <em>Maintainability: modularity, reusability, analysability, modifiability, testability</em>):</p>
+<table>
+<thead>
+<tr>
+<th>Subcaracterística (curso)</th>
+<th>Pregunta</th>
+<th>Métricas de código que la indican</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modularidad</td>
+<td>¿Un cambio en una clase obliga a cambiar muchas?</td>
+<td>Acoplamiento (CBO), cohesión (LCOM)</td>
+</tr>
+<tr>
+<td>Reusabilidad</td>
+<td>¿Hay lógica repetida que debería estar en un solo lugar?</td>
+<td>Duplicación (CPD)</td>
+</tr>
+<tr>
+<td>Analizabilidad</td>
+<td>¿Se entiende rápido qué hace una clase?</td>
+<td>Tamaño (LOC, WMC), complejidad cognitiva, números mágicos</td>
+</tr>
+<tr>
+<td>Modificabilidad</td>
+<td>¿Es fácil cambiar un método sin romper otro?</td>
+<td>Complejidad ciclomática, líneas por método</td>
+</tr>
+<tr>
+<td>Capacidad de prueba</td>
+<td>¿Cuánto del código ejecutan las pruebas?</td>
+<td>Cobertura de líneas y de ramas (JaCoCo)</td>
+</tr>
+</tbody>
+</table>
+<p>La relación entre una métrica y una subcaracterística es una <strong>decisión del modelo de calidad</strong> (la tomaste la semana pasada), no un dato
+que venga en la norma.</p>
+<h3 id="las-metricas-una-por-una">Las métricas, una por una<a class="headerlink" href="#las-metricas-una-por-una" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Qué cuenta</th>
+<th>Unidad</th>
+<th>Lo que dice</th>
+<th>Lo que <strong>no</strong> dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LOC</strong> (líneas de código)</td>
+<td>Líneas sin blancos ni comentarios</td>
+<td>sistema, clase</td>
+<td>Tamaño: cuánto hay que leer</td>
+<td>Si el código es bueno o malo</td>
+</tr>
+<tr>
+<td><strong>Complejidad ciclomática</strong> (McCabe, 1976)</td>
+<td>Decisiones del método + 1 (<code>if</code>, <code>for</code>, <code>while</code>, <code>case</code>, <code>catch</code>, <code>&amp;&amp;</code>, <code>\|\|</code>, <code>?:</code>…)</td>
+<td>método</td>
+<td>Cuántos caminos independientes tiene: el mínimo de pruebas para recorrerlos</td>
+<td>Si es difícil de <strong>leer</strong> (un <code>switch</code> plano de 10 casos suma 10)</td>
+</tr>
+<tr>
+<td><strong>Complejidad cognitiva</strong> (Campbell, 2018)</td>
+<td>Rupturas del flujo lineal, <strong>penalizando el anidamiento</strong></td>
+<td>método</td>
+<td>Cuánto cuesta entenderlo a una persona</td>
+<td>Cuántas pruebas necesita</td>
+</tr>
+<tr>
+<td><strong>CBO</strong> (Chidamber y Kemerer, 1994)</td>
+<td>Clases distintas de las que depende una clase</td>
+<td>clase</td>
+<td>Acoplamiento: cuántas cosas pueden romperla</td>
+<td>Si esas dependencias son <strong>necesarias</strong></td>
+</tr>
+<tr>
+<td><strong>WMC</strong></td>
+<td>Suma de la complejidad de los métodos de la clase</td>
+<td>clase</td>
+<td>Tamaño y esfuerzo de prueba de la clase</td>
+<td>Si los métodos tienen relación entre sí</td>
+</tr>
+<tr>
+<td><strong>LCOM</strong></td>
+<td>Pares de métodos que <strong>no</strong> comparten atributos (menos los que sí)</td>
+<td>clase</td>
+<td>Falta de cohesión: la clase hace cosas sin relación</td>
+<td>Por qué; en clases sin estado se dispara</td>
+</tr>
+<tr>
+<td><strong>Duplicación</strong> (CPD)</td>
+<td>Bloques de ≥ 50 <em>tokens</em> repetidos; densidad = líneas duplicadas / LOC</td>
+<td>bloque, sistema</td>
+<td>Lógica copiada: un cambio hay que hacerlo dos veces</td>
+<td>Si la copia fue intencional</td>
+</tr>
+<tr>
+<td><strong>Cobertura</strong> (JaCoCo)</td>
+<td>% de líneas y de ramas que ejecutan las pruebas</td>
+<td>sistema, clase</td>
+<td>Qué código <strong>nunca</strong> se prueba</td>
+<td>Si las pruebas <strong>comprueban</strong> algo</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Cómo cuenta PMD la complejidad ciclomática: 1 por el método, +1 por cada <code>if</code>, <code>for</code>, <code>while</code>, <code>do</code>, <code>case</code>, <code>catch</code>, <code>?:</code>, cada <code>&amp;&amp;</code> o <code>||</code>
+de una condición, y <strong>también cada <code>throw</code></strong>. Por eso <code>AuthServiceImpl.registrar</code>, con 3 <code>if</code> y 3 <code>throw</code>, mide <strong>7</strong> y no 4. Otras herramientas no
+cuentan el <code>throw</code>: cuando compares cifras, compara la misma herramienta y la misma versión.</p>
+</div>
+<h3 id="niveles-de-medicion-el-umbral-se-fija-antes">Niveles de medición: el umbral se fija antes<a class="headerlink" href="#niveles-de-medicion-el-umbral-se-fija-antes" title="Permanent link">&para;</a></h3>
+<p>Un número sin umbral no permite decidir. Los <strong>niveles de medición</strong> convierten cada métrica en tres zonas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Nivel</th>
+<th>Significado</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">🟢 Bueno</td>
+<td>Igual o mejor que el umbral «bueno»</td>
+<td>Ninguna</td>
+</tr>
+<tr>
+<td style="text-align: center;">🟡 Aceptable</td>
+<td>Entre «bueno» y «aceptable»</td>
+<td>Vigilar en la siguiente medición</td>
+</tr>
+<tr>
+<td style="text-align: center;">🔴 Inaceptable</td>
+<td>Peor que el umbral «aceptable»</td>
+<td>Entra al inventario de code smells</td>
+</tr>
+</tbody>
+</table>
+<p>Dos reglas de honestidad:</p>
+<ol>
+<li><strong>Antes de medir.</strong> Si eliges el umbral después de ver el resultado, el criterio se acomoda al dato.</li>
+<li><strong>Con origen declarado.</strong> Algunos umbrales tienen fuente publicada (McCabe recomienda no pasar de 10; el perfil <em>Sonar way</em> de SonarQube pide
+   ≤ 3 % de duplicación); otros son <strong>decisión del equipo auditor</strong>, y se escribe así. Otro auditor podría elegir distinto, pero debe poder ver
+   los tuyos.</li>
+</ol>
+<h3 id="code-smells-sintomas-no-defectos">Code smells: síntomas, no defectos<a class="headerlink" href="#code-smells-sintomas-no-defectos" title="Permanent link">&para;</a></h3>
+<p>Un <strong><em>code smell</em></strong> («mal olor» del código; el término se popularizó con el libro <em>Refactoring</em> de Martin Fowler, 1999) es una señal en la
+estructura del código que <strong>sugiere</strong> un problema de diseño: método largo, clase grande, código duplicado, alto acoplamiento, baja cohesión.
+No es un defecto: el programa funciona. Es una zona donde cambiar cuesta más y donde es fácil equivocarse.</p>
+<table>
+<thead>
+<tr>
+<th>Smell</th>
+<th>Métrica que lo detecta</th>
+<th>Subcaracterística afectada</th>
+<th>Refactorización típica (semana 8)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Método largo</td>
+<td>Líneas por método</td>
+<td>Modificabilidad</td>
+<td>Extraer método</td>
+</tr>
+<tr>
+<td>Alta complejidad</td>
+<td>Complejidad ciclomática o cognitiva</td>
+<td>Modificabilidad, analizabilidad</td>
+<td>Extraer método, reemplazar condicionales</td>
+</tr>
+<tr>
+<td>Clase grande</td>
+<td>WMC, LOC</td>
+<td>Analizabilidad</td>
+<td>Extraer clase</td>
+</tr>
+<tr>
+<td>Baja cohesión</td>
+<td>LCOM</td>
+<td>Analizabilidad, modularidad</td>
+<td>Separar responsabilidades</td>
+</tr>
+<tr>
+<td>Alto acoplamiento</td>
+<td>CBO</td>
+<td>Modularidad</td>
+<td>Mover método, introducir interfaz o fachada</td>
+</tr>
+<tr>
+<td>Código duplicado</td>
+<td>CPD</td>
+<td>Reusabilidad</td>
+<td>Extraer a un solo lugar</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>La herramienta detecta; el equipo interpreta.</strong> Un CBO alto en un <em>controller</em> de Spring puede venir de las anotaciones
+(<code>@GetMapping</code>, <code>@PathVariable</code>, <code>@Operation</code>…), que la herramienta cuenta como dependencias. Eso es un <strong>falso positivo parcial</strong>: se documenta,
+no se refactoriza a ciegas.</p>
+</div>
+<h3 id="el-pipeline-de-medicion-del-caso-guia">El pipeline de medición del caso guía<a class="headerlink" href="#el-pipeline-de-medicion-del-caso-guia" title="Permanent link">&para;</a></h3>
+<p>Todas las cifras del caso salen de un solo comando, <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/herramientas/medicion/medir.sh"><code>herramientas/medicion/medir.sh</code></a>,
+que usa herramientas con <strong>versiones fijas</strong> (declaradas en <code>herramientas/medicion/pom.xml</code>: PMD 7.7.0, Checkstyle 10.21.4, SpotBugs 4.9.3,
+JaCoCo 0.8.13 y CK 0.7.0) y termina con <code>resumir.py</code>, que aplica los umbrales de <code>niveles.json</code>:</p>
+<pre class="mermaid"><code>flowchart LR
+    C["Claves de desarrollo"] --&gt; P["Compilar y probar con JDK 21"]
+    P --&gt; PMD["PMD y CPD: complejidad, tamaño, duplicación"]
+    PMD --&gt; CS["Checkstyle: umbrales"]
+    CS --&gt; SB["SpotBugs: defectos probables"]
+    SB --&gt; CK["CK con JDK 25+: CBO, WMC, LCOM"]
+    CK --&gt; J["JaCoCo: cobertura"]
+    J --&gt; R["resumir.py + niveles.json"]
+    R --&gt; O[("resumen.csv, clases.csv, metodos.csv, smells.csv")]
+    D["Oracle desechable en Docker, puerto 1522"] -. "--integracion" .-&gt; P</code></pre>
+<p>Los reportes crudos (<code>pmd.xml</code>, <code>cpd.xml</code>…) llevan fecha; los CSV de <code>resumir.py</code> no, así que <strong>dos mediciones del mismo código producen CSV
+idénticos</strong>. Eso es lo que hace la medición reproducible y comparable con la de la semana 14.</p>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 7:</strong> <a href="https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-07/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-07/index.html"><code>docs/interactivo/semana-07/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>El <em>Equipo Faro</em> dedicó la semana 7 a la tarea <strong>T-07 Medir el código e inventariar code smells</strong>. Gabriel (métricas y herramientas) midió;
+Iván (producto 25010) revisó los niveles, reprodujo la medición en su equipo con el mismo resultado y priorizó el inventario. Todo está en la
+rama <code>semana-07</code>:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>diff<span class="w"> </span>semana-06<span class="w"> </span>semana-07<span class="w"> </span>--stat<span class="w"> </span>--<span class="w"> </span>proyecto/
+<span class="c1">#  proyecto/05-codigo/niveles-medicion.md           (nuevo)</span>
+<span class="c1">#  proyecto/05-codigo/reporte-medicion-antes.md     (nuevo)</span>
+<span class="c1">#  proyecto/05-codigo/inventario-code-smells.md     (nuevo)</span>
+<span class="c1">#  proyecto/05-codigo/medicion-antes/*.csv          (resumen, clases, metodos, smells, pruebas, checkstyle, spotbugs, jacoco, ck-*)</span>
+<span class="c1">#  proyecto/05-codigo/medicion-antes/*.xml, *.log   (reportes crudos de PMD, CPD, Checkstyle, SpotBugs y Maven)</span>
+<span class="c1">#  proyecto/02-gestion-29110/registro-seguimiento.csv  (+1 fila: T-07)</span>
+</code></pre></div>
+<h3 id="bloque-a-ejecutar-la-medicion-y-leer-el-resumen">Bloque A · Ejecutar la medición y leer el resumen<a class="headerlink" href="#bloque-a-ejecutar-la-medicion-y-leer-el-resumen" title="Permanent link">&para;</a></h3>
+<p>Lee primero los requisitos en el encabezado de <code>medir.sh</code> y en <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/sistema-auditado/ORIGEN.md"><code>sistema-auditado/ORIGEN.md</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Para qué</th>
+<th>Cómo lo encuentra el script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JDK 21</strong></td>
+<td>Compilar y probar el sistema (Spring Boot 4, Java 21)</td>
+<td>Variable <code>JAVA21</code> (carpeta del JDK) o, en macOS, <code>/usr/libexec/java_home -v 21</code>. <strong>No</strong> usa tu <code>JAVA_HOME</code></td>
+</tr>
+<tr>
+<td><strong>JDK 25 o superior</strong></td>
+<td>Solo para la herramienta CK</td>
+<td>Variable <code>JAVA_CK</code> (ruta del ejecutable <code>java</code>) o <code>/usr/libexec/java_home -v 25+</code></td>
+</tr>
+<tr>
+<td>Python 3</td>
+<td><code>resumir.py</code></td>
+<td><code>python3</code></td>
+</tr>
+<tr>
+<td>Internet la primera vez</td>
+<td>Maven descarga las herramientas</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Docker (opcional)</td>
+<td>Oracle desechable en el puerto <strong>1522</strong> para las 20 pruebas de integración</td>
+<td>Solo con <code>--integracion</code></td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Clona el repositorio del curso (o actualízalo), cámbiate a la rama de la semana y genera las claves de desarrollo (no se versionan):</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-07
+herramientas/medicion/preparar-claves.sh
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecuta la medición <strong>sin</strong> integración (no necesita Docker). Tarda unos minutos la primera vez:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>herramientas/medicion/medir.sh<span class="w"> </span>/tmp/mi-medicion
+<span class="c1"># == 1. Claves de desarrollo ... == 9. Resumen</span>
+<span class="c1"># Listo: /tmp/mi-medicion</span>
+</code></pre></div>
+<p>En Linux o Windows (Git Bash o WSL) no existe <code>java_home</code>: define las variables antes, por ejemplo
+  <code>JAVA21=/ruta/jdk-21 JAVA_CK=/ruta/jdk-25/bin/java herramientas/medicion/medir.sh /tmp/mi-medicion</code>.
+- [ ] Si tienes Docker, repite con <code>--integracion</code>: levanta un Oracle desechable en el puerto 1522 (sin tocar tu Oracle de desarrollo del 1521),
+  corre las 124 pruebas y lo apaga al terminar.
+- [ ] Abre tu <code>resumen.csv</code> y compáralo con el del Equipo Faro:</p>
+<div class="highlight"><pre><span></span><code>diff<span class="w"> </span>&lt;<span class="o">(</span>git<span class="w"> </span>show<span class="w"> </span>semana-07:proyecto/05-codigo/medicion-antes/resumen.csv<span class="o">)</span><span class="w"> </span>/tmp/mi-medicion/resumen.csv
+</code></pre></div>
+<p>Sin <code>--integracion</code>, las únicas diferencias deben ser las de pruebas y cobertura. Con <code>--integracion</code>, no debe haber diferencias.
+- [ ] Lee el resumen del Equipo Faro (medido con <code>--integracion</code>) y ubica estas cifras:</p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Métrica</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamaño</td>
+<td>Clases Java (<code>src/main</code>) · líneas de código · líneas de pruebas</td>
+<td style="text-align: right;"><strong>74</strong> · <strong>2 198</strong> · 2 154</td>
+</tr>
+<tr>
+<td>Complejidad</td>
+<td>Métodos medidos · CC promedio · CC máxima · métodos con CC &gt; 10</td>
+<td style="text-align: right;">163 · 1.3 · <strong>7</strong> · 0</td>
+</tr>
+<tr>
+<td>Tamaño de método</td>
+<td>Métodos con más de 20 líneas</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Acoplamiento</td>
+<td>CBO máximo · clases con CBO &gt; 20</td>
+<td style="text-align: right;">26 · <strong>6</strong></td>
+</tr>
+<tr>
+<td>Duplicación</td>
+<td>Bloques · líneas duplicadas · densidad</td>
+<td style="text-align: right;">1 · 7 · <strong>0.32 %</strong></td>
+</tr>
+<tr>
+<td>Pruebas</td>
+<td>Unitarias + integración · fallidas</td>
+<td style="text-align: right;">104 + 20 = <strong>124</strong> · 0</td>
+</tr>
+<tr>
+<td>Cobertura</td>
+<td>Líneas / ramas</td>
+<td style="text-align: right;"><strong>85.8 % / 60.3 %</strong></td>
+</tr>
+<tr>
+<td>Inventario</td>
+<td>Code smells con los umbrales de <code>niveles.json</code></td>
+<td style="text-align: right;"><strong>11</strong></td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Verifica que la densidad de duplicación sale de su fórmula: 7 líneas duplicadas / 2 198 LOC = 0.318 % ≈ <strong>0.32 %</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira el aporte de la integración en el §3 del <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/proyecto/05-codigo/reporte-medicion-antes.md">reporte</a>:
+  solo con unitarias la cobertura es 64.6 % de líneas y 48.7 % de ramas; las 20 pruebas de integración suman unos 21 puntos de líneas.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Ejecutaste <code>medir.sh</code> sin <code>--integracion</code>. ¿Qué filas de tu <code>resumen.csv</code> cambian frente a las del Equipo Faro y por qué
+las demás no pueden cambiar? (Cambian <code>pruebas_integracion</code> y la cobertura, porque solo corrieron las 104 unitarias. El tamaño, la complejidad, el CBO
+y la duplicación salen del <strong>código</strong>, no de las pruebas: el mismo código da las mismas cifras.)</p>
+</div>
+<h3 id="bloque-b-los-niveles-y-su-origen">Bloque B · Los niveles y su origen<a class="headerlink" href="#bloque-b-los-niveles-y-su-origen" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/proyecto/05-codigo/niveles-medicion.md"><code>niveles-medicion.md</code></a>
+(Gabriel, revisado por Iván, 26/04/2027: dos días <strong>antes</strong> del reporte del 28/04).</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comprueba que el documento y la herramienta dicen lo mismo: la fuente de verdad es <code>niveles.json</code>, el archivo que lee <code>resumir.py</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-07:herramientas/medicion/niveles.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'"(cbo|wmc|lcom|complejidad_ciclomatica)"'</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Clasifica cada umbral por su <strong>origen</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Origen</th>
+<th>Métricas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuente publicada</td>
+<td>Complejidad ciclomática ≤ 10 (McCabe, 1976; Watson y McCabe, 1996, NIST SP 500-235) · complejidad cognitiva ≤ 15 (Campbell, 2018) · duplicación ≤ 3 % (<em>Sonar way</em>)</td>
+</tr>
+<tr>
+<td>Configuración de una herramienta</td>
+<td>CBO ≤ 20 (máximo por defecto de <code>ClassFanOutComplexity</code> en Checkstyle) · bloque duplicado desde 50 <em>tokens</em> (mínimo de CPD)</td>
+</tr>
+<tr>
+<td>Configuración del propio sistema</td>
+<td>Cobertura de líneas 0.80 y de ramas 0.55 en el <code>pom.xml</code> del sistema auditado</td>
+</tr>
+<tr>
+<td><strong>Decisión del equipo auditor</strong></td>
+<td>Líneas por método ≤ 20 · WMC ≤ 20 · LCOM ≤ 50</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la nota bajo la tabla del §2: «Los umbrales que dicen <em>decisión del equipo auditor</em> no salen de una norma». Declararlo no debilita el
+  informe: lo hace <strong>auditable</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en la cobertura de ramas: el Equipo Puente se exigió 55 % (su <code>pom.xml</code>); el Equipo Faro pone el nivel «bueno» en <strong>70 %</strong>, que es la
+  meta de MC-08 en la matriz de calidad. 60.3 % queda en 🟡: aceptable para el equipo auditado, pero <strong>no cumple</strong> la meta de Rosa.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el §3: cada nivel verifica una fila de la matriz (MC-05 a MC-08). Sin esa relación, los niveles serían una lista de números sueltos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee <code>pmd-reglas.xml</code>: sus umbrales de reporte están en <strong>1</strong> a propósito, para obtener el inventario completo (cada método y cada clase).
+  Quien decide qué es aceptable es <code>niveles.json</code>, no la herramienta.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Si el Equipo Faro hubiera puesto el umbral de CBO en 26 en lugar de 20, ¿cuántos smells de acoplamiento habría y qué
+tendría que escribir para justificarlo? (Ninguno, porque el máximo medido es 26. Tendría que declarar el 26 como decisión del equipo y, si lo
+decidió <strong>después</strong> de medir, el criterio se habría acomodado al resultado: por eso los niveles tienen fecha anterior al reporte.)</p>
+</div>
+<h3 id="bloque-c-el-inventario-y-su-priorizacion">Bloque C · El inventario y su priorización<a class="headerlink" href="#bloque-c-el-inventario-y-su-priorizacion" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/proyecto/05-codigo/inventario-code-smells.md"><code>inventario-code-smells.md</code></a>
+y su fuente, <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/proyecto/05-codigo/medicion-antes/smells.csv"><code>smells.csv</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cuenta los smells por tipo:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-07:proyecto/05-codigo/medicion-antes/smells.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span>+2<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d,<span class="w"> </span>-f2<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
+<span class="c1">#   6 Alto acoplamiento</span>
+<span class="c1">#   1 Baja cohesión</span>
+<span class="c1">#   1 Clase grande</span>
+<span class="c1">#   1 Código duplicado</span>
+<span class="c1">#   2 Método largo</span>
+</code></pre></div>
+<p>Son <strong>11</strong>: ningún smell es de complejidad (la CC máxima es 7, por debajo de 10).
+- [ ] Encuentra la clase que más se repite. <code>GlobalExceptionHandler</code> concentra <strong>4 de los 11</strong>: CS-02 (CBO 26), CS-07 (LCOM 136), CS-08 (WMC 26)
+  y CS-09 (75 <em>tokens</em> duplicados con <code>RespuestaErrorJson</code>, líneas 231–237 y 25–31). Su LCOM de 136 es exactamente el número de pares de sus
+  17 métodos (17 × 16 / 2): <strong>ningún par</strong> comparte atributos.
+- [ ] Lee la regla de priorización: impacto (1–3) y esfuerzo (1–3); <strong>prioridad = impacto × (4 − esfuerzo)</strong>. Rehaz tú la cuenta:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: center;">Impacto</th>
+<th style="text-align: center;">Esfuerzo</th>
+<th style="text-align: center;">Prioridad</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS-09 Duplicado</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3 × 3 = <strong>9</strong></td>
+<td>RF-01 (semana 8)</td>
+</tr>
+<tr>
+<td>CS-07 + CS-08 + CS-02 <code>GlobalExceptionHandler</code></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3 × 2 = <strong>6</strong></td>
+<td>RF-02 (semana 8): separar los errores del protocolo HTTP</td>
+</tr>
+<tr>
+<td>CS-11 <code>VentaServiceImpl.crear</code></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2 × 3 = <strong>6</strong></td>
+<td>RF-03 (semana 8): extraer la creación del detalle</td>
+</tr>
+<tr>
+<td>CS-10 <code>AuthServiceImpl.registrar</code></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1 × 3 = 3</td>
+<td>Deuda técnica registrada</td>
+</tr>
+<tr>
+<td>CS-01, CS-04, CS-06 <em>services</em></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2 × 1 = 2</td>
+<td>Deuda técnica registrada</td>
+</tr>
+<tr>
+<td>CS-03, CS-05 <em>controllers</em></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1 × 1 = 1</td>
+<td>Falso positivo parcial; se documenta</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en el <strong>impacto</strong> de <code>GlobalExceptionHandler</code>: no sale de la métrica sino del historial. El
+  <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/proyecto/01-procesos/metricas-proceso/reporte-metricas-proceso.md">reporte de métricas de proceso</a>
+  de la semana 2 mostró que <strong>3 de las 5 correcciones</strong> fueron del manejo de errores. Producto y proceso apuntan al mismo lugar.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el §3, «Lo que el inventario no incluye»: IN-01-D1 <strong>no es un smell</strong>, es un defecto de corrección funcional. Corregirlo cambia el
+  comportamiento (requiere <code>@Version</code> o un bloqueo), así que no es una refactorización. Mira también cómo se cierran los defectos <strong>menores</strong>
+  que la inspección IN-01 envió a este inventario:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Defecto de IN-01</th>
+<th>Qué pasó en el inventario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IN-01-D3 <code>crear</code> largo</td>
+<td>Es el mismo problema que <strong>CS-11</strong>: se atiende con RF-03</td>
+</tr>
+<tr>
+<td>IN-01-D4 dos búsquedas del producto por línea</td>
+<td>Ninguna herramienta lo detecta y Hibernate lo resuelve con una consulta: deuda menor sin acción</td>
+</tr>
+<tr>
+<td>IN-01-D5 usuario en el log INFO</td>
+<td>Trivial: se acepta si los logs están protegidos</td>
+</tr>
+<tr>
+<td>IN-01-D2 sin prueba de concurrencia</td>
+<td>Es de fiabilidad, no de mantenibilidad: pasa al registro de deuda técnica de la semana 8</td>
+</tr>
+</tbody>
+</table>
+<p>Y los 26 números mágicos y los 22 avisos <code>EI_EXPOSE_REP</code> quedan como deuda menor. Una inspección y una medición se <strong>cruzan</strong>: IN-01-D3 y
+  CS-11 son el mismo hallazgo visto por dos instrumentos.
+- [ ] Revisa cuánto costó la semana:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-07:proyecto/02-gestion-29110/registro-seguimiento.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1
+<span class="c1"># 7,2027-04-28,T-07 Medir el código e inventariar code smells,Terminada,100,25,29,+4 h: la herramienta CK exigió un JDK más reciente,...</span>
+</code></pre></div>
+<p>Acumulado de T-01 a T-07: <strong>175 h planificadas y 186 reales (+11 h, +6.3 %)</strong>. La causa de las +4 h es la misma que verás en «¿Te atascaste?».</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> CS-10 y CS-11 son el mismo smell (método largo, 24 líneas cada uno). ¿Por qué uno se refactoriza en la semana 8 y el otro
+queda como deuda? (Por el <strong>impacto</strong>: la venta es el proceso central y crecerá con la segunda tienda; el registro de usuarios casi no cambia.
+El mismo número no implica la misma prioridad.)</p>
+</div>
+<h3 id="bloque-d-interpretar-lo-que-las-metricas-dicen-y-lo-que-no">Bloque D · Interpretar: lo que las métricas dicen y lo que no<a class="headerlink" href="#bloque-d-interpretar-lo-que-las-metricas-dicen-y-lo-que-no" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/proyecto/05-codigo/medicion-antes/clases.csv"><code>clases.csv</code></a> y ordena por CBO:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-07:proyecto/05-codigo/medicion-antes/clases.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-t,<span class="w"> </span>-k7<span class="w"> </span>-n<span class="w"> </span>-r<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-7<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d,<span class="w"> </span>-f1,6,7,10
+<span class="c1"># VentaServiceImpl,17,26,6          (clase, wmc, cbo, lcom)</span>
+<span class="c1"># VentaController,6,26,0</span>
+<span class="c1"># GlobalExceptionHandler,26,26,136</span>
+<span class="c1"># ProductoController,6,25,0</span>
+<span class="c1"># AuthServiceImpl,11,24,1</span>
+<span class="c1"># ProductoServiceImpl,17,21,0</span>
+<span class="c1"># CategoriaController,6,20,0</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara <code>VentaController</code> con <code>VentaServiceImpl</code>: los dos tienen CBO 26, pero el <em>controller</em> tiene WMC <strong>6</strong> (seis métodos de una sola
+  línea de lógica). Abre sus <code>import</code>: de 29, 18 son anotaciones de Spring Web, Swagger, Lombok y Jakarta Validation (<code>@GetMapping</code>,
+  <code>@Operation</code>, <code>@Valid</code>, <code>@Min</code>…). CK cuenta los tipos de las anotaciones como dependencias. Es el <strong>falso positivo parcial</strong> de CS-03 y CS-05.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> En cambio, en <code>GlobalExceptionHandler</code> y en los <em>services</em> las dependencias son <strong>reales</strong>: tipos de excepción, repositorios, otros servicios.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira <code>CategoriaController</code>: CBO <strong>20</strong>, justo en el límite. Queda en 🟡 y no entra al inventario. Si mañana alguien le agrega una dependencia,
+  entra. Los niveles no son una frontera moral: son una regla para decidir.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa la cobertura por clase de las clases con smells: <code>AuthServiceImpl</code> 56.2 %, <code>ProductoServiceImpl</code> 64.7 %, <code>VentaServiceImpl</code> 92.9 %,
+  <code>GlobalExceptionHandler</code> 93.8 %. Antes de refactorizar <code>AuthServiceImpl</code> haría falta <strong>más pruebas</strong>; las otras dos tienen red de seguridad.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vuelve al reto de arranque: <code>ProductoServiceImpl.descontarStock</code> tiene CC 3, 8 líneas y está cubierto. Ninguna herramienta ve IN-01-D1.
+  Escribe en una línea qué instrumento sí lo vio (la <strong>inspección</strong> IN-01 de la semana 2).</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control D.</strong> Redacta en dos líneas la «lectura» del reporte para Rosa, sin jerga: ¿el código del Sistema de Ventas es fácil de mantener?
+(Ejemplo: «Los métodos son simples y están bien probados, pero seis clases dependen de demasiadas otras y el manejo de errores concentra los
+problemas. Lo más grave, la venta simultánea de la última unidad, no lo detecta ninguna métrica: lo encontró la inspección.»)</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con <strong>tu proyecto</strong>.</p>
+<p><strong>🔎 Ruta de auditoría.</strong> Mides el código del equipo que auditas; <strong>no lo corriges</strong>: recomiendas.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Con la <a href="../../plantillas/niveles-medicion.html">plantilla de niveles de medición</a>, fija los umbrales <strong>antes</strong> de medir, con su origen.
+  Si tu auditado usa Java, puedes reutilizar <code>herramientas/medicion/</code> (copia <code>medir.sh</code>, <code>resumir.py</code>, <code>niveles.json</code>, <code>pom.xml</code> y las reglas, y
+  ajusta la ruta <code>APP</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Mide y guarda los datos crudos <strong>y</strong> el resumen en <code>proyecto/05-codigo/medicion-antes/</code>. Escribe el comando exacto en el reporte y pide a
+  otro integrante que lo <strong>reproduzca</strong> en su máquina.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Escribe <code>reporte-medicion-antes.md</code>: resultado frente a las filas de producto de tu matriz de calidad, tamaño, otros hallazgos y una
+  <strong>lectura</strong> que diga qué no ven las métricas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Con la <a href="../../plantillas/inventario-code-smells.html">plantilla de inventario de code smells</a> y su <a href="../../plantillas/csv/inventario-code-smells.csv">CSV vacío</a>,
+  inventaría, asocia cada smell a una subcaracterística y prioriza. Marca los falsos positivos con su razón.</li>
+</ul>
+<p><strong>🛠️ Ruta de desarrollo.</strong> Mides <strong>tu propio código</strong>; las prioridades más altas serán tus refactorizaciones de la semana 8.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Fija tus niveles con la <a href="../../plantillas/niveles-medicion.html">plantilla de niveles de medición</a>. Puedes partir de los del caso guía,
+  pero decide y declara los tuyos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Mide con las herramientas de tu lenguaje y deja el comando en un script versionado. Si tu proyecto es Java, adapta
+  <code>herramientas/medicion/</code>. Si no lo es, estas son <strong>sugerencias</strong> de herramientas equivalentes (elige y verifica la que funcione con tu versión):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>JavaScript / TypeScript (sugerencia)</th>
+<th>Python (sugerencia)</th>
+<th>Varios lenguajes (sugerencia)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complejidad ciclomática</td>
+<td>Regla <code>complexity</code> de ESLint</td>
+<td><code>radon cc</code></td>
+<td><code>lizard</code></td>
+</tr>
+<tr>
+<td>Líneas por función</td>
+<td>Reglas <code>max-lines-per-function</code> y <code>max-statements</code> de ESLint</td>
+<td><code>radon raw</code>, <code>pylint</code></td>
+<td><code>lizard</code></td>
+</tr>
+<tr>
+<td>Acoplamiento entre módulos</td>
+<td><code>dependency-cruiser</code>, <code>madge</code></td>
+<td><code>pydeps</code></td>
+<td>SonarQube Community</td>
+</tr>
+<tr>
+<td>Duplicación</td>
+<td><code>jscpd</code></td>
+<td><code>jscpd</code>, <code>pylint</code> (<code>duplicate-code</code>)</td>
+<td><code>jscpd</code>, CPD de PMD</td>
+</tr>
+<tr>
+<td>Cobertura</td>
+<td>Vitest o Jest con <code>--coverage</code>, <code>c8</code></td>
+<td><code>coverage.py</code>, <code>pytest-cov</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Escribe el reporte y el <a href="../../plantillas/inventario-code-smells.html">inventario</a> igual que en la ruta de auditoría.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Agrega la medición a tu CI (aunque sea solo como reporte, sin romper el <em>build</em>) para que la semana 14 sea un solo comando.</li>
+</ul>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+<th style="text-align: center;">Ruta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/05-codigo/niveles-medicion.md</code></td>
+<td>Escala de niveles, umbrales por métrica con unidad y <strong>origen</strong>, relación con la matriz de calidad; fecha anterior a la medición</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/05-codigo/medicion-antes/</code></td>
+<td>Datos crudos de cada herramienta y un resumen en CSV (tamaño, complejidad, acoplamiento, duplicación, cobertura, pruebas)</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/05-codigo/reporte-medicion-antes.md</code></td>
+<td>Comando exacto, resultado por fila de la matriz, lectura e interpretación; quién lo reprodujo</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/05-codigo/inventario-code-smells.md</code> (y <code>.csv</code>)</td>
+<td>Smells con métrica, valor, umbral y subcaracterística; priorización impacto × esfuerzo; decisiones</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td>Script de medición versionado</td>
+<td><code>medir.sh</code> adaptado o script equivalente de tu lenguaje</td>
+<td style="text-align: center;">Desarrollo (y auditoría si adaptaste el script)</td>
+</tr>
+<tr>
+<td><code>proyecto/02-gestion-29110/registro-seguimiento.csv</code></td>
+<td>Fila de la semana 7 con horas plan y reales</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-abogado-del-codigo-25-min">🤝 Dinámica de equipo: «Abogado del código» (25 min)<a class="headerlink" href="#dinamica-de-equipo-abogado-del-codigo-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> que cada smell del inventario sobreviva a una defensa antes de convertirse en una refactorización o en un hallazgo.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medidor(a)</td>
+<td>1 integrante</td>
+<td>Presenta cada smell con su métrica, valor y umbral, y muestra la línea del CSV</td>
+</tr>
+<tr>
+<td>Abogado(a) del código</td>
+<td>1 integrante</td>
+<td>Defiende el código: «es un falso positivo», «el umbral está mal», «no vale la pena tocarlo»</td>
+</tr>
+<tr>
+<td>Juez(a) de impacto</td>
+<td>1 integrante</td>
+<td>Asigna impacto (1–3) pensando en qué cambiará el sistema en los próximos meses</td>
+</tr>
+<tr>
+<td>Juez(a) de esfuerzo</td>
+<td>1 integrante</td>
+<td>Asigna esfuerzo (1–3) mirando cuántas pruebas cubren esa clase</td>
+</tr>
+<tr>
+<td>Secretario(a)</td>
+<td>1 integrante</td>
+<td>Anota prioridad y decisión, y los falsos positivos con su razón</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(15 min)</strong> Para cada smell, el medidor lo presenta (30 s), el abogado lo defiende (30 s) y los jueces puntúan. Un smell se declara falso positivo
+   solo si el abogado lo demuestra <strong>con el código</strong> (por ejemplo, los <code>import</code> de anotaciones).</li>
+<li><strong>(5 min)</strong> Ordenen por prioridad y elijan <strong>tres</strong> para refactorizar en la semana 8.</li>
+<li><strong>(5 min)</strong> Comparen con el Equipo Faro: ¿tienen algún smell que el abogado ganó? ¿Alguno que ninguna métrica vio y que conocen por una inspección?</li>
+</ol>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b><code>medir.sh</code> se detiene con «Define JAVA21 con la carpeta de un JDK 21.»</b></summary>
+<p>El script <strong>no</strong> usa tu <code>JAVA_HOME</code> (suele apuntar a otra versión). En macOS lo busca con <code>/usr/libexec/java_home -v 21</code>; revisa qué JDK tienes con
+<code>/usr/libexec/java_home -V</code>. En Linux o Windows (Git Bash, WSL) ese comando no existe: define la variable con la <strong>carpeta</strong> del JDK, por ejemplo
+<code>JAVA21=/usr/lib/jvm/java-21-openjdk herramientas/medicion/medir.sh /tmp/mi-medicion</code>. Un JDK 17 o un JDK 25 no sirven para compilar: el sistema
+está fijado en Java 21.</p>
+</details>
+<details>
+<summary><b>Aparece «AVISO: no hay un JDK 25+ para CK; se omiten ck-clases.csv y ck-metodos.csv»</b></summary>
+<p>CK (la herramienta de CBO, WMC y LCOM) necesita un <strong>JDK 25 o superior</strong>; fue la causa de las +4 h de T-07 en el caso guía. Instala uno y define
+<code>JAVA_CK</code> con la ruta del <strong>ejecutable</strong> (no de la carpeta): <code>JAVA_CK=/ruta/jdk-25/bin/java</code>. Cuidado: sin CK, el resumen dice
+<code>clases_cbo_mayor_20,0</code> y no aparece ningún smell de acoplamiento, cohesión, tamaño de clase ni método largo. <strong>No es que no existan: no se
+midieron.</strong> Si ves el archivo <code>ck-omitido.txt</code> en tu carpeta de salida, no uses esas cifras.</p>
+</details>
+<details>
+<summary><b>Con <code>--integracion</code> falla Docker o el puerto 1522</b></summary>
+<p><code>--integracion</code> levanta un Oracle desechable con <code>herramientas/medicion/oracle-medicion.yml</code> en el puerto <strong>1522</strong> y espera a que esté sano
+(<code>docker compose ... up -d --wait</code>). Revisa que Docker esté encendido (<code>docker info</code>) y que nada use el 1522 (<code>lsof -i :1522</code> en macOS o Linux). Si una
+ejecución anterior quedó a medias, apágalo con <code>docker compose -f herramientas/medicion/oracle-medicion.yml down</code>. La primera vez la imagen
+de Oracle tarda en descargarse. Si no puedes usar Docker, mide sin <code>--integracion</code> y declara en el reporte que la cobertura es <strong>solo de
+unitarias</strong> (64.6 % / 48.7 % en el caso guía, no 85.8 % / 60.3 %).</p>
+</details>
+<details>
+<summary><b>Las pruebas fallan y el script muestra las últimas 40 líneas de <code>pruebas.log</code></b></summary>
+<p>Si no se generaron las claves de desarrollo, ejecuta <code>herramientas/medicion/preparar-claves.sh</code> (el paso 1 de <code>medir.sh</code> lo hace, pero necesita
+<code>openssl</code>). Con <code>--integracion</code>, un fallo en las pruebas <code>*IT</code> suele ser el Oracle que todavía no aceptaba conexiones o un puerto ocupado (mira el
+bloque anterior). El log completo queda en <code>&lt;carpeta-de-salida&gt;/pruebas.log</code>: busca <code>FAIL</code> o <code>ERROR</code> y el nombre de la prueba.</p>
+</details>
+<details>
+<summary><b><code>sort</code> o <code>cut</code> dan columnas raras en <code>metodos.csv</code></b></summary>
+<p>Los nombres de métodos con varios parámetros van entre comillas y llevan comas: <code>"crear(VentaRequest, String)"</code>. <code>cut -d,</code> las corta. Para
+<code>metodos.csv</code> usa las últimas columnas, que no tienen comas: <code>awk -F, 'NR&gt;1 {print $(NF-1), $1}' metodos.csv | sort -n -r | head</code> lista la
+complejidad ciclomática y la clase. O ábrelo en una hoja de cálculo.</p>
+</details>
+<details>
+<summary><b>Mi proyecto no es Java (ruta de desarrollo)</b></summary>
+<p>Usa las herramientas sugeridas en «Ahora tu proyecto» y fija los niveles con la plantilla. Lo importante no es la herramienta sino que el comando
+quede escrito, que otro integrante lo reproduzca y que los umbrales se fijen <strong>antes</strong> de medir. Declara en el reporte qué métricas no pudiste
+obtener (por ejemplo, LCOM rara vez existe fuera de la orientación a objetos).</p>
+</details>
+<h2 id="retos-por-niveles">🏅 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-calcula-la-complejidad-a-mano">🥉 Básico · Calcula la complejidad a mano<a class="headerlink" href="#basico-calcula-la-complejidad-a-mano" title="Permanent link">&para;</a></h3>
+<p>Este es <code>VentaServiceImpl.validarRango</code> del sistema auditado. Calcula su complejidad ciclomática <strong>como PMD</strong> y compárala con <code>metodos.csv</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">validarRango</span><span class="p">(</span><span class="n">LocalDate</span><span class="w"> </span><span class="n">desde</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">hasta</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">desde</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">hasta</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">desde</span><span class="p">.</span><span class="na">isAfter</span><span class="p">(</span><span class="n">hasta</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SolicitudInvalidaException</span><span class="p">(</span><span class="s">"La fecha 'desde' ("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">desde</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="s">") no puede ser posterior a la fecha 'hasta' ("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hasta</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">")"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<details>
+<summary>Pista</summary>
+<p>1 por el método, +1 por el <code>if</code>, +1 por cada <code>&amp;&amp;</code> (hay dos) y +1 por el <code>throw</code> = <strong>5</strong>, el valor de <code>metodos.csv</code>. Su complejidad cognitiva es 2:
+una persona lo lee como un solo <code>if</code> con una condición compuesta.</p>
+</details>
+<h3 id="intermedio-prioriza-un-smell-nuevo">🥈 Intermedio · Prioriza un smell nuevo<a class="headerlink" href="#intermedio-prioriza-un-smell-nuevo" title="Permanent link">&para;</a></h3>
+<p>Imagina que la medición encuentra un método de 30 líneas en <code>JwtKeyConfig</code> (cobertura de la clase: 100 %; la configuración de claves casi no cambia).
+Asígnale impacto y esfuerzo, calcula la prioridad con la fórmula del Equipo Faro y di dónde quedaría en la tabla.</p>
+<details>
+<summary>Pista</summary>
+<p>Impacto bajo (1: casi no cambia) y esfuerzo bajo (1: tiene pruebas) dan 1 × 3 = 3, igual que CS-10: <strong>deuda técnica registrada</strong>. Si alguien
+argumenta que la seguridad de las claves es crítica, puede subir el impacto, pero debe escribir la razón.</p>
+</details>
+<h3 id="avanzado-rebaja-el-cbo-de-un-controller-sin-tocar-el-codigo">🥇 Avanzado · Rebaja el CBO de un controller sin tocar el código<a class="headerlink" href="#avanzado-rebaja-el-cbo-de-un-controller-sin-tocar-el-codigo" title="Permanent link">&para;</a></h3>
+<p>Propón cómo medir el acoplamiento <strong>real</strong> de <code>VentaController</code> (sin contar anotaciones), y calcula cuánto bajaría su CBO de 26. ¿Seguiría en el
+inventario?</p>
+<details>
+<summary>Pista</summary>
+<p>Cuenta sus <code>import</code> y separa los de anotaciones y validación (Swagger, Spring Web, Lombok, Jakarta) de los tipos que usa de verdad (DTO, servicio,
+<code>ResponseEntity</code>, <code>HttpStatus</code>, <code>Authentication</code>, <code>LocalDate</code>, <code>List</code>). Con menos de 21 dependencias reales sale del inventario. Escríbelo como
+<strong>interpretación documentada</strong>, no como un cambio del umbral: el número que reporta CK no se corrige a mano.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿Qué cuenta la complejidad ciclomática y qué la diferencia de la cognitiva?</b></summary>
+<p>La ciclomática cuenta los caminos independientes de un método (decisiones + 1): dice cuántas pruebas hacen falta para recorrerlos. La cognitiva mide
+cuánto cuesta <strong>entenderlo</strong>, y penaliza el anidamiento. Un <code>switch</code> plano de diez casos tiene CC alta y complejidad cognitiva baja.</p>
+</details>
+<details>
+<summary><b>2. ¿Por qué los niveles de medición se escriben antes de medir y con su origen?</b></summary>
+<p>Para que el resultado no influya en el criterio, y para que otro auditor pueda ver y discutir los umbrales. La ISO/IEC 25010 dice qué medir, no cuánto
+es suficiente; los umbrales sin fuente se declaran como decisión del equipo.</p>
+</details>
+<details>
+<summary><b>3. ¿Cuántos code smells encontró el Equipo Faro, de qué tipos, y qué clase concentra más?</b></summary>
+<p><strong>11</strong>: 6 de alto acoplamiento (CBO &gt; 20), 1 de baja cohesión, 1 de clase grande, 1 de código duplicado y 2 métodos largos. <code>GlobalExceptionHandler</code>
+concentra 4 (CBO 26, LCOM 136, WMC 26 y el bloque duplicado con <code>RespuestaErrorJson</code>). Ninguno es de complejidad: la CC máxima es 7.</p>
+</details>
+<details>
+<summary><b>4. ¿Por qué los CBO de <code>VentaController</code> y <code>ProductoController</code> son un falso positivo parcial?</b></summary>
+<p>Porque CK cuenta como dependencias las anotaciones y tipos de Spring, Swagger, Lombok y Jakarta Validation que usa un <em>controller</em>; su lógica es mínima
+(WMC 6). Se documenta y se le da prioridad 1, en lugar de refactorizarlo a ciegas.</p>
+</details>
+<details>
+<summary><b>5. La cobertura es 85.8 % de líneas y ninguna métrica pasa de su umbral en <code>descontarStock</code>. ¿Por qué IN-01-D1 sigue abierto?</b></summary>
+<p>Porque las métricas de código indican mantenibilidad, no corrección. Ninguna prueba ejecuta dos ventas simultáneas, y la cobertura solo dice qué
+líneas se ejecutaron. IN-01-D1 lo encontró la inspección: medir no reemplaza inspeccionar.</p>
+</details>
+<h2 id="actividad-autonoma-1-h">🏠 Actividad autónoma (1 h)<a class="headerlink" href="#actividad-autonoma-1-h" title="Permanent link">&para;</a></h2>
+<p><strong>Desarrollo del proyecto del semestre: la medición «antes» del código.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-codigo/niveles-medicion.md</code> con al menos <strong>cinco</strong> métricas, su unidad, sus umbrales y su origen, con fecha anterior a la medición.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-codigo/medicion-antes/</code> con los datos crudos y el resumen, y <code>reporte-medicion-antes.md</code> con el comando exacto y el nombre de
+  quien lo <strong>reprodujo</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-codigo/inventario-code-smells.md</code> (y su CSV) con la priorización impacto × esfuerzo y las <strong>tres</strong> refactorizaciones elegidas para
+  la semana 8.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Una línea en el reporte que diga qué <strong>no</strong> ven tus métricas (un defecto conocido, una parte del sistema que no mediste).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La fila de la semana 7 en <code>registro-seguimiento.csv</code>.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar qué cuentan LOC, complejidad ciclomática y cognitiva, CBO, WMC, LCOM, duplicación y cobertura, y qué no dicen.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Relacionar cada métrica con una subcaracterística de mantenibilidad de la ISO/IEC 25010:2023.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fijar niveles de medición antes de medir y declarar el origen de cada umbral.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecutar una medición reproducible y leer su resumen.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Inventariar code smells, priorizarlos por impacto y esfuerzo y distinguir un falso positivo de un problema real.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-07-medicion
+git<span class="w"> </span>add<span class="w"> </span>proyecto/05-codigo<span class="w"> </span>proyecto/02-gestion-29110/registro-seguimiento.csv
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Agrega niveles de medición, medición antes e inventario de code smells"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-07-medicion<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p><strong><a href="semana-08-iso25010-valoracion-refactorizacion.html">La próxima semana</a>:</strong> refactorizarás los smells de mayor prioridad (en el caso guía, RF-01 a RF-03: el bloque duplicado, <code>GlobalExceptionHandler</code>
+y <code>VentaServiceImpl.crear</code>) con las pruebas en verde antes y después, y medirás de nuevo cada clase tocada. Llega con tu inventario priorizado y
+con <code>medir.sh</code> (o tu script) funcionando.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

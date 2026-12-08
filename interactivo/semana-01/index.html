@@ -190,7 +190,7 @@
       { id: '7.2', es: 'Soporte del software', en: 'Software Support Processes' },
       { id: '7.3', es: 'Reutilización del software', en: 'Software Reuse Processes' }
     ];
-    var P_PROY = 'Las decisiones solo cubren la arquitectura; el registro de riesgos no muestra seguimiento después de la semana 13; la medición existe, pero nadie definió qué medir ni para qué.';
+    var P_PROY = 'Las decisiones solo cubren la arquitectura; el registro de riesgos guarda solo el estado final de cada riesgo, sin historial de revisiones con fecha; la medición existe, pero nadie definió qué medir ni para qué.';
     var P_ORG = 'El modelo de ciclo de vida y la infraestructura existen, pero están definidos para este proyecto, no como estándar de la organización.';
     var P_TEC = 'La prueba de humo y la calificación cubren el flujo principal de venta, pero no todos los requerimientos no funcionales.';
     var P_INST = 'No se instaló en el minimarket dentro del proyecto: las imágenes Docker solo preparan una instalación futura. Si la patrocinadora lo usa en la segunda tienda, pasa a ser obligatorio.';
@@ -282,7 +282,7 @@
       { titulo: 'Habilitación: con qué reglas se trabaja', nodo: '6.2', color: 'var(--aviso)', txt: '🟡',
         html: '<p>El equipo elige Scrum, luego lo adapta a OpenUP, y monta repositorio, contenedores de Oracle y Redis y CI en GitHub Actions (6.2.1 y 6.2.2).</p><p>' + chip('par') + ' Existen, pero solo para <strong>este</strong> proyecto, no como estándar de la organización. Portafolio, recursos humanos y gestión de la calidad quedan ➖ (la última, de forma discutible).</p>' },
       { titulo: 'Proyecto: planificar y controlar', nodo: '6.3', color: 'var(--ok)', txt: '✅',
-        html: '<p>Charter, EDT, Product Backlog y plan OpenUP (6.3.1 ✅); dailies, burndown y revisiones (6.3.2 ✅); plan de GCS con SC-001 a SC-003 (6.3.5 ✅).</p><p>' + chip('par') + ' en decisiones, riesgos, información y medición: el registro de riesgos no muestra seguimiento después de la semana 13 y nadie definió <em>qué</em> medir ni <em>para qué</em>.</p>' },
+        html: '<p>Charter, EDT, Product Backlog y plan OpenUP (6.3.1 ✅); dailies, burndown y revisiones (6.3.2 ✅); plan de GCS con SC-001 a SC-003 (6.3.5 ✅).</p><p>' + chip('par') + ' en decisiones, riesgos, información y medición: el registro de riesgos guarda solo el estado final de cada riesgo, sin historial de revisiones con fecha y nadie definió <em>qué</em> medir ni <em>para qué</em>.</p>' },
       { titulo: 'Técnicos: de la necesidad al requisito', nodo: '6.4', color: 'var(--ok)', txt: '✅',
         html: '<p>La entrevista con Rosa y el problema de negocio (6.4.1), la matriz de RF y RNF (6.4.2) y la arquitectura de despliegue con backend, frontend, Oracle, Redis y nginx (6.4.3): los tres ✅.</p><p>Al final, la patrocinadora firma el acta de aceptación y se capacita a los usuarios (6.4.8 ✅).</p><p class="pequeno">Instalación, operación, mantenimiento y retiro quedan ➖: el sistema no se instaló en la tienda ni está en producción.</p>' },
       { titulo: 'Implementación: se construye la venta', nodo: '7.1', color: 'var(--ok)', txt: '✅',
