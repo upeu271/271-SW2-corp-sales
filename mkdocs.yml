@@ -34,6 +34,7 @@ nav:
       - "Ficha de métrica de proceso": plantillas/ficha-metrica.md
       - "Ficha de refactorización": plantillas/ficha-refactorizacion.md
       - "Guion de sustentación": plantillas/guion-sustentacion.md
+      - "Informe de auditoría de calidad y madurez (APA 7)": plantillas/informe/README.md
       - "Inventario de code smells": plantillas/inventario-code-smells.md
       - "Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)": plantillas/mapa-procesos-12207.md
       - "Mapeo del proyecto a CMMI": plantillas/mapeo-cmmi.md
