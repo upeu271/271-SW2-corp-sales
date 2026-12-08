@@ -19,6 +19,13 @@ nav:
   # gen:nav
   - Plantillas:
       - Todas las plantillas: plantillas/README.md
+      - "Acta de conformación del equipo": plantillas/acta-equipo.md
+      - "Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)": plantillas/mapa-procesos-12207.md
+  - "U1. Calidad en los procesos de desarrollo de software":
+      - "S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software": curso/sesiones/semana-01-iso12207-modelamiento-procesos.md
+  - Meditaciones:
+      - Índice: meditaciones.md
+      - "S1 · De corazón, aunque nadie revise": curso/meditaciones/semana-01.md
   # /gen:nav
 
 theme:

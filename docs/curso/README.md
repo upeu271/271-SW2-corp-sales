@@ -37,14 +37,14 @@ git diff semana-02 semana-03    # qué artefactos se agregaron o cambiaron en la
 
 | Sem | Unidad | Fechas | Tema | Rama | Guía | Explicación | Meditación |
 |:---:|:---:|---|---|---|---|---|---|
-| 1 | U1 | 15/03–21/03/2027 | NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software | [`semana-01`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-01) | pendiente | pendiente | — |
-| 2 | U1 | 22/03–28/03/2027 | NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad | `semana-02` | pendiente | pendiente | — |
-| 3 | U1 | 29/03–04/04/2027 | ISO/IEC 29110: Gestión del Proyecto | `semana-03` | pendiente | pendiente | — |
-| 4 | U1 | 05/04–11/04/2027 | ISO/IEC 29110: Implementación de Software (ingeniería) | `semana-04` | pendiente | pendiente | — |
-| 5 | U1 | 12/04–18/04/2027 | **Evaluación de la Unidad I** | `semana-05` | pendiente | pendiente | — |
-| 6 | U2 | 19/04–25/04/2027 | ISO/IEC 25010: modelo de calidad, características internas y externas | `semana-06` | pendiente | pendiente | — |
-| 7 | U2 | 26/04–02/05/2027 | ISO/IEC 25010: métricas de código fuente y code smells | `semana-07` | pendiente | pendiente | — |
-| 8 | U2 | 03/05–09/05/2027 | ISO/IEC 25010: criterios de valoración y refactorización | `semana-08` | pendiente | pendiente | — |
+| 1 | U1 | 15/03–21/03/2027 | NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software | [`semana-01`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-01) | [Guía](sesiones/semana-01-iso12207-modelamiento-procesos.md) | [Interactiva](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-01/) | [De corazón, aunque nadie revise](meditaciones/semana-01.md) |
+| 2 | U1 | 22/03–28/03/2027 | NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad | [`semana-02`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-02) | pendiente | pendiente | — |
+| 3 | U1 | 29/03–04/04/2027 | ISO/IEC 29110: Gestión del Proyecto | [`semana-03`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-03) | pendiente | pendiente | — |
+| 4 | U1 | 05/04–11/04/2027 | ISO/IEC 29110: Implementación de Software (ingeniería) | [`semana-04`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-04) | pendiente | pendiente | — |
+| 5 | U1 | 12/04–18/04/2027 | **Evaluación de la Unidad I** | [`semana-05`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-05) | pendiente | pendiente | — |
+| 6 | U2 | 19/04–25/04/2027 | ISO/IEC 25010: modelo de calidad, características internas y externas | [`semana-06`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-06) | pendiente | pendiente | — |
+| 7 | U2 | 26/04–02/05/2027 | ISO/IEC 25010: métricas de código fuente y code smells | [`semana-07`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-07) | pendiente | pendiente | — |
+| 8 | U2 | 03/05–09/05/2027 | ISO/IEC 25010: criterios de valoración y refactorización | [`semana-08`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-08) | pendiente | pendiente | — |
 | 9 | U2 | 10/05–16/05/2027 | ISO/IEC 25010: evaluación del software y documentación de resultados | `semana-09` | pendiente | pendiente | — |
 | 10 | U2 | 17/05–23/05/2027 | **Evaluación de la Unidad II** | `semana-10` | pendiente | pendiente | — |
 | 11 | U3 | 24/05–30/05/2027 | CMMI: niveles de madurez y áreas de proceso de Ingeniería | `semana-11` | pendiente | pendiente | — |

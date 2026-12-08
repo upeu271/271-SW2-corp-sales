@@ -14,7 +14,7 @@ desde la Biblia), idea central del pasaje, reflexión breve, una pregunta para d
 
 | Sem | Fechas | Tema | Meditación | Dimensión del carácter | Lectura |
 |:---:|---|---|---|---|---|
-
+| 1 | 15/03–21/03/2027 | NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software | [De corazón, aunque nadie revise](curso/meditaciones/semana-01.md) | Firmeza de propósito | Colosenses 3:23 |
 
 > [!TIP]
 > Cada meditación aparece también al inicio de su guía de sesión. El texto se edita en un solo lugar,

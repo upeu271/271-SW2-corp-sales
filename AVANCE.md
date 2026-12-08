@@ -5,11 +5,18 @@ guía, explicación interactiva, meditación y verificación (build estricto, co
 
 | Semana | Rama | Guía | Interactiva | Meditación | Verificada |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | | | | | |
+| 1 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 2 | ✅ artefactos | | | | |
+| 3 | ✅ artefactos | | | | |
+| 4 | ✅ artefactos | | | | |
+| 5 | ✅ artefactos | | | | |
+| 6 | ✅ artefactos | | | | |
+| 7 | ✅ artefactos | | | | |
+| 8 | ⏳ refactorización | | | | |
 
 ## Base
 
 - [x] Repositorio local creado y enlazado por SSH a `git@github.com:upeu271/271-SW2-corp-sales.git`
 - [x] Sistema auditado copiado (LP2 `semana-16`, `c74c651`) y compilando: 104 pruebas unitarias + 20 de integración pasan
 - [x] Herramientas de medición reproducibles (`herramientas/medicion/medir.sh` e `historial.py`)
-- [ ] Infraestructura del sitio y publicación inicial
+- [x] Infraestructura del sitio y publicación inicial
