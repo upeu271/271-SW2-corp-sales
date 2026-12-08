@@ -13,7 +13,7 @@ Cada métrica se mide en el **sistema completo** como una proporción de element
 
 | Tipo de métrica | Fórmula de la puntuación (0–10) | Ejemplo |
 |---|---|---|
-| Proporción de elementos que cumplen (métodos, clases) | `10 × elementos dentro del nivel aceptable / elementos medidos` | 44 de las 50 clases que mide CK con CBO ≤ 20 (medición «antes») → 8.8 |
+| Proporción de elementos que cumplen (métodos, clases) | `10 × elementos dentro del nivel aceptable / elementos medidos` | 44 de las 50 clases con CBO en `medicion-antes/clases.csv` tienen CBO ≤ 20 → 8.8 |
 | Valor «menos es mejor» con umbrales bueno (B) y aceptable (A) | 10 si `v ≤ B`; 10 − 4 × (v − B)/(A − B) si `B < v ≤ A` (queda entre 10 y 6); 6 × A / v si `v > A` | Duplicación 0.32 % con B = 3 → 10 |
 | Valor «más es mejor» (cobertura) | 10 si `v ≥ B`; 6 + 4 × (v − A)/(B − A) si `A ≤ v < B`; 6 × v / A si `v < A` | Ramas 60.3 % con B = 70, A = 55 → 7.4 |
 | Conteo que debe ser 0 (pruebas que fallan, secretos, defectos mayores) | 10 si es 0; 0 si es 1 o más | 1 defecto mayor abierto (IN-01-D1) → 0 |
