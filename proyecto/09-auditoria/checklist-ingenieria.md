@@ -15,23 +15,24 @@
 
 | Área | FI | LI | PI | NI | % FI+LI | Estado |
 |---|:---:|:---:|:---:|:---:|:---:|---|
-| RD | 6 | 3 | 1 | 0 | 90 % | no satisfecha |
+| RD | 6 | 4 | 0 | 0 | 100 % | satisfecha con debilidades |
 | TS | 4 | 3 | 1 | 0 | 88 % | no satisfecha |
-| PI | 3 | 3 | 2 | 1 | 67 % | no satisfecha |
+| PI | 3 | 3 | 3 | 0 | 67 % | no satisfecha |
 | VER | 5 | 0 | 0 | 3 | 62 % | no satisfecha |
 | VAL | 4 | 1 | 0 | 0 | 100 % | satisfecha con debilidades |
-| **Total** | **22** | **10** | **4** | **4** | **80 %** | |
+| **Total** | **22** | **11** | **4** | **3** | **82 %** | |
 
-**Meta MC-15 (≥ 70 % de prácticas FI o LI): 80 % → ✅ se cumple.** Como en la gestión, el promedio esconde el patrón:
+**Meta MC-15 (≥ 70 % de prácticas FI o LI): 82 % → ✅ se cumple.** Como en la gestión, el promedio esconde el patrón:
 el Equipo Puente **prueba** bien (VER SG 3 y VAL completas: plan, 19 casos, dos ejecuciones, defectos con causa), pero **no revisa**
-(VER SG 2: tres prácticas NI) y **no especifica sus interfaces** (RD SP 2.3, TS SP 2.3, PI SG 2). Solo VAL queda satisfecha.
+(VER SG 2: tres prácticas NI), y documenta sus interfaces **solo desde el código** (contrato OpenAPI generado) sin criterios de diseño
+ni revisión (TS SP 2.3, PI SG 2). RD y VAL quedan satisfechas con debilidades.
 
 ```mermaid
 xychart-beta
     title "Prácticas FI o LI por área de ingeniería (%)"
     x-axis [RD, TS, PI, VER, VAL]
     y-axis "%" 0 --> 100
-    bar [90, 88, 67, 62, 100]
+    bar [100, 88, 67, 62, 100]
 ```
 
 ## 2. Detalle por práctica
@@ -45,7 +46,7 @@ xychart-beta
 | SP 1.2 | Transformar las necesidades en requerimientos del cliente | 🟢 FI | matriz-requerimientos.md: cada RF y RNF se enlaza a una necesidad | — |
 | SP 2.1 | Establecer los requerimientos del producto y sus componentes | 🟡 LI | matriz-requerimientos.md (13 RF, 7 RNF) y documento-arquitectura.md §4 | Los RNF no se descomponen en requerimientos para el frontend y el backend por separado |
 | SP 2.2 | Asignar los requerimientos a los componentes | 🟡 LI | DA-02 (módulos de negocio); diagramas/componentes.mmd | No hay una tabla que asigne cada requerimiento a su módulo |
-| SP 2.3 | Identificar los requerimientos de interfaz | 🟠 PI | DA-01 (API REST separada) | No existe una especificación de la API (rutas, datos, códigos de error); el manual técnico no la describe |
+| SP 2.3 | Identificar los requerimientos de interfaz | 🟡 LI | DA-01 (API REST separada); contrato OpenAPI generado del código con springdoc (README del backend de LP2: /v3/api-docs y Swagger UI) | Los requerimientos de interfaz no se escribieron antes de construir: el contrato se deriva del código y SW1 no lo cita en sus requerimientos |
 | SP 3.1 | Establecer conceptos operacionales y escenarios | 🟢 FI | Casos de uso, diagramas/actividades-venta.mmd, secuencia-venta.mmd, documento-arquitectura.md §3.1 | — |
 | SP 3.2 | Definir la funcionalidad y los atributos de calidad requeridos | 🟢 FI | Matriz de requerimientos con prioridad MoSCoW; documento-arquitectura.md §4 | — |
 | SP 3.3 | Analizar los requerimientos | 🟡 LI | Criterios de aceptación por historia; planning poker | El escenario de dos cajas vendiendo el mismo producto a la vez no se analizó (origen de IN-01-D1) |
@@ -60,7 +61,7 @@ xychart-beta
 | SP 1.2 | Seleccionar las soluciones de los componentes | 🟢 FI | DA-01 a DA-06 con razón | — |
 | SP 2.1 | Diseñar el producto o sus componentes | 🟢 FI | diagramas/clases.mmd, er.mmd, componentes.mmd, despliegue.mmd | — |
 | SP 2.2 | Establecer un paquete de datos técnicos | 🟡 LI | Documento de arquitectura, diccionario de datos, manual técnico | Los diagramas no se actualizaron con el código final (Spring Modulith y módulos de LP2 no aparecen) |
-| SP 2.3 | Diseñar las interfaces con criterios | 🟠 PI | DA-01 y DA-04 (token, control por rol en la API) | Sin criterios para el diseño de la API: el manejo de errores se corrigió tres veces (MP-01: semanas 5, 14 y 14) |
+| SP 2.3 | Diseñar las interfaces con criterios | 🟠 PI | DA-01 y DA-04 (token, control por rol en la API); anotaciones @Operation y @ApiResponse en 5 clases | Sin criterios de diseño para la API: el formato de los errores se corrigió tres veces (MP-01: semanas 5, 14 y 14) |
 | SP 2.4 | Analizar si hacer, comprar o reutilizar | 🟡 LI | DA-01 elige frameworks (Angular, Spring Boot); DA-06 caché | No se registra el análisis de reutilizar un sistema de ventas existente |
 | SP 3.1 | Implementar el diseño | 🟡 LI | Código de LP2: 74 clases, 124 pruebas en verde (medición S7) | DA-03 exige una sola transacción con el descuento de stock, pero la venta no bloquea el producto: dos ventas simultáneas pueden dejar stock negativo (IN-01-D1) |
 | SP 3.2 | Desarrollar la documentación de soporte | 🟢 FI | 09-entrega/manual-usuario.md, manual-tecnico.md, capacitacion.md | — |
@@ -72,7 +73,7 @@ xychart-beta
 | SP 1.1 | Establecer una estrategia de integración | 🟡 LI | DA-05 (contenedores); plan-pruebas.md §3 nivel Integración | La estrategia es implícita: no hay un orden de integración de los módulos escrito |
 | SP 1.2 | Establecer el ambiente de integración | 🟢 FI | plan-pruebas.md §4: mini PC con la configuración del servidor; compose de LP2 | — |
 | SP 1.3 | Establecer procedimientos y criterios de integración | 🟠 PI | Definición de Terminado (pull request aprobado) | El criterio no se aplicó: LP2 no tiene ningún pull request (API pública de GitHub, consulta del 07/06/2027) |
-| SP 2.1 | Revisar la completitud de las descripciones de interfaz | 🔴 NI | — | Sin especificación de la API no hay qué revisar |
+| SP 2.1 | Revisar la completitud de las descripciones de interfaz | 🟠 PI | Contrato OpenAPI generado (Swagger UI) | La descripción existe, pero nadie la revisó contra el frontend: las correcciones 415 y 500 de la semana 14 muestran respuestas no descritas |
 | SP 2.2 | Gestionar las interfaces | 🟠 PI | Commits de LP2 que cambian frontend y backend a la vez | Los cambios de interfaz no se registran; la corrección de la semana 14 cambió los errores 415 y 500 en ambos lados |
 | SP 3.1 | Confirmar que los componentes están listos para integrarse | 🟡 LI | Pruebas unitarias en verde en cada rama | No hay lista de verificación antes de integrar |
 | SP 3.2 | Ensamblar los componentes | 🟢 FI | Ramas semana-NN de LP2 con frontend y backend; compose | — |
@@ -108,7 +109,7 @@ xychart-beta
 |---|:---:|---|:---:|---|
 | SI-01 | SI.1 | El equipo revisó el plan del proyecto y se comprometió con las tareas | Sí | acta-equipo.md; Sprint Planning |
 | SI-02 | SI.2 | Hay una especificación de requerimientos verificada por el equipo y validada por el cliente | Sí | matriz-requerimientos.md; LB-01 aprobada |
-| SI-03 | SI.2 | La especificación incluye las interfaces | No | No hay especificación de la API (RD SP 2.3) |
+| SI-03 | SI.2 | La especificación incluye las interfaces | Parcial | Contrato OpenAPI generado del código; no forma parte de la especificación de requerimientos (RD SP 2.3) |
 | SI-04 | SI.3 | Hay un diseño arquitectónico y detallado verificado | Parcial | Documento de arquitectura y diagramas; no actualizados con el código final (TS SP 2.2) |
 | SI-05 | SI.3 | Los casos de prueba se diseñan a partir de los requerimientos | Sí | casos-prueba.csv: cada CP con requerimiento e historia |
 | SI-06 | SI.4 | Los componentes se construyen y prueban de forma unitaria | Sí | 104 pruebas unitarias en verde (medición S7) |
@@ -119,7 +120,7 @@ xychart-beta
 | SI-11 | SI.6 | La configuración del software se entrega con su documentación | Parcial | Entrega en la rama semana-16; incluye una clave privada versionada |
 | SI-12 | SI.6 | El cliente recibe el producto y lo acepta | Sí | acta-aceptacion.md |
 
-**Meta MC-04 (≥ 80 % de criterios SI con evidencia): 8 de 12 = 67 % → ❌ no se cumple** (3 parciales y 1 sin evidencia).
+**Meta MC-04 (≥ 80 % de criterios SI con evidencia): 8 de 12 = 67 % → ❌ no se cumple** (4 parciales).
 
 ## 4. Cómo se obtuvo la evidencia de las revisiones por pares
 
@@ -140,6 +141,6 @@ que la regla existe en el papel, pero no en el proceso.
 |---|---|---|---|:---:|
 | HP-I1 | No se realizan revisiones por pares del código, aunque la Definición de Terminado las exige | CMMI VER SG 2; 29110 SI.4 | 0 *pull requests* en LP2; proceso-scrum.md §7 | ✅ |
 | HP-I2 | La venta no garantiza el stock bajo concurrencia, contra la decisión DA-03 | CMMI TS SP 3.1, RD SP 3.3; 25010 corrección funcional | IN-01-D1 (semana 2); `VentaServiceImpl` sin bloqueo | ✅ Carla: «nunca probamos dos cajas a la vez» |
-| HP-I3 | Las interfaces entre frontend y backend no están especificadas | CMMI RD SP 2.3, TS SP 2.3, PI SG 2; 29110 SI.2 | Manual técnico sin API; 3 correcciones de manejo de errores (MP-01) | ✅ |
+| HP-I3 | Las interfaces entre frontend y backend solo se describen desde el código y nadie las revisa contra el frontend | CMMI TS SP 2.3, PI SG 2; 29110 SI.2 | Contrato OpenAPI generado; 3 correcciones de manejo de errores (MP-01) | ✅ |
 | HP-I4 | El diseño no se actualizó con el código final | CMMI TS SP 2.2; 29110 SI.3 | Diagramas sin Spring Modulith | 🟡 Diego: «los diagramas eran para la sustentación» |
 

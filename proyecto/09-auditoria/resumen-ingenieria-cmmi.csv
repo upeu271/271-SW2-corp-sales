@@ -1,7 +1,7 @@
 area,FI,LI,PI,NI,NY,pct_FI_LI,estado
-RD,6,3,1,0,0,90,no satisfecha
+RD,6,4,0,0,0,100,satisfecha con debilidades
 TS,4,3,1,0,0,88,no satisfecha
-PI,3,3,2,1,0,67,no satisfecha
+PI,3,3,3,0,0,67,no satisfecha
 VER,5,0,0,3,0,62,no satisfecha
 VAL,4,1,0,0,0,100,satisfecha con debilidades
-Total,22,10,4,4,0,80,
+Total,22,11,4,3,0,82,

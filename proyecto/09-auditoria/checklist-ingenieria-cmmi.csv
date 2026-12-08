@@ -3,7 +3,7 @@ RD,SP 1.1,Obtener las necesidades,FI,02-requerimientos/entrevista-01.md y proble
 RD,SP 1.2,Transformar las necesidades en requerimientos del cliente,FI,matriz-requerimientos.md: cada RF y RNF se enlaza a una necesidad,—
 RD,SP 2.1,Establecer los requerimientos del producto y sus componentes,LI,"matriz-requerimientos.md (13 RF, 7 RNF) y documento-arquitectura.md §4",Los RNF no se descomponen en requerimientos para el frontend y el backend por separado
 RD,SP 2.2,Asignar los requerimientos a los componentes,LI,DA-02 (módulos de negocio); diagramas/componentes.mmd,No hay una tabla que asigne cada requerimiento a su módulo
-RD,SP 2.3,Identificar los requerimientos de interfaz,PI,DA-01 (API REST separada),"No existe una especificación de la API (rutas, datos, códigos de error); el manual técnico no la describe"
+RD,SP 2.3,Identificar los requerimientos de interfaz,LI,DA-01 (API REST separada); contrato OpenAPI generado del código con springdoc (README del backend de LP2: /v3/api-docs y Swagger UI),Los requerimientos de interfaz no se escribieron antes de construir: el contrato se deriva del código y SW1 no lo cita en sus requerimientos
 RD,SP 3.1,Establecer conceptos operacionales y escenarios,FI,"Casos de uso, diagramas/actividades-venta.mmd, secuencia-venta.mmd, documento-arquitectura.md §3.1",—
 RD,SP 3.2,Definir la funcionalidad y los atributos de calidad requeridos,FI,Matriz de requerimientos con prioridad MoSCoW; documento-arquitectura.md §4,—
 RD,SP 3.3,Analizar los requerimientos,LI,Criterios de aceptación por historia; planning poker,El escenario de dos cajas vendiendo el mismo producto a la vez no se analizó (origen de IN-01-D1)
@@ -13,14 +13,14 @@ TS,SP 1.1,Desarrollar soluciones alternativas y criterios de selección,FI,docum
 TS,SP 1.2,Seleccionar las soluciones de los componentes,FI,DA-01 a DA-06 con razón,—
 TS,SP 2.1,Diseñar el producto o sus componentes,FI,"diagramas/clases.mmd, er.mmd, componentes.mmd, despliegue.mmd",—
 TS,SP 2.2,Establecer un paquete de datos técnicos,LI,"Documento de arquitectura, diccionario de datos, manual técnico",Los diagramas no se actualizaron con el código final (Spring Modulith y módulos de LP2 no aparecen)
-TS,SP 2.3,Diseñar las interfaces con criterios,PI,"DA-01 y DA-04 (token, control por rol en la API)","Sin criterios para el diseño de la API: el manejo de errores se corrigió tres veces (MP-01: semanas 5, 14 y 14)"
+TS,SP 2.3,Diseñar las interfaces con criterios,PI,"DA-01 y DA-04 (token, control por rol en la API); anotaciones @Operation y @ApiResponse en 5 clases","Sin criterios de diseño para la API: el formato de los errores se corrigió tres veces (MP-01: semanas 5, 14 y 14)"
 TS,SP 2.4,"Analizar si hacer, comprar o reutilizar",LI,"DA-01 elige frameworks (Angular, Spring Boot); DA-06 caché",No se registra el análisis de reutilizar un sistema de ventas existente
 TS,SP 3.1,Implementar el diseño,LI,"Código de LP2: 74 clases, 124 pruebas en verde (medición S7)","DA-03 exige una sola transacción con el descuento de stock, pero la venta no bloquea el producto: dos ventas simultáneas pueden dejar stock negativo (IN-01-D1)"
 TS,SP 3.2,Desarrollar la documentación de soporte,FI,"09-entrega/manual-usuario.md, manual-tecnico.md, capacitacion.md",—
 PI,SP 1.1,Establecer una estrategia de integración,LI,DA-05 (contenedores); plan-pruebas.md §3 nivel Integración,La estrategia es implícita: no hay un orden de integración de los módulos escrito
 PI,SP 1.2,Establecer el ambiente de integración,FI,plan-pruebas.md §4: mini PC con la configuración del servidor; compose de LP2,—
 PI,SP 1.3,Establecer procedimientos y criterios de integración,PI,Definición de Terminado (pull request aprobado),"El criterio no se aplicó: LP2 no tiene ningún pull request (API pública de GitHub, consulta del 07/06/2027)"
-PI,SP 2.1,Revisar la completitud de las descripciones de interfaz,NI,—,Sin especificación de la API no hay qué revisar
+PI,SP 2.1,Revisar la completitud de las descripciones de interfaz,PI,Contrato OpenAPI generado (Swagger UI),"La descripción existe, pero nadie la revisó contra el frontend: las correcciones 415 y 500 de la semana 14 muestran respuestas no descritas"
 PI,SP 2.2,Gestionar las interfaces,PI,Commits de LP2 que cambian frontend y backend a la vez,Los cambios de interfaz no se registran; la corrección de la semana 14 cambió los errores 415 y 500 en ambos lados
 PI,SP 3.1,Confirmar que los componentes están listos para integrarse,LI,Pruebas unitarias en verde en cada rama,No hay lista de verificación antes de integrar
 PI,SP 3.2,Ensamblar los componentes,FI,Ramas semana-NN de LP2 con frontend y backend; compose,—
