@@ -51,14 +51,14 @@ public class ErroresHttpHandler {
         } else if (tipo != null && tipo.isEnum()) {
             mensaje += " (valores permitidos: " + Arrays.toString(tipo.getEnumConstants()) + ")";
         }
-        return construir(HttpStatus.BAD_REQUEST, mensaje, request);
+        return CuerpoError.respuesta(HttpStatus.BAD_REQUEST, mensaje, request);
     }
 
     /** Falta un @RequestParam obligatorio (p. ej. /ventas/reporte sin ?desde=). */
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<Map<String, Object>> handleMissingParam(MissingServletRequestParameterException ex,
                                                                   HttpServletRequest request) {
-        return construir(HttpStatus.BAD_REQUEST,
+        return CuerpoError.respuesta(HttpStatus.BAD_REQUEST,
                 "Falta el parámetro obligatorio '" + ex.getParameterName() + "'", request);
     }
 
@@ -75,7 +75,7 @@ public class ErroresHttpHandler {
                         error.getDefaultMessage())));
 
         ResponseEntity<Map<String, Object>> respuesta =
-                construir(HttpStatus.BAD_REQUEST, "Error de validación en los parámetros", request);
+                CuerpoError.respuesta(HttpStatus.BAD_REQUEST, "Error de validación en los parámetros", request);
         respuesta.getBody().put("errores", errores);
         return respuesta;
     }
@@ -84,14 +84,14 @@ public class ErroresHttpHandler {
     @ExceptionHandler(PropertyReferenceException.class)
     public ResponseEntity<Map<String, Object>> handlePropertyReference(PropertyReferenceException ex,
                                                                        HttpServletRequest request) {
-        return construir(HttpStatus.BAD_REQUEST,
+        return CuerpoError.respuesta(HttpStatus.BAD_REQUEST,
                 "No se puede ordenar ni filtrar por '" + ex.getPropertyName() + "'", request);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, Object>> handleNotReadable(HttpMessageNotReadableException ex,
                                                                  HttpServletRequest request) {
-        return construir(HttpStatus.BAD_REQUEST, "El cuerpo de la petición no es un JSON válido", request);
+        return CuerpoError.respuesta(HttpStatus.BAD_REQUEST, "El cuerpo de la petición no es un JSON válido", request);
     }
 
     /**
@@ -104,7 +104,7 @@ public class ErroresHttpHandler {
                                                                         HttpServletRequest request) {
         Set<HttpMethod> permitidos = ex.getSupportedHttpMethods() == null ? Set.of() : ex.getSupportedHttpMethods();
         String lista = permitidos.stream().map(HttpMethod::name).collect(Collectors.joining(", "));
-        Map<String, Object> body = construir(HttpStatus.METHOD_NOT_ALLOWED,
+        Map<String, Object> body = CuerpoError.respuesta(HttpStatus.METHOD_NOT_ALLOWED,
                 "El método " + ex.getMethod() + " no está permitido en esta ruta; usa " + lista, request).getBody();
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED)
                 .allow(permitidos.toArray(HttpMethod[]::new))
@@ -118,7 +118,7 @@ public class ErroresHttpHandler {
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNoResource(NoResourceFoundException ex,
                                                                 HttpServletRequest request) {
-        return construir(HttpStatus.NOT_FOUND, "No existe la ruta " + request.getMethod() + " "
+        return CuerpoError.respuesta(HttpStatus.NOT_FOUND, "No existe la ruta " + request.getMethod() + " "
                 + request.getRequestURI(), request);
     }
 
@@ -132,12 +132,6 @@ public class ErroresHttpHandler {
                                                                HttpServletRequest request) {
         MediaType tipo = ex.getContentType();
         String recibido = tipo == null ? "(ninguno)" : tipo.getType() + "/" + tipo.getSubtype();   // sin ";charset=..."
-        return construir(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "El tipo de contenido " + recibido
+        return CuerpoError.respuesta(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "El tipo de contenido " + recibido
                 + " no está soportado; envía " + MediaType.APPLICATION_JSON_VALUE, request);
-    }
-
-    private ResponseEntity<Map<String, Object>> construir(HttpStatus status, String mensaje,
-                                                          HttpServletRequest request) {
-        return ResponseEntity.status(status).body(CuerpoError.crear(status, mensaje, request.getRequestURI()));
-    }
-}
+    }}

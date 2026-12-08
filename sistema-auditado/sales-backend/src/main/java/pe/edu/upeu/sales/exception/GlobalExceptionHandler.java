@@ -29,13 +29,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNotFound(ResourceNotFoundException ex,
                                                               HttpServletRequest request) {
-        return construir(HttpStatus.NOT_FOUND, ex.getMessage(), request);
+        return CuerpoError.respuesta(HttpStatus.NOT_FOUND, ex.getMessage(), request);
     }
 
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<Map<String, Object>> handleConflict(ConflictException ex,
                                                               HttpServletRequest request) {
-        return construir(HttpStatus.CONFLICT, ex.getMessage(), request);
+        return CuerpoError.respuesta(HttpStatus.CONFLICT, ex.getMessage(), request);
     }
 
     /**
@@ -46,7 +46,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleDataIntegrity(DataIntegrityViolationException ex,
                                                                    HttpServletRequest request) {
         log.warn("Restricción de base de datos violada: {}", ex.getMostSpecificCause().getMessage());
-        return construir(HttpStatus.CONFLICT,
+        return CuerpoError.respuesta(HttpStatus.CONFLICT,
                 "La operación entra en conflicto con los datos existentes", request);
     }
 
@@ -58,7 +58,7 @@ public class GlobalExceptionHandler {
                 .forEach(error -> errores.putIfAbsent(error.getField(), error.getDefaultMessage()));
 
         ResponseEntity<Map<String, Object>> respuesta =
-                construir(HttpStatus.BAD_REQUEST, "Error de validación en los datos enviados", request);
+                CuerpoError.respuesta(HttpStatus.BAD_REQUEST, "Error de validación en los datos enviados", request);
         respuesta.getBody().put("errores", errores);
         return respuesta;
     }
@@ -67,7 +67,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(SolicitudInvalidaException.class)
     public ResponseEntity<Map<String, Object>> handleSolicitudInvalida(SolicitudInvalidaException ex,
                                                                        HttpServletRequest request) {
-        return construir(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
+        return CuerpoError.respuesta(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
     }
 
     /**
@@ -78,7 +78,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<Map<String, Object>> handleAuthentication(AuthenticationException ex,
                                                                     HttpServletRequest request) {
-        return construir(HttpStatus.UNAUTHORIZED, ex.getMessage(), request);
+        return CuerpoError.respuesta(HttpStatus.UNAUTHORIZED, ex.getMessage(), request);
     }
 
     /**
@@ -88,7 +88,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<Map<String, Object>> handleAccessDenied(AccessDeniedException ex,
                                                                   HttpServletRequest request) {
-        return construir(HttpStatus.FORBIDDEN, "No tienes permiso para esta operación", request);
+        return CuerpoError.respuesta(HttpStatus.FORBIDDEN, "No tienes permiso para esta operación", request);
     }
 
     /**
@@ -105,17 +105,11 @@ public class GlobalExceptionHandler {
             HttpStatusCode codigo = conocido.getStatusCode();
             String detalle = conocido.getBody().getDetail();
             HttpStatus status = HttpStatus.resolve(codigo.value());
-            return construir(status == null ? HttpStatus.INTERNAL_SERVER_ERROR : status,
+            return CuerpoError.respuesta(status == null ? HttpStatus.INTERNAL_SERVER_ERROR : status,
                     detalle == null ? "No se pudo procesar la petición" : detalle, request);
         }
         String traza = MDC.get("traceId");
         log.error("Error inesperado en {} {}", request.getMethod(), request.getRequestURI(), ex);
-        return construir(HttpStatus.INTERNAL_SERVER_ERROR, "Error interno del servidor"
+        return CuerpoError.respuesta(HttpStatus.INTERNAL_SERVER_ERROR, "Error interno del servidor"
                 + (traza == null ? "" : ". Código de traza: " + traza), request);
-    }
-
-    private ResponseEntity<Map<String, Object>> construir(HttpStatus status, String mensaje,
-                                                          HttpServletRequest request) {
-        return ResponseEntity.status(status).body(CuerpoError.crear(status, mensaje, request.getRequestURI()));
-    }
-}
+    }}
