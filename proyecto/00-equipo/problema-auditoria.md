@@ -21,7 +21,7 @@ que lo hizo trabaja con un proceso que pueda repetir en un proyecto más grande.
 
 | Síntoma | Evidencia | Semana |
 |---|---|:---:|
-| El aseguramiento de la calidad y la resolución de problemas no tienen ningún registro | [Mapa de procesos 12207](../01-procesos/mapa-procesos-12207.md): 7.2.3 y 7.2.8 «Sin evidencia» | 1 |
+| El aseguramiento de la calidad no tiene ningún registro y la resolución de problemas solo se registró al final de las pruebas | [Mapa de procesos 12207](../01-procesos/mapa-procesos-12207.md): 7.2.3 «Sin evidencia», 7.2.8 «Parcial» | 1 |
 | Tres de las cinco correcciones del historial son del manejo de errores | [Reporte de métricas de proceso](../01-procesos/metricas-proceso/reporte-metricas-proceso.md) §3 | 2 |
 | Las marcas de tiempo del repositorio no permiten medir el ritmo del proceso | [Reporte de métricas de proceso](../01-procesos/metricas-proceso/reporte-metricas-proceso.md) §4, OBS-01 | 2 |
 | El Charter tiene cifras y costos que ya no coinciden con otros artefactos | [Acta de revisión RV-01](../01-procesos/aseguramiento/acta-revision-01.md) | 2 |
