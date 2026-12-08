@@ -300,7 +300,7 @@ def informe_caso():
     inf.tabla("Estado Final de la Matriz de Calidad",
               ["ID", "Atributo", "Meta", "Resultado", "Cumple"],
               [[r["id"], r["atributo"], r["meta"], r["resultado"], {"✅": "Sí", "❌": "No", "🟡": "Parcial"}[r["cumple"]]] for r in mat.values()],
-              nota="MC-14 se verifica en este informe: los 9 hallazgos tienen sus cuatro elementos obligatorios.", anchos=[1.4, 5, 3.6, 4.6, 1.4])
+              nota="MC-14 se verificó en este informe: los 9 hallazgos tienen sus cuatro elementos obligatorios. En la semana 15 figuraba como parcial.", anchos=[1.4, 5, 3.6, 4.6, 1.4])
 
     # ------------------------------------------------------------ Hallazgos
     inf.titulo("Hallazgos", 1)
@@ -345,7 +345,7 @@ def informe_caso():
     inf.tabla("Plan de Acción Priorizado",
               ["Acción", "Hallazgo", "Qué hacer", "Responsable", "Fecha", "Horas"],
               [[a["id"], a["hallazgo"], a["accion"], a["responsable"], a["fecha_compromiso"], a["esfuerzo_h"]] for a in pa],
-              nota="Los responsables son roles del Equipo Puente propuestos por el auditor y confirmados por la patrocinadora.",
+              nota="Responsables del Equipo Puente propuestos por el auditor y confirmados por la patrocinadora en el comité de hallazgos.",
               anchos=[1.4, 1.5, 7, 3, 2, 1.1])
 
     # ------------------------------------------------------------ Conclusiones

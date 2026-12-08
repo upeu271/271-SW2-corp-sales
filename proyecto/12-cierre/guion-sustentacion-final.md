@@ -14,7 +14,7 @@
 | 5–8 | Iván | Producto: modelo priorizado, medición, refactorización con pruebas en verde | Modelo de calidad, comparación antes/después |
 | 8–11 | Gabriel | Valoración 6.05 y **la demostración**: 8 ventas con stock 5 en 5 de 5 rondas | Resultados de valoración, `concurrencia-in01d1.csv` |
 | 11–14 | Helena | Madurez: 79 % y 82 % de prácticas FI o LI, pero PPQA y VER SG 2 sin evidencia; por qué un promedio no basta | Checklists de gestión e ingeniería |
-| 14–17 | Julia | Los 9 hallazgos en la matriz de riesgo y el estado de la matriz de calidad (7 de 15) | Registro de hallazgos |
+| 14–17 | Julia | Los 9 hallazgos en la matriz de riesgo y el estado de la matriz de calidad (8 de 15) | Registro de hallazgos |
 | 17–20 | Fernanda | Plan de acción (28 h), qué hacer primero y la recomendación a Rosa | Plan de acción |
 
 ## Recomendación a Rosa (lámina final)

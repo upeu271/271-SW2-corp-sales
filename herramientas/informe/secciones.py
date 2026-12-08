@@ -158,3 +158,20 @@ APENDICES = [
 ]
 
 PALABRAS_CLAVE_EJ = "auditoría de software, ISO/IEC 25010, ISO/IEC 29110, CMMI, SCAMPI"
+
+
+# Apartado (Heading 2) bajo el que va cada tabla o figura de la plantilla; las que no figuran aquí van al final de su sección.
+UBICACION = {
+    "Alcance de la Auditoría: Qué Incluye y Qué No": "Alcance y Limitaciones",
+    "Normas y Modelos Aplicados, Versión y Uso en la Auditoría": "Procesos del Ciclo de Vida: NTP-ISO/IEC 12207",
+    "Matriz de Calidad: Atributos, Metas e Instrumentos": "Project Charter y Matriz de Calidad",
+    "Herramientas de Medición y Qué Mide Cada Una": "Herramientas de Medición",
+    "Métricas de Proceso del Sistema Auditado": "Métricas de Proceso",
+    "Valoración por Característica de Calidad": "Valoración",
+    "Métricas de Código Antes y Después de la Refactorización": "Refactorización y Deuda Técnica",
+    "Prácticas Específicas Caracterizadas FI o LI por Área de Proceso": "Resultado por Área de Proceso",
+    "Cumplimiento por Checklist frente a su Meta": "Cumplimiento por Checklist",
+    "Estado Final de la Matriz de Calidad": "Estado de la Matriz de Calidad",
+    "Hallazgos de la Auditoría Ordenados por Riesgo": "No Conformidades",
+    "Hallazgos por Probabilidad e Impacto": "No Conformidades",
+}

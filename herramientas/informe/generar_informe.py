@@ -85,13 +85,18 @@ def plantilla(mod=auditoria, aviso=None):
                 refs.append(f"{texto} ({cita(clave)})")
             inf.instruccion("Buenas prácticas: " + " ".join(refs))
         elementos = list(s["elementos"])
+        ubicacion = getattr(mod, "UBICACION", None)
         for sub, instr in s["sub"]:
             inf.titulo(sub, 2)
             inf.instruccion(instr)
             inf.parrafo("Escribe aquí el contenido de este apartado.")
-            if elementos:
-                tipo, nombre = elementos.pop(0)
-                agregar_elemento(inf, tipo, nombre)
+            if ubicacion is None:
+                if elementos:
+                    agregar_elemento(inf, *elementos.pop(0))
+                continue
+            for e in [e for e in elementos if ubicacion.get(e[1]) == sub]:
+                agregar_elemento(inf, *e)
+                elementos.remove(e)
         for tipo, nombre in elementos:
             agregar_elemento(inf, tipo, nombre)
 
