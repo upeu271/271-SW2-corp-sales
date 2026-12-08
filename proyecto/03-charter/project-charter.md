@@ -72,14 +72,15 @@ auditoría: Rosa la aprobó y el informe final responderá fila por fila. Versi�
 | MC-14 | Auditoría | Calidad del informe | Hallazgos completos (criterio, evidencia, impacto, riesgo) | 100 % | Revisión cruzada | 15, 16 |
 
 > Las metas de MC-05 a MC-08 vienen de [`niveles.json`](../../herramientas/medicion/niveles.json), donde cada umbral cita su origen.
-> Ya sabemos (semana 2) que **MC-10 no se cumple hoy**: IN-01-D1 es un defecto mayor abierto. La matriz no se ajusta al resultado:
+> Ya sabemos que **dos metas no se cumplen hoy**: MC-01 (el mapa de la semana 1 da 53 % de procesos con evidencia completa, la meta es 70 %)
+> y MC-10 (IN-01-D1, semana 2, es un defecto mayor abierto). La matriz no se ajusta al resultado:
 > el resultado se compara con la matriz.
 
 ## 7. Riesgos principales
 
 Ver el [plan del proyecto](../02-gestion-29110/plan-proyecto.md) §6 (RA-01 a RA-05), más **RA-06** (v1.1): quien refactoriza valora su propia refactorización
-(probabilidad 3, impacto 4, exposición 12); respuesta: la valoración de la semana 9 la hace Gabriel, no Iván. El de mayor exposición es **RA-01** (el Equipo Puente no
-entrega evidencias a tiempo) junto con **RA-05** (falta de tiempo en semanas de evaluación), ambos con exposición 12.
+(probabilidad 3, impacto 4, exposición 12), que empata con ellos; respuesta: la valoración de la semana 9 la hace Gabriel, no Iván. Los de mayor exposición son **RA-01** (el Equipo Puente no
+entrega evidencias a tiempo) y **RA-05** (falta de tiempo en semanas de evaluación), ambos con exposición 12.
 
 ## 8. Supuestos y restricciones
 
