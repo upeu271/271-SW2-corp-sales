@@ -38,17 +38,17 @@ git diff semana-02 semana-03    # qué artefactos se agregaron o cambiaron en la
 | Sem | Unidad | Fechas | Tema | Rama | Guía | Explicación | Meditación |
 |:---:|:---:|---|---|---|---|---|---|
 | 1 | U1 | 15/03–21/03/2027 | NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software | [`semana-01`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-01) | [Guía](sesiones/semana-01-iso12207-modelamiento-procesos.md) | [Interactiva](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-01/) | [De corazón, aunque nadie revise](meditaciones/semana-01.md) |
-| 2 | U1 | 22/03–28/03/2027 | NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad | [`semana-02`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-02) | pendiente | pendiente | — |
-| 3 | U1 | 29/03–04/04/2027 | ISO/IEC 29110: Gestión del Proyecto | [`semana-03`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-03) | pendiente | pendiente | — |
-| 4 | U1 | 05/04–11/04/2027 | ISO/IEC 29110: Implementación de Software (ingeniería) | [`semana-04`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-04) | pendiente | pendiente | — |
-| 5 | U1 | 12/04–18/04/2027 | **Evaluación de la Unidad I** | [`semana-05`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-05) | pendiente | pendiente | — |
+| 2 | U1 | 22/03–28/03/2027 | NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad | [`semana-02`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-02) | [Guía](sesiones/semana-02-iso12207-metricas-aseguramiento.md) | [Interactiva](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-02/) | [Balanzas justas](meditaciones/semana-02.md) |
+| 3 | U1 | 29/03–04/04/2027 | ISO/IEC 29110: Gestión del Proyecto | [`semana-03`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-03) | [Guía](sesiones/semana-03-iso29110-gestion-proyecto.md) | [Interactiva](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-03/) | [Calcular antes de construir](meditaciones/semana-03.md) |
+| 4 | U1 | 05/04–11/04/2027 | ISO/IEC 29110: Implementación de Software (ingeniería) | [`semana-04`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-04) | [Guía](sesiones/semana-04-iso29110-implementacion-software.md) | [Interactiva](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-04/) | [Sobre la roca, antes de la lluvia](meditaciones/semana-04.md) |
+| 5 | U1 | 12/04–18/04/2027 | **Evaluación de la Unidad I** | [`semana-05`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-05) | [Guía](sesiones/semana-05-evaluacion-unidad-1.md) | [Interactiva](https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-05/) | [El oído que escucha la corrección](meditaciones/semana-05.md) |
 | 6 | U2 | 19/04–25/04/2027 | ISO/IEC 25010: modelo de calidad, características internas y externas | [`semana-06`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-06) | pendiente | pendiente | — |
 | 7 | U2 | 26/04–02/05/2027 | ISO/IEC 25010: métricas de código fuente y code smells | [`semana-07`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-07) | pendiente | pendiente | — |
 | 8 | U2 | 03/05–09/05/2027 | ISO/IEC 25010: criterios de valoración y refactorización | [`semana-08`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-08) | pendiente | pendiente | — |
-| 9 | U2 | 10/05–16/05/2027 | ISO/IEC 25010: evaluación del software y documentación de resultados | `semana-09` | pendiente | pendiente | — |
-| 10 | U2 | 17/05–23/05/2027 | **Evaluación de la Unidad II** | `semana-10` | pendiente | pendiente | — |
-| 11 | U3 | 24/05–30/05/2027 | CMMI: niveles de madurez y áreas de proceso de Ingeniería | `semana-11` | pendiente | pendiente | — |
-| 12 | U3 | 31/05–06/06/2027 | SCAMPI: auditoría del ciclo de vida · gestión del proyecto | `semana-12` | pendiente | pendiente | — |
+| 9 | U2 | 10/05–16/05/2027 | ISO/IEC 25010: evaluación del software y documentación de resultados | [`semana-09`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-09) | pendiente | pendiente | — |
+| 10 | U2 | 17/05–23/05/2027 | **Evaluación de la Unidad II** | [`semana-10`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-10) | pendiente | pendiente | — |
+| 11 | U3 | 24/05–30/05/2027 | CMMI: niveles de madurez y áreas de proceso de Ingeniería | [`semana-11`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-11) | pendiente | pendiente | — |
+| 12 | U3 | 31/05–06/06/2027 | SCAMPI: auditoría del ciclo de vida · gestión del proyecto | [`semana-12`](https://github.com/upeu271/271-SW2-corp-sales/tree/semana-12) | pendiente | pendiente | — |
 | 13 | U3 | 07/06–13/06/2027 | SCAMPI: auditoría del ciclo de vida · ingeniería | `semana-13` | pendiente | pendiente | — |
 | 14 | U3 | 14/06–20/06/2027 | SCAMPI: auditoría del software | `semana-14` | pendiente | pendiente | — |
 | 15 | U3 | 21/06–27/06/2027 | **Evaluación de la Unidad III** | `semana-15` | pendiente | pendiente | — |

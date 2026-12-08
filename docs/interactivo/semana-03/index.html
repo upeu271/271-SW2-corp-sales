@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 3 · ISO/IEC 29110: Gestión del Proyecto · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el flujo PM.1 a PM.4 de la ISO/IEC 29110 con el proyecto del Equipo Faro, ubica cada producto de trabajo en su actividad y controla el avance real en un tablero PM.3.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .diagrama .nodo.doc rect { fill: var(--superficie); stroke-dasharray: 5 3; }
+    .diagrama .nodo.si rect { fill: var(--superficie-2); }
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); text-anchor: middle; }
+    .diagrama .flecha.opcion { stroke-dasharray: 6 5; }
+    .diagrama .flecha.activa { stroke: var(--acento); stroke-width: 2.5; }
+    .diagrama .flecha.activa.vuelta { stroke: var(--ok); }
+    .diagrama .punta { fill: var(--texto-suave); }
+    .diagrama .punta-activa { fill: var(--acento); }
+    .diagrama .paquete text { fill: var(--acento-texto); }
+
+    /* Simulador de flujo */
+    .bandeja { display: flex; flex-wrap: wrap; gap: .45rem; min-height: 64px; padding: .6rem; border: 1px dashed var(--borde);
+      border-radius: var(--radio); background: var(--superficie-2); margin-bottom: .9rem; }
+    .bandeja.vacia::after { content: 'Ya ubicaste todas las tarjetas. Pulsa «Comprobar».'; color: var(--texto-suave); font-size: .9rem; }
+    .zonas { display: grid; gap: .6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 820px) { .zonas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .zonas { grid-template-columns: minmax(0, 1fr); } }
+    .zona { border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie-2); padding: .55rem; min-height: 150px; }
+    .zona.sobre { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento-suave); }
+    .zona h3 { font-size: .92rem; margin: 0 0 .1rem; }
+    .zona .que { font-size: .78rem; color: var(--texto-suave); margin: 0 0 .4rem; line-height: 1.3; }
+    .ficha { background: var(--superficie); border: 1px solid var(--borde); border-left-width: 5px; border-radius: 8px;
+      padding: .4rem .5rem; font-size: .84rem; line-height: 1.3; cursor: grab; margin-top: .4rem; }
+    .bandeja .ficha { margin-top: 0; flex: 1 1 210px; max-width: 100%; }
+    .ficha.arrastrando { opacity: .45; }
+    .ficha .tit { font-weight: 700; display: block; }
+    .ficha .det { color: var(--texto-suave); font-size: .78rem; display: block; }
+    .ficha label { display: flex; gap: .35rem; align-items: center; margin-top: .3rem; font-size: .78rem; color: var(--texto-suave); }
+    .ficha select { min-height: 32px; font-size: .8rem; padding: .1rem .3rem; }
+    .ficha.bien { border-left-color: var(--ok); background: var(--ok-suave); }
+    .ficha.mal { border-left-color: var(--error); background: var(--error-suave); }
+    .ficha .retro-ficha { display: block; margin-top: .3rem; font-size: .78rem; color: var(--texto); }
+    .tipo { display: inline-block; font-size: .7rem; font-weight: 700; padding: 0 .4rem; border-radius: 999px; border: 1px solid var(--borde); margin-right: .25rem; }
+    .flujo-final { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; font-size: .85rem; margin-top: .6rem; }
+    .flujo-final .chip { font-weight: 600; }
+    .barra-acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; }
+
+    /* Tablero PM.3 */
+    .tabla-marco table.tabla td, .tabla-marco table.tabla th { vertical-align: middle; }
+    .tabla-marco input[type="number"] { width: 5.5rem; min-height: 36px; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.total td { font-weight: 700; border-top: 2px solid var(--borde); }
+    .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .5rem; margin: .9rem 0; }
+    .cifra { border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .6rem; background: var(--superficie); }
+    .cifra b { display: block; font-size: 1.35rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .cifra span { font-size: .8rem; color: var(--texto-suave); }
+    .umbral-medidor { position: relative; margin: .4rem 0 1.4rem; }
+    .umbral-medidor .medidor { height: 14px; }
+    .umbral-medidor .marca { position: absolute; top: -4px; width: 2px; height: 22px; background: var(--texto); }
+    .umbral-medidor .marca-txt { position: absolute; top: 20px; font-size: .75rem; color: var(--texto-suave); transform: translateX(-50%); white-space: nowrap; }
+    .medidor.cerca span { background: var(--aviso); }
+    .fila-umbral { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: .6rem; }
+    .fila-umbral label { font-weight: 600; font-size: .92rem; }
+    .fila-umbral input { width: 5rem; }
+    @media (max-width: 480px) {
+      .nom-t { display: none; }
+      .tabla-marco input[type="number"] { width: 4.2rem; }
+      table.tabla th, table.tabla td { padding: .4rem .35rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Semana 3 · <span data-dato="fecha"></span></span>
+      <h1>ISO/IEC 29110: Gestión del Proyecto</h1>
+      <p>Una auditoría de 16 semanas también es un proyecto. Sigue cómo el Equipo Faro pasa del enunciado de trabajo de Rosa al plan, al registro del avance y al cierre con las cuatro actividades PM de la ISO/IEC 29110. Ubica cada producto de trabajo en su actividad y controla tú el avance real: ¿hay que replanificar?</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-03</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El flujo PM.1 → PM.4 y su conexión con SI</h2>
+      <p class="bajada">Sigue el proyecto del Equipo Faro por las actividades del proceso de Gestión del Proyecto del perfil Básico. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del flujo de Gestión del Proyecto (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 -24 920 354" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Flujo del proceso de Gestión del Proyecto de la ISO/IEC 29110, perfil Básico</title>
+            <desc id="svg-desc">El enunciado de trabajo entra a PM.1 Planificación. De PM.1 sale el plan del proyecto hacia PM.2 Ejecución y hacia el proceso SI de Implementación de Software. PM.2 produce el registro del estado de avance que evalúa PM.3. Desde PM.3 se vuelve a PM.2 si la desviación es aceptable, o a PM.1 si hay que replanificar; al terminar se pasa a PM.4 Cierre, que recibe la configuración del software desde SI y produce el registro de aceptación.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"></path></marker>
+              <marker id="punta-activa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta-activa" d="M0 0 L10 5 L0 10 z"></path></marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete transform="translate(118,50)">
+              <circle r="17" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>SOW</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador ===================== -->
+    <section id="simulador" aria-labelledby="t-simulador">
+      <h2 id="t-simulador">2. Simulador del flujo PM y tablero PM.3</h2>
+      <p class="bajada">Datos reales de la rama <code>semana-03</code> (<code>proyecto/02-gestion-29110/</code>). En «Flujo PM», ubica cada producto de trabajo o evidencia en la actividad donde nace o se usa. En «Tablero PM.3», cambia las horas reales y decide si hay que replanificar.</p>
+
+      <div class="pestanas" role="tablist" aria-label="Modo del simulador">
+        <button role="tab" aria-selected="true" aria-controls="panel-flujo" id="tab-flujo" type="button">🧩 Flujo PM</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-tablero" id="tab-tablero" type="button">📊 Tablero PM.3</button>
+      </div>
+
+      <div id="panel-flujo" role="tabpanel" aria-labelledby="tab-flujo">
+        <div class="tarjeta">
+          <p>Arrastra cada tarjeta a su actividad. Si usas teclado o pantalla táctil, elige la actividad en el selector de la tarjeta. Luego pulsa <strong>Comprobar</strong>.</p>
+          <div class="bandeja" data-bandeja aria-label="Tarjetas por ubicar" role="group"></div>
+          <div class="zonas" data-zonas></div>
+          <div class="barra-acciones">
+            <button class="boton primario" type="button" data-accion="comprobar">Comprobar</button>
+            <button class="boton" type="button" data-accion="reiniciar-flujo">Empezar de nuevo</button>
+            <span class="puntaje" data-flujo-puntaje aria-live="polite"></span>
+          </div>
+          <div data-flujo-final aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div id="panel-tablero" role="tabpanel" aria-labelledby="tab-tablero" class="oculto">
+        <div class="tarjeta">
+          <p>Julia registra las horas (PM.2) y Fernanda evalúa cada miércoles (PM.3). Cada tarea tiene <strong>25 h</strong> planificadas (400 h ÷ 16 tareas). Escribe horas reales; deja vacía una tarea que aún no tiene registro. T-04 todavía no se ejecuta en la semana 3: prueba qué pasaría con distintos valores. El tablero solo controla el esfuerzo; la otra condición del plan (un entregable atrasado más de una semana) también obliga a replanificar.</p>
+          <div class="fila-umbral">
+            <label for="umbral">Umbral: replanificar si la desviación supera (%)</label>
+            <input id="umbral" type="number" min="1" max="50" step="1" value="10" data-umbral>
+            <span class="pequeno">El caso usa 10 % (plan, §9).</span>
+          </div>
+          <div class="tabla-marco">
+            <table class="tabla" aria-describedby="nota-tabla">
+              <caption class="pequeno" id="nota-tabla" style="caption-side: bottom; text-align: left; padding-top: .4rem;">Desviación = real − planificado. Los totales solo suman tareas con horas reales.</caption>
+              <thead>
+                <tr><th scope="col">Tarea</th><th scope="col" class="num">Plan (h)</th><th scope="col">Real (h)</th><th scope="col" class="num"><abbr title="Desviación">Desv.</abbr></th></tr>
+              </thead>
+              <tbody data-filas></tbody>
+            </table>
+          </div>
+          <div class="cifras" data-cifras aria-live="polite"></div>
+          <div class="umbral-medidor" aria-hidden="true">
+            <div class="medidor" data-medidor><span></span></div>
+            <div class="marca" data-marca></div>
+            <div class="marca-txt" data-marca-txt></div>
+          </div>
+          <div data-veredicto aria-live="polite"></div>
+          <div class="barra-acciones">
+            <button class="boton" type="button" data-accion="datos-reales">Volver a los datos del registro</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Norma: ISO/IEC 29110-5-1-2:2025, perfil Básico. Las actividades PM.1 a PM.4 se verificaron en fuentes secundarias basadas en el TR de 2011; los nombres en español son traducción del curso y las descripciones son propias. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 3;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // ---------------- Datos del caso ----------------
+    // Fuente: proyecto/02-gestion-29110/registro-seguimiento.csv (rama semana-03), registrado por Julia.
+    // T-04 no tiene fila en el registro de la semana 3 (aún no se ejecuta).
+    var TAREAS = [
+      { id: 'T-01', t: 'Conformar el equipo y mapear procesos 12207', plan: 25, real: 27 },
+      { id: 'T-02', t: 'Medir el proceso e instrumentar el aseguramiento', plan: 25, real: 30 },
+      { id: 'T-03', t: 'Formular el enunciado de trabajo y el plan', plan: 25, real: 24 },
+      { id: 'T-04', t: 'Diseñar el proceso de trabajo (29110 SI) y el Project Charter', plan: 25, real: null }
+    ];
+    // Fuente: proyecto/02-gestion-29110/plan-proyecto.md §9, criterio de control: se replanifica si la desviación acumulada SUPERA el 10 %
+    // (o si un entregable se atrasa más de una semana). Horas: registro-seguimiento.csv; 25 h por tarea: plan §5.
+    var UMBRAL_CASO = 10;
+
+    // ---------------- 1. Recorrido ----------------
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var NODOS = [
+      { id: 'sow', x: 70, y: 80, w: 116, t: 'Enunciado', s: 'de trabajo', tipo: 'doc' },
+      { id: 'pm1', x: 240, y: 80, w: 132, t: 'PM.1', s: 'Planificación' },
+      { id: 'pm2', x: 440, y: 80, w: 132, t: 'PM.2', s: 'Ejecución del plan' },
+      { id: 'pm3', x: 640, y: 80, w: 132, t: 'PM.3', s: 'Evaluación y control' },
+      { id: 'pm4', x: 840, y: 80, w: 132, t: 'PM.4', s: 'Cierre' },
+      { id: 'si', x: 520, y: 230, w: 400, t: 'Proceso SI · Implementación de Software', s: 'SI.1 → SI.6 (semana 4)', tipo: 'si' },
+      { id: 'ace', x: 850, y: 300, w: 120, t: 'Registro de', s: 'aceptación', tipo: 'doc' }
+    ];
+    var FLECHAS = [
+      { id: 'a-sow', d: 'M128 80 H172' },
+      { id: 'a-plan', d: 'M306 80 H372', r: [339, 70, 'Plan'] },
+      { id: 'a-reg', d: 'M506 80 H572', r: [539, 70, 'Registro'] },
+      { id: 'a-fin', d: 'M706 80 H772', r: [739, 70, 'Fin'] },
+      { id: 'a-seg', d: 'M610 55 Q 540 18 470 55', vuelta: true, r: [540, 29, '≤ umbral'] },
+      { id: 'a-rep', d: 'M660 55 C 660 -42, 220 -42, 220 55', opcion: true, r: [330, 18, '> umbral: replanificar'] },
+      { id: 'a-si', d: 'M240 105 V230 H318', r: [252, 170, 'Plan → SI.1', 'start'] },
+      { id: 'a-conf', d: 'M722 230 H800 V107', r: [798, 170, 'Configuración', 'end'] },
+      { id: 'a-ace', d: 'M880 105 V283' }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var flechasSvg = {};
+    FLECHAS.forEach(function (f) {
+      var p = s('path', { class: 'flecha' + (f.vuelta ? ' vuelta' : '') + (f.opcion ? ' opcion' : ''), d: f.d, 'marker-end': 'url(#punta)' });
+      gF.appendChild(p); flechasSvg[f.id] = p;
+      if (f.r) {
+        var t = s('text', { x: f.r[0], y: f.r[1], class: 'rotulo' });
+        if (f.r[3]) t.setAttribute('style', 'text-anchor:' + f.r[3]);
+        t.textContent = f.r[2]; gF.appendChild(t);
+      }
+    });
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' + (n.tipo ? ' ' + n.tipo : '') });
+      g.appendChild(s('rect', { x: n.x - n.w / 2, y: n.y - 25, width: n.w, height: 50, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'El cliente entrega el enunciado de trabajo', nodo: 'sow', flechas: ['a-sow'], p: 'SOW', color: 'var(--acento)',
+        html: '<p>Rosa, gerente del Minimarket El Puente, es la <strong>cliente</strong> (CUS). Fernanda y Julia recolectan con ella el <strong>enunciado de trabajo</strong> (31/03/2027): producto, objetivo, alcance con 6 inclusiones y 6 exclusiones, 4 fuentes de información base, 5 entregables (E-01 a E-05) y restricciones.</p><p>En la 29110 este documento <strong>inicia</strong> el proceso de Gestión del Proyecto: es la entrada de PM.1.</p>' },
+      { titulo: 'PM.1 Planificación del proyecto', nodo: 'pm1', flechas: ['a-sow'], p: 'Plan', color: 'var(--acento)',
+        html: '<p>Fernanda (gerente del proyecto) escribe el <strong>plan del proyecto</strong> y Gabriel (líder técnico) lo revisa: 7 roles, <strong>16 tareas</strong> (T-01 a T-16) con responsable y verificación, Gantt, recursos, <strong>400 horas-persona</strong> (25 h por tarea), <strong>5 riesgos</strong> (RA-01 a RA-05) y un <strong>criterio de control</strong> para PM.3.</p><p>El plan no está listo hasta que el cliente lo acepta: Rosa lo aprueba el <strong>02/04/2027</strong>.</p>' },
+      { titulo: 'El plan también guía a SI', nodo: 'si', flechas: ['a-sow', 'a-si'], p: 'Plan', color: 'var(--acento)',
+        html: '<p>PM y SI corren <strong>en paralelo</strong>. El plan que sale de PM.1 baja al proceso de Implementación de Software: en SI.1 el equipo se compromete con él, y SI.2 a SI.6 lo usan como guía.</p><p class="pequeno">En una auditoría no se construye un sistema nuevo: el equipo reinterpreta SI para sus propios productos (modelo de calidad, mediciones, refactorizaciones). Lo verás la próxima semana.</p>' },
+      { titulo: 'PM.2 Ejecución del plan del proyecto', nodo: 'pm2', flechas: ['a-sow', 'a-si', 'a-plan'], p: 'T', color: 'var(--acento)',
+        html: '<p>El equipo ejecuta las tareas según el plan: T-01 (mapa de procesos 12207), T-02 (métricas y aseguramiento) y T-03 (enunciado y plan).</p><p>Cada miércoles Julia anota en <code>registro-seguimiento.csv</code> el estado, el avance y las <strong>horas reales</strong> de cada tarea: ese es el <strong>registro del estado de avance</strong>.</p>' },
+      { titulo: 'PM.3 Evaluación y control del proyecto', nodo: 'pm3', flechas: ['a-sow', 'a-si', 'a-plan', 'a-reg'], p: '+8%', color: 'var(--ok)',
+        html: '<p>Fernanda compara lo real con lo planificado:</p><ul><li>T-01: 25 h plan, 27 reales (+2 h)</li><li>T-02: 25 h plan, 30 reales (+5 h)</li><li>T-03: 25 h plan, 24 reales (−1 h)</li></ul><p>Acumulado: <strong>75 h planificadas y 81 reales: +6 h (+8 %)</strong>.</p>' },
+      { titulo: 'Desviación aceptable: se sigue con el plan', nodo: 'pm2', flechas: ['a-sow', 'a-si', 'a-plan', 'a-reg', 'a-seg'], p: 'OK', color: 'var(--ok)',
+        html: '<p>El estado al 02/04/2027, tras la aprobación del plan: el 8 % no supera el <strong>10 %</strong> que fija el criterio de control del plan (§9), y ningún entregable va atrasado. La causa principal (+5 h en T-02) fue definir cómo clasificar los commits de LP2, y la decisión quedó en <code>clasificacion-commits.json</code>: no se repetirá.</p><p><strong>Acción:</strong> ninguna; se vuelve a PM.2 con el mismo plan.</p>' },
+      { titulo: '¿Y si se cruza el umbral?', nodo: 'pm1', flechas: ['a-sow', 'a-si', 'a-plan', 'a-reg', 'a-rep'], p: '!', color: 'var(--error)',
+        html: '<p>El criterio de control del plan tiene dos condiciones: la desviación acumulada <strong>supera el 10 %</strong> o un entregable se atrasa <strong>más de una semana</strong>. Si se cumple alguna, PM.3 no se limita a anotarla: define <strong>acciones</strong> y, si hace falta, se <strong>replanifica</strong> (nueva versión del plan, aprobada por el cliente si cambia un entregable).</p><p>Ejemplo: si T-04 toma 30 h o más, el acumulado pasa de +10 h sobre 100 h planificadas. Pruébalo en el <strong>tablero PM.3</strong>.</p>' },
+      { titulo: 'PM.4 Cierre del proyecto', nodo: 'pm4', flechas: ['a-sow', 'a-si', 'a-plan', 'a-reg', 'a-seg', 'a-fin', 'a-conf'], p: 'E-05', color: 'var(--acento)',
+        html: '<p>En la semana 16 el equipo entrega los productos finales: en este proyecto, el <strong>informe de auditoría E-05</strong> en Word y PDF, con su sustentación el <strong>30/06/2027</strong>. En un desarrollo, sería la <strong>configuración del software</strong> que viene de SI.6.</p>' },
+      { titulo: 'El registro de aceptación cierra el proyecto', nodo: 'ace', flechas: ['a-sow', 'a-si', 'a-plan', 'a-reg', 'a-seg', 'a-fin', 'a-conf', 'a-ace'], p: 'Acta', color: 'var(--ok)',
+        html: '<p>El cierre no termina con la entrega, sino con la <strong>aceptación del cliente</strong>: el plan (§8) dice que se registra en un acta firmada por la patrocinadora.</p><p><strong>Balance del flujo:</strong> enunciado de trabajo → plan del proyecto → registro del estado de avance → evaluación → registro de aceptación.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        Object.keys(flechasSvg).forEach(function (k) {
+          var on = paso.flechas.indexOf(k) >= 0;
+          flechasSvg[k].classList.toggle('activa', on);
+          flechasSvg[k].setAttribute('marker-end', on ? 'url(#punta-activa)' : 'url(#punta)');
+        });
+        var dx = n.id === 'si' ? 160 : (n.id === 'ace' ? -78 : 48);
+        paquete.setAttribute('transform', 'translate(' + (n.x + dx) + ',' + (n.y - 30) + ')');
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.p;
+      }
+    });
+
+    // ---------------- 2a. Flujo PM ----------------
+    // Ubicaciones según los artefactos de la rama semana-03 y la descripción del proceso PM en
+    // Laporte, O'Connor y García Paucar (2015). PENDIENTE: contrastar con la cláusula 6 de la ISO/IEC 29110-5-1-2:2025.
+    var ACTIVIDADES = [
+      { id: 'PM.1', t: 'PM.1 Planificación', q: 'Del enunciado al plan aceptado' },
+      { id: 'PM.2', t: 'PM.2 Ejecución del plan', q: 'Hacer las tareas y registrar el avance' },
+      { id: 'PM.3', t: 'PM.3 Evaluación y control', q: 'Comparar con el plan y decidir' },
+      { id: 'PM.4', t: 'PM.4 Cierre', q: 'Entregar y obtener la aceptación' }
+    ];
+    var FICHAS = [
+      { id: 'f6', t: 'Evaluación: +6 h (+8 %) frente al umbral del 10 %', d: 'seguimiento.md', a: 'PM.3', tipo: 'Salida',
+        x: 'Comparar lo real con lo planificado es el corazón de PM.3.' },
+      { id: 'f2', t: 'Plan del proyecto v1.0', d: '16 tareas, 400 h, 5 riesgos', a: 'PM.1', tipo: 'Salida',
+        x: 'Es el producto principal de PM.1 y luego guía a PM.2 y a SI.' },
+      { id: 'f9', t: 'Registro de aceptación', d: 'Acta firmada por la patrocinadora', a: 'PM.4', tipo: 'Salida',
+        x: 'La aceptación del cliente formaliza el fin del proyecto.' },
+      { id: 'f4', t: 'Tareas T-01 a T-03 ejecutadas', d: 'Mapa 12207, métricas, enunciado y plan', a: 'PM.2', tipo: 'Trabajo',
+        x: 'PM.2 es hacer el trabajo según el plan.' },
+      { id: 'f1', t: 'Enunciado de trabajo', d: 'Recolectado con Rosa, 31/03/2027', a: 'PM.1', tipo: 'Entrada',
+        x: 'Inicia el proceso PM: el plan se escribe para responderlo.' },
+      { id: 'f7', t: 'Decisión: «se mantiene el plan»', d: 'Acción: ninguna', a: 'PM.3', tipo: 'Salida',
+        x: 'PM.3 no solo mide: decide seguir, corregir o replanificar.' },
+      { id: 'f5', t: 'Registro del estado de avance', d: 'registro-seguimiento.csv', a: 'PM.2', tipo: 'Salida',
+        x: 'Sale de PM.2 y es la entrada de PM.3.' },
+      { id: 'f8', t: 'Informe E-05 entregado (Word y PDF)', d: 'En un desarrollo: la configuración del software', a: 'PM.4', tipo: 'Entrada',
+        x: 'Llega desde el trabajo técnico (SI) y PM.4 lo entrega al cliente.' },
+      { id: 'f3', t: 'Aprobación del plan por Rosa', d: '02/04/2027', a: 'PM.1', tipo: 'Salida',
+        x: 'PM.1 termina cuando el cliente revisa y acepta el plan.' }
+    ];
+    var CLAVE_FLUJO = 's03-flujo';
+    var bandeja = document.querySelector('[data-bandeja]');
+    var zonasCont = document.querySelector('[data-zonas]');
+    var puntajeF = document.querySelector('[data-flujo-puntaje]');
+    var finalF = document.querySelector('[data-flujo-final]');
+    var ubic = Curso.almacen.leer(CLAVE_FLUJO, {});
+    var comprobado = false;
+    var arrastrada = null;
+    var zonas = {};
+
+    ACTIVIDADES.forEach(function (a) {
+      var z = el('div', { class: 'zona', 'data-act': a.id, role: 'group', 'aria-label': a.t });
+      z.appendChild(el('h3', { texto: a.t }));
+      z.appendChild(el('p', { class: 'que', texto: a.q }));
+      var lista = el('div', { 'data-lista': '' });
+      z.appendChild(lista);
+      prepararDestino(z, a.id);
+      zonasCont.appendChild(z);
+      zonas[a.id] = lista;
+    });
+    prepararDestino(bandeja, '');
+
+    function prepararDestino(nodo, act) {
+      nodo.addEventListener('dragover', function (e) { e.preventDefault(); nodo.classList.add('sobre'); });
+      nodo.addEventListener('dragleave', function () { nodo.classList.remove('sobre'); });
+      nodo.addEventListener('drop', function (e) {
+        e.preventDefault(); nodo.classList.remove('sobre');
+        var id = arrastrada;
+        try { id = e.dataTransfer.getData('text/plain') || id; } catch (x) { /* nada */ }
+        if (id) ubicar(id, act);
+      });
+    }
+
+    function ubicar(id, act) {
+      if (act) ubic[id] = act; else delete ubic[id];
+      Curso.almacen.guardar(CLAVE_FLUJO, ubic);
+      comprobado = false;
+      dibujarFlujo();
+    }
+
+    function ficha(f) {
+      var estado = comprobado && ubic[f.id] ? (ubic[f.id] === f.a ? ' bien' : ' mal') : '';
+      var n = el('div', { class: 'ficha' + estado, draggable: 'true', 'data-id': f.id });
+      n.appendChild(el('span', { class: 'tit', texto: f.t }));
+      n.appendChild(el('span', { class: 'det', texto: f.d }));
+      var idSel = 'sel-' + f.id;
+      var sel = el('select', { id: idSel });
+      sel.appendChild(el('option', { value: '', texto: 'Sin ubicar' }));
+      ACTIVIDADES.forEach(function (a) { sel.appendChild(el('option', { value: a.id, texto: a.id })); });
+      sel.value = ubic[f.id] || '';
+      sel.addEventListener('change', function () {
+        ubicar(f.id, sel.value);
+        var nuevo = document.getElementById(idSel); if (nuevo) nuevo.focus();
+      });
+      var lab = el('label', { for: idSel }, [document.createTextNode('Actividad:')]);
+      lab.appendChild(sel);
+      n.appendChild(lab);
+      if (estado) {
+        var ok = ubic[f.id] === f.a;
+        n.appendChild(el('span', { class: 'retro-ficha', html: (ok ? '✅ ' : '❌ Va en <strong>' + f.a + '</strong>. ') +
+          '<span class="tipo">' + esc(f.tipo) + '</span>' + esc(f.x) }));
+      }
+      n.addEventListener('dragstart', function (e) {
+        arrastrada = f.id; n.classList.add('arrastrando');
+        try { e.dataTransfer.setData('text/plain', f.id); e.dataTransfer.effectAllowed = 'move'; } catch (x) { /* nada */ }
+      });
+      n.addEventListener('dragend', function () { n.classList.remove('arrastrando'); arrastrada = null; });
+      return n;
+    }
+
+    function dibujarFlujo() {
+      bandeja.innerHTML = '';
+      Object.keys(zonas).forEach(function (k) { zonas[k].innerHTML = ''; });
+      var sinUbicar = 0;
+      FICHAS.forEach(function (f) {
+        if (ubic[f.id] && zonas[ubic[f.id]]) zonas[ubic[f.id]].appendChild(ficha(f));
+        else { bandeja.appendChild(ficha(f)); sinUbicar++; }
+      });
+      bandeja.classList.toggle('vacia', sinUbicar === 0);
+      var ubicadas = FICHAS.length - sinUbicar;
+      if (!comprobado) {
+        puntajeF.textContent = 'Ubicadas: ' + ubicadas + ' de ' + FICHAS.length;
+        finalF.innerHTML = '';
+        return;
+      }
+      var bien = FICHAS.filter(function (f) { return ubic[f.id] === f.a; }).length;
+      puntajeF.textContent = 'Correctas: ' + bien + ' de ' + FICHAS.length + (bien === FICHAS.length ? ' · ¡Flujo completo! 🎉' : ' · Corrige las rojas y vuelve a comprobar.');
+      if (bien === FICHAS.length) {
+        var pasos = ['Enunciado de trabajo', 'PM.1', 'Plan del proyecto', 'PM.2', 'Registro del estado de avance', 'PM.3', 'Evaluación y decisión', 'PM.4', 'Registro de aceptación'];
+        finalF.innerHTML = '<div class="flujo-final" aria-label="Flujo de entradas y salidas">' + pasos.map(function (p, i) {
+          return '<span class="chip ' + (p.indexOf('PM.') === 0 ? 'acento' : '') + '">' + esc(p) + '</span>' + (i < pasos.length - 1 ? '<span aria-hidden="true">→</span>' : '');
+        }).join('') + '</div><p class="pequeno">El plan también baja al proceso SI, y lo que SI termina (la configuración del software) vuelve a PM.4.</p>';
+      } else finalF.innerHTML = '';
+    }
+
+    document.querySelector('[data-accion="comprobar"]').addEventListener('click', function () {
+      comprobado = true; dibujarFlujo();
+      if (Object.keys(ubic).length < FICHAS.length) puntajeF.textContent += ' (faltan tarjetas por ubicar)';
+    });
+    document.querySelector('[data-accion="reiniciar-flujo"]').addEventListener('click', function () {
+      ubic = {}; Curso.almacen.borrar(CLAVE_FLUJO); comprobado = false; dibujarFlujo();
+    });
+    dibujarFlujo();
+
+    // ---------------- 2b. Tablero PM.3 ----------------
+    var CLAVE_TAB = 's03-tablero';
+    var filas = document.querySelector('[data-filas]');
+    var cifras = document.querySelector('[data-cifras]');
+    var veredicto = document.querySelector('[data-veredicto]');
+    var medidor = document.querySelector('[data-medidor]');
+    var marca = document.querySelector('[data-marca]');
+    var marcaTxt = document.querySelector('[data-marca-txt]');
+    var inUmbral = document.querySelector('[data-umbral]');
+    function reales() {
+      var g = Curso.almacen.leer(CLAVE_TAB, null);
+      return g && g.length === TAREAS.length ? g : TAREAS.map(function (t) { return t.real; });
+    }
+    var horas = reales();
+    var celdasDesv = [];
+
+    function firmar(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); }
+
+    TAREAS.forEach(function (t, i) {
+      var inp = el('input', { type: 'number', min: '0', max: '200', step: '1', inputmode: 'numeric', id: 'real-' + i,
+        'aria-label': 'Horas reales de ' + t.id, placeholder: 'sin registro' });
+      if (horas[i] !== null && horas[i] !== undefined) inp.value = horas[i];
+      inp.addEventListener('input', function () {
+        var v = inp.value.trim() === '' ? null : Math.max(0, Math.round(Number(inp.value)));
+        horas[i] = isNaN(v) ? null : v;
+        Curso.almacen.guardar(CLAVE_TAB, horas);
+        calcular();
+      });
+      var desv = el('td', { class: 'num' });
+      celdasDesv.push(desv);
+      filas.appendChild(el('tr', {}, [
+        el('td', { html: '<strong>' + esc(t.id) + '</strong> <span class="nom-t">' + esc(t.t) + '</span>' }),
+        el('td', { class: 'num', texto: String(t.plan) }),
+        el('td', {}, [inp]),
+        desv
+      ]));
+    });
+    var filaTotal = el('tr', { class: 'total' });
+    filas.appendChild(filaTotal);
+    inUmbral.addEventListener('input', calcular);
+
+    function calcular() {
+      var umbral = Math.max(1, Number(inUmbral.value) || UMBRAL_CASO);
+      var p = 0, r = 0, n = 0;
+      TAREAS.forEach(function (t, i) {
+        var h = horas[i];
+        if (h === null || h === undefined) { celdasDesv[i].textContent = '—'; return; }
+        p += t.plan; r += h; n++;
+        celdasDesv[i].textContent = firmar(h - t.plan) + ' h';
+      });
+      var d = r - p;
+      var pct = p ? d * 100 / p : 0;
+      var pctTxt = (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toFixed(0) + ' %';
+      filaTotal.innerHTML = '<td>Acumulado (' + n + ' tarea' + (n === 1 ? '' : 's') + ')</td><td class="num">' + p + '</td><td class="num">' + r + '</td><td class="num">' + firmar(d) + ' h<br>(' + pctTxt + ')</td>';
+      cifras.innerHTML = '';
+      [[n + ' de 16', 'tareas con horas reales'], [p + ' h', 'planificadas a la fecha'], [r + ' h', 'reales a la fecha'], [firmar(d) + ' h', 'desviación'], [pctTxt, 'desviación sobre lo planificado']].forEach(function (x) {
+        cifras.appendChild(el('div', { class: 'cifra' }, [el('b', { texto: x[0] }), el('span', { texto: x[1] })]));
+      });
+      var abs = Math.abs(pct);
+      var tope = Math.max(umbral * 2, abs);
+      medidor.querySelector('span').style.width = (abs * 100 / tope) + '%';
+      medidor.classList.toggle('excede', abs > umbral);
+      medidor.classList.toggle('cerca', abs <= umbral && abs >= umbral * 0.7);
+      marca.style.left = (umbral * 100 / tope) + '%';
+      marcaTxt.style.left = (umbral * 100 / tope) + '%';
+      marcaTxt.textContent = 'umbral ' + umbral + ' %';
+
+      var html;
+      if (!n) {
+        html = '<div class="estado aviso"><span class="icono">📝</span><div><strong>Sin datos.</strong> Escribe al menos unas horas reales para evaluar.</div></div>';
+      } else if (abs <= umbral) {
+        var margen = Math.floor(p * umbral / 100 + 1e-9) - Math.abs(d);
+        html = '<div class="estado ' + (abs >= umbral * 0.7 ? 'aviso' : 'ok') + '"><span class="icono">' + (abs >= umbral * 0.7 ? '⚠️' : '✅') + '</span><div><strong>Se mantiene el plan.</strong> La desviación (' + pctTxt + ') no supera el umbral del ' + umbral + ' %. ' +
+          (abs >= umbral * 0.7 ? 'Está cerca del límite: vigila la causa en la próxima evaluación. ' : '') +
+          'Margen antes de replanificar: ' + Math.max(0, margen) + ' h en el mismo sentido.' + '</div></div>';
+      } else {
+        html = '<div class="estado error"><span class="icono">🛑</span><div><strong>Hay que actuar: replanificar.</strong> La desviación (' + pctTxt + ') supera el umbral del ' + umbral + ' %. ' +
+          'PM.3 debe registrar la causa y las acciones; si cambia el calendario o un entregable, se emite una nueva versión del plan (vuelta a PM.1) y el cliente la aprueba.' +
+          (d < 0 ? ' Ojo: gastar mucho <em>menos</em> de lo planificado también indica un plan poco realista o tareas sin terminar.' : '') + '</div></div>';
+      }
+      var casoReal = horas[0] === 27 && horas[1] === 30 && horas[2] === 24 && (horas[3] === null || horas[3] === undefined) && umbral === UMBRAL_CASO;
+      if (casoReal) html += '<p class="pequeno">Estos son los datos del registro al 02/04/2027: Fernanda concluyó lo mismo («Acción: ninguna; se mantiene el plan»).</p>';
+      veredicto.innerHTML = html;
+    }
+    document.querySelector('[data-accion="datos-reales"]').addEventListener('click', function () {
+      Curso.almacen.borrar(CLAVE_TAB);
+      horas = TAREAS.map(function (t) { return t.real; });
+      filas.querySelectorAll('input').forEach(function (inp, i) { inp.value = horas[i] === null ? '' : horas[i]; });
+      inUmbral.value = UMBRAL_CASO;
+      calcular();
+    });
+    calcular();
+
+    Curso.pestanas(document.querySelector('.pestanas'));
+
+    // ---------------- 3. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Hasta cuántas personas tiene una VSE según la ISO/IEC 29110?',
+          opciones: ['Hasta 10', 'Hasta 25', 'Hasta 50', 'Hasta 250'],
+          correcta: 1, explicacion: 'Una entidad muy pequeña (empresa, organización, departamento o proyecto) tiene hasta 25 personas.' },
+        { texto: '¿Qué parte de la serie usa el curso como guía del perfil Básico?',
+          opciones: ['ISO/IEC 29110-1-1:2024', 'ISO/IEC 29110-5-1-2:2025', 'ISO/IEC 12207:2008', 'ISO/IEC 25010:2023'],
+          correcta: 1, explicacion: 'La 5-1-2:2025 es la guía de ingeniería de software del perfil Básico; la 1-1:2024 es la visión general de la serie.' },
+        { texto: '¿Cuál es la entrada que inicia PM.1 Planificación del proyecto?',
+          opciones: ['El registro del estado de avance', 'El enunciado de trabajo del cliente', 'La configuración del software', 'El registro de aceptación'],
+          correcta: 1, explicacion: 'El enunciado de trabajo inicia el proceso PM; el plan se elabora para responderlo y el cliente lo acepta.' },
+        { texto: 'En el perfil Básico, ¿cómo se relacionan los procesos PM y SI?',
+          opciones: ['SI empieza cuando PM termina', 'Corren en paralelo: el plan guía a SI y lo que SI produce vuelve a PM.4', 'Son alternativos: se elige uno', 'SI controla a PM'],
+          correcta: 1, explicacion: 'PM es el tablero de control y SI el motor. En SI.1 el equipo se compromete con el plan; la configuración del software vuelve a PM.4.' },
+        { texto: 'A la semana 3, el Equipo Faro planificó 75 h y registró 81. ¿Cuál es la desviación y qué decide PM.3?',
+          opciones: ['+6 h (+8 %): se mantiene el plan', '+6 h (+8 %): se replanifica', '+81 h: se cancela', '−6 h (−8 %): se reduce el alcance'],
+          correcta: 0, explicacion: '(81 − 75) ÷ 75 = 8 %, no supera el 10 % del criterio de control del plan: «Acción: ninguna; se mantiene el plan».' },
+        { texto: '¿Quién tiene el rol de Cliente (CUS) en el proyecto del Equipo Faro?',
+          opciones: ['Fernanda', 'Ana, del Equipo Puente', 'Rosa, gerente del minimarket', 'El docente'],
+          correcta: 2, explicacion: 'Rosa aprueba el plan y el Charter, recibe el informe y decide. Fernanda es la gerente del proyecto (PM).' },
+        { texto: '¿De dónde salen las 400 horas-persona del plan?',
+          opciones: ['16 tareas × 25 h, inventadas', '5 personas × (2 h práctica + 1 h autónoma + 2 h de equipo) × 16 semanas', '5 personas × 4 h de clase × 20 semanas', 'Del registro de seguimiento'],
+          correcta: 1, explicacion: '5 × 5 × 16 = 400. Dividido entre 16 tareas da las 25 h por tarea del registro.' },
+        { texto: '¿Qué producto de trabajo formaliza el fin del proyecto en PM.4?',
+          opciones: ['El plan del proyecto', 'La solicitud de cambio', 'El registro de aceptación del cliente', 'El registro de correcciones'],
+          correcta: 2, explicacion: 'Entregar no basta: el cliente acepta y queda registrado. En el caso, un acta firmada por la patrocinadora (plan §8).' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

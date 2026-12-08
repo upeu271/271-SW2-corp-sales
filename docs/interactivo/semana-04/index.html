@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 4 · ISO/IEC 29110: Implementación de Software y matriz de calidad · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el proceso SI.1–SI.6 de la ISO/IEC 29110, mira la evidencia de cada actividad en el equipo auditor y en el auditado, y construye una matriz de calidad con un validador que marca las filas débiles.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .pequeno { font-size: .85rem; color: var(--texto-suave); }
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .punta { fill: var(--texto-suave); }
+    .diagrama .flecha.lazo { stroke-dasharray: 6 4; }
+    .diagrama .flecha.lazo.activa { stroke: var(--error); stroke-dasharray: none; }
+    .diagrama .traza rect { fill: var(--superficie); stroke: var(--borde); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .diagrama .traza.activo rect { fill: var(--ok-suave); stroke: var(--ok); stroke-dasharray: none; }
+    .diagrama .traza text { fill: var(--texto); font-family: var(--fuente); font-size: 12px; text-anchor: middle; }
+    .diagrama .conector { stroke: var(--borde); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .diagrama .traza.activo ~ .conector, .diagrama .conector.activa { stroke: var(--ok); }
+    .diagrama .nodo.pm rect { fill: var(--superficie); stroke-dasharray: 5 3; }
+    .diagrama .nodo.pm.activo rect { fill: var(--acento-suave); stroke-dasharray: none; }
+    .equipos { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: .5rem; }
+    .equipo { border: 1px solid var(--borde); border-radius: 10px; padding: .6rem .75rem; background: var(--superficie); }
+    .equipo h4 { margin: 0 0 .35rem; font-size: .95rem; }
+    .equipo ul { margin: .25rem 0 0; padding-left: 1.1rem; }
+    .equipo.faro { border-top: 4px solid var(--acento); }
+    .equipo.puente { border-top: 4px solid var(--ok); }
+    .rejilla-si { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-bottom: .9rem; }
+    .act { text-align: left; font: inherit; font-size: .88rem; line-height: 1.25; padding: .55rem .6rem; min-height: 64px;
+      border: 1px solid var(--borde); border-left: 5px solid var(--ok); border-radius: 8px; background: var(--superficie); color: var(--texto); cursor: pointer; }
+    .act:hover { border-color: var(--acento); }
+    .act[aria-pressed="true"] { background: var(--acento-suave); border-color: var(--acento); }
+    .act b { display: block; font-size: .78rem; color: var(--texto-suave); }
+    .fila-campos { display: grid; gap: .5rem .9rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .fila-campos select { width: 100%; max-width: 100%; }
+    .vista { border: 1px dashed var(--borde); border-radius: 10px; padding: .6rem .75rem; margin-bottom: .75rem; font-size: .9rem; }
+    .vista .cadena { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+    .vista .cadena .chip { font-weight: 600; }
+    .problemas { margin: .3rem 0 0; padding-left: 1.1rem; }
+    .problemas li { margin-bottom: .2rem; }
+    .acciones-sim { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 .75rem; }
+    table.tabla td.estado-fila { white-space: nowrap; }
+    table.tabla tr.rojo td { background: var(--error-suave); }
+    table.tabla tr.resaltada td { outline: 2px solid var(--acento); outline-offset: -2px; }
+    .contador { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .5rem; margin-bottom: .75rem; }
+    .cifra { border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .6rem; background: var(--superficie); }
+    .cifra b { display: block; font-size: 1.35rem; line-height: 1.1; }
+    .cifra span { font-size: .8rem; color: var(--texto-suave); }
+    @media (min-width: 821px) { .detalle-fijo { align-self: start; position: sticky; top: 4.5rem; } }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Semana 4 · <span data-dato="fecha"></span></span>
+      <h1>ISO/IEC 29110: Implementación de Software y matriz de calidad</h1>
+      <p>El Equipo Faro necesita dos cosas antes de sustentar su Charter: saber cómo <strong>produce</strong> su trabajo (las actividades SI.1–SI.6) y comprometer con Rosa <strong>qué calidad</strong> va a medir y cómo. Recorre el proceso SI, mira la evidencia de cada actividad en los dos equipos y construye tu propia matriz de calidad con un validador que no perdona filas débiles.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-04</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El flujo de Implementación de Software, paso a paso</h2>
+      <p class="bajada">Del plan del proyecto (PM.1) al cierre (PM.4), pasando por las seis actividades SI. En cada paso ves qué hace el Equipo Faro (auditor) y qué evidencia dejó el Equipo Puente (auditado). Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del proceso SI (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 960 270" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Flujo del proceso de Implementación de Software de la ISO/IEC 29110</title>
+            <desc id="svg-desc">De izquierda a derecha: PM.1 Plan del proyecto, SI.1 Inicio, SI.2 Requisitos, SI.3 Diseño, SI.4 Construcción, SI.5 Integración y pruebas, SI.6 Entrega y PM.4 Cierre. Sobre SI.2 está el Cliente, con quien se validan los requisitos. Una flecha punteada devuelve los defectos de SI.5 a SI.4. Debajo, el registro de trazabilidad conecta SI.2, SI.3, SI.4 y SI.5.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="punta" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-traza></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>SI</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Mapa SI ===================== -->
+    <section id="mapa-si" aria-labelledby="t-mapa-si">
+      <h2 id="t-mapa-si">2. Mapa SI.1–SI.6: la evidencia de cada equipo</h2>
+      <p class="bajada">Datos de <code>proceso-implementacion-si.md</code> (rama <code>semana-04</code>). Elige una actividad para ver cómo la aplica el Equipo Faro, qué evidencia dejó el Equipo Puente y qué preguntará la auditoría de la semana 13, que va más allá de la existencia.</p>
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="rejilla-si" data-actividades role="group" aria-label="Actividades del proceso SI"></div>
+          <p class="pequeno">Borde verde = hay evidencia a nivel de <strong>existencia</strong> en el Equipo Puente (las seis actividades). Que exista no significa que se haya verificado, validado y trazado.</p>
+        </div>
+        <div class="tarjeta detalle-fijo" data-detalle-si aria-live="polite" tabindex="-1">
+          <p class="bajada">Elige una actividad para ver la evidencia de los dos equipos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Constructor de la matriz ===================== -->
+    <section id="constructor" aria-labelledby="t-constructor">
+      <h2 id="t-constructor">3. Constructor de la matriz de calidad</h2>
+      <p class="bajada">Arma filas como lo hizo el Equipo Faro: elige el <strong>objeto</strong> y el <strong>atributo</strong>, y asígnale una <strong>métrica</strong>, una <strong>meta</strong> y un <strong>instrumento</strong>. El validador marca las filas débiles: meta no medible, sin instrumento repetible, meta que se cumple con cualquier dato, métrica que no mide el atributo. Al final compara con la matriz real.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="fila-campos">
+            <div class="campo">
+              <label for="c-objeto">1. Objeto</label>
+              <select id="c-objeto" data-c="objeto"></select>
+            </div>
+            <div class="campo">
+              <label for="c-atributo">2. Atributo y criterio</label>
+              <select id="c-atributo" data-c="atributo"></select>
+            </div>
+            <div class="campo">
+              <label for="c-metrica">3. Métrica o evidencia</label>
+              <select id="c-metrica" data-c="metrica"></select>
+            </div>
+            <div class="campo">
+              <label for="c-meta">4. Meta</label>
+              <select id="c-meta" data-c="meta"></select>
+            </div>
+            <div class="campo">
+              <label for="c-instrumento">5. Instrumento</label>
+              <select id="c-instrumento" data-c="instrumento"></select>
+            </div>
+          </div>
+          <div class="acciones-sim">
+            <button class="boton primario" type="button" data-accion="agregar">➕ Agregar fila a mi matriz</button>
+          </div>
+        </div>
+
+        <div class="tarjeta detalle-fijo">
+          <h3 style="margin-top:0">Vista previa y validación</h3>
+          <div data-vista aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h3 style="margin-top:0">Mi matriz de calidad</h3>
+        <div class="contador" data-contador aria-live="polite"></div>
+        <div class="tabla-marco" tabindex="0" role="region" aria-label="Mi matriz de calidad">
+          <table class="tabla" data-mi-matriz>
+            <thead><tr><th scope="col">ID</th><th scope="col">Objeto</th><th scope="col">Atributo</th><th scope="col">Métrica o evidencia</th><th scope="col">Meta</th><th scope="col">Instrumento</th><th scope="col">Validación</th><th scope="col" aria-label="Acción"></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="acciones-sim">
+          <button class="boton chico" type="button" data-accion="ejemplo">Cargar 3 filas para diagnosticar</button>
+          <button class="boton chico" type="button" data-accion="borrar">Borrar mi matriz</button>
+          <button class="boton chico" type="button" data-accion="faro" aria-expanded="false" aria-controls="matriz-faro">👀 Ver la matriz real del Equipo Faro</button>
+        </div>
+
+        <div id="matriz-faro" class="oculto">
+          <h3>Matriz real del Equipo Faro (MC-01 a MC-14)</h3>
+          <p class="pequeno">Fuente: <code>proyecto/03-charter/matriz-calidad.csv</code> y Charter v1.0 §6 (rama <code>semana-04</code>). Aprobada por Rosa el 09/04/2027. Las filas con borde azul tienen el mismo atributo que alguna fila tuya.</p>
+          <div class="tabla-marco" tabindex="0" role="region" aria-label="Matriz de calidad del Equipo Faro">
+            <table class="tabla" data-matriz-faro>
+              <thead><tr><th scope="col">ID</th><th scope="col">Objeto</th><th scope="col">Atributo</th><th scope="col">Norma o criterio</th><th scope="col">Métrica o evidencia</th><th scope="col">Meta</th><th scope="col">Instrumento</th><th scope="col">Resp.</th><th scope="col">Sem.</th><th scope="col">Estado conocido</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="estado error" style="margin-top:.75rem"><span class="icono">🔴</span><div><strong>Dos metas ya están en rojo.</strong> MC-01: el mapa de la semana 1 da 53 % de procesos con evidencia completa y la meta es 70 %. MC-10: la meta es 0 defectos mayores abiertos en reglas de negocio y la inspección IN-01 (semana 2) dejó abierto IN-01-D1, por el que dos cajas pueden vender a la vez la última unidad. El equipo no cambió las metas: «la matriz no se ajusta al resultado; el resultado se compara con la matriz».</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Norma: ISO/IEC 29110-5-1-2:2025, perfil Básico. Los nombres de las actividades se verificaron en fuentes secundarias basadas en el TR de 2011; los nombres en español son traducción del curso y los propósitos, descripciones propias. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 4;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    var SW1 = 'https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/';
+    var SW1T = 'https://github.com/upeu271/271-SW1-corp-sales/tree/semana-16/proyecto/';
+
+    // ---------------- Datos del proceso SI ----------------
+    // Fuente: proyecto/02-gestion-29110/proceso-implementacion-si.md (rama semana-04), elaborado por Helena, revisado por Gabriel.
+    // Productos de trabajo 29110: glosario de docs/curso/fuentes.md (lectura del curso; PENDIENTE contrastar con la edición 2025).
+    var SI = [
+      { c: 'SI.1', n: 'Inicio de la implementación', en: 'Software Implementation Initiation',
+        p: 'Revisar el plan con el equipo y preparar el ambiente de trabajo.',
+        faro: ['Reunión de arranque del 07/04/2027', 'Ambiente de medición con JDK 21/25+, Docker y medir.sh'],
+        puente: [['Plan del proyecto (OpenUP)', SW1 + '06-openup/plan-proyecto.md'], ['Manual técnico', SW1 + '09-entrega/manual-tecnico.md']],
+        prod: 'Plan del proyecto revisado · Repositorio del proyecto',
+        q: '¿El plan se revisó con todo el equipo y quedó un registro de esa reunión?' },
+      { c: 'SI.2', n: 'Análisis de requisitos del software', en: 'Software Requirements Analysis',
+        p: 'Obtener, analizar, verificar y validar los requisitos con el cliente.',
+        faro: ['Criterios de auditoría y matriz de calidad validados con Rosa (Charter §6)', 'Su «especificación de requisitos» es la matriz de calidad'],
+        puente: [['Matriz de requerimientos', SW1 + '02-requerimientos/matriz-requerimientos.md'], ['Entrevista con la patrocinadora', SW1 + '02-requerimientos/entrevista-01.md']],
+        prod: 'Especificación de requisitos · Resultados de verificación · Resultados de validación',
+        q: '¿Se verificaron los requisitos antes de diseñar? La revisión RV-01 ya encontró que el Charter de SW1 cita 12 RF y la matriz vigente tiene 13.' },
+      { c: 'SI.3', n: 'Diseño arquitectónico y detallado', en: 'Software Architectural and Detailed Design',
+        p: 'Diseñar la solución y trazarla a los requisitos.',
+        faro: ['Diseño de los instrumentos: modelo de calidad (S6), niveles (S7), checklists (S12–S14)'],
+        puente: [['Documento de arquitectura', SW1 + '07-arquitectura/documento-arquitectura.md'], ['Diagramas', SW1T + 'diagramas']],
+        prod: 'Diseño del software · Registro de trazabilidad · Casos y procedimientos de prueba',
+        q: '¿El diseño vino antes que el código? En el mapa 12207 de la semana 1, el diseño detallado quedó parcial porque los diagramas se dibujaron después de programar.' },
+      { c: 'SI.4', n: 'Construcción del software', en: 'Software Construction',
+        p: 'Construir los componentes y sus pruebas unitarias.',
+        faro: ['Scripts de medición y refactorizaciones con pruebas (S7–S8)'],
+        puente: [['Código de LP2 con 104 pruebas unitarias (copiado en sistema-auditado/)', 'https://github.com/upeu271/271-SW2-corp-sales/tree/semana-04/sistema-auditado']],
+        prod: 'Componentes de software · Registro de trazabilidad actualizado',
+        q: '¿Las pruebas cubren lo que importa? Ni las 104 unitarias ni las 20 de integración ejecutan ventas simultáneas (IN-01-D2).' },
+      { c: 'SI.5', n: 'Integración y pruebas del software', en: 'Software Integration and Tests',
+        p: 'Integrar, probar contra los requisitos y corregir defectos.',
+        faro: ['Ejecución de las mediciones', 'Revisión cruzada de cada reporte'],
+        puente: [['Casos de prueba', SW1 + '08-pruebas/casos-prueba.md'], ['Reporte de ejecución', SW1 + '08-pruebas/reporte-ejecucion.md'], ['Registro de defectos', SW1 + '08-pruebas/registro-defectos.csv']],
+        prod: 'Software · Reporte de pruebas · Documentación de usuario y de operación',
+        q: '¿Los defectos de SI.5 se trazan al código corregido?' },
+      { c: 'SI.6', n: 'Entrega del producto', en: 'Product Delivery',
+        p: 'Entregar el producto con su documentación y la capacitación.',
+        faro: ['Informe APA 7 (entregable E-05) y sustentación (S16)'],
+        puente: [['Manual de usuario', SW1 + '09-entrega/manual-usuario.md'], ['Capacitación', SW1 + '09-entrega/capacitacion.md'], ['Acta de aceptación', SW1 + '10-integrador/acta-aceptacion.md']],
+        prod: 'Configuración del software · Documentación de mantenimiento',
+        q: '¿La configuración aceptada es exactamente la que se audita (LP2 semana-16, commit c74c651)?' }
+    ];
+
+    // ---------------- 1. Recorrido ----------------
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var Y = 115, W = 100, H = 54;
+    var NODOS = [
+      { id: 'PM.1', x: 60, t: 'PM.1', u: 'Plan', pm: true },
+      { id: 'SI.1', x: 180, t: 'SI.1', u: 'Inicio' },
+      { id: 'SI.2', x: 300, t: 'SI.2', u: 'Requisitos' },
+      { id: 'SI.3', x: 420, t: 'SI.3', u: 'Diseño' },
+      { id: 'SI.4', x: 540, t: 'SI.4', u: 'Construcción' },
+      { id: 'SI.5', x: 660, t: 'SI.5', u: 'Integración y pruebas' },
+      { id: 'SI.6', x: 780, t: 'SI.6', u: 'Entrega' },
+      { id: 'PM.4', x: 900, t: 'PM.4', u: 'Cierre', pm: true }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]'), gT = document.querySelector('[data-traza]');
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' + (n.pm ? ' pm' : ''), 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - W / 2, y: Y - H / 2, width: W, height: H, rx: 10 }));
+      var t = s('text', { x: n.x, y: Y - 4 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: Y + 14, class: 'sub' }); u.textContent = n.u.length > 14 ? 'Integración' : n.u; g.appendChild(u);
+      if (n.u.length > 14) { var u2 = s('text', { x: n.x, y: Y + 25, class: 'sub' }); u2.textContent = 'y pruebas'; g.appendChild(u2); }
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+    // Cliente (validación)
+    var gC = s('g', { class: 'nodo cliente', 'data-n': 'CL' });
+    gC.appendChild(s('rect', { x: 250, y: 12, width: 100, height: 34, rx: 17 }));
+    var tc = s('text', { x: 300, y: 34 }); tc.textContent = 'Cliente (Rosa)'; gC.appendChild(tc);
+    gN.appendChild(gC); nodosSvg.CL = gC;
+    // Flechas de avance: data-f = nodo destino
+    var flechas = {};
+    for (var i = 1; i < NODOS.length; i++) {
+      var a = NODOS[i - 1], b = NODOS[i];
+      var f = s('path', { class: 'flecha ida', d: 'M' + (a.x + W / 2) + ' ' + Y + ' H' + (b.x - W / 2 - 2), 'marker-end': 'url(#punta)' });
+      gF.appendChild(f); flechas[b.id] = f;
+    }
+    var fCli = s('path', { class: 'flecha vuelta', d: 'M300 ' + (Y - H / 2) + ' V48', 'marker-end': 'url(#punta)', 'marker-start': 'url(#punta)' });
+    gF.appendChild(fCli); flechas.CL = fCli;
+    var rc = s('text', { x: 310, y: 70, class: 'rotulo' }); rc.textContent = 'verificar y validar'; gF.appendChild(rc);
+    var fLazo = s('path', { class: 'flecha lazo', d: 'M650 ' + (Y + H / 2) + ' C650 190, 550 190, 550 ' + (Y + H / 2 + 3), 'marker-end': 'url(#punta)' });
+    gF.appendChild(fLazo); flechas.LAZO = fLazo;
+    var rl = s('text', { x: 600, y: 200, class: 'rotulo', 'text-anchor': 'middle' }); rl.textContent = 'defectos'; gF.appendChild(rl);
+    // Trazabilidad
+    var gTr = s('g', { class: 'traza' });
+    gTr.appendChild(s('rect', { x: 250, y: 220, width: 460, height: 32, rx: 8 }));
+    var tt = s('text', { x: 480, y: 241 }); tt.textContent = 'Registro de trazabilidad: requisito ↔ diseño ↔ componente ↔ prueba'; gTr.appendChild(tt);
+    gT.appendChild(gTr);
+    var conectores = [270, 390, 510, 630].map(function (x) {
+      var c = s('path', { class: 'conector', d: 'M' + x + ' ' + (Y + H / 2) + ' V220' }); gT.appendChild(c); return c;
+    });
+
+    function chip(t, c) { return '<span class="chip ' + (c || '') + '">' + t + '</span>'; }
+    function dos(faro, puente) {
+      return '<div class="equipos"><div class="equipo faro"><h4>🔦 Equipo Faro (auditor)</h4>' + faro + '</div><div class="equipo puente"><h4>🌉 Equipo Puente (auditado)</h4>' + puente + '</div></div>';
+    }
+    var PASOS = [
+      { titulo: 'Entrada: el plan del proyecto (PM.1)', nodo: 'PM.1', color: 'var(--acento)', txt: 'PM',
+        html: '<p>SI no empieza de cero: recibe el <strong>plan del proyecto</strong> que produjo la Gestión del Proyecto en la semana 3. PM y SI conversan todo el tiempo.</p>' +
+          dos('<p>Plan del proyecto v1.0 aprobado por Rosa el 02/04/2027, con la tarea T-04: diseñar el proceso SI y el Charter.</p>', '<p>Plan del proyecto OpenUP en SW1 (rama <code>semana-16</code>).</p>') },
+      { titulo: 'SI.1 Inicio de la implementación', nodo: 'SI.1', color: 'var(--ok)', txt: 'SI.1',
+        html: '<p>' + esc(SI[0].p) + '</p>' + dos('<p>Reunión de arranque del 07/04; ambiente de medición con JDK, Docker y <code>medir.sh</code>.</p>', '<p>Plan del proyecto revisado y manual técnico (SW1). ' + chip('✅ existe', 'ok') + '</p>') },
+      { titulo: 'SI.2 Requisitos: verificar y validar', nodo: 'SI.2', extra: ['CL'], color: 'var(--ok)', txt: 'SI.2',
+        html: '<p>Los requisitos se <strong>verifican</strong> (¿son claros, comprobables, coherentes?) y se <strong>validan</strong> con el cliente (¿resuelven su problema?). Ambas tareas dejan sus productos: resultados de verificación y de validación.</p>' +
+          dos('<p>Sus «requisitos» son los <strong>criterios de auditoría</strong> y la <strong>matriz de calidad</strong>, validados con Rosa. Acordar las metas costó +3 h en T-04.</p>', '<p>Matriz de requerimientos y entrevista (SW1). ' + chip('✅ existe', 'ok') + ' Pero RV-01 encontró que el Charter de SW1 cita 12 RF y la matriz vigente tiene 13.</p>') },
+      { titulo: 'SI.3 Diseño arquitectónico y detallado', nodo: 'SI.3', traza: true, color: 'var(--ok)', txt: 'SI.3',
+        html: '<p>Se diseña la solución y se <strong>traza</strong> a los requisitos. Aquí nace el registro de trazabilidad y se preparan los casos de prueba.</p>' +
+          dos('<p>Diseña sus instrumentos: modelo de calidad (S6), niveles (S7) y checklists (S12–S14).</p>', '<p>Documento de arquitectura y diagramas (SW1). ' + chip('✅ existe', 'ok') + '</p>') },
+      { titulo: 'SI.4 Construcción del software', nodo: 'SI.4', traza: true, color: 'var(--ok)', txt: 'SI.4',
+        html: '<p>Se construyen los componentes con sus pruebas unitarias y se actualiza la trazabilidad.</p>' +
+          dos('<p>Construye scripts de medición y, en la semana 8, refactorizaciones demostrativas con las pruebas en verde.</p>', '<p>Código de LP2 con <strong>104 pruebas unitarias</strong>. ' + chip('✅ existe', 'ok') + '</p>') },
+      { titulo: 'SI.5 Integración y pruebas', nodo: 'SI.5', traza: true, color: 'var(--ok)', txt: 'SI.5',
+        html: '<p>Se integra y se prueba contra los requisitos. Lo que falla se registra y se corrige.</p>' +
+          dos('<p>Ejecuta las mediciones y hace revisión cruzada de cada reporte.</p>', '<p>Casos, reporte de ejecución y registro de defectos (SW1). ' + chip('✅ existe', 'ok') + '</p>') },
+      { titulo: 'Un defecto vuelve a construcción', nodo: 'SI.4', lazo: true, traza: true, color: 'var(--error)', txt: '!',
+        html: '<p>Cuando una prueba o una inspección encuentra un defecto, el trabajo <strong>vuelve a SI.4</strong>, y la trazabilidad dice qué más hay que volver a probar.</p>' +
+          '<div class="estado error"><span class="icono">🐞</span><div><strong>IN-01-D1 (mayor, abierto).</strong> La inspección de la semana 2 encontró que dos cajas pueden vender a la vez la última unidad: el stock se lee y se escribe sin bloqueo. Y ninguna de las 124 pruebas automatizadas (104 unitarias + 20 de integración) ejecuta ventas simultáneas (IN-01-D2). Por eso la fila MC-10 de la matriz ya está en rojo (la otra fila en rojo es MC-01: 53 % frente a 70 %).</div></div>' },
+      { titulo: 'SI.6 Entrega del producto', nodo: 'SI.6', color: 'var(--ok)', txt: 'SI.6',
+        html: '<p>Se entrega el producto con su configuración, su documentación y la capacitación.</p>' +
+          dos('<p>Su producto entregado es el <strong>informe de auditoría</strong> (E-05) en APA 7, con sustentación el 30/06/2027.</p>', '<p>Manual de usuario, capacitación y acta de aceptación (SW1). ' + chip('✅ existe', 'ok') + '</p>') },
+      { titulo: 'Salida: cierre del proyecto (PM.4)', nodo: 'PM.4', traza: true, color: 'var(--acento)', txt: 'PM',
+        html: '<p>PM.4 cierra el proyecto con la aceptación del cliente. Balance de la primera lectura: las <strong>seis</strong> actividades SI del Equipo Puente tienen evidencia a nivel de <strong>existencia</strong>.</p><p>La fila <strong>MC-04</strong> de la matriz (≥ 80 % de tareas SI con evidencia, checklist de ingeniería, Helena, semana 13) irá más allá: ¿se verificó, se validó y se trazó?</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    var ordenIds = NODOS.map(function (n) { return n.id; });
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; (p.extra || []).forEach(function (x) { visitados[x] = true; }); });
+        Object.keys(nodosSvg).forEach(function (k) {
+          var activo = k === paso.nodo || (paso.extra || []).indexOf(k) >= 0;
+          nodosSvg[k].classList.toggle('activo', activo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && !activo);
+        });
+        var hasta = ordenIds.indexOf(paso.nodo);
+        var maxVisto = 0;
+        PASOS.slice(0, i + 1).forEach(function (p) { maxVisto = Math.max(maxVisto, ordenIds.indexOf(p.nodo)); });
+        ordenIds.forEach(function (id, j) { if (flechas[id]) flechas[id].classList.toggle('activa', j <= maxVisto && j > 0); });
+        flechas.CL.classList.toggle('activa', !!visitados.CL);
+        fLazo.classList.toggle('activa', !!paso.lazo);
+        var trazaActiva = !!paso.traza;
+        gTr.classList.toggle('activo', trazaActiva);
+        conectores.forEach(function (c, j) { c.classList.toggle('activa', trazaActiva && j + 2 <= Math.max(hasta, 2) ); });
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var dy = paso.lazo ? 95 : -32;
+        paquete.setAttribute('transform', 'translate(' + (n.x + (paso.lazo ? 60 : 42)) + ',' + (Y + dy) + ')');
+        circulo.style.fill = paso.color;
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // ---------------- 2. Mapa SI ----------------
+    var contAct = document.querySelector('[data-actividades]');
+    var detalleSI = document.querySelector('[data-detalle-si]');
+    var botonesSI = SI.map(function (a, i) {
+      var b = el('button', { type: 'button', class: 'act', 'aria-pressed': 'false', 'aria-label': a.c + ' ' + a.n + ': ver evidencias' });
+      b.appendChild(el('b', { texto: a.c + ' · ✅ existe' }));
+      b.appendChild(document.createTextNode(a.n));
+      b.addEventListener('click', function () {
+        mostrarSI(i);
+        if (window.matchMedia && window.matchMedia('(max-width: 820px)').matches) detalleSI.scrollIntoView({ block: 'start' });
+      });
+      contAct.appendChild(b);
+      return b;
+    });
+    function mostrarSI(i) {
+      var a = SI[i];
+      botonesSI.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      var faro = '<ul>' + a.faro.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      var puente = '<ul>' + a.puente.map(function (x) { return '<li><a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ul>';
+      detalleSI.innerHTML = '<h3 style="margin-top:0">' + esc(a.c + ' ' + a.n) + '</h3>' +
+        '<p class="pequeno"><em>' + esc(a.en) + '</em></p>' +
+        '<p><strong>Propósito:</strong> ' + esc(a.p) + '</p>' +
+        dos(faro, puente) +
+        '<p style="margin-top:.75rem"><strong>Productos de trabajo que suele dejar:</strong> ' + esc(a.prod) + ' <span class="pequeno">(lectura del curso)</span></p>' +
+        '<div class="estado aviso"><span class="icono">🔎</span><div><strong>Pregunta para la semana 13 (más allá de la existencia)</strong>' + esc(a.q) + '</div></div>';
+    }
+
+    // ---------------- 3. Constructor de la matriz ----------------
+    // Matriz real. Fuente: proyecto/03-charter/matriz-calidad.csv (rama semana-04), Charter v1.0 §6.
+    // «Estado conocido»: nota del Charter v1.0 §6: MC-01 (mapa de la semana 1: 53 % frente a 70 %) y MC-10 (IN-01-D1) no se cumplen hoy.
+    var FARO = [
+      ['MC-01', 'Proceso', 'Cobertura de procesos del ciclo de vida', 'NTP-ISO/IEC 12207:2016 (ISO/IEC 12207:2008)', '% de procesos aplicables con evidencia completa', '≥ 70 %', 'Mapa de procesos 12207', 'Helena', '1 y 12', '🔴 No se cumple: 53 % en la semana 1 (17 de 32)'],
+      ['MC-02', 'Proceso', 'Validez de las métricas de proceso', '12207 6.3.7 Medición', 'Fichas de métricas con fórmula y umbral; datos reproducibles', '4 fichas reproducibles', 'historial.py', 'Gabriel', '2', 'Por revisar'],
+      ['MC-03', 'Proceso', 'Gestión del proyecto', 'ISO/IEC 29110-5-1-2 PM.1–PM.4', '% de tareas PM con evidencia', '≥ 80 %', 'Checklist de gestión', 'Fernanda', '12', 'Por medir'],
+      ['MC-04', 'Proceso', 'Implementación del software', 'ISO/IEC 29110-5-1-2 SI.1–SI.6', '% de tareas SI con evidencia', '≥ 80 %', 'Checklist de ingeniería', 'Helena', '13', 'Por medir'],
+      ['MC-05', 'Producto', 'Mantenibilidad: complejidad', 'ISO/IEC 25010:2023 Mantenibilidad – modificabilidad', 'Métodos con complejidad ciclomática > 10', '0', 'medir.sh (PMD)', 'Gabriel', '7 y 14', 'Por medir'],
+      ['MC-06', 'Producto', 'Mantenibilidad: modularidad', 'ISO/IEC 25010:2023 Mantenibilidad – modularidad', 'Clases con CBO > 20', '≤ 2', 'medir.sh (CK)', 'Gabriel', '7 y 14', 'Por medir'],
+      ['MC-07', 'Producto', 'Mantenibilidad: duplicación', 'ISO/IEC 25010:2023 Mantenibilidad – reusabilidad', 'Densidad de código duplicado', '< 3 %', 'medir.sh (CPD)', 'Gabriel', '7 y 14', 'Por medir'],
+      ['MC-08', 'Producto', 'Mantenibilidad: capacidad de prueba', 'ISO/IEC 25010:2023 Mantenibilidad – capacidad de prueba', 'Cobertura de líneas / ramas (unitarias + integración)', '≥ 80 % / ≥ 70 %', 'medir.sh (JaCoCo)', 'Gabriel', '7 y 14', 'Por medir'],
+      ['MC-09', 'Producto', 'Fiabilidad: ausencia de fallos', 'ISO/IEC 25010:2023 Fiabilidad – ausencia de fallos', 'Pruebas automatizadas que fallan', '0', 'medir.sh (Maven)', 'Iván', '7 y 14', 'Por medir'],
+      ['MC-10', 'Producto', 'Corrección funcional', 'ISO/IEC 25010:2023 Adecuación funcional – corrección funcional', 'Defectos mayores abiertos en reglas de negocio', '0', 'Inspección y pruebas', 'Iván', '2 y 14', '🔴 No se cumple: IN-01-D1 abierto'],
+      ['MC-11', 'Producto', 'Seguridad: confidencialidad', 'ISO/IEC 25010:2023 Seguridad – confidencialidad', 'Secretos versionados en el repositorio', '0', 'Revisión del repositorio', 'Iván', '14', 'Por medir'],
+      ['MC-12', 'Producto', 'Seguridad: integridad', 'ISO/IEC 25010:2023 Seguridad – integridad', 'Advertencias SpotBugs de prioridad alta', '0', 'medir.sh (SpotBugs)', 'Gabriel', '7 y 14', 'Por medir'],
+      ['MC-13', 'Madurez', 'Prácticas de gestión e ingeniería', 'CMMI-DEV v1.3 nivel 2 y nivel 3 (Ingeniería)', 'Áreas de proceso caracterizadas FI o LI', '≥ 70 % de las prácticas revisadas', 'Checklists + SCAMPI C', 'Helena', '11 a 14', 'Por medir'],
+      ['MC-14', 'Auditoría', 'Calidad del informe', 'APA 7 y rúbrica del curso', 'Hallazgos con criterio + evidencia + impacto + riesgo', '100 %', 'Revisión cruzada del informe', 'Julia', '15 y 16', 'Por medir']
+    ];
+
+    // Atributos que puede elegir el estudiante (nombres del glosario del curso) y la fila del Equipo Faro equivalente.
+    var OBJETOS = {
+      proceso: { t: 'Proceso', atr: [
+        { id: 'p-cob', t: 'Cobertura de procesos del ciclo de vida · NTP-ISO/IEC 12207:2016', mc: 'MC-01' },
+        { id: 'p-med', t: 'Validez de las métricas de proceso · 12207 6.3.7 Medición', mc: 'MC-02' },
+        { id: 'p-pm', t: 'Gestión del proyecto · 29110 PM.1–PM.4', mc: 'MC-03' },
+        { id: 'p-si', t: 'Implementación del software · 29110 SI.1–SI.6', mc: 'MC-04' }
+      ] },
+      producto: { t: 'Producto', atr: [
+        { id: 'd-modi', t: 'Mantenibilidad: modificabilidad · 25010:2023', mc: 'MC-05' },
+        { id: 'd-modu', t: 'Mantenibilidad: modularidad · 25010:2023', mc: 'MC-06' },
+        { id: 'd-reu', t: 'Mantenibilidad: reusabilidad · 25010:2023', mc: 'MC-07' },
+        { id: 'd-prue', t: 'Mantenibilidad: capacidad de prueba · 25010:2023', mc: 'MC-08' },
+        { id: 'd-fall', t: 'Fiabilidad: ausencia de fallos · 25010:2023', mc: 'MC-09' },
+        { id: 'd-corr', t: 'Adecuación funcional: corrección funcional · 25010:2023', mc: 'MC-10' },
+        { id: 'd-conf', t: 'Seguridad: confidencialidad · 25010:2023', mc: 'MC-11' },
+        { id: 'd-inte', t: 'Seguridad: integridad · 25010:2023', mc: 'MC-12' }
+      ] },
+      madurez: { t: 'Madurez', atr: [
+        { id: 'm-ges', t: 'Prácticas de gestión · CMMI-DEV v1.3 nivel 2', mc: 'MC-13' },
+        { id: 'm-ing', t: 'Prácticas de Ingeniería (RD, TS, PI, VER, VAL) · CMMI-DEV v1.3 nivel 3', mc: 'MC-13' }
+      ] }
+    };
+
+    // Métricas: a = atributos que mide; ins = instrumentos que la producen; metas: [texto, tipo] (ok | trivial | nomedible).
+    // vaga: la métrica no se puede decidir con un dato; enganosa: se puede contar, pero no dice lo que parece.
+    var METRICAS = {
+      proceso: [
+        { id: 'pm1', t: '% de procesos aplicables con evidencia completa', a: ['p-cob'], ins: ['i-mapa'], metas: [['≥ 70 %', 'ok'], ['≥ 0 %', 'trivial'], ['Alta', 'nomedible']] },
+        { id: 'pm2', t: 'Fichas de métricas con fórmula y umbral, con datos reproducibles', a: ['p-med'], ins: ['i-hist'], metas: [['4 fichas reproducibles', 'ok'], ['Las que alcancemos a hacer', 'nomedible'], ['≥ 0 fichas', 'trivial']] },
+        { id: 'pm3', t: '% de tareas PM con evidencia', a: ['p-pm'], ins: ['i-chg'], metas: [['≥ 80 %', 'ok'], ['Adecuado', 'nomedible'], ['≥ 0 %', 'trivial']] },
+        { id: 'pm4', t: '% de tareas SI con evidencia', a: ['p-si'], ins: ['i-chi'], metas: [['≥ 80 %', 'ok'], ['≥ 0 %', 'trivial'], ['Satisfactorio', 'nomedible']] },
+        { id: 'pm5', t: 'Opinión del equipo sobre su proceso', a: ['p-cob', 'p-med', 'p-pm', 'p-si'], ins: [], vaga: 'Una opinión no es una métrica: no tiene unidad ni fórmula, y cambia según a quién preguntes.', metas: [['Buena', 'nomedible'], ['Se registra una opinión', 'trivial']] }
+      ],
+      producto: [
+        { id: 'dm1', t: 'Métodos con complejidad ciclomática > 10', a: ['d-modi'], ins: ['i-pmd'], metas: [['0', 'ok'], ['Baja', 'nomedible'], ['≤ número total de métodos', 'trivial']] },
+        { id: 'dm2', t: 'Clases con CBO > 20', a: ['d-modu'], ins: ['i-ck'], metas: [['≤ 2', 'ok'], ['Pocas', 'nomedible'], ['≤ número total de clases', 'trivial']] },
+        { id: 'dm3', t: 'Densidad de código duplicado', a: ['d-reu'], ins: ['i-cpd'], metas: [['< 3 %', 'ok'], ['≤ 100 %', 'trivial'], ['Mínima', 'nomedible']] },
+        { id: 'dm4', t: 'Cobertura de líneas / ramas', a: ['d-prue'], ins: ['i-jac'], metas: [['≥ 80 % / ≥ 70 %', 'ok'], ['≥ 0 %', 'trivial'], ['Alta', 'nomedible']] },
+        { id: 'dm5', t: 'Pruebas automatizadas que fallan', a: ['d-fall'], ins: ['i-mvn'], metas: [['0', 'ok'], ['Pocas', 'nomedible'], ['≤ número total de pruebas', 'trivial']] },
+        { id: 'dm6', t: 'Defectos mayores abiertos en reglas de negocio', a: ['d-corr'], ins: ['i-insp'], metas: [['0', 'ok'], ['Aceptable', 'nomedible'], ['≤ total de defectos encontrados', 'trivial']] },
+        { id: 'dm7', t: 'Secretos versionados en el repositorio', a: ['d-conf'], ins: ['i-repo'], metas: [['0', 'ok'], ['Los menos posibles', 'nomedible'], ['≤ número de archivos del repositorio', 'trivial']] },
+        { id: 'dm8', t: 'Advertencias SpotBugs de prioridad alta', a: ['d-inte'], ins: ['i-spot'], metas: [['0', 'ok'], ['Pocas', 'nomedible'], ['≥ 0', 'trivial']] },
+        { id: 'dm9', t: 'Número de pruebas ejecutadas', a: ['d-prue', 'd-fall'], ins: ['i-mvn'], enganosa: 'Cuenta pruebas, no dice si pasan ni qué comprueban: una prueba sin aserciones también suma (recuerda el reto de arranque).', metas: [['≥ 100 pruebas', 'ok'], ['≥ 1 prueba', 'trivial'], ['Muchas', 'nomedible']] },
+        { id: 'dm10', t: 'Calidad general del código', a: ['d-modi', 'd-modu', 'd-reu', 'd-prue', 'd-fall', 'd-corr', 'd-conf', 'd-inte'], ins: [], vaga: '«Calidad general» no es una métrica: la 25010 la divide en características y subcaracterísticas para poder medirla.', metas: [['Alta', 'nomedible'], ['Existe código', 'trivial']] }
+      ],
+      madurez: [
+        { id: 'mm1', t: '% de prácticas caracterizadas FI o LI', a: ['m-ges', 'm-ing'], ins: ['i-scampi'], metas: [['≥ 70 %', 'ok'], ['≥ 0 %', 'trivial'], ['Nivel aceptable', 'nomedible']] },
+        { id: 'mm2', t: 'Nivel de madurez que declara el equipo auditado', a: ['m-ges', 'm-ing'], ins: ['i-entr'], enganosa: 'Es una autodeclaración: en SCAMPI cada práctica se caracteriza con evidencia, no con lo que el equipo dice de sí mismo.', metas: [['Nivel 3', 'ok'], ['Algún nivel', 'trivial'], ['Maduro', 'nomedible']] }
+      ]
+    };
+
+    // Instrumentos: tipo ok | norepetible | sin.
+    var INSTR = {
+      proceso: [['i-mapa', 'Mapa de procesos 12207', 'ok'], ['i-hist', 'historial.py', 'ok'], ['i-chg', 'Checklist de gestión', 'ok'], ['i-chi', 'Checklist de ingeniería', 'ok'],
+        ['i-op', 'Conversación informal con el equipo, sin registro', 'norepetible'], ['i-sin', '— Sin instrumento —', 'sin']],
+      producto: [['i-pmd', 'medir.sh (PMD)', 'ok'], ['i-ck', 'medir.sh (CK)', 'ok'], ['i-cpd', 'medir.sh (CPD)', 'ok'], ['i-jac', 'medir.sh (JaCoCo)', 'ok'], ['i-mvn', 'medir.sh (Maven)', 'ok'],
+        ['i-insp', 'Inspección y pruebas', 'ok'], ['i-repo', 'Revisión del repositorio', 'ok'], ['i-spot', 'medir.sh (SpotBugs)', 'ok'],
+        ['i-imp', 'Impresión al usar el sistema', 'norepetible'], ['i-sin', '— Sin instrumento —', 'sin']],
+      madurez: [['i-scampi', 'Checklists + SCAMPI C', 'ok'], ['i-entr', 'Entrevista sin registro ni checklist', 'norepetible'], ['i-sin', '— Sin instrumento —', 'sin']]
+    };
+
+    var sel = {};
+    ['objeto', 'atributo', 'metrica', 'meta', 'instrumento'].forEach(function (k) { sel[k] = document.querySelector('[data-c="' + k + '"]'); });
+    var vista = document.querySelector('[data-vista]');
+
+    function opciones(select, lista, conVacio) {
+      select.innerHTML = '';
+      if (conVacio) select.appendChild(el('option', { value: '', texto: conVacio }));
+      lista.forEach(function (o) { select.appendChild(el('option', { value: o[0], texto: o[1] })); });
+    }
+    function buscar(lista, id, campo) { return lista.filter(function (x) { return (campo ? x[campo] : x[0]) === id; })[0]; }
+
+    opciones(sel.objeto, Object.keys(OBJETOS).map(function (k) { return [k, OBJETOS[k].t]; }));
+    function alCambiarObjeto() {
+      var o = sel.objeto.value;
+      opciones(sel.atributo, OBJETOS[o].atr.map(function (a) { return [a.id, a.t]; }));
+      opciones(sel.metrica, METRICAS[o].map(function (m) { return [m.id, m.t]; }), 'Elige una métrica o evidencia…');
+      opciones(sel.instrumento, INSTR[o].map(function (x) { return [x[0], x[1]]; }), 'Elige un instrumento…');
+      alCambiarMetrica();
+    }
+    function alCambiarMetrica() {
+      var m = buscar(METRICAS[sel.objeto.value], sel.metrica.value, 'id');
+      opciones(sel.meta, m ? m.metas.map(function (x, j) { return [String(j), x[0]]; }) : [], m ? 'Elige una meta…' : 'Primero elige la métrica');
+      sel.meta.disabled = !m;
+      actualizarVista();
+    }
+    sel.objeto.addEventListener('change', alCambiarObjeto);
+    sel.metrica.addEventListener('change', alCambiarMetrica);
+    [sel.atributo, sel.meta, sel.instrumento].forEach(function (x) { x.addEventListener('change', actualizarVista); });
+
+    // Validador: devuelve { completa, problemas: [..] }
+    function validar(f) {
+      var problemas = [];
+      var m = buscar(METRICAS[f.obj], f.met, 'id');
+      var atr = buscar(OBJETOS[f.obj].atr, f.atr, 'id');
+      var ins = buscar(INSTR[f.obj], f.ins);
+      if (!m || f.meta === '' || f.meta == null || !ins) return { completa: false, problemas: [] };
+      var meta = m.metas[+f.meta];
+      if (m.vaga) problemas.push(['Métrica vaga', m.vaga]);
+      if (m.enganosa) problemas.push(['Métrica engañosa', m.enganosa]);
+      if (m.a.indexOf(f.atr) < 0) problemas.push(['La métrica no mide el atributo', '«' + m.t + '» no dice nada sobre «' + atr.t.split(' · ')[0] + '».']);
+      if (meta[1] === 'nomedible') problemas.push(['Meta no medible', '«' + meta[0] + '» no es un valor: dos personas no se pondrían de acuerdo sobre si se cumplió.']);
+      if (meta[1] === 'trivial') problemas.push(['Meta que se cumple con cualquier dato', '«' + meta[0] + '» no puede fallar, así que no compromete nada.']);
+      if (ins[2] === 'sin') problemas.push(['Sin instrumento', 'Nadie podrá volver a obtener el dato.']);
+      else if (ins[2] === 'norepetible') problemas.push(['Instrumento no repetible', '«' + ins[1] + '» no deja registro: otra persona no obtendría el mismo resultado.']);
+      else if (m.ins.length && m.ins.indexOf(f.ins) < 0) problemas.push(['El instrumento no produce esa métrica', '«' + ins[1] + '» no entrega «' + m.t + '».']);
+      return { completa: true, problemas: problemas };
+    }
+    function filaActual() {
+      return { obj: sel.objeto.value, atr: sel.atributo.value, met: sel.metrica.value, meta: sel.meta.value, ins: sel.instrumento.value };
+    }
+    function textos(f) {
+      var m = buscar(METRICAS[f.obj], f.met, 'id');
+      var atr = buscar(OBJETOS[f.obj].atr, f.atr, 'id');
+      var ins = buscar(INSTR[f.obj], f.ins);
+      return { obj: OBJETOS[f.obj].t, atr: atr ? atr.t : '', mc: atr ? atr.mc : '', met: m ? m.t : '…', meta: m && f.meta !== '' ? m.metas[+f.meta][0] : '…', ins: ins ? ins[1] : '…' };
+    }
+    function htmlProblemas(v) {
+      if (!v.problemas.length) return '<div class="estado ok"><span class="icono">✅</span><div><strong>Fila fuerte.</strong> Meta medible que puede fallar, instrumento repetible y métrica que mide el atributo.</div></div>';
+      return '<div class="estado error"><span class="icono">⚠️</span><div><strong>Fila débil (' + v.problemas.length + ' problema' + (v.problemas.length > 1 ? 's' : '') + ')</strong><ul class="problemas">' +
+        v.problemas.map(function (p) { return '<li><strong style="display:inline">' + esc(p[0]) + ':</strong> ' + esc(p[1]) + '</li>'; }).join('') + '</ul></div></div>';
+    }
+    function filaFaro(mc) { return FARO.filter(function (r) { return r[0] === mc; })[0]; }
+    function actualizarVista() {
+      var f = filaActual(), t = textos(f), v = validar(f);
+      var h = '<div class="vista"><div class="cadena">' + chip(esc(t.obj), 'acento') + ' → ' + chip(esc(t.atr.split(' · ')[0])) + ' → ' + chip(esc(t.met)) + ' → ' + chip('Meta: ' + esc(t.meta)) + ' → ' + chip('🛠️ ' + esc(t.ins)) + '</div></div>';
+      if (!v.completa) h += '<p class="pequeno">Completa métrica, meta e instrumento para validar la fila.</p>';
+      else {
+        h += htmlProblemas(v);
+        var r = filaFaro(t.mc);
+        if (r) h += '<p class="pequeno"><strong>Compara con ' + r[0] + ' del Equipo Faro:</strong> ' + esc(r[4]) + ' · meta ' + esc(r[5]) + ' · ' + esc(r[6]) + '.</p>';
+      }
+      vista.innerHTML = h;
+    }
+
+    // Mi matriz (persistida en este navegador)
+    var CLAVE = 's04-matriz';
+    var tbody = document.querySelector('[data-mi-matriz] tbody');
+    var contador = document.querySelector('[data-contador]');
+    function leer() { return Curso.almacen.leer(CLAVE, []); }
+    function guardar(l) { Curso.almacen.guardar(CLAVE, l); }
+    function dibujarMatriz() {
+      var lista = leer();
+      tbody.innerHTML = '';
+      var fuertes = 0, objetos = {};
+      lista.forEach(function (f, i) {
+        var t = textos(f), v = validar(f);
+        if (!v.problemas.length) fuertes++;
+        objetos[f.obj] = true;
+        var tr = el('tr');
+        [('MI-' + String(i + 1).padStart(2, '0')), t.obj, t.atr.split(' · ')[0], t.met, t.meta, t.ins].forEach(function (x) { tr.appendChild(el('td', { texto: x })); });
+        tr.appendChild(el('td', { class: 'estado-fila', html: v.problemas.length ? chip('⚠️ ' + esc(v.problemas.map(function (p) { return p[0]; }).join(' · ')), 'error') : chip('✅ fuerte', 'ok') }));
+        var bq = el('button', { type: 'button', class: 'boton chico', 'aria-label': 'Quitar la fila MI-' + String(i + 1).padStart(2, '0'), texto: 'Quitar' });
+        bq.addEventListener('click', function () { var l = leer(); l.splice(i, 1); guardar(l); dibujarMatriz(); });
+        var td = el('td'); td.appendChild(bq); tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
+      if (!lista.length) tbody.appendChild(el('tr', {}, [el('td', { colspan: '8', class: 'pequeno', texto: 'Todavía no agregaste filas. Arma una arriba o carga las filas para diagnosticar.' })]));
+      contador.innerHTML = '';
+      var faltan = ['proceso', 'producto', 'madurez'].filter(function (k) { return !objetos[k]; }).map(function (k) { return OBJETOS[k].t.toLowerCase(); });
+      [[lista.length, 'filas'], [fuertes, '✅ fuertes'], [lista.length - fuertes, '⚠️ débiles'], [3 - faltan.length + ' de 3', 'objetos cubiertos']].forEach(function (x) {
+        contador.appendChild(el('div', { class: 'cifra' }, [el('b', { texto: String(x[0]) }), el('span', { texto: x[1] })]));
+      });
+      if (lista.length && faltan.length) contador.appendChild(el('p', { class: 'pequeno', style: 'grid-column:1/-1;margin:0', texto: 'Te falta cubrir: ' + faltan.join(', ') + '. Una matriz del curso mide proceso, producto y madurez.' }));
+      dibujarFaro();
+    }
+    document.querySelector('[data-accion="agregar"]').addEventListener('click', function () {
+      var f = filaActual();
+      if (!validar(f).completa) { vista.insertAdjacentHTML('beforeend', '<div class="estado aviso"><span class="icono">✋</span><div><strong>Falta completar la fila.</strong> Elige métrica, meta e instrumento antes de agregarla.</div></div>'); return; }
+      var l = leer(); l.push(f); guardar(l); dibujarMatriz();
+    });
+    document.querySelector('[data-accion="borrar"]').addEventListener('click', function () { guardar([]); dibujarMatriz(); });
+    document.querySelector('[data-accion="ejemplo"]').addEventListener('click', function () {
+      var l = leer();
+      l.push({ obj: 'producto', atr: 'd-inte', met: 'dm10', meta: '0', ins: 'i-imp' });
+      l.push({ obj: 'producto', atr: 'd-fall', met: 'dm9', meta: '1', ins: 'i-mvn' });
+      l.push({ obj: 'madurez', atr: 'm-ing', met: 'mm2', meta: '0', ins: 'i-entr' });
+      guardar(l); dibujarMatriz();
+    });
+
+    // Matriz real del Equipo Faro
+    var bFaro = document.querySelector('[data-accion="faro"]');
+    var cajaFaro = document.getElementById('matriz-faro');
+    var tbFaro = document.querySelector('[data-matriz-faro] tbody');
+    function dibujarFaro() {
+      var mios = {};
+      leer().forEach(function (f) { var a = buscar(OBJETOS[f.obj].atr, f.atr, 'id'); if (a) mios[a.mc] = true; });
+      tbFaro.innerHTML = '';
+      FARO.forEach(function (r) {
+        var clase = (r[0] === 'MC-10' || r[0] === 'MC-01' ? 'rojo' : '') + (mios[r[0]] ? ' resaltada' : '');
+        var tr = el('tr', { class: clase.trim() });
+        r.forEach(function (x, j) { tr.appendChild(el(j === 0 ? 'th' : 'td', j === 0 ? { scope: 'row', texto: x } : { texto: x })); });
+        tbFaro.appendChild(tr);
+      });
+    }
+    bFaro.addEventListener('click', function () {
+      var abrir = cajaFaro.classList.contains('oculto');
+      cajaFaro.classList.toggle('oculto', !abrir);
+      bFaro.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      bFaro.textContent = abrir ? '🙈 Ocultar la matriz del Equipo Faro' : '👀 Ver la matriz real del Equipo Faro';
+    });
+
+    alCambiarObjeto();
+    dibujarMatriz();
+
+    // ---------------- 4. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué actividad del proceso SI tiene como propósito obtener los requisitos y verificarlos y validarlos con el cliente?',
+          opciones: ['SI.1 Inicio de la implementación', 'SI.2 Análisis de requisitos del software', 'SI.3 Diseño arquitectónico y detallado', 'SI.5 Integración y pruebas del software'],
+          correcta: 1, explicacion: 'SI.2. Sus productos incluyen la especificación de requisitos y los resultados de verificación y de validación. En el Equipo Faro, los «requisitos» son los criterios de auditoría y la matriz de calidad que validó Rosa.' },
+        { texto: 'Verificación y validación en la 29110: ¿cuál afirmación es correcta?',
+          opciones: ['Son un proceso aparte que se ejecuta al final del proyecto', 'La verificación la hace el cliente y la validación, el programador', 'Son tareas dentro de las actividades SI y dejan sus propios productos de trabajo', 'Solo existen en el perfil Avanzado'],
+          correcta: 2, explicacion: 'Viven dentro de SI: se verifica (¿lo construimos bien?) y se valida con el cliente (¿construimos lo correcto?), y quedan como resultados de verificación y de validación.' },
+        { texto: 'Un defecto encontrado en SI.5 se corrige en SI.4. ¿Qué producto de trabajo te dice qué más hay que volver a probar?',
+          opciones: ['El enunciado de trabajo', 'El registro de trazabilidad', 'El acta de aceptación', 'El registro del estado de avance'],
+          correcta: 1, explicacion: 'La trazabilidad une requisito, diseño, componente y prueba: al cambiar un componente sabes qué requisitos y pruebas toca.' },
+        { texto: 'En el Charter de la auditoría, ¿qué son los «criterios de auditoría»?',
+          opciones: ['Las opiniones del auditor líder', 'Las normas contra las que se compara la evidencia', 'Las fechas de los entregables', 'Los riesgos del plan del proyecto'],
+          correcta: 1, explicacion: 'Son las normas: NTP-ISO/IEC 12207:2016, ISO/IEC 29110-5-1-2:2025, ISO/IEC 25010:2023, CMMI-DEV v1.3 y SCAMPI v1.3. Sin criterio, un hallazgo es una opinión.' },
+        { texto: '¿Cuál de estas filas de matriz es <strong>débil</strong> porque la meta se cumple con cualquier dato?',
+          opciones: ['Métodos con complejidad ciclomática > 10 · meta 0 · medir.sh (PMD)', 'Pruebas automatizadas que fallan · meta 0 · medir.sh (Maven)', 'Cobertura de líneas · meta ≥ 0 % · medir.sh (JaCoCo)', 'Secretos versionados en el repositorio · meta 0 · revisión del repositorio'],
+          correcta: 2, explicacion: 'Ninguna cobertura puede ser menor que 0 %: la meta no compromete nada. El Equipo Faro pide ≥ 80 % de líneas y ≥ 70 % de ramas (MC-08).' },
+        { texto: '¿Por qué la fila MC-10 del Equipo Faro ya está en rojo en la semana 4?',
+          opciones: ['Porque medir.sh falló al compilar', 'Porque la inspección IN-01 dejó abierto el defecto mayor IN-01-D1 y la meta es 0', 'Porque Rosa no aprobó la matriz', 'Porque la cobertura es menor al 80 %'],
+          correcta: 1, explicacion: 'IN-01-D1: dos cajas pueden vender a la vez la última unidad. La meta es 0 defectos mayores abiertos en reglas de negocio, y el equipo no la cambió: el resultado se compara con la matriz.' },
+        { texto: '¿Cuántas filas tiene la matriz de calidad del Equipo Faro y cómo se reparten?',
+          opciones: ['10: todas de producto', '14: 4 de proceso, 8 de producto, 1 de madurez y 1 de la auditoría', '12: 6 de proceso y 6 de producto', '9: una por característica de la 25010'],
+          correcta: 1, explicacion: 'MC-01 a MC-14. MC-14 mide la calidad del propio informe (hallazgos completos con criterio, evidencia, impacto y riesgo).' },
+        { texto: 'Al medir, una fila de tu matriz sale por debajo de la meta. ¿Qué haces?',
+          opciones: ['Bajo la meta para que salga en verde', 'Borro la fila de la matriz', 'Reporto el incumplimiento con su evidencia; cambiar la meta exige razón escrita, nueva versión y aprobación del patrocinador', 'Cambio de instrumento hasta que el dato mejore'],
+          correcta: 2, explicacion: '«La matriz no se ajusta al resultado: el resultado se compara con la matriz.» Una fila en rojo es información para la decisión del patrocinador.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

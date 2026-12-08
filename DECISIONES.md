@@ -24,8 +24,14 @@ Cada decisión indica **qué** se decidió, **por qué** y **cómo revertirla**.
 | D18 | Defecto de concurrencia IN-01-D1 (actualización perdida del stock, sin `@Version` ni `@Lock`) se usa como hilo conductor del caso: inspección (S2), meta MC-10 en rojo (S4), hallazgo (S15) | Es un defecto real del sistema auditado, verificable leyendo el código | — |
 | D19 | Priorización 25010 por comparación por pares (36 pares, 1 punto por par, empates 0.5) con `herramientas/calidad/priorizar.py`; corte al 70 % acumulado | Método simple, reproducible y explicable en clase (alternativa ligera a AHP) | Usar AHP con escala de Saaty |
 | D20 | La matriz de calidad v1.1 separa la madurez en MC-13 (gestión nivel 2: REQM, PP, PMC, CM, PPQA, MA) y MC-15 (Ingeniería: RD, TS, PI, VER, VAL); SAM no se evalúa | El proyecto no tiene proveedores | Agregar SAM si el caso tuviera proveedores |
+| D21 | Las metas y prácticas específicas de CMMI-DEV v1.3 y las reglas de SCAMPI A v1.3 se verificaron en los PDF oficiales del SEI archivados en la Wayback Machine (KiltHub solo conserva el registro de metadatos); se agregan a `fuentes.md` §4(d) y §4(e), solo títulos | Los checklists de las semanas 12 a 14 necesitan las prácticas exactas | — |
+| D22 | El curso caracteriza **prácticas específicas** (no genéricas) y resume cada área con la regla de agregación de SCAMPI (`herramientas/calidad/caracterizar.py`); no se asigna nivel de madurez (clase C) | Alcance realista para un curso y fiel al método | Agregar GP 2.x al checklist |
+| D23 | Las rutas absolutas y el nombre de usuario se quitan de los reportes que genera `medir.sh` | No publicar datos personales de la máquina que mide | — |
 
 ## Incidencias
+
+- 08/12/2026: el workflow de `main` falló en `generar.mjs --check` porque los enlaces de las ramas dependen de qué ramas existen en `origin`; se resolvió publicando las ramas `semana-NN` antes que `main`. Regla: publicar primero las ramas.
+- 08/12/2026: las revisiones de los agentes encontraron inconsistencias en los artefactos del caso (mapa 12207: 6.4.8 y 7.2.8; plan 29110; OU1-05; afirmación sobre riesgos). Se corrigieron en su rama de origen y se propagaron con merges (sin reescribir historia).
 
 | Fecha | Incidencia | Qué se hizo |
 |---|---|---|

@@ -20,12 +20,33 @@ nav:
   - Plantillas:
       - Todas las plantillas: plantillas/README.md
       - "Acta de conformación del equipo": plantillas/acta-equipo.md
+      - "Acta de inspección": plantillas/acta-inspeccion.md
+      - "Acta de revisión": plantillas/acta-revision.md
+      - "Checklist de aseguramiento de la calidad": plantillas/checklist-aseguramiento.md
+      - "Enunciado de trabajo": plantillas/enunciado-trabajo.md
+      - "Ficha de métrica de proceso": plantillas/ficha-metrica.md
+      - "Guion de sustentación": plantillas/guion-sustentacion.md
       - "Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)": plantillas/mapa-procesos-12207.md
+      - "Matriz de calidad": plantillas/matriz-calidad.md
+      - "Observaciones y su levantamiento": plantillas/observaciones-levantamiento.md
+      - "Plan del proyecto (ISO/IEC 29110)": plantillas/plan-proyecto-29110.md
+      - "Problema que resuelve la auditoría (o el desarrollo)": plantillas/problema-auditoria.md
+      - "Proceso de Implementación de Software (SI) aplicado": plantillas/proceso-implementacion-si.md
+      - "Project Charter": plantillas/project-charter.md
+      - "Registro de seguimiento (estado de avance)": plantillas/registro-seguimiento.md
   - "U1. Calidad en los procesos de desarrollo de software":
       - "S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software": curso/sesiones/semana-01-iso12207-modelamiento-procesos.md
+      - "S2 · NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad": curso/sesiones/semana-02-iso12207-metricas-aseguramiento.md
+      - "S3 · ISO/IEC 29110: Gestión del Proyecto": curso/sesiones/semana-03-iso29110-gestion-proyecto.md
+      - "S4 · ISO/IEC 29110: Implementación de Software (ingeniería)": curso/sesiones/semana-04-iso29110-implementacion-software.md
+      - "S5 · Evaluación de la Unidad I": curso/sesiones/semana-05-evaluacion-unidad-1.md
   - Meditaciones:
       - Índice: meditaciones.md
       - "S1 · De corazón, aunque nadie revise": curso/meditaciones/semana-01.md
+      - "S2 · Balanzas justas": curso/meditaciones/semana-02.md
+      - "S3 · Calcular antes de construir": curso/meditaciones/semana-03.md
+      - "S4 · Sobre la roca, antes de la lluvia": curso/meditaciones/semana-04.md
+      - "S5 · El oído que escucha la corrección": curso/meditaciones/semana-05.md
   # /gen:nav
 
 theme:

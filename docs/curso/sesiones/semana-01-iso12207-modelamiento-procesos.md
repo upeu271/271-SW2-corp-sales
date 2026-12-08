@@ -290,7 +290,7 @@ Lo hizo Helena (procesos) y lo revisó Fernanda (auditora líder).
   | Proceso | Evidencia | Estado | Por qué |
   |---|---|:---:|---|
   | 6.3.1 Planificación del proyecto | Charter, EDT y plan del proyecto OpenUP (SW1) | ✅ | Hay artefactos completos |
-  | 6.3.4 Gestión de riesgos | `riesgos.csv` del Charter (SW1) | 🟡 | No muestra seguimiento después de la semana 13 |
+  | 6.3.4 Gestión de riesgos | `riesgos.csv` del Charter (SW1) | 🟡 | Guarda solo el estado final de cada riesgo, sin historial de revisiones con fecha |
   | 6.3.5 Gestión de la configuración | Plan de GCS, líneas base, SC-001 a SC-003 (SW1) | ✅ | Hay plan, líneas base y cambios registrados |
   | 6.3.7 Medición | Velocidad, burndown y umbral de JaCoCo | 🟡 | Se midió, pero nadie definió **qué** medir ni **para qué** |
 

@@ -6,13 +6,17 @@ guía, explicación interactiva, meditación y verificación (build estricto, co
 | Semana | Rama | Guía | Interactiva | Meditación | Verificada |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | 1 | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 2 | ✅ artefactos | | | | |
-| 3 | ✅ artefactos | | | | |
-| 4 | ✅ artefactos | | | | |
-| 5 | ✅ artefactos | | | | |
+| 2 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 3 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 4 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 5 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 6 | ✅ artefactos | | | | |
 | 7 | ✅ artefactos | | | | |
-| 8 | ⏳ refactorización | | | | |
+| 8 | ✅ artefactos | | | | |
+| 9 | ✅ artefactos | | | | |
+| 10 | ✅ artefactos | | | | |
+| 11 | ✅ artefactos | | | | |
+| 12 | ⏳ auditoría de gestión | | | | |
 
 ## Base
 

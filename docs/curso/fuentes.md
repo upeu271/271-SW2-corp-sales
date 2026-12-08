@@ -288,6 +288,44 @@ El ARC dice: "Class A methods ... are the only methods considered suitable for p
 
 La p. 146 trae las reglas de agregación a nivel de unidad organizacional (por ejemplo, "All FI or NY, with at least one FI" da FI).
 
+
+### 4(d) Metas y prácticas específicas de las áreas evaluadas (CMMI-DEV v1.3)
+
+Fuente: tabla *Specific Goal and Practice Summary* de cada área de proceso en CMU/SEI-2010-TR-033 (PDF oficial del SEI, copia archivada en la Wayback Machine de `www.sei.cmu.edu/reports/10tr033.pdf`; KiltHub solo conserva el registro de metadatos). Solo los **títulos**; el curso explica cada práctica con sus propias palabras. **VERIFICADO**
+
+| Área (p. impresa) | Metas y prácticas específicas |
+|---|---|
+| REQM (p. 342) | **SG 1** Manage Requirements · SP 1.1 Understand Requirements · SP 1.2 Obtain Commitment to Requirements · SP 1.3 Manage Requirements Changes · SP 1.4 Maintain Bidirectional Traceability of Requirements · SP 1.5 Ensure Alignment Between Project Work and Requirements |
+| PP (p. 283) | **SG 1** Establish Estimates · SP 1.1 Estimate the Scope of the Project · SP 1.2 Establish Estimates of Work Product and Task Attributes · SP 1.3 Define Project Lifecycle Phases · SP 1.4 Estimate Effort and Cost · **SG 2** Develop a Project Plan · SP 2.1 Establish the Budget and Schedule · SP 2.2 Identify Project Risks · SP 2.3 Plan Data Management · SP 2.4 Plan the Project's Resources · SP 2.5 Plan Needed Knowledge and Skills · SP 2.6 Plan Stakeholder Involvement · SP 2.7 Establish the Project Plan · **SG 3** Obtain Commitment to the Plan · SP 3.1 Review Plans That Affect the Project · SP 3.2 Reconcile Work and Resource Levels · SP 3.3 Obtain Plan Commitment |
+| PMC (p. 272) | **SG 1** Monitor the Project Against the Plan · SP 1.1 Monitor Project Planning Parameters · SP 1.2 Monitor Commitments · SP 1.3 Monitor Project Risks · SP 1.4 Monitor Data Management · SP 1.5 Monitor Stakeholder Involvement · SP 1.6 Conduct Progress Reviews · SP 1.7 Conduct Milestone Reviews · **SG 2** Manage Corrective Action to Closure · SP 2.1 Analyze Issues · SP 2.2 Take Corrective Action · SP 2.3 Manage Corrective Actions |
+| CM (p. 140) | **SG 1** Establish Baselines · SP 1.1 Identify Configuration Items · SP 1.2 Establish a Configuration Management System · SP 1.3 Create or Release Baselines · **SG 2** Track and Control Changes · SP 2.1 Track Change Requests · SP 2.2 Control Configuration Items · **SG 3** Establish Integrity · SP 3.1 Establish Configuration Management Records · SP 3.2 Perform Configuration Audits |
+| PPQA (p. 303) | **SG 1** Objectively Evaluate Processes and Work Products · SP 1.1 Objectively Evaluate Processes · SP 1.2 Objectively Evaluate Work Products · **SG 2** Provide Objective Insight · SP 2.1 Communicate and Resolve Noncompliance Issues · SP 2.2 Establish Records |
+| MA (p. 176) | **SG 1** Align Measurement and Analysis Activities · SP 1.1 Establish Measurement Objectives · SP 1.2 Specify Measures · SP 1.3 Specify Data Collection and Storage Procedures · SP 1.4 Specify Analysis Procedures · **SG 2** Provide Measurement Results · SP 2.1 Obtain Measurement Data · SP 2.2 Analyze Measurement Data · SP 2.3 Store Data and Results · SP 2.4 Communicate Results |
+| RD (p. 328) | **SG 1** Develop Customer Requirements · SP 1.1 Elicit Needs · SP 1.2 Transform Stakeholder Needs into Customer Requirements · **SG 2** Develop Product Requirements · SP 2.1 Establish Product and Product Component Requirements · SP 2.2 Allocate Product Component Requirements · SP 2.3 Identify Interface Requirements · **SG 3** Analyze and Validate Requirements · SP 3.1 Establish Operational Concepts and Scenarios · SP 3.2 Establish a Definition of Required Functionality and Quality Attributes · SP 3.3 Analyze Requirements · SP 3.4 Analyze Requirements to Achieve Balance · SP 3.5 Validate Requirements |
+| TS (p. 375) | **SG 1** Select Product Component Solutions · SP 1.1 Develop Alternative Solutions and Selection Criteria · SP 1.2 Select Product Component Solutions · **SG 2** Develop the Design · SP 2.1 Design the Product or Product Component · SP 2.2 Establish a Technical Data Package · SP 2.3 Design Interfaces Using Criteria · SP 2.4 Perform Make, Buy, or Reuse Analyses · **SG 3** Implement the Product Design · SP 3.1 Implement the Design · SP 3.2 Develop Product Support Documentation |
+| PI (p. 259) | **SG 1** Prepare for Product Integration · SP 1.1 Establish an Integration Strategy · SP 1.2 Establish the Product Integration Environment · SP 1.3 Establish Product Integration Procedures and Criteria · **SG 2** Ensure Interface Compatibility · SP 2.1 Review Interface Descriptions for Completeness · SP 2.2 Manage Interfaces · **SG 3** Assemble Product Components and Deliver the Product · SP 3.1 Confirm Readiness of Product Components for Integration · SP 3.2 Assemble Product Components · SP 3.3 Evaluate Assembled Product Components · SP 3.4 Package and Deliver the Product or Product Component |
+| VER (p. 403) | **SG 1** Prepare for Verification · SP 1.1 Select Work Products for Verification · SP 1.2 Establish the Verification Environment · SP 1.3 Establish Verification Procedures and Criteria · **SG 2** Perform Peer Reviews · SP 2.1 Prepare for Peer Reviews · SP 2.2 Conduct Peer Reviews · SP 2.3 Analyze Peer Review Data · **SG 3** Verify Selected Work Products · SP 3.1 Perform Verification · SP 3.2 Analyze Verification Results |
+| VAL (p. 394) | **SG 1** Prepare for Validation · SP 1.1 Select Products for Validation · SP 1.2 Establish the Validation Environment · SP 1.3 Establish Validation Procedures and Criteria · **SG 2** Validate Product or Product Components · SP 2.1 Perform Validation · SP 2.2 Analyze Validation Results |
+
+Prácticas genéricas (GG 2 *Institutionalize a Managed Process*: GP 2.1–2.10; GG 3 *Institutionalize a Defined Process*: GP 3.1–3.2) verificadas en el mismo informe; el curso evalúa solo las prácticas específicas (alcance de SCAMPI clase C).
+
+### 4(e) SCAMPI A v1.3: caracterización y agregación
+
+Fuente: CMU/SEI-2011-HB-001, actividad 2.4.2 (p. impresa 145–146) y 2.4.1 (p. 142–143); copia archivada del PDF oficial del SEI. **VERIFICADO** (resumen con palabras del curso).
+
+| Caracterización | Cuándo se usa |
+|---|---|
+| FI Totalmente implementada | Hay evidencia suficiente y adecuada (artefactos y/o afirmaciones) y no se anota ninguna debilidad |
+| LI Mayormente implementada | La evidencia es suficiente y adecuada, pero se anotan una o más debilidades |
+| PI Parcialmente implementada | Falta evidencia o es inadecuada, aunque algunos aspectos sí se implementan; o la evidencia se contradice |
+| NI No implementada | Falta evidencia o es inadecuada y no permite concluir que la práctica se implemente |
+| NY Aún no | La unidad todavía no llegó a la etapa en que le toca implementar la práctica |
+
+- Un artefacto vale solo si es producto de la práctica; una afirmación vale solo si la hace alguien que participó en ella. Toda caracterización distinta de FI lleva una declaración de la brecha.
+- Agregación a la unidad organizacional (por consenso del equipo): todas FI/NY → FI; todas LI/FI/NY → LI; mezcla de FI/LI con PI/NI → LI o PI según el impacto de las debilidades; todas PI/NI/NY → PI; todas NI/NY → NI.
+- Fase 2 *Conduct Appraisal*: 2.1 Prepare Participants · 2.2 Examine Objective Evidence · 2.3 Document Objective Evidence · 2.4 Verify Objective Evidence · 2.5 Validate Preliminary Findings · 2.6 Generate Appraisal Results. Fase 3 *Report Results*: 3.1 Deliver Appraisal Results · 3.2 Package and Archive Appraisal Assets.
+- En la v1.3 el MDD habla de *basic units* y *support functions* (no de «proyectos»).
+
 ---
 
 ## 5. APA 7, formato de trabajo de estudiante

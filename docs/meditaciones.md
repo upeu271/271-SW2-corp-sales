@@ -15,6 +15,10 @@ desde la Biblia), idea central del pasaje, reflexión breve, una pregunta para d
 | Sem | Fechas | Tema | Meditación | Dimensión del carácter | Lectura |
 |:---:|---|---|---|---|---|
 | 1 | 15/03–21/03/2027 | NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software | [De corazón, aunque nadie revise](curso/meditaciones/semana-01.md) | Firmeza de propósito | Colosenses 3:23 |
+| 2 | 22/03–28/03/2027 | NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad | [Balanzas justas](curso/meditaciones/semana-02.md) | Ejecución | Proverbios 11:1 |
+| 3 | 29/03–04/04/2027 | ISO/IEC 29110: Gestión del Proyecto | [Calcular antes de construir](curso/meditaciones/semana-03.md) | Ejecución | Lucas 14:28-30 |
+| 4 | 05/04–11/04/2027 | ISO/IEC 29110: Implementación de Software (ingeniería) | [Sobre la roca, antes de la lluvia](curso/meditaciones/semana-04.md) | Ejecución | Mateo 7:24-27 |
+| 5 | 12/04–18/04/2027 | Evaluación de la Unidad I | [El oído que escucha la corrección](curso/meditaciones/semana-05.md) | Constancia en el esfuerzo | Proverbios 15:31-32 |
 
 > [!TIP]
 > Cada meditación aparece también al inicio de su guía de sesión. El texto se edita en un solo lugar,
