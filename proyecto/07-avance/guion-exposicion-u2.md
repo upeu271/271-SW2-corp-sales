@@ -9,13 +9,14 @@
 |:---:|---|---|---|
 | 0–2 | Fernanda | Estado del proyecto: 9 de 16 tareas, +8.4 % de esfuerzo | Reporte §1 |
 | 2–4 | Iván | Por qué estas 4 características: comparación por pares con Rosa | Modelo de calidad §1 |
-| 4–7 | Gabriel | Medición «antes»: complejidad baja, acoplamiento alto; los umbrales y su origen | Reporte de medición, niveles |
-| 7–10 | Iván | Refactorización: RF-01 a RF-03, pruebas en verde, y el smell nuevo que reveló la medición «después» | Fichas RF, comparación |
-| 10–13 | Gabriel | Valoración: 6.05 global; seguridad 3.33; la refactorización solo movió 0.01 puntos | Resultados de valoración §1–§3 |
-| 13–14 | Julia | Candidatos a hallazgo CH-01 a CH-07: de qué evidencia sale cada uno | Reporte §3 |
-| 14–15 | Fernanda | Lo que viene en la Unidad III y cierre | Reporte §5 |
+| 4–6 | Gabriel | Medición «antes»: complejidad baja, acoplamiento alto; los umbrales y su origen | Reporte de medición, niveles |
+| 6–8 | Iván | Refactorización: RF-01 a RF-03, pruebas en verde, y el smell nuevo que reveló la medición «después» | Fichas RF, comparación |
+| 8–10 | Gabriel | Valoración: 6.05 global; seguridad 3.33; la refactorización solo movió 0.01 puntos | Resultados de valoración §1–§3 |
+| 10–12 | Helena | Del producto a los procesos: qué revisará la Unidad III (CMMI, checklists, entrevistas) | Reporte §5 |
+| 12–14 | Julia | Candidatos a hallazgo CH-01 a CH-07: de qué evidencia sale cada uno | Reporte §3 |
+| 14–15 | Fernanda | Cierre: qué le decimos a Rosa hoy | Reporte §1 |
 
-> Los cinco integrantes exponen (regla acordada tras la sustentación de la Unidad I). Si alguien falta, Helena toma su bloque.
+> Los cinco integrantes exponen (regla acordada tras la sustentación de la Unidad I). Si alguien falta, su bloque lo toma quien expone el bloque siguiente.
 
 ## Preguntas que preparamos
 
