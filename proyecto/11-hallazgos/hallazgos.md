@@ -24,7 +24,7 @@ Cada hallazgo tiene cuatro elementos obligatorios (meta MC-14) y dos de apoyo:
 **Hallazgo u observación:** es **hallazgo** si incumple un criterio con evidencia y tiene impacto en el objetivo del cliente; es
 **observación** si la brecha es menor, no tiene impacto demostrado o la meta misma es discutible.
 
-**Niveles de riesgo (exposición = P × I):** 🔴 crítico ≥ 15 · 🟠 alto 10–14 · 🟡 medio 5–9 · 🟢 bajo ≤ 4 (decisión del equipo auditor, misma escala que el registro de riesgos del plan).
+**Niveles de riesgo (exposición = P × I):** 🔴 crítico ≥ 15 · 🟠 alto 10–14 · 🟡 medio 5–9 · 🟢 bajo ≤ 4 (decisión del equipo auditor: usa la misma exposición P × I que el registro de riesgos del plan §6, que no definía niveles).
 
 ## 2. Hallazgos
 
