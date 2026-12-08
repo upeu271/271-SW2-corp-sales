@@ -9,7 +9,7 @@
 | Min | Quién | Qué se dice | Qué se muestra |
 |:---:|---|---|---|
 | 0–1 | Fernanda | El problema: Rosa quiere una segunda tienda y no sabe si el sistema y el equipo están listos | [Problema de la auditoría](../00-equipo/problema-auditoria.md) §2 |
-| 1–3 | Helena | Mapa 12207: 31 procesos aplicables, 16 con evidencia completa (52 %); vacíos en aseguramiento (7.2.3) y resolución de problemas (7.2.8) | [Mapa de procesos](../01-procesos/mapa-procesos-12207.md), diagrama de grupos |
+| 1–3 | Helena | Mapa 12207: 32 procesos aplicables, 17 con evidencia completa (53 %); vacío en aseguramiento (7.2.3) y resolución de problemas solo parcial (7.2.8) | [Mapa de procesos](../01-procesos/mapa-procesos-12207.md), diagrama de grupos |
 | 3–6 | Gabriel | Métricas de proceso: 5 correcciones, 0.85 por KLOC; **advertencia**: el lead time de 18.1 min no es válido porque los 57 commits ocurren en 8.6 h (OBS-01) | [Reporte de métricas](../01-procesos/metricas-proceso/reporte-metricas-proceso.md) §1 y §4 |
 | 6–9 | Iván | Aseguramiento: la revisión del Charter de SW1 halló 2 inconsistencias; la inspección halló una venta concurrente que deja vender dos veces la última unidad (IN-01-D1) | [Acta RV-01](../01-procesos/aseguramiento/acta-revision-01.md), [acta IN-01](../01-procesos/aseguramiento/acta-inspeccion-01.md) |
 | 9–12 | Fernanda | Plan 29110 y Charter: objetivos OA-1 a OA-4, criterios, entregables E-01 a E-05 | [Plan](../02-gestion-29110/plan-proyecto.md), [Charter](project-charter.md) §2–§5 |
