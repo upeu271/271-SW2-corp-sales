@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 9 · ISO/IEC 25010: evaluación del software y documentación de resultados · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el camino de la medición a la conclusión con la ISO/IEC 25010, mueve cada métrica del caso guía en un tablero de valoración que recalcula subcaracterísticas, características y calidad global con pesos y regla de veto, y comprueba cuánto esconde un promedio.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .diagrama .rotulo { font-size: 11px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .punta { fill: var(--texto-suave); }
+    .diagrama .flecha.aux { stroke-dasharray: 5 4; }
+    .diagrama .flecha.aux.activa { stroke: var(--acento); }
+    .diagrama .nodo.aux rect { fill: var(--superficie); stroke-dasharray: 5 3; }
+    .diagrama .nodo.aux.activo rect { fill: var(--acento-suave); stroke-dasharray: none; }
+    .diagrama .nodo.veto rect { stroke: var(--error); }
+    .diagrama .nodo.veto.activo rect { fill: var(--error-suave); stroke: var(--error); }
+    .diagrama .flecha.veto.activa { stroke: var(--error); }
+
+    .metricas fieldset { border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .75rem .25rem; margin: 0 0 .75rem; }
+    .metricas legend { font-weight: 700; padding: 0 .3rem; }
+    .metricas legend .chip { margin-left: .35rem; vertical-align: middle; }
+    .met { display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem; gap: .15rem .6rem; align-items: center;
+      padding: .45rem 0; border-top: 1px dashed var(--borde); }
+    .met:first-of-type { border-top: 0; }
+    .met label { font-size: .88rem; font-weight: 600; line-height: 1.3; }
+    .met label small { display: block; font-weight: 400; color: var(--texto-suave); font-size: .78rem; }
+    .met .ctrl { grid-column: 1 / -1; display: flex; gap: .5rem; align-items: center; }
+    .met .ctrl input[type="range"] { flex: 1; min-width: 0; }
+    .met .ctrl input[type="number"] { width: 5.5rem; min-height: 36px; }
+    .met .ctrl output { font-family: var(--mono); font-size: .85rem; min-width: 5.2rem; text-align: right; white-space: nowrap; }
+    .met .pts { grid-row: 1; grid-column: 2; justify-self: end; font-weight: 700; font-variant-numeric: tabular-nums;
+      border-radius: 6px; padding: .05rem .4rem; border: 1px solid var(--borde); font-size: .85rem; }
+    .met.cambiada { background: var(--acento-suave); border-radius: 6px; padding-left: .35rem; padding-right: .35rem; }
+    .pts.n0 { background: var(--error-suave); border-color: var(--error); }
+    .pts.n1 { background: var(--aviso-suave); border-color: var(--aviso); }
+    .pts.n2 { background: var(--acento-suave); border-color: var(--acento); }
+    .pts.n3 { background: var(--ok-suave); border-color: var(--ok); }
+    .fuente { grid-column: 1 / -1; font-size: .75rem; color: var(--texto-suave); line-height: 1.3; }
+
+    .heroe { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; margin-bottom: .5rem; }
+    .heroe b { font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .heroe .delta { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .interruptor { display: flex; align-items: center; gap: .5rem; font-weight: 600; margin: .4rem 0; cursor: pointer; }
+    .interruptor input { width: 1.15rem; height: 1.15rem; accent-color: var(--acento); }
+    .escenarios { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: .5rem 0 .75rem; }
+    .escenarios .boton { justify-content: flex-start; text-align: left; white-space: normal; font-size: .88rem; min-height: 44px; }
+    .escenarios .boton[aria-pressed="true"] { background: var(--ok-suave); border-color: var(--ok); }
+    .acciones-sim { display: flex; flex-wrap: wrap; gap: .5rem; margin: .25rem 0 .75rem; }
+    .grafico .banda { stroke: var(--borde); stroke-dasharray: 3 3; }
+    .grafico .n0 { fill: var(--error); }
+    .grafico .n1 { fill: var(--aviso); }
+    .grafico .n2 { fill: var(--acento); }
+    .grafico .n3 { fill: var(--ok); }
+    .grafico .fantasma { fill: none; stroke: var(--texto-suave); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .grafico .marca-real { stroke: var(--texto); stroke-width: 2; }
+    .grafico .valor { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .grafico .sep { stroke: var(--borde); }
+    .leyenda { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .8rem; color: var(--texto-suave); margin: .25rem 0 .5rem; }
+    .leyenda span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .3rem; vertical-align: -1px; }
+    .leyenda .l0::before { background: var(--error); }
+    .leyenda .l1::before { background: var(--aviso); }
+    .leyenda .l2::before { background: var(--acento); }
+    .leyenda .l3::before { background: var(--ok); }
+    .leyenda .lr::before { width: 2px; background: var(--texto); }
+    .leyenda .lf::before { background: transparent; border: 1.5px dashed var(--texto-suave); }
+    table.tabla td.num, table.tabla th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.tabla tr.total td, table.tabla tr.total th { font-weight: 700; border-top: 2px solid var(--borde); }
+    table.tabla tr.car th, table.tabla tr.car td { background: var(--superficie-2); }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Semana 9 · <span data-dato="fecha"></span></span>
+      <h1>ISO/IEC 25010: evaluar el producto y documentar los resultados</h1>
+      <p>La refactorización subió la mantenibilidad del Sistema de Ventas de 9.45 a 9.54, pero la calidad global apenas pasó de 6.04 a 6.05. ¿Por qué? Recorre el camino de la medición a la conclusión, mueve cada métrica en el tablero de valoración y descubre qué esconde un promedio y qué hace (y qué no hace) la regla de veto.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-09</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. De la medición a la conclusión, paso a paso</h2>
+      <p class="bajada">Así llegó el Equipo Faro de los archivos de <code>medir.sh</code> al documento que lee Rosa. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de la evaluación (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 960 290" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Cadena de la evaluación de calidad con la ISO/IEC 25010</title>
+            <desc id="svg-desc">A la izquierda, dos entradas: la medición de medir.sh y las evidencias manuales con su fuente. Ambas llegan a la valoración de cada métrica de 0 a 10, que usa los umbrales de niveles.json. Luego el promedio por subcaracterística, el promedio por característica con la regla de veto debajo, la calidad global ponderada con los pesos de la priorización y, al final, el documento de resultados.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="punta" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="17" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Tablero ===================== -->
+    <section id="tablero" aria-labelledby="t-tablero">
+      <h2 id="t-tablero">2. Tablero de valoración 25010</h2>
+      <p class="bajada">Valores reales precargados de <code>despues/valoracion-metricas.csv</code> (rama <code>semana-09</code>). Mueve cualquier métrica: el tablero recalcula subcaracterística → característica → calidad global con la misma lógica de <code>valorar.py</code> (funciones de valoración, promedios, pesos normalizados y tope de 6.9 por veto). Las filas que cambiaste se resaltan.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta metricas" data-metricas></div>
+
+        <div class="detalle-fijo">
+          <div class="tarjeta">
+            <h3 style="margin-top:0">Calidad global</h3>
+            <div class="heroe">
+              <b data-global>–</b>
+              <span class="chip" data-global-nivel></span>
+              <span class="delta" data-global-delta></span>
+            </div>
+            <p class="pequeno" data-resumen aria-live="polite"></p>
+
+            <label class="interruptor"><input type="checkbox" data-veto checked> Aplicar la regla de veto (tope 6.9)</label>
+            <div data-esconde></div>
+
+            <div class="leyenda" aria-hidden="true">
+              <span class="l0">Inaceptable</span><span class="l1">Mínimamente aceptable</span><span class="l2">Satisfactorio</span><span class="l3">Excelente</span><span class="lr">valor real</span><span class="lf">sin veto</span>
+            </div>
+            <svg class="grafico" viewBox="0 0 360 236" role="img" aria-labelledby="g-titulo" data-grafico>
+              <title id="g-titulo">Puntaje por característica y calidad global, de 0 a 10</title>
+            </svg>
+          </div>
+
+          <div class="tarjeta" style="margin-top:1rem">
+            <h3 style="margin-top:0">¿Qué pasa si…?</h3>
+            <p class="pequeno">Cada botón pone en 0 la evidencia manual que corresponde (como si el Equipo Puente la corrigiera). Vuelve a pulsarlo para deshacer.</p>
+            <div class="escenarios" data-escenarios role="group" aria-label="Correcciones posibles"></div>
+            <div class="acciones-sim">
+              <button class="boton chico" type="button" data-cargar="despues">↺ Valores reales (después)</button>
+              <button class="boton chico" type="button" data-cargar="antes">⏪ Valores «antes» (semana 7)</button>
+            </div>
+            <label class="interruptor"><input type="checkbox" data-lab> Laboratorio: valorar las 6 subcaracterísticas de seguridad</label>
+            <p class="pequeno">Hipótesis didáctica, <strong>no son datos del caso</strong>: agrega no repudio, autenticidad y resistencia con 10 cada una, para ver cuándo sí actúa el veto.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tarjeta" style="margin-top:1rem">
+        <h3 style="margin-top:0">Resultado por subcaracterística</h3>
+        <div class="tabla-marco" tabindex="0" role="region" aria-label="Tabla de resultados por subcaracterística">
+          <table class="tabla" data-tabla>
+            <thead><tr><th scope="col">Característica / subcaracterística</th><th scope="col" class="num">Puntaje</th><th scope="col">Nivel</th><th scope="col" class="num">Peso</th><th scope="col" class="num">Aporte</th><th scope="col">Veto</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Modelo: ISO/IEC 25010:2023 (nombres en español: traducción del curso). Las funciones de valoración, los pesos y la regla de veto son criterios del equipo auditor (semana 8), no de la norma. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 9;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // ---------------- Datos del caso ----------------
+    // Métricas: proyecto/06-valoracion/despues/valoracion-metricas.csv y antes/valoracion-metricas.csv (rama semana-09).
+    // Umbrales: herramientas/medicion/niveles.json. Pesos: proyecto/04-calidad-25010/prioridad-caracteristicas.csv.
+    // Lógica: herramientas/calidad/valorar.py (puntaje por métrica redondeado a 2 decimales, promedios, veto con tope 6.9).
+    var PESOS = { 'Adecuación funcional': 20.8, 'Seguridad': 19.4, 'Fiabilidad': 18.1, 'Mantenibilidad': 13.9 };
+    var CARS = ['Adecuación funcional', 'Seguridad', 'Fiabilidad', 'Mantenibilidad'];
+    var VETO = { 'Corrección funcional': true, 'Confidencialidad': true };
+    var TOPE = 6.9;
+    var M = [
+      { id: 'def', car: 'Adecuación funcional', sub: 'Corrección funcional', n: 'Defectos mayores abiertos', tipo: 'cero', v: 1, antes: 1, f: 'IN-01-D1: actualización perdida de stock con ventas simultáneas (acta-inspeccion-01.md)' },
+      { id: 'req', car: 'Adecuación funcional', sub: 'Completitud funcional', n: 'Requisitos Must con prueba que pasa', tipo: 'proporcion', v: 12, tot: 12, antes: 12, f: 'SW1 08-pruebas/reporte-ejecucion.md §2' },
+      { id: 'sec', car: 'Seguridad', sub: 'Confidencialidad', n: 'Secretos versionados', tipo: 'cero', v: 2, antes: 2, f: 'LP2 semana-16: keys/dev-private.pem (repositorio público) y password 123456 en application-dev.yml' },
+      { id: 'spb', car: 'Seguridad', sub: 'Integridad', n: 'Avisos SpotBugs de prioridad alta', tipo: 'cero', v: 0, antes: 0, f: 'spotbugs.csv' },
+      { id: 'anu', car: 'Seguridad', sub: 'Responsabilidad', n: 'Operaciones sensibles sin registro de usuario y motivo', tipo: 'cero', v: 1, antes: 1, f: 'PATCH /ventas/{id}/anular recibe solo el id (contradice OE-4 del Charter de SW1)' },
+      { id: 'pf', car: 'Fiabilidad', sub: 'Ausencia de fallos', n: 'Pruebas que fallan', tipo: 'cero', v: 0, antes: 0, f: 'pruebas.csv (124 pruebas)' },
+      { id: 'esc', car: 'Fiabilidad', sub: 'Ausencia de fallos', n: 'Escenarios críticos sin prueba', tipo: 'cero', v: 1, antes: 1, f: 'IN-01-D2: no hay prueba de ventas concurrentes' },
+      { id: 'rb', car: 'Fiabilidad', sub: 'Tolerancia a fallos', n: 'Pruebas de recuperación a mitad de una venta', tipo: 'existe', v: 1, antes: 1, f: 'VentaRollbackIT (sistema-auditado)' },
+      { id: 'cc', car: 'Mantenibilidad', sub: 'Modificabilidad', n: 'Métodos con CC ≤ 10', tipo: 'proporcion', v: 165, tot: 165, antes: 163, totAntes: 163, f: 'metodos.csv' },
+      { id: 'cog', car: 'Mantenibilidad', sub: 'Modificabilidad', n: 'Métodos con complejidad cognitiva ≤ 15', tipo: 'proporcion', v: 165, tot: 165, antes: 163, totAntes: 163, f: 'metodos.csv' },
+      { id: 'lin', car: 'Mantenibilidad', sub: 'Modificabilidad', n: 'Métodos con ≤ 20 líneas', tipo: 'proporcion', v: 151, tot: 152, antes: 148, totAntes: 150, f: 'metodos.csv' },
+      { id: 'cbo', car: 'Mantenibilidad', sub: 'Modularidad', n: 'Clases con CBO ≤ 20', tipo: 'proporcion', v: 47, tot: 52, antes: 44, totAntes: 50, f: 'clases.csv' },
+      { id: 'dup', car: 'Mantenibilidad', sub: 'Reusabilidad', n: 'Densidad de duplicación (%)', tipo: 'menos', v: 0, antes: 0.32, b: 3, a: 5, max: 10, paso: 0.01, f: 'resumen.csv (CPD)' },
+      { id: 'cl', car: 'Mantenibilidad', sub: 'Capacidad de prueba', n: 'Cobertura de líneas (%)', tipo: 'mas', v: 85.7, antes: 85.8, b: 80, a: 70, max: 100, paso: 0.1, f: 'resumen.csv (JaCoCo)' },
+      { id: 'cr', car: 'Mantenibilidad', sub: 'Capacidad de prueba', n: 'Cobertura de ramas (%)', tipo: 'mas', v: 60.3, antes: 60.3, b: 70, a: 55, max: 100, paso: 0.1, f: 'resumen.csv (JaCoCo)' },
+      { id: 'wmc', car: 'Mantenibilidad', sub: 'Analizabilidad', n: 'Clases con WMC ≤ 20', tipo: 'proporcion', v: 52, tot: 52, antes: 49, totAntes: 50, f: 'clases.csv' },
+      { id: 'lcom', car: 'Mantenibilidad', sub: 'Analizabilidad', n: 'Clases con LCOM ≤ 50', tipo: 'proporcion', v: 52, tot: 52, antes: 49, totAntes: 50, f: 'clases.csv' }
+    ];
+    var LAB = ['No repudio', 'Autenticidad', 'Resistencia'];
+    var ESCENARIOS = [
+      { id: 'def', t: '🔒 Corregir IN-01-D1 (bloqueo o versión del stock)' },
+      { id: 'sec', t: '🔑 Quitar los 2 secretos y cambiar la clave' },
+      { id: 'anu', t: '🧾 Registrar usuario y motivo de la anulación' },
+      { id: 'esc', t: '🧪 Agregar la prueba de ventas concurrentes (IN-01-D2)' }
+    ];
+
+    // Estado: valor actual de cada métrica (y total para proporciones)
+    var estado = {};
+    function cargar(cual) {
+      M.forEach(function (m) {
+        estado[m.id] = { v: cual === 'antes' ? m.antes : m.v, tot: cual === 'antes' && m.totAntes ? m.totAntes : m.tot };
+      });
+    }
+
+    // ---------------- Lógica de valorar.py ----------------
+    function r2(x) { return Math.round(x * 100) / 100; }
+    function menos(v, b, a) { if (v <= b) return 10; if (v <= a) return 10 - 4 * (v - b) / (a - b); return 6 * a / v; }
+    function mas(v, b, a) { if (v >= b) return 10; if (v >= a) return 6 + 4 * (v - a) / (b - a); return 6 * v / a; }
+    function puntaje(m, e) {
+      if (m.tipo === 'cero') return e.v === 0 ? 10 : 0;
+      if (m.tipo === 'existe') return e.v > 0 ? 10 : 0;
+      if (m.tipo === 'proporcion') return r2(10 * e.v / e.tot);
+      if (m.tipo === 'menos') return r2(menos(e.v, m.b, m.a));
+      return r2(mas(e.v, m.b, m.a));
+    }
+    function nivel(p) { return p >= 9 ? 'Excelente' : p >= 7 ? 'Satisfactorio' : p >= 5 ? 'Mínimamente aceptable' : 'Inaceptable'; }
+    function claseNivel(p) { return p >= 9 ? 'n3' : p >= 7 ? 'n2' : p >= 5 ? 'n1' : 'n0'; }
+    function prom(a) { return a.reduce(function (s, x) { return s + x; }, 0) / a.length; }
+    var totalPeso = CARS.reduce(function (s, c) { return s + PESOS[c]; }, 0);
+
+    function calcular(est, conVeto, lab) {
+      var res = { cars: [], global: 0, globalSinVeto: 0, ceros: [] };
+      CARS.forEach(function (car) {
+        var subs = [], mapa = {};
+        M.filter(function (m) { return m.car === car; }).forEach(function (m) {
+          if (!mapa[m.sub]) { mapa[m.sub] = { sub: m.sub, pts: [], veto: false }; subs.push(mapa[m.sub]); }
+          var p = puntaje(m, est[m.id]);
+          mapa[m.sub].pts.push(p);
+          if (m.tipo === 'cero' && p === 0 && VETO[m.sub]) mapa[m.sub].veto = true;
+        });
+        if (lab && car === 'Seguridad') LAB.forEach(function (n) { subs.push({ sub: n + ' (hipótesis)', pts: [10], veto: false, hip: true }); });
+        subs.forEach(function (s) { s.p = prom(s.pts); if (s.p === 0) res.ceros.push(s.sub); });
+        var media = prom(subs.map(function (s) { return s.p; }));
+        var veto = subs.some(function (s) { return s.veto; });
+        var p = conVeto && veto ? Math.min(media, TOPE) : media;
+        var peso = 100 * PESOS[car] / totalPeso;
+        res.global += p * peso / 100;
+        res.globalSinVeto += media * peso / 100;
+        res.cars.push({ car: car, subs: subs, media: media, p: p, veto: veto, peso: peso, aporte: p * peso / 100 });
+      });
+      return res;
+    }
+    // Referencia: valores reales «después», con veto y sin laboratorio (global 6.05)
+    var REAL = (function () { var e = {}; M.forEach(function (m) { e[m.id] = { v: m.v, tot: m.tot }; }); return e; })();
+    var refReal = calcular(REAL, true, false);
+
+    // ---------------- Controles de cada métrica ----------------
+    var contM = document.querySelector('[data-metricas]');
+    var filas = {};
+    function textoValor(m, e) {
+      if (m.tipo === 'proporcion') return e.v + '/' + e.tot;
+      if (m.tipo === 'menos' || m.tipo === 'mas') return Number(e.v).toFixed(m.paso < 0.1 ? 2 : 1) + ' %';
+      return String(e.v);
+    }
+    function construirControles() {
+      contM.innerHTML = '<h3 style="margin-top:0">Métricas (17) y evidencias</h3><p class="pequeno">Proporciones: mueve cuántos elementos cumplen. Conteos que deben ser 0: escribe el número. Coberturas y duplicación: el porcentaje.</p>';
+      CARS.forEach(function (car) {
+        var fs = el('fieldset');
+        fs.appendChild(el('legend', { html: esc(car) + ' <span class="chip">peso ' + (100 * PESOS[car] / totalPeso).toFixed(1) + ' %</span>' }));
+        M.filter(function (m) { return m.car === car; }).forEach(function (m) {
+          var e = estado[m.id];
+          var idc = 'm-' + m.id;
+          var fila = el('div', { class: 'met' });
+          fila.appendChild(el('label', { for: idc, html: esc(m.n) + '<small>' + esc(m.sub) + (VETO[m.sub] && m.tipo === 'cero' ? ' · métrica de veto' : '') + ' · tipo ' + m.tipo + '</small>' }));
+          var pts = el('span', { class: 'pts', 'aria-label': 'puntaje' });
+          fila.appendChild(pts);
+          var ctrl = el('div', { class: 'ctrl' });
+          var inp;
+          if (m.tipo === 'cero' || m.tipo === 'existe') {
+            inp = el('input', { type: 'number', id: idc, min: '0', max: '20', step: '1', value: String(e.v), inputmode: 'numeric' });
+          } else if (m.tipo === 'proporcion') {
+            inp = el('input', { type: 'range', id: idc, min: '0', max: String(e.tot), step: '1', value: String(e.v) });
+          } else {
+            inp = el('input', { type: 'range', id: idc, min: '0', max: String(m.max), step: String(m.paso), value: String(e.v) });
+          }
+          var out = el('output', { for: idc });
+          if (m.tipo === 'cero' || m.tipo === 'existe') out.className = 'oculto';
+          ctrl.appendChild(inp); ctrl.appendChild(out);
+          fila.appendChild(ctrl);
+          fila.appendChild(el('div', { class: 'fuente', texto: 'Fuente: ' + m.f }));
+          inp.addEventListener('input', function () {
+            var x = parseFloat(inp.value);
+            if (isNaN(x) || x < 0) x = 0;
+            if (m.tipo === 'cero' || m.tipo === 'existe') x = Math.round(x);
+            estado[m.id].v = x;
+            actualizar();
+          });
+          fs.appendChild(fila);
+          filas[m.id] = { fila: fila, inp: inp, out: out, pts: pts };
+        });
+        contM.appendChild(fs);
+      });
+    }
+    function sincronizarControles() {
+      M.forEach(function (m) {
+        var f = filas[m.id], e = estado[m.id];
+        if (m.tipo === 'proporcion') f.inp.max = String(e.tot);
+        if (String(f.inp.value) !== String(e.v)) f.inp.value = String(e.v);
+      });
+    }
+
+    // ---------------- Escenarios ----------------
+    var contE = document.querySelector('[data-escenarios]');
+    var botonesE = ESCENARIOS.map(function (s) {
+      var m = M.filter(function (x) { return x.id === s.id; })[0];
+      var b = el('button', { type: 'button', class: 'boton', 'aria-pressed': 'false', texto: s.t });
+      b.addEventListener('click', function () {
+        estado[s.id].v = estado[s.id].v === 0 ? m.v : 0;
+        sincronizarControles(); actualizar();
+      });
+      contE.appendChild(b);
+      return { b: b, id: s.id };
+    });
+
+    // ---------------- Gráfico ----------------
+    var svg = document.querySelector('[data-grafico]');
+    var NS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, txt) { var n = document.createElementNS(NS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); if (txt !== undefined) n.textContent = txt; return n; }
+    var X0 = 104, X1 = 300, ancho = X1 - X0;
+    function xs(v) { return X0 + ancho * v / 10; }
+    var NOMBRES = { 'Adecuación funcional': ['Adecuación', 'funcional'], 'Seguridad': ['Seguridad'], 'Fiabilidad': ['Fiabilidad'], 'Mantenibilidad': ['Mantenibilidad'] };
+    function dibujarGrafico(res, conVeto) {
+      while (svg.childNodes.length > 1) svg.removeChild(svg.lastChild);
+      [0, 5, 7, 9, 10].forEach(function (v) {
+        svg.appendChild(s('line', { class: v === 0 ? 'eje' : 'banda', x1: xs(v), x2: xs(v), y1: 8, y2: 212 }));
+        svg.appendChild(s('text', { x: xs(v), y: 228, 'text-anchor': 'middle', class: 'tenue' }, String(v)));
+      });
+      var filasG = res.cars.map(function (c, i) { return { nombre: NOMBRES[c.car], p: c.p, media: c.media, veto: c.veto, real: refReal.cars[i].p, peso: c.peso }; });
+      filasG.push({ nombre: ['Calidad', 'global'], p: res.global, media: res.globalSinVeto, veto: false, real: refReal.global, global: true });
+      filasG.forEach(function (f, i) {
+        var y = 14 + i * 40 + (f.global ? 6 : 0), h = 22;
+        if (f.global) svg.appendChild(s('line', { class: 'sep', x1: 4, x2: 356, y1: y - 8, y2: y - 8 }));
+        var t = s('text', { x: X0 - 8, y: y + (f.nombre.length > 1 ? 9 : 15), 'text-anchor': 'end' });
+        f.nombre.forEach(function (lin, k) { var ts = s('tspan', { x: X0 - 8, dy: k === 0 ? 0 : 13 }, lin); if (f.global) ts.setAttribute('font-weight', '700'); t.appendChild(ts); });
+        svg.appendChild(t);
+        var g = s('g', {});
+        var w = Math.max(0, xs(f.p) - X0);
+        g.appendChild(s('rect', { class: claseNivel(f.p), x: X0 + 1, y: y, width: Math.max(w - 1, 0), height: h, rx: 4 }));
+        if (conVeto && f.media - f.p > 0.004) g.appendChild(s('rect', { class: 'fantasma', x: X0 + 1, y: y, width: xs(f.media) - X0 - 1, height: h, rx: 4 }));
+        g.appendChild(s('line', { class: 'marca-real', x1: xs(f.real), x2: xs(f.real), y1: y - 3, y2: y + h + 3 }));
+        g.appendChild(s('title', {}, (f.global ? 'Calidad global' : f.nombre.join(' ')) + ': ' + f.p.toFixed(2) + ' (' + nivel(f.p) + ')' + (f.veto ? ', con veto' : '') + '. Valor real: ' + f.real.toFixed(2) + (f.media - f.p > 0.004 ? '. Sin veto: ' + f.media.toFixed(2) : '')));
+        svg.appendChild(g);
+        var tx = Math.min(xs(Math.max(f.p, f.media, f.real)) + 6, 304);
+        svg.appendChild(s('text', { x: tx, y: y + 15, class: 'valor' }, f.p.toFixed(2) + (f.veto ? ' ⛔' : '')));
+      });
+    }
+
+    // ---------------- Actualización ----------------
+    var vetoCk = document.querySelector('[data-veto]');
+    var labCk = document.querySelector('[data-lab]');
+    var gNum = document.querySelector('[data-global]');
+    var gNiv = document.querySelector('[data-global-nivel]');
+    var gDel = document.querySelector('[data-global-delta]');
+    var resumen = document.querySelector('[data-resumen]');
+    var esconde = document.querySelector('[data-esconde]');
+    var tbody = document.querySelector('[data-tabla] tbody');
+    var chipN = { n0: 'error', n1: 'aviso', n2: 'acento', n3: 'ok' };
+
+    function actualizar() {
+      var conVeto = vetoCk.checked, lab = labCk.checked;
+      var res = calcular(estado, conVeto, lab);
+      var resCon = calcular(estado, true, lab), resSin = calcular(estado, false, lab);
+      // filas de métricas
+      M.forEach(function (m) {
+        var f = filas[m.id], e = estado[m.id], p = puntaje(m, e);
+        f.out.textContent = textoValor(m, e);
+        f.pts.textContent = p.toFixed(2);
+        f.pts.className = 'pts ' + claseNivel(p);
+        f.fila.classList.toggle('cambiada', e.v !== m.v || e.tot !== m.tot);
+      });
+      botonesE.forEach(function (x) {
+        var m = M.filter(function (y) { return y.id === x.id; })[0];
+        x.b.setAttribute('aria-pressed', estado[x.id].v === 0 && m.v !== 0 ? 'true' : 'false');
+      });
+      // global
+      var d = res.global - refReal.global;
+      gNum.textContent = res.global.toFixed(2);
+      gNiv.textContent = nivel(res.global);
+      gNiv.className = 'chip ' + chipN[claseNivel(res.global)];
+      gDel.textContent = Math.abs(d) < 0.005 ? '= valor real 6.05' : (d > 0 ? '▲ +' : '▼ −') + Math.abs(d).toFixed(2) + ' frente a 6.05';
+      resumen.textContent = 'Global ' + res.global.toFixed(2) + ' (' + nivel(res.global) + '). ' +
+        res.cars.map(function (c) { return c.car + ' ' + c.p.toFixed(2); }).join(' · ') + '.';
+      // qué esconde el promedio
+      var dif = resSin.global - resCon.global;
+      var vetadas = resCon.cars.filter(function (c) { return c.veto; });
+      var html = '';
+      if (res.ceros.length) {
+        html += '<div class="estado error"><span class="icono">🕳️</span><div><strong>Lo que esconde el promedio: ' + res.ceros.length + ' subcaracterística' + (res.ceros.length > 1 ? 's' : '') + ' en 0</strong>' +
+          esc(res.ceros.join(', ')) + '. El global de ' + res.global.toFixed(2) + ' no lo dice: el documento de resultados tiene que escribirlo primero.</div></div>';
+      } else {
+        html += '<div class="estado ok"><span class="icono">✅</span><div><strong>Ninguna subcaracterística en 0.</strong>Aun así, revisa las que están por debajo de 7.</div></div>';
+      }
+      if (vetadas.length) {
+        var det = vetadas.map(function (c) { return c.car + ': promedio ' + c.media.toFixed(2) + (c.media > TOPE ? ' → tope ' + TOPE.toFixed(2) : ' (ya bajo el tope)'); }).join('; ');
+        if (dif > 0.004) {
+          html += '<div class="estado aviso"><span class="icono">⛔</span><div><strong>El veto actúa: ' + (conVeto ? 'resta ' : 'restaría ') + dif.toFixed(2) + ' al global</strong>' + esc(det) + '. Sin veto el global sería ' + resSin.global.toFixed(2) + '; con veto, ' + resCon.global.toFixed(2) + '.</div></div>';
+        } else {
+          html += '<div class="estado aviso"><span class="icono">⛔</span><div><strong>Veto marcado, pero no cambia el número (diferencia 0.00)</strong>' + esc(det) +
+            '. Con la métrica vetada en 0, adecuación funcional llega como máximo a 5.00 y seguridad a 6.67' + (lab ? ' (8.33 con el laboratorio)' : '') + ': el tope de 6.9 no alcanza a actuar' + (lab ? ' mientras la responsabilidad siga en 0' : '') + '.</div></div>';
+        }
+      } else {
+        html += '<div class="estado ok"><span class="icono">🟢</span><div><strong>Sin veto</strong>Ninguna métrica de corrección funcional ni de confidencialidad falla.</div></div>';
+      }
+      esconde.innerHTML = html;
+      dibujarGrafico(res, conVeto);
+      // tabla
+      tbody.innerHTML = '';
+      res.cars.forEach(function (c) {
+        var tr = el('tr', { class: 'car' });
+        tr.appendChild(el('th', { scope: 'row', texto: c.car }));
+        tr.appendChild(el('td', { class: 'num', html: '<strong>' + c.p.toFixed(2) + '</strong>' }));
+        tr.appendChild(el('td', { texto: nivel(c.p) }));
+        tr.appendChild(el('td', { class: 'num', texto: c.peso.toFixed(1) + ' %' }));
+        tr.appendChild(el('td', { class: 'num', texto: c.aporte.toFixed(2) }));
+        tr.appendChild(el('td', { texto: c.veto ? 'sí' + (conVeto && c.media > TOPE ? ' (tope)' : '') : 'no' }));
+        tbody.appendChild(tr);
+        c.subs.forEach(function (sb) {
+          var t2 = el('tr');
+          t2.appendChild(el('td', { html: '&nbsp;&nbsp;↳ ' + esc(sb.sub) }));
+          t2.appendChild(el('td', { class: 'num', texto: sb.p.toFixed(2) }));
+          t2.appendChild(el('td', { texto: nivel(sb.p) }));
+          t2.appendChild(el('td', { texto: '' })); t2.appendChild(el('td', { texto: '' }));
+          t2.appendChild(el('td', { texto: sb.veto ? 'falla' : '' }));
+          tbody.appendChild(t2);
+        });
+      });
+      var tt = el('tr', { class: 'total' });
+      tt.appendChild(el('th', { scope: 'row', texto: 'Calidad global (ponderada)' }));
+      tt.appendChild(el('td', { class: 'num', texto: res.global.toFixed(2) }));
+      tt.appendChild(el('td', { texto: nivel(res.global) }));
+      tt.appendChild(el('td', { class: 'num', texto: '100 %' }));
+      tt.appendChild(el('td', { class: 'num', texto: res.global.toFixed(2) }));
+      tt.appendChild(el('td', { texto: '' }));
+      tbody.appendChild(tt);
+    }
+
+    cargar('despues');
+    construirControles();
+    vetoCk.addEventListener('change', actualizar);
+    labCk.addEventListener('change', actualizar);
+    document.querySelectorAll('[data-cargar]').forEach(function (b) {
+      b.addEventListener('click', function () { cargar(b.getAttribute('data-cargar')); sincronizarControles(); actualizar(); });
+    });
+    actualizar();
+
+    // ---------------- 1. Recorrido ----------------
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var W = 124, H = 56;
+    var NODOS = [
+      { id: 'MED', x: 80, y: 80, t: 'Medición', u: 'medir.sh' },
+      { id: 'EV', x: 80, y: 200, t: 'Evidencias', u: 'manuales + fuente' },
+      { id: 'NIV', x: 240, y: 34, t: 'niveles.json', u: 'umbrales', aux: true, h: 40 },
+      { id: 'VAL', x: 240, y: 140, t: 'Valoración', u: '0 a 10 por métrica' },
+      { id: 'SUB', x: 400, y: 140, t: 'Subcaract.', u: 'promedio' },
+      { id: 'CAR', x: 560, y: 140, t: 'Característica', u: 'promedio' },
+      { id: 'VETO', x: 560, y: 250, t: 'Veto', u: 'tope 6.9', veto: true, h: 44 },
+      { id: 'PES', x: 720, y: 34, t: 'Pesos', u: 'priorización', aux: true, h: 40 },
+      { id: 'GLO', x: 720, y: 140, t: 'Calidad global', u: 'ponderada' },
+      { id: 'RES', x: 880, y: 140, t: 'Resultados', u: 'conclusión' }
+    ];
+    var nodos = {}, posN = {};
+    NODOS.forEach(function (n) {
+      var h = n.h || H;
+      var g = s('g', { class: 'nodo' + (n.aux ? ' aux' : '') + (n.veto ? ' veto' : '') });
+      g.appendChild(s('rect', { x: n.x - W / 2, y: n.y - h / 2, width: W, height: h, rx: 10 }));
+      g.appendChild(s('text', { x: n.x, y: n.y - (h > 44 ? 4 : 2) }, n.t));
+      g.appendChild(s('text', { x: n.x, y: n.y + (h > 44 ? 14 : 13), class: 'sub' }, n.u));
+      gN.appendChild(g); nodos[n.id] = g; posN[n.id] = { x: n.x, y: n.y, h: h };
+    });
+    function flecha(id, d, clase) { var p = s('path', { class: 'flecha ' + (clase || 'ida'), d: d, 'marker-end': 'url(#punta)' }); gF.appendChild(p); F[id] = p; return p; }
+    var F = {};
+    flecha('MED', 'M142 88 L176 128');
+    flecha('EV', 'M142 192 L176 152');
+    flecha('NIV', 'M240 54 V110', 'ida aux');
+    flecha('VAL', 'M302 140 H336');
+    flecha('SUB', 'M462 140 H496');
+    flecha('VETO', 'M560 168 V226', 'ida veto');
+    flecha('CAR', 'M622 140 H656');
+    flecha('VETOG', 'M622 250 C680 250, 700 220, 712 170', 'ida veto');
+    flecha('PES', 'M720 54 V110', 'ida aux');
+    flecha('GLO', 'M782 140 H816');
+    var rot = s('text', { x: 690, y: 238, class: 'rotulo' }, 'si falla'); gF.appendChild(rot);
+
+    var PASOS = [
+      { titulo: 'Medir con la herramienta', on: ['MED'], fl: [], txt: '17', color: 'var(--acento)',
+        html: '<p><code>medir.sh</code> deja la medición «después» de la refactorización en <code>proyecto/05-codigo/medicion-despues/</code>: <code>resumen.csv</code>, <code>clases.csv</code> y <code>metodos.csv</code>.</p><ul><li>165 métodos medidos por PMD, ninguno con complejidad ciclomática &gt; 10.</li><li>124 pruebas (104 unitarias + 20 de integración), 0 fallan.</li><li>Cobertura 85.7 % de líneas y 60.3 % de ramas; duplicación 0 %.</li></ul><p class="pequeno">Medir no es evaluar: un 60.3 % todavía no dice si es bueno o malo.</p>' },
+      { titulo: 'Registrar las evidencias manuales con su fuente', on: ['EV'], fl: [], txt: '7', color: 'var(--aviso)',
+        html: '<p>Lo que ninguna herramienta calcula va a <code>evidencias-manuales.csv</code>: <strong>7 evidencias</strong>, cada una con <code>id, descripcion, valor, fuente</code>.</p><div class="estado error"><span class="icono">🔎</span><div><strong>Tres que pesan</strong>1 defecto mayor abierto (IN-01-D1, ventas simultáneas); 2 secretos versionados (<code>dev-private.pem</code> en el repositorio público de LP2 y la contraseña <code>123456</code>); 1 operación sensible sin registro (la anulación recibe solo el id, contra OE-4 de SW1).</div></div><p class="pequeno">Un dato manual sin fuente es una opinión.</p>' },
+      { titulo: 'Valorar cada métrica de 0 a 10', on: ['VAL', 'NIV'], fl: ['MED', 'EV', 'NIV'], txt: '0–10', color: 'var(--acento)',
+        html: '<p>Cada métrica pasa por la función de valoración de la semana 8, con los umbrales de <code>niveles.json</code>:</p><ul><li><strong>proporción</strong>: 47 de 52 clases con CBO ≤ 20 → 9.04.</li><li><strong>más es mejor</strong>: ramas 60.3 % (bueno 70, aceptable 55) → 7.41.</li><li><strong>cero</strong>: 2 secretos → 0; 0 pruebas que fallan → 10.</li></ul><p class="pequeno">Resultado: <code>despues/valoracion-metricas.csv</code>, 17 filas con valor, puntaje, tipo y fuente.</p>' },
+      { titulo: 'Promediar por subcaracterística', on: ['SUB'], fl: ['MED', 'EV', 'NIV', 'VAL'], txt: 'x̄', color: 'var(--acento)',
+        html: '<p>Cada subcaracterística es el promedio de sus métricas:</p><ul><li>Ausencia de fallos = (10 + 0) / 2 = <strong>5.00</strong>: las pruebas pasan, pero el escenario crítico de venta concurrente no tiene prueba.</li><li>Capacidad de prueba = (10 + 7.41) / 2 = <strong>8.71</strong>.</li><li>Corrección funcional, confidencialidad y responsabilidad = <strong>0.00</strong>.</li></ul>' },
+      { titulo: 'Promediar por característica', on: ['CAR'], fl: ['MED', 'EV', 'NIV', 'VAL', 'SUB'], txt: '4', color: 'var(--acento)',
+        html: '<p>Cada característica es el promedio de sus subcaracterísticas:</p><table class="tabla"><tbody><tr><th scope="row">Adecuación funcional</th><td>(0 + 10) / 2 = <strong>5.00</strong></td></tr><tr><th scope="row">Seguridad</th><td>(0 + 10 + 0) / 3 = <strong>3.33</strong></td></tr><tr><th scope="row">Fiabilidad</th><td>(5 + 10) / 2 = <strong>7.50</strong></td></tr><tr><th scope="row">Mantenibilidad</th><td>(9.98 + 9.04 + 10 + 8.71 + 10) / 5 = <strong>9.54</strong></td></tr></tbody></table>' },
+      { titulo: 'Aplicar la regla de veto', on: ['VETO'], fl: ['MED', 'EV', 'NIV', 'VAL', 'SUB', 'VETO'], txt: '6.9', color: 'var(--error)',
+        html: '<p>Si falla una métrica <code>cero</code> de <strong>corrección funcional</strong> o de <strong>confidencialidad</strong>, la característica queda en 6.9 como máximo. Adecuación funcional y seguridad quedan marcadas con veto.</p><div class="estado aviso"><span class="icono">🤔</span><div><strong>Pero el número no cambia</strong>Las dos ya estaban por debajo de 6.9 (5.00 y 3.33). Con la métrica vetada en 0, su máximo posible es 5.00 y 6.67. La nota bajo la tabla §1 de <code>resultados-valoracion.md</code> lo explica: el veto solo recorta si otras subcaracterísticas suben el promedio por encima de 6.9. Compruébalo en el tablero con el interruptor del veto.</div></div>' },
+      { titulo: 'Ponderar: la calidad global', on: ['GLO', 'PES'], fl: ['MED', 'EV', 'NIV', 'VAL', 'SUB', 'VETO', 'VETOG', 'CAR', 'PES'], txt: '6.05', color: 'var(--aviso)',
+        html: '<p>Los pesos de la priorización por pares (semana 6), normalizados a las 4 características evaluadas (72.2 % del total): 28.8 %, 26.9 %, 25.1 % y 19.3 %.</p><p>5.00 × 0.288 + 3.33 × 0.269 + 7.50 × 0.251 + 9.54 × 0.193 ≈ 1.44 + 0.90 + 1.88 + 1.84 = <strong>6.05, mínimamente aceptable</strong>. Antes de la refactorización: 6.04.</p>' },
+      { titulo: 'Concluir y documentar', on: ['RES'], fl: ['MED', 'EV', 'NIV', 'VAL', 'SUB', 'VETO', 'VETOG', 'CAR', 'PES', 'GLO'], txt: '4/8', color: 'var(--ok)',
+        html: '<p><code>resultados-valoracion.md</code> lo dice en el orden correcto: lo que está en 0 y su evidencia, cada característica, el global, el antes/después y la respuesta a la matriz de calidad: <strong>4 de 8 metas de producto</strong> se cumplen (fallan MC-06, MC-10 y MC-11; MC-08 es parcial).</p><div class="estado ok"><span class="icono">📝</span><div><strong>Mensaje central</strong>La refactorización mejoró la mantenibilidad (9.45 → 9.54), pero casi no movió la calidad global (6.04 → 6.05): los riesgos para la segunda tienda están en corrección y seguridad, y eso exige cambios de comportamiento con sus pruebas.</div></div>' }
+    ];
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var vistos = {};
+        PASOS.slice(0, i).forEach(function (p) { p.on.forEach(function (x) { vistos[x] = true; }); });
+        Object.keys(nodos).forEach(function (k) {
+          var act = paso.on.indexOf(k) >= 0;
+          nodos[k].classList.toggle('activo', act);
+          nodos[k].classList.toggle('visitado', !!vistos[k] && !act);
+        });
+        Object.keys(F).forEach(function (k) { F[k].classList.toggle('activa', paso.fl.indexOf(k) >= 0); });
+        var n = posN[paso.on[0]];
+        paquete.setAttribute('transform', 'translate(' + (n.x + W / 2 - 4) + ',' + (n.y - n.h / 2 - 2) + ')');
+        circulo.style.fill = paso.color;
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // ---------------- 3. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: 'La cobertura de ramas del sistema es 60.3 %. ¿Qué paso de la evaluación convierte ese dato en «7.41 de 10»?',
+          opciones: ['Medir', 'Valorar con la función de valoración y sus umbrales', 'Ponderar con los pesos de la priorización', 'Interpretar en el documento de resultados'],
+          correcta: 1, explicacion: 'Medir da el 60.3 %. Valorar lo convierte en puntaje con la función «más es mejor» (bueno 70, aceptable 55): 6 + 4 × 5.3 / 15 ≈ 7.41.' },
+        { texto: '¿Por qué los secretos versionados van en <code>evidencias-manuales.csv</code> con una columna <code>fuente</code>?',
+          opciones: ['Porque así el script corre más rápido', 'Porque ninguna herramienta de medir.sh los cuenta y sin fuente el dato sería una opinión', 'Porque la ISO/IEC 25010 exige un CSV', 'Porque son datos confidenciales que no deben verificarse'],
+          correcta: 1, explicacion: 'La fuente dice dónde verificarlos: dev-private.pem en el repositorio público de LP2 (semana-16) y password 123456 en application-dev.yml.' },
+        { texto: 'Seguridad tiene confidencialidad 0, integridad 10 y responsabilidad 0. ¿Cuánto vale la característica?',
+          opciones: ['0.00', '3.33', '5.00', '6.90'],
+          correcta: 1, explicacion: 'Promedio de las tres subcaracterísticas: (0 + 10 + 0) / 3 = 3.33, inaceptable. El veto (tope 6.9) no cambia nada porque ya está por debajo.' },
+        { texto: 'La refactorización subió la mantenibilidad de 9.45 a 9.54. ¿Por qué el global apenas pasó de 6.04 a 6.05?',
+          opciones: ['Porque valorar.py tiene un error', 'Porque la mantenibilidad pesa 19.3 % y los riesgos están en corrección y seguridad, que una refactorización no cambia', 'Porque se midió con otro comando', 'Porque las pruebas dejaron de pasar'],
+          correcta: 1, explicacion: '(9.54 − 9.45) × 19.3 % ≈ +0.02 en el global; con el redondeo, los resultados publicados pasan de 6.04 a 6.05. Una refactorización no cambia el comportamiento: IN-01-D1, los secretos y la anulación siguen igual.' },
+        { texto: 'En el caso guía, ¿qué hizo la regla de veto con los números?',
+          opciones: ['Bajó el global de 7.49 a 6.05', 'Bajó la seguridad de 6.67 a 3.33', 'Nada: marcó dos características, pero ya estaban por debajo del tope de 6.9', 'Subió la fiabilidad a 7.50'],
+          correcta: 2, explicacion: 'Adecuación funcional (5.00) y seguridad (3.33) ya estaban bajo 6.9. Con la métrica vetada en 0, su máximo es 5.00 y 6.67; la nota bajo la tabla §1 de los resultados lo explica.' },
+        { texto: 'Si el Equipo Puente corrige <strong>solo</strong> IN-01-D1, ¿cuánto queda la calidad global?',
+          opciones: ['6.95', '7.49', '9.29', '6.05: un defecto no mueve el global'],
+          correcta: 1, explicacion: 'Adecuación funcional pasa de 5 a 10 con peso 28.8 %: +1.44, de 6.05 a 7.49 (satisfactorio). Quitar los secretos o registrar la anulación lleva a 6.95 cada una; las tres juntas, a 9.29.' },
+        { texto: '¿Cuántas metas de producto de la matriz de calidad (MC-05 a MC-12) se cumplen?',
+          opciones: ['8 de 8', '6 de 8', '4 de 8', '2 de 8'],
+          correcta: 2, explicacion: 'Se cumplen MC-05, MC-07, MC-09 y MC-12. Fallan MC-06 (5 clases con CBO > 20), MC-10 (IN-01-D1) y MC-11 (2 secretos); MC-08 es parcial (ramas 60.3 % frente a 70 %).' },
+        { texto: '¿Qué resumen para Rosa es más fiel al resultado?',
+          opciones: ['«La mantenibilidad es excelente (9.54) y las 124 pruebas pasan.»', '«La calidad es 6.05.»', '«Global 6.05, mínimamente aceptable: corrección funcional, confidencialidad y responsabilidad están en 0 por IN-01-D1, los secretos y la anulación sin registro; la refactorización no los resuelve.»', '«El sistema no sirve.»'],
+          correcta: 2, explicacion: 'Empieza por el riesgo con su evidencia y da el global como resumen, nunca solo. Los otros son verdaderos a medias o exagerados.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

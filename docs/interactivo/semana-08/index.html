@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 8 · ISO/IEC 25010: criterios de valoración y refactorización · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el ciclo de refactorización con pruebas y medición, compara el código real antes y después de RF-01 a RF-03, elige la técnica para cada smell y valora métricas de 0 a 10 con las cuatro funciones de valoración.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .punta { fill: var(--texto-suave); }
+    .diagrama .nodo polygon { fill: var(--superficie-2); stroke: var(--borde); stroke-width: 1.5; }
+    .diagrama .nodo.activo polygon { fill: var(--acento-suave); stroke: var(--acento); stroke-width: 2.5; }
+    .diagrama .nodo.visitado polygon { stroke: var(--acento); }
+    .diagrama .flecha.lazo { stroke-dasharray: 6 4; }
+    .diagrama .flecha.lazo.activa { stroke: var(--error); stroke-dasharray: none; }
+    .diagrama .flecha.retorno.activa { stroke: var(--aviso); }
+    .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; margin: .5rem 0 .75rem; }
+    .cifra { border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .6rem; background: var(--superficie); }
+    .cifra b { display: block; font-size: 1.3rem; line-height: 1.15; }
+    .cifra span { font-size: .8rem; color: var(--texto-suave); }
+    .ficha-rf { display: grid; gap: .25rem .9rem; grid-template-columns: max-content minmax(0, 1fr); font-size: .92rem; margin: 0 0 .75rem; }
+    .ficha-rf dt { font-weight: 700; }
+    .ficha-rf dd { margin: 0; }
+    @media (max-width: 520px) { .ficha-rf { grid-template-columns: minmax(0, 1fr); } .ficha-rf dd { margin-bottom: .35rem; } }
+    .controles-diff { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .25rem 0 .75rem; }
+    .lados { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .lado h4 { margin: 0 0 .3rem; font-size: .92rem; }
+    pre.diff { padding: .5rem 0; font-size: .8rem; line-height: 1.45; }
+    pre.diff span.l { display: block; padding: 0 .75rem 0 1.6rem; position: relative; white-space: pre; min-width: max-content; }
+    pre.diff span.l::before { position: absolute; left: .5rem; content: ' '; opacity: .8; }
+    pre.diff span.arch { color: #9fb4c8; font-style: italic; padding-top: .3rem; }
+    pre.diff span.arch:first-child { padding-top: 0; }
+    pre.diff span.nota { color: #9fb4c8; }
+    .resaltar pre.diff span.del { background: rgba(248, 81, 73, .26); color: #ffe1dc; }
+    .resaltar pre.diff span.add { background: rgba(46, 160, 67, .30); color: #dcffe0; }
+    .resaltar pre.diff span.del::before { content: '−'; }
+    .resaltar pre.diff span.add::before { content: '+'; }
+    table.tabla td.num, table.tabla th.num { text-align: right; white-space: nowrap; }
+    table.tabla tr.mejora td.cambio { color: var(--ok); font-weight: 700; }
+    table.tabla tr.empeora td.cambio { color: var(--error); font-weight: 700; }
+    .juego-caso { border: 1px solid var(--borde); border-radius: 10px; padding: .7rem .8rem; margin-bottom: .75rem; background: var(--superficie); }
+    .juego-caso h4 { margin: 0 0 .25rem; font-size: .98rem; }
+    .juego-caso pre { font-size: .78rem; margin: .4rem 0 .5rem; padding: .5rem .7rem; }
+    .tecnicas { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tecnicas button { font: inherit; font-size: .85rem; padding: .35rem .65rem; min-height: 36px; border-radius: 8px; border: 1px solid var(--borde); background: var(--superficie-2); color: var(--texto); cursor: pointer; text-align: left; }
+    .tecnicas button:hover:not(:disabled) { border-color: var(--acento); }
+    .tecnicas button.correcta { border-color: var(--ok); background: var(--ok-suave); }
+    .tecnicas button.incorrecta { border-color: var(--error); background: var(--error-suave); }
+    .tecnicas button:disabled { cursor: default; }
+    .retro-juego { margin-top: .45rem; font-size: .92rem; }
+    .calc-campos { display: grid; align-items: end; gap: .5rem .9rem; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+    .calc-campos input { width: 100%; }
+    .puntuacion { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin: .25rem 0 .5rem; }
+    .puntuacion b { font-size: 2.4rem; line-height: 1; }
+    .escala { position: relative; margin: .4rem 0 1.4rem; }
+    .escala .medidor { height: 16px; }
+    .escala .marcas { position: absolute; left: 0; right: 0; top: 18px; font-size: .72rem; color: var(--texto-suave); }
+    .escala .marcas span { position: absolute; transform: translateX(-50%); }
+    .medidor.n-exc span { background: var(--ok); }
+    .medidor.n-sat span { background: var(--acento); }
+    .medidor.n-min span { background: var(--aviso); }
+    .medidor.n-ina span { background: var(--error); }
+    .formula { font-family: var(--mono); font-size: .85rem; background: var(--superficie-2); border-radius: 8px; padding: .5rem .7rem; overflow-x: auto; }
+    .veto { border-top: 1px dashed var(--borde); margin-top: 1rem; padding-top: .75rem; }
+    .fila-veto { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+    .fila-veto input[type="number"] { width: 7rem; }
+    .casilla { display: inline-flex; gap: .4rem; align-items: center; font-size: .92rem; }
+    .casilla input { accent-color: var(--acento); width: 18px; height: 18px; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Semana 8 · <span data-dato="fecha"></span></span>
+      <h1>ISO/IEC 25010: criterios de valoración y refactorización</h1>
+      <p>El Equipo Faro tenía 11 <em>code smells</em> medidos. Esta semana refactorizó tres con <strong>124 pruebas</strong> como red, midió otra vez, encontró un <em>smell</em> que él mismo había creado y lo corrigió. Recorre ese ciclo, compara el código real antes y después de cada refactorización, practica qué técnica va con cada <em>smell</em> y convierte métricas en puntuaciones de 0 a 10.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-08</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El ciclo de refactorización, paso a paso</h2>
+      <p class="bajada">Pruebas en verde → refactorizar → pruebas → medir → ¿<em>smell</em> nuevo? → corregir → medir. Es lo que hizo el Equipo Faro entre las ramas <code>semana-07</code> y <code>semana-08</code>, commit por commit. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del ciclo de refactorización (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 960 300" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Ciclo de refactorización con pruebas y medición</title>
+            <desc id="svg-desc">De izquierda a derecha: Pruebas en verde, Refactorizar (un commit), Pruebas (las mismas), Medir con medir.sh y la decisión ¿smell nuevo?. Si la respuesta es no, se pasa a Registrar: comparación antes y después y deuda técnica. Si es sí, se baja a Corregir (otro commit) y se vuelve a Pruebas. Una flecha punteada de Pruebas a Refactorizar indica que, si las pruebas fallan, se revierte el commit.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="punta" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>124</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador antes/después ===================== -->
+    <section id="simulador" aria-labelledby="t-simulador">
+      <h2 id="t-simulador">2. Simulador de refactorización: antes y después</h2>
+      <p class="bajada">Código real del sistema auditado (<code>git diff semana-07 semana-08</code>), abreviado: se omiten imports y comentarios. Elige una refactorización, compara las dos versiones lado a lado y mira qué métricas cambiaron. Las pruebas no se tocaron: <strong>124 de 124</strong> en verde antes y después.</p>
+
+      <div class="tarjeta">
+        <div class="pestanas" role="tablist" aria-label="Refactorizaciones" data-pestanas-rf></div>
+        <div class="controles-diff">
+          <label class="casilla"><input type="checkbox" data-resaltar checked> Resaltar diferencias</label>
+          <fieldset class="opciones" style="border:0;padding:0;margin:0" aria-label="Vista del código">
+            <label><input type="radio" name="vista" value="lado" checked> Lado a lado</label>
+            <label><input type="radio" name="vista" value="unificada"> Diff unificado</label>
+          </fieldset>
+        </div>
+        <div data-paneles-rf></div>
+      </div>
+
+      <div class="tarjeta">
+        <h3 style="margin-top:0">El sistema completo: antes y después</h3>
+        <p class="pequeno">Fuente: <code>proyecto/05-codigo/comparacion-antes-despues.md</code> §1 (rama <code>semana-08</code>). Mismo comando en los dos casos: <code>medir.sh &lt;salida&gt; --integracion</code>.</p>
+        <label class="casilla" style="margin-bottom:.5rem"><input type="checkbox" data-solo-cambios> Mostrar solo las métricas que cambiaron</label>
+        <div class="tabla-marco" tabindex="0" role="region" aria-label="Comparación antes y después del sistema">
+          <table class="tabla" data-tabla-sistema>
+            <thead><tr><th scope="col">Métrica</th><th scope="col" class="num">Antes</th><th scope="col" class="num">Después</th><th scope="col">Cambio</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="estado aviso" style="margin-top:.75rem"><span class="icono">⚖️</span><div><strong>Refactorizar es elegir.</strong> RF-03 bajó <code>crear</code> de 24 a 16 líneas, pero subió el CBO de <code>VentaServiceImpl</code> de 26 a 27 y su LCOM de 6 a 13. Y el sistema creció (+2 clases, +22 líneas): menos líneas no es la meta; responsabilidades claras sí.</div></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Juego de técnicas ===================== -->
+    <section id="juego" aria-labelledby="t-juego">
+      <h2 id="t-juego">3. Juego: ¿qué técnica va con cada smell?</h2>
+      <p class="bajada">Ocho situaciones del Sistema de Ventas. Para cada una, elige la técnica de refactorización correcta, o reconoce cuándo <strong>no</strong> se debe refactorizar. Las técnicas usan los nombres del catálogo clásico de Martin Fowler, en inglés, como aparecen en los IDE.</p>
+      <div class="tarjeta">
+        <div class="cifras" aria-live="polite" data-marcador-juego></div>
+        <div data-juego></div>
+        <button class="boton" type="button" data-reiniciar-juego>Volver a jugar</button>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Calculadora ===================== -->
+    <section id="calculadora" aria-labelledby="t-calc">
+      <h2 id="t-calc">4. Calculadora de valoración (0–10)</h2>
+      <p class="bajada">Las cuatro funciones de <code>criterios-valoracion.md</code>. Elige la función, carga un ejemplo del caso o escribe tus propios valores y umbrales: <strong>B</strong> = bueno, <strong>A</strong> = aceptable (los de <code>niveles.json</code>).</p>
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <fieldset class="campo">
+            <legend>1. Función de valoración</legend>
+            <div class="opciones" data-funciones>
+              <label><input type="radio" name="funcion" value="prop" checked> Proporción</label>
+              <label><input type="radio" name="funcion" value="menos"> Menos es mejor</label>
+              <label><input type="radio" name="funcion" value="mas"> Más es mejor</label>
+              <label><input type="radio" name="funcion" value="cero"> Cero o nada</label>
+            </div>
+          </fieldset>
+          <div class="campo">
+            <label for="ejemplo">2. Ejemplo del caso (opcional)</label>
+            <select id="ejemplo" data-ejemplo></select>
+          </div>
+          <div class="campo">
+            <span style="font-weight:600;font-size:.92rem">3. Valores</span>
+            <div class="calc-campos" data-campos></div>
+          </div>
+        </div>
+        <div class="tarjeta" aria-live="polite">
+          <h3 style="margin-top:0">Resultado</h3>
+          <div data-resultado></div>
+        </div>
+      </div>
+      <div class="tarjeta veto">
+        <h3 style="margin-top:0">Regla de veto</h3>
+        <p class="pequeno">Si una métrica de «cero o nada» falla en <strong>corrección funcional</strong> o <strong>confidencialidad</strong>, la característica no puede quedar por encima de «Mínimamente aceptable» (6.9), aunque el promedio sea mayor. Prueba: el ejemplo de 9 métricas en 10 y una en 0 es <strong>ilustrativo</strong>, no una cifra del caso.</p>
+        <div class="fila-veto">
+          <label for="promedio">Promedio de la característica</label>
+          <input id="promedio" type="number" min="0" max="10" step="0.1" value="9.0" data-promedio>
+          <label class="casilla"><input type="checkbox" data-hay-veto checked> Hay un defecto mayor abierto (como IN-01-D1)</label>
+        </div>
+        <div data-resultado-veto aria-live="polite" style="margin-top:.6rem"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Norma: ISO/IEC 25010:2023 (nombres en español del glosario del curso). Las funciones de valoración, la escala y la regla de veto son decisiones del equipo auditor del caso guía, no de la norma. Nombres de las técnicas: catálogo de refactorizaciones de Martin Fowler. Caso guía ficticio; sistema auditado y código reales.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 8;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+    function chip(t, c) { return '<span class="chip ' + (c || '') + '">' + t + '</span>'; }
+
+    // =====================================================================
+    // 1. Recorrido: ciclo de refactorización
+    // Fuentes: git log semana-07..semana-08 -- sistema-auditado/; refactorizaciones.md;
+    // medicion-antes/, medicion-despues-intento-1/ y medicion-despues/ (resumen.csv y smells.csv);
+    // registro-seguimiento.csv (T-08: 25 h plan, 31 h reales). Todo en la rama semana-08.
+    // =====================================================================
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var Y = 120, W = 120, H = 56;
+    var NODOS = [
+      { id: 'V', x: 80, y: Y, t: 'Pruebas en verde', u: '124 de 124' },
+      { id: 'R', x: 240, y: Y, t: 'Refactorizar', u: 'un commit' },
+      { id: 'P', x: 400, y: Y, t: 'Pruebas', u: 'las mismas' },
+      { id: 'M', x: 560, y: Y, t: 'Medir', u: 'medir.sh' },
+      { id: 'D', x: 720, y: Y, t: '¿Smell', u: 'nuevo?', rombo: true },
+      { id: 'C', x: 720, y: 250, t: 'Corregir', u: 'otro commit' },
+      { id: 'G', x: 885, y: Y, t: 'Registrar', u: 'comparar y deuda' }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var nodosSvg = {}, porId = {};
+    NODOS.forEach(function (n) {
+      porId[n.id] = n;
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      if (n.rombo) g.appendChild(s('polygon', { points: [n.x, n.y - 40, n.x + 66, n.y, n.x, n.y + 40, n.x - 66, n.y].join(' ') }));
+      else g.appendChild(s('rect', { x: n.x - W / 2, y: n.y - H / 2, width: W, height: H, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 14, class: n.rombo ? '' : 'sub' }); u.textContent = n.u; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+    function flecha(d, clase) { var f = s('path', { class: 'flecha ' + clase, d: d, 'marker-end': 'url(#punta)' }); gF.appendChild(f); return f; }
+    function rotulo(x, y, txt, ancla) { var r = s('text', { x: x, y: y, class: 'rotulo', 'text-anchor': ancla || 'middle' }); r.textContent = txt; gF.appendChild(r); }
+    var F = {
+      VR: flecha('M140 ' + Y + ' H178', 'ida'),
+      RP: flecha('M300 ' + Y + ' H338', 'ida'),
+      PM: flecha('M460 ' + Y + ' H498', 'ida'),
+      MD: flecha('M620 ' + Y + ' H652', 'ida'),
+      DG: flecha('M786 ' + Y + ' H823', 'ida'),
+      DC: flecha('M720 160 V220', 'ida'),
+      CP: flecha('M660 250 H400 V150', 'retorno'),
+      PR: flecha('M392 92 C372 40, 268 40, 248 90', 'lazo')
+    };
+    rotulo(805, Y - 10, 'no');
+    rotulo(732, 195, 'sí', 'start');
+    rotulo(530, 268, 'volver a probar y a medir');
+    rotulo(320, 40, 'fallan: revertir el commit');
+
+    var PASOS = [
+      { titulo: 'Línea base: todo en verde y medido', nodo: 'V', fl: [], color: 'var(--ok)', txt: '124',
+        html: '<p>Antes de tocar una línea, las pruebas deben pasar. Si ya fallan, no sabrás si la falla es tuya.</p>' +
+          '<div class="cifras"><div class="cifra"><b>104 + 20</b><span>pruebas unitarias + de integración, 0 fallan</span></div><div class="cifra"><b>11</b><span>code smells (medición «antes»)</span></div><div class="cifra"><b>0.32 %</b><span>duplicación (1 bloque)</span></div></div>' +
+          '<p class="pequeno">Fuente: <code>medicion-antes/resumen.csv</code>. El inventario priorizó tres refactorizaciones: CS-09 (prioridad 9), <code>GlobalExceptionHandler</code> (6) y <code>VentaServiceImpl.crear</code> (6).</p>' },
+      { titulo: 'RF-01: Extract Class (bdc1753)', nodo: 'R', fl: ['VR'], color: 'var(--acento)', txt: 'RF1',
+        html: '<p>CS-09: <code>GlobalExceptionHandler</code> y <code>RespuestaErrorJson</code> armaban <strong>cada uno</strong> el JSON de error (75 tokens duplicados). La nueva clase <code>CuerpoError.crear(status, mensaje, path)</code> lo hace en un solo lugar.</p><p>Un commit, un mensaje que dice qué refactorización es: <code>RF-01: extrae CuerpoError para el formato único de los errores de la API</code>.</p>' },
+      { titulo: 'Las mismas pruebas, otra vez', nodo: 'P', fl: ['VR', 'RP'], lazo: true, color: 'var(--ok)', txt: '104',
+        html: '<p>Tras el commit: <strong>104 pruebas unitarias en verde</strong> (lo dice el propio mensaje del commit). No se modificó ninguna prueba.</p>' +
+          '<div class="estado aviso"><span class="icono">↩️</span><div><strong>¿Y si fallan?</strong>No «arregles» la prueba: revierte ese commit y vuelve a intentarlo en un paso más pequeño. Con un commit por refactorización, revertir no arrastra lo demás.</div></div>' },
+      { titulo: 'RF-02 y RF-03: un commit cada una', nodo: 'R', fl: ['VR', 'RP'], color: 'var(--acento)', txt: 'RF2',
+        html: '<p><strong>RF-02 · Extract Class</strong> (<code>b407185</code>): los 8 handlers del protocolo HTTP (400, 404, 405, 415) salen de <code>GlobalExceptionHandler</code> a <code>ErroresHttpHandler</code>, con <code>@Order(Ordered.HIGHEST_PRECEDENCE)</code> para que el handler de <code>Exception</code> no les gane.</p>' +
+          '<p><strong>RF-03 · Extract Method</strong> (<code>b242875</code>): <code>crearDetalle(linea)</code> sale de <code>VentaServiceImpl.crear</code>.</p>' },
+      { titulo: 'Pruebas: 104 unitarias + 20 de integración', nodo: 'P', fl: ['VR', 'RP'], color: 'var(--ok)', txt: '124',
+        html: '<p>Las pruebas de integración son la red de RF-02 y RF-03: <code>ErroresHttpIT</code> comprueba 400, 404, 405 y 415 de punta a punta; <code>FlujoVentaIT</code> y <code>VentaRollbackIT</code>, la venta completa y su rollback.</p><p>' + chip('124 de 124 en verde', 'ok') + '</p>' },
+      { titulo: 'Medir: intento 1', nodo: 'M', fl: ['VR', 'RP', 'PM'], color: 'var(--acento)', txt: 'CPD',
+        html: '<p>Mismo comando que la medición «antes»: <code>medir.sh &lt;salida&gt; --integracion</code>.</p>' +
+          '<div class="cifras"><div class="cifra"><b>7</b><span>code smells (antes 11)</span></div><div class="cifra"><b>1</b><span>bloque duplicado</span></div><div class="cifra"><b>0.36 %</b><span>duplicación (antes 0.32 %)</span></div></div>' +
+          '<p class="pequeno">Fuente: <code>medicion-despues-intento-1/</code>. Bajaron los <em>smells</em>… pero la duplicación <strong>subió</strong>.</p>' },
+      { titulo: '¿Smell nuevo? Sí', nodo: 'D', fl: ['VR', 'RP', 'PM', 'MD', 'DC'], color: 'var(--error)', txt: '!',
+        html: '<div class="estado error"><span class="icono">🔍</span><div><strong>CS-06 · Código duplicado, 53 tokens</strong><code>ErroresHttpHandler:136-143</code> y <code>GlobalExceptionHandler:114-121</code>. Al separar la clase, el método privado <code>construir()</code> quedó <strong>copiado</strong> en los dos handlers.</div></div>' +
+          '<p>RF-02 resolvía cuatro <em>smells</em> y creaba uno. <strong>Sin medir después, no lo habrían visto.</strong></p>' },
+      { titulo: 'Corregir: Move Method (b14c5d2)', nodo: 'C', fl: ['VR', 'RP', 'PM', 'MD', 'DC'], color: 'var(--aviso)', txt: 'fix',
+        html: '<p>El método se mueve a la clase que ya usaban los dos: <code>CuerpoError.respuesta(status, mensaje, request)</code>. Commit propio: <code>RF-02: lleva la respuesta de error a CuerpoError.respuesta</code>.</p><p class="pequeno">Después, dos commits que no cambian el código ejecutable: <code>179a85e</code> arregla el cierre de las dos clases (<code>}}</code> en una línea) y <code>3a7af8c</code> devuelve el javadoc de <code>validarRango</code> a su método (RF-03 lo había dejado encima de <code>crearDetalle</code>). Solo comentarios: 104 unitarias en verde.</p>' },
+      { titulo: 'Volver a probar y a medir', nodo: 'M', fl: ['VR', 'RP', 'PM', 'MD', 'DC', 'CP'], color: 'var(--ok)', txt: '6',
+        html: '<div class="cifras"><div class="cifra"><b>124 / 124</b><span>pruebas en verde</span></div><div class="cifra"><b>6</b><span>code smells (−5)</span></div><div class="cifra"><b>0 %</b><span>duplicación, 0 bloques</span></div><div class="cifra"><b>18</b><span>WMC máximo (antes 26)</span></div></div>' +
+          '<p class="pequeno">Fuente: <code>medicion-despues/resumen.csv</code>. Por eso T-08 costó 31 h en lugar de 25, y el registro de seguimiento anota la acción: «Medir siempre después de refactorizar».</p>' },
+      { titulo: 'Registrar: comparación y deuda técnica', nodo: 'G', fl: ['VR', 'RP', 'PM', 'MD', 'DG'], color: 'var(--acento)', txt: 'DT',
+        html: '<p>La comparación cuenta también lo que <strong>empeoró</strong>: CBO máximo 26 → 27 (<code>VentaServiceImpl</code>, por RF-03). La deuda que no se paga queda visible:</p>' +
+          '<div class="cifras"><div class="cifra"><b>3 · 5.5 h</b><span>pagadas (RF-01 a RF-03)</span></div><div class="cifra"><b>7 · 44 h</b><span>abiertas</span></div><div class="cifra"><b>2 · 2 h</b><span>aceptadas</span></div></div>' +
+          '<div class="estado aviso"><span class="icono">🐞</span><div><strong>IN-01-D1 no se refactoriza.</strong>Dos cajas pueden vender la última unidad: corregirlo <em>cambia</em> el comportamiento. Lo que sí está en la deuda es DT-09: no hay pruebas de ventas concurrentes (prioridad alta).</div></div>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var visitados = {};
+        PASOS.slice(0, i).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        Object.keys(F).forEach(function (k) { F[k].classList.toggle('activa', paso.fl.indexOf(k) >= 0 || (k === 'PR' && !!paso.lazo)); });
+        var n = porId[paso.nodo];
+        var dy = paso.nodo === 'C' ? 0 : -46;
+        var dx = paso.nodo === 'C' ? -92 : (paso.nodo === 'D' ? 0 : 44);
+        if (paso.nodo === 'D') dy = -56;
+        paquete.setAttribute('transform', 'translate(' + (n.x + dx) + ',' + (n.y + dy) + ')');
+        circulo.style.fill = paso.color;
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador antes/después
+    // Código: git diff semana-07 semana-08 -- sistema-auditado/sales-backend/src/main y los commits
+    // bdc1753 (RF-01), b407185 (RF-02), b14c5d2 (corrección de RF-02) y b242875 (RF-03). Abreviado.
+    // Métricas: comparacion-antes-despues.md §2, medicion-*/ck-clases.csv, ck-metodos.csv y resumen.csv.
+    // Formato de cada línea: [tipo, texto]; tipo ' ' contexto, '-' solo antes, '+' solo después,
+    // '@' nombre de archivo, '#' nota.
+    // =====================================================================
+    var RF = [
+      { id: 'rf01', corto: 'RF-01', titulo: 'RF-01 · Extraer el formato único del cuerpo de error',
+        smell: 'CS-09 Código duplicado: <code>GlobalExceptionHandler</code> 231–237 y <code>RespuestaErrorJson</code> 25–31 (75 tokens)',
+        tecnica: '<em>Extract Class</em>: nueva clase <code>exception/CuerpoError</code> con <code>crear(status, mensaje, path)</code>; los dos lugares la llaman',
+        commit: '<code>bdc1753</code>', pruebas: '104 unitarias en verde tras el commit; 124 en la medición «después»',
+        comportamiento: 'El JSON <code>{timestamp, status, error, message, path}</code> que recibe el frontend es idéntico: lo arman las mismas cinco líneas, ahora en un solo lugar.',
+        codigo: [
+          ['@', 'GlobalExceptionHandler.java'],
+          [' ', 'private ResponseEntity<Map<String, Object>> construir(HttpStatus status, String mensaje,'],
+          [' ', '                                                      HttpServletRequest request) {'],
+          ['-', '    Map<String, Object> body = new LinkedHashMap<>();'],
+          ['-', '    body.put("timestamp", Instant.now().toString());'],
+          ['-', '    body.put("status", status.value());'],
+          ['-', '    body.put("error", status.getReasonPhrase());'],
+          ['-', '    body.put("message", mensaje);'],
+          ['-', '    body.put("path", request.getRequestURI());'],
+          ['-', '    return ResponseEntity.status(status).body(body);'],
+          ['+', '    return ResponseEntity.status(status).body(CuerpoError.crear(status, mensaje, request.getRequestURI()));'],
+          [' ', '}'],
+          ['@', 'RespuestaErrorJson.java'],
+          [' ', 'static void escribir(ObjectMapper objectMapper, HttpServletRequest request, HttpServletResponse response,'],
+          [' ', '                     HttpStatus status, String mensaje) throws IOException {'],
+          ['-', '    Map<String, Object> body = new LinkedHashMap<>();'],
+          ['-', '    body.put("timestamp", Instant.now().toString());'],
+          ['-', '    body.put("status", status.value());'],
+          ['-', '    body.put("error", status.getReasonPhrase());'],
+          ['-', '    body.put("message", mensaje);'],
+          ['-', '    body.put("path", request.getRequestURI());'],
+          ['+', '    Map<String, Object> body = CuerpoError.crear(status, mensaje, request.getRequestURI());'],
+          [' ', '    response.setStatus(status.value());'],
+          [' ', '    response.setContentType(MediaType.APPLICATION_JSON_VALUE);'],
+          [' ', '    response.setCharacterEncoding("UTF-8");'],
+          [' ', '    objectMapper.writeValue(response.getOutputStream(), body);'],
+          [' ', '}'],
+          ['@', 'CuerpoError.java (nueva)'],
+          ['+', 'public final class CuerpoError {'],
+          ['+', '    private CuerpoError() {'],
+          ['+', '    }'],
+          ['+', '    public static Map<String, Object> crear(HttpStatus status, String mensaje, String path) {'],
+          ['+', '        Map<String, Object> body = new LinkedHashMap<>();'],
+          ['+', '        body.put("timestamp", Instant.now().toString());'],
+          ['+', '        body.put("status", status.value());'],
+          ['+', '        body.put("error", status.getReasonPhrase());'],
+          ['+', '        body.put("message", mensaje);'],
+          ['+', '        body.put("path", path);'],
+          ['+', '        return body;'],
+          ['+', '    }'],
+          ['+', '}']
+        ],
+        metricas: [
+          ['Bloques duplicados (sistema)', '1', '0', 'mejora'],
+          ['Densidad de duplicación', '0.32 %', '0 %', 'mejora'],
+          ['CuerpoError: LOC · WMC · CBO', '—', '24 · 3 · 4', 'nueva'],
+          ['RespuestaErrorJson: CBO (CK)', '4', '5', 'empeora']
+        ],
+        lectura: 'Extraer una clase agrega una dependencia a quien la usa: el CBO de <code>RespuestaErrorJson</code> sube de 4 a 5 (dato de <code>ck-clases.csv</code>). Es un costo pequeño a cambio de que el formato de error viva en un solo lugar.' },
+
+      { id: 'rf02', corto: 'RF-02', titulo: 'RF-02 · Separar los errores del protocolo HTTP',
+        smell: 'CS-02 acoplamiento (CBO 26), CS-07 baja cohesión (LCOM 136) y CS-08 clase grande (WMC 26) en <code>GlobalExceptionHandler</code>',
+        tecnica: '<em>Extract Class</em>: los 8 handlers de protocolo pasan a <code>exception/ErroresHttpHandler</code>, con <code>@Order(Ordered.HIGHEST_PRECEDENCE)</code>',
+        commit: '<code>b407185</code> (y la corrección <code>b14c5d2</code>)', pruebas: '104 unitarias + 20 de integración en verde; <code>ErroresHttpIT</code> comprueba 400, 404, 405 y 415',
+        comportamiento: 'Sin <code>@Order</code>, Spring podría elegir el handler de <code>Exception</code> de <code>GlobalExceptionHandler</code> y responder 500 donde antes respondía 405: el comportamiento cambiaría. La prioridad lo impide y <code>ErroresHttpIT</code> lo comprueba.',
+        esquema: true,
+        codigo: [
+          ['#', '// Vista de esquema: solo las firmas de los métodos (16 handlers + construir)'],
+          ['@', 'GlobalExceptionHandler.java'],
+          [' ', '@RestControllerAdvice'],
+          [' ', 'public class GlobalExceptionHandler {'],
+          [' ', '    handleNotFound(ResourceNotFoundException)                    // 404'],
+          [' ', '    handleConflict(ConflictException)                            // 409'],
+          [' ', '    handleDataIntegrity(DataIntegrityViolationException)         // 409'],
+          [' ', '    handleValidation(MethodArgumentNotValidException)            // 400'],
+          ['-', '    handleTypeMismatch(MethodArgumentTypeMismatchException)      // 400'],
+          ['-', '    handleMissingParam(MissingServletRequestParameterException)  // 400'],
+          ['-', '    handleMethodValidation(HandlerMethodValidationException)     // 400'],
+          [' ', '    handleSolicitudInvalida(SolicitudInvalidaException)          // 400'],
+          ['-', '    handlePropertyReference(PropertyReferenceException)          // 400'],
+          ['-', '    handleNotReadable(HttpMessageNotReadableException)           // 400'],
+          ['-', '    handleMethodNotSupported(HttpRequestMethodNotSupportedException) // 405'],
+          ['-', '    handleNoResource(NoResourceFoundException)                   // 404'],
+          [' ', '    handleAuthentication(AuthenticationException)                // 401'],
+          ['-', '    handleMediaType(HttpMediaTypeNotSupportedException)          // 415'],
+          [' ', '    handleAccessDenied(AccessDeniedException)                    // 403'],
+          [' ', '    handleInesperado(Exception)                                  // 500'],
+          [' ', '    private construir(HttpStatus, String, HttpServletRequest)'],
+          [' ', '}'],
+          ['@', 'ErroresHttpHandler.java (nueva)'],
+          ['+', '@Order(Ordered.HIGHEST_PRECEDENCE)'],
+          ['+', '@RestControllerAdvice'],
+          ['+', 'public class ErroresHttpHandler {'],
+          ['+', '    handleTypeMismatch(MethodArgumentTypeMismatchException)      // 400'],
+          ['+', '    handleMissingParam(MissingServletRequestParameterException)  // 400'],
+          ['+', '    handleMethodValidation(HandlerMethodValidationException)     // 400'],
+          ['+', '    handlePropertyReference(PropertyReferenceException)          // 400'],
+          ['+', '    handleNotReadable(HttpMessageNotReadableException)           // 400'],
+          ['+', '    handleMethodNotSupported(HttpRequestMethodNotSupportedException) // 405'],
+          ['+', '    handleNoResource(NoResourceFoundException)                   // 404'],
+          ['+', '    handleMediaType(HttpMediaTypeNotSupportedException)          // 415'],
+          ['+', '    private construir(HttpStatus, String, HttpServletRequest)    // ¡copia! (intento 1)'],
+          ['+', '}']
+        ],
+        metricas: [
+          ['GlobalExceptionHandler: LOC', '168', '76', 'mejora'],
+          ['GlobalExceptionHandler: métodos', '17', '8', 'mejora'],
+          ['GlobalExceptionHandler: WMC', '26', '12', 'mejora'],
+          ['GlobalExceptionHandler: CBO', '26', '16', 'mejora'],
+          ['GlobalExceptionHandler: LCOM', '136', '28', 'mejora'],
+          ['ErroresHttpHandler: LOC · métodos · WMC · CBO · LCOM', '—', '93 · 8 · 13 · 16 · 28', 'nueva'],
+          ['Avisos de Checkstyle (fan-out de GlobalExceptionHandler)', '32', '31', 'mejora']
+        ],
+        lectura: '<code>GlobalExceptionHandler</code> salió del inventario en sus cuatro <em>smells</em>: hoy son dos clases de menos de 100 líneas, cada una con CBO 16. Pero mira la última línea de la clase nueva: el método <code>construir()</code> quedó copiado. Ve a la pestaña siguiente.' },
+
+      { id: 'rf02b', corto: 'RF-02 · corrección', titulo: 'Corrección de RF-02 · El smell que reveló la medición «después»',
+        smell: 'Smell nuevo del intento 1: código duplicado de 53 tokens en <code>ErroresHttpHandler:136-143</code> y <code>GlobalExceptionHandler:114-121</code>',
+        tecnica: '<em>Move Method</em>: el método repetido <code>construir()</code> pasa a <code>CuerpoError.respuesta()</code>, que ya usaban los dos',
+        commit: '<code>b14c5d2</code>', pruebas: '124 de 124 en verde en la medición «después»',
+        comportamiento: 'La respuesta es la misma: <code>ResponseEntity.status(status).body(crear(...))</code>. Solo cambió el lugar donde vive el código.',
+        codigo: [
+          ['@', 'ErroresHttpHandler.java (intento 1)'],
+          ['-', 'private ResponseEntity<Map<String, Object>> construir(HttpStatus status, String mensaje,'],
+          ['-', '                                                      HttpServletRequest request) {'],
+          ['-', '    return ResponseEntity.status(status).body(CuerpoError.crear(status, mensaje, request.getRequestURI()));'],
+          ['-', '}'],
+          ['#', '// … y en cada handler:'],
+          ['-', 'return construir(HttpStatus.BAD_REQUEST, mensaje, request);'],
+          ['+', 'return CuerpoError.respuesta(HttpStatus.BAD_REQUEST, mensaje, request);'],
+          ['@', 'GlobalExceptionHandler.java (intento 1)'],
+          ['-', 'private ResponseEntity<Map<String, Object>> construir(HttpStatus status, String mensaje,'],
+          ['-', '                                                      HttpServletRequest request) {'],
+          ['-', '    return ResponseEntity.status(status).body(CuerpoError.crear(status, mensaje, request.getRequestURI()));'],
+          ['-', '}'],
+          ['#', '// … y en cada handler:'],
+          ['-', 'return construir(HttpStatus.NOT_FOUND, ex.getMessage(), request);'],
+          ['+', 'return CuerpoError.respuesta(HttpStatus.NOT_FOUND, ex.getMessage(), request);'],
+          ['@', 'CuerpoError.java'],
+          ['+', '/** La respuesta completa que devuelven los handlers de Spring MVC. */'],
+          ['+', 'public static ResponseEntity<Map<String, Object>> respuesta(HttpStatus status, String mensaje,'],
+          ['+', '                                                            HttpServletRequest request) {'],
+          ['+', '    return ResponseEntity.status(status).body(crear(status, mensaje, request.getRequestURI()));'],
+          ['+', '}']
+        ],
+        metricas: [
+          ['Code smells (intento 1 → final)', '7', '6', 'mejora'],
+          ['Bloques duplicados', '1', '0', 'mejora'],
+          ['Líneas duplicadas', '8', '0', 'mejora'],
+          ['Densidad de duplicación', '0.36 %', '0.0 %', 'mejora'],
+          ['LOC del sistema', '2 224', '2 220', 'mejora']
+        ],
+        lectura: 'El registro de seguimiento lo dice con números: T-08 costó 31 h en lugar de 25 (+6 h) porque «la medición después reveló un duplicado nuevo que se corrigió». Acción: medir siempre después de refactorizar.' },
+
+      { id: 'rf03', corto: 'RF-03', titulo: 'RF-03 · Extraer la creación de una línea de venta',
+        smell: 'CS-11 Método largo: <code>VentaServiceImpl.crear</code> con 24 líneas',
+        tecnica: '<em>Extract Method</em>: <code>crearDetalle(linea)</code> valida el producto, descuenta el stock y fija el precio vigente; <code>crear</code> arma la cabecera y suma',
+        commit: '<code>b242875</code>', pruebas: '104 unitarias + 20 de integración en verde (<code>FlujoVentaIT</code>, <code>VentaRollbackIT</code>)',
+        comportamiento: 'Mismo orden de operaciones: obtener el producto (404 si no existe), descontar el stock (409 si no alcanza), precio vigente y subtotal. El defecto de concurrencia IN-01-D1 <strong>sigue ahí</strong>: corregirlo cambia el comportamiento y no es una refactorización.',
+        codigo: [
+          ['@', 'VentaServiceImpl.java · crear(VentaRequest, String)'],
+          [' ', 'BigDecimal total = BigDecimal.ZERO;'],
+          [' ', 'for (DetalleVentaRequest linea : request.detalles()) {'],
+          ['-', '    ProductoResponse producto = productoService.obtener(linea.productoId());   // 404 si no existe'],
+          ['-', '    productoService.descontarStock(linea.productoId(), linea.cantidad());     // 409 si no alcanza'],
+          ['-', ''],
+          ['-', '    BigDecimal subtotal = producto.precio().multiply(BigDecimal.valueOf(linea.cantidad()));'],
+          ['-', ''],
+          ['-', '    DetalleVenta detalle = new DetalleVenta();'],
+          ['-', '    detalle.setProductoId(producto.id());'],
+          ['-', '    detalle.setNombreProducto(producto.nombre());'],
+          ['-', '    detalle.setCantidad(linea.cantidad());'],
+          ['-', '    detalle.setPrecioUnitario(producto.precio());   // precio vigente, no el que mande el cliente'],
+          ['-', '    detalle.setSubtotal(subtotal);'],
+          ['+', '    DetalleVenta detalle = crearDetalle(linea);'],
+          [' ', '    venta.agregarDetalle(detalle);'],
+          ['-', ''],
+          ['-', '    total = total.add(subtotal);'],
+          ['+', '    total = total.add(detalle.getSubtotal());'],
+          [' ', '}'],
+          [' ', 'venta.setTotal(total);'],
+          ['@', 'VentaServiceImpl.java · crearDetalle (nuevo)'],
+          ['+', 'private DetalleVenta crearDetalle(DetalleVentaRequest linea) {'],
+          ['+', '    ProductoResponse producto = productoService.obtener(linea.productoId());   // 404 si no existe'],
+          ['+', '    productoService.descontarStock(linea.productoId(), linea.cantidad());     // 409 si no alcanza'],
+          ['+', ''],
+          ['+', '    DetalleVenta detalle = new DetalleVenta();'],
+          ['+', '    detalle.setProductoId(producto.id());'],
+          ['+', '    detalle.setNombreProducto(producto.nombre());'],
+          ['+', '    detalle.setCantidad(linea.cantidad());'],
+          ['+', '    detalle.setPrecioUnitario(producto.precio());   // precio vigente, no el que mande el cliente'],
+          ['+', '    detalle.setSubtotal(producto.precio().multiply(BigDecimal.valueOf(linea.cantidad())));'],
+          ['+', '    return detalle;'],
+          ['+', '}']
+        ],
+        metricas: [
+          ['crear: líneas del método', '24', '16', 'mejora'],
+          ['crearDetalle: líneas del método', '—', '11', 'nueva'],
+          ['Métodos con más de 20 líneas (sistema)', '2', '1', 'mejora'],
+          ['VentaServiceImpl: LOC', '129', '132', 'empeora'],
+          ['VentaServiceImpl: WMC', '17', '18', 'empeora'],
+          ['VentaServiceImpl: CBO', '26', '27', 'empeora'],
+          ['VentaServiceImpl: LCOM', '6', '13', 'empeora']
+        ],
+        lectura: '<strong>Refactorizar es elegir.</strong> El método se lee mejor, pero la clase ganó una dependencia (el getter de <code>DetalleVenta</code>) y un método que no comparte atributos. <code>VentaServiceImpl</code> sigue por encima de CBO 20: queda como DT-03 en la deuda técnica, con prioridad alta.' }
+    ];
+
+    var contTabs = document.querySelector('[data-pestanas-rf]');
+    var contPaneles = document.querySelector('[data-paneles-rf]');
+    var vista = 'lado';
+    function lineasHtml(cod, lado) {
+      var visibles = cod.filter(function (l) {
+        if (lado === 'antes') return l[0] !== '+';
+        if (lado === 'despues') return l[0] !== '-';
+        return true;
+      });
+      // Quita los encabezados de archivo que se quedan sin líneas en este lado (p. ej. una clase nueva en «antes»).
+      visibles = visibles.filter(function (l, i) { return l[0] !== '@' || (visibles[i + 1] && visibles[i + 1][0] !== '@'); });
+      return visibles.map(function (l) {
+        var cls = l[0] === '-' ? 'del' : l[0] === '+' ? 'add' : l[0] === '@' ? 'arch' : l[0] === '#' ? 'nota' : 'ctx';
+        var txt = l[0] === '@' ? '── ' + l[1] + ' ──' : l[1];
+        return '<span class="l ' + cls + '">' + (esc(txt) || ' ') + '</span>';
+      }).join('');
+    }
+    function dibujarCodigo(panel, rf) {
+      var cont = panel.querySelector('[data-codigo]');
+      if (vista === 'lado') {
+        cont.innerHTML = '<div class="lados">' +
+          '<div class="lado"><h4>Antes · <code>semana-07</code></h4><pre class="diff" tabindex="0" aria-label="Código antes de ' + rf.corto + '">' + lineasHtml(rf.codigo, 'antes') + '</pre></div>' +
+          '<div class="lado"><h4>Después · <code>semana-08</code></h4><pre class="diff" tabindex="0" aria-label="Código después de ' + rf.corto + '">' + lineasHtml(rf.codigo, 'despues') + '</pre></div></div>';
+      } else {
+        cont.innerHTML = '<div class="lado"><h4>Diff unificado (− antes, + después)</h4><pre class="diff" tabindex="0" aria-label="Diff unificado de ' + rf.corto + '">' + lineasHtml(rf.codigo, 'todo') + '</pre></div>';
+      }
+    }
+    var paneles = RF.map(function (rf, i) {
+      var tab = el('button', { type: 'button', role: 'tab', id: 'tab-' + rf.id, 'aria-controls': 'panel-' + rf.id, 'aria-selected': i === 0 ? 'true' : 'false', texto: rf.corto });
+      contTabs.appendChild(tab);
+      var filas = rf.metricas.map(function (m) {
+        var signo = m[3] === 'mejora' ? '✅' : m[3] === 'empeora' ? '🔺' : '🆕';
+        return '<tr class="' + m[3] + '"><th scope="row">' + esc(m[0]) + '</th><td class="num">' + esc(m[1]) + '</td><td class="num">' + esc(m[2]) + '</td><td class="cambio">' + signo + '</td></tr>';
+      }).join('');
+      var panel = el('div', { id: 'panel-' + rf.id, role: 'tabpanel', 'aria-labelledby': 'tab-' + rf.id, tabindex: '0', class: 'resaltar' });
+      panel.innerHTML = '<h3 style="margin-top:.25rem">' + esc(rf.titulo) + '</h3>' +
+        '<dl class="ficha-rf"><dt>Smell</dt><dd>' + rf.smell + '</dd><dt>Técnica</dt><dd>' + rf.tecnica + '</dd><dt>Commit</dt><dd>' + rf.commit + '</dd><dt>Pruebas</dt><dd>' + rf.pruebas + '</dd></dl>' +
+        '<div data-codigo></div>' +
+        '<div class="estado ok" style="margin-top:.75rem"><span class="icono">🧪</span><div><strong>¿Cambió el comportamiento? No.</strong>' + rf.comportamiento + '</div></div>' +
+        '<h4 style="margin:.75rem 0 .3rem">Métricas que cambian</h4>' +
+        '<div class="tabla-marco" tabindex="0" role="region" aria-label="Métricas de ' + rf.corto + '"><table class="tabla"><thead><tr><th scope="col">Métrica</th><th scope="col" class="num">Antes</th><th scope="col" class="num">Después</th><th scope="col">Cambio</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
+        '<p style="margin-top:.6rem">' + rf.lectura + '</p>';
+      contPaneles.appendChild(panel);
+      dibujarCodigo(panel, rf);
+      return panel;
+    });
+    Curso.pestanas(contTabs);
+    var chkResaltar = document.querySelector('[data-resaltar]');
+    chkResaltar.addEventListener('change', function () { paneles.forEach(function (p) { p.classList.toggle('resaltar', chkResaltar.checked); }); });
+    document.querySelectorAll('input[name="vista"]').forEach(function (r) {
+      r.addEventListener('change', function () { vista = r.value; paneles.forEach(function (p, i) { dibujarCodigo(p, RF[i]); }); });
+    });
+
+    // Tabla del sistema. Fuente: comparacion-antes-despues.md §1 (rama semana-08).
+    var SISTEMA = [
+      ['Code smells', '11', '6', '✅ −5', 'mejora'],
+      ['Clases con CBO > 20', '6', '5', '✅ −1', 'mejora'],
+      ['WMC máximo', '26', '18', '✅', 'mejora'],
+      ['CBO máximo', '26', '27', '🔺 +1 (VentaServiceImpl)', 'empeora'],
+      ['Bloques duplicados / densidad', '1 / 0.32 %', '0 / 0 %', '✅', 'mejora'],
+      ['Métodos con más de 20 líneas', '2', '1', '✅', 'mejora'],
+      ['Complejidad ciclomática máxima / promedio', '7 / 1.3', '7 / 1.3', '=', 'igual'],
+      ['Avisos de Checkstyle', '32', '31', '✅ −1 (fan-out de GlobalExceptionHandler)', 'mejora'],
+      ['Avisos de SpotBugs (alta prioridad)', '26 (0)', '26 (0)', '=', 'igual'],
+      ['Pruebas que pasan', '124 de 124', '124 de 124', '= comportamiento intacto', 'igual'],
+      ['Cobertura de líneas / ramas', '85.8 % / 60.3 %', '85.7 % / 60.3 %', '=', 'igual'],
+      ['Clases / LOC', '74 / 2 198', '76 / 2 220', '+2 clases, +22 líneas', 'empeora']
+    ];
+    var tbSis = document.querySelector('[data-tabla-sistema] tbody');
+    var chkSolo = document.querySelector('[data-solo-cambios]');
+    function dibujarSistema() {
+      tbSis.innerHTML = '';
+      SISTEMA.forEach(function (r) {
+        if (chkSolo.checked && r[4] === 'igual') return;
+        var tr = el('tr', { class: r[4] });
+        tr.appendChild(el('th', { scope: 'row', texto: r[0] }));
+        tr.appendChild(el('td', { class: 'num', texto: r[1] }));
+        tr.appendChild(el('td', { class: 'num', texto: r[2] }));
+        tr.appendChild(el('td', { class: 'cambio', texto: r[3] }));
+        tbSis.appendChild(tr);
+      });
+    }
+    chkSolo.addEventListener('change', dibujarSistema);
+    dibujarSistema();
+
+    // =====================================================================
+    // 3. Juego de técnicas
+    // Casos: inventario-code-smells.md (semana 7), refactorizaciones.md, deuda-tecnica.csv (semana 8)
+    // y el código de VentaServiceImpl y CorsConfig (rama semana-08). El caso 8 es una lectura del curso.
+    // =====================================================================
+    var TECNICAS = [
+      ['em', 'Extract Method'], ['ec', 'Extract Class'], ['mm', 'Move Method'],
+      ['mn', 'Replace Magic Number with Symbolic Constant'], ['po', 'Introduce Parameter Object'],
+      ['no', 'No refactorizar: es un defecto'], ['fp', 'No refactorizar: falso positivo documentado']
+    ];
+    var CASOS = [
+      { t: 'VentaServiceImpl.crear tiene 24 líneas', d: 'Dentro del bucle, cada línea de la venta obtiene el producto, descuenta el stock y arma el detalle con su precio y subtotal (CS-11).',
+        ok: 'em', exp: 'Es RF-03: el trozo con sentido propio («crear una línea de venta») sale a <code>crearDetalle(linea)</code>. <code>crear</code> baja de 24 a 16 líneas.' },
+      { t: 'El mismo JSON de error se arma en dos clases', d: '<code>GlobalExceptionHandler</code> y <code>RespuestaErrorJson</code> (que vive en el paquete de seguridad) repiten 75 tokens (CS-09).',
+        ok: 'ec', exp: 'Es RF-01. Un <em>Extract Method</em> dentro de una clase no sirve a la otra: hace falta una clase que las dos puedan usar, <code>CuerpoError</code>.' },
+      { t: 'Una clase con 16 handlers que no comparten nada', d: '<code>GlobalExceptionHandler</code>: CBO 26, LCOM 136, WMC 26. La mitad de los handlers atiende errores del protocolo HTTP; la otra mitad, de negocio y seguridad.',
+        ok: 'ec', exp: 'Es RF-02: los 8 handlers del protocolo HTTP forman una responsabilidad propia y pasan a <code>ErroresHttpHandler</code>.' },
+      { t: 'Un método privado copiado en dos clases', d: 'Tras separar la clase, <code>construir()</code> quedó idéntico en <code>ErroresHttpHandler</code> y en <code>GlobalExceptionHandler</code> (53 tokens).',
+        ok: 'mm', exp: 'Es la corrección <code>b14c5d2</code>: el método se mueve a la clase que ya usaban los dos, como <code>CuerpoError.respuesta()</code>.' },
+      { t: 'Un 3600 suelto en la configuración', d: '<code>CorsConfig</code>, línea 30: Checkstyle avisa «\'3600\' es un número mágico». Hay 26 avisos así (DT-06).',
+        ok: 'mn', exp: 'Una constante con nombre (o una propiedad en <code>application.yml</code>) dice qué significa el número. Es la decisión registrada en DT-06.' },
+      { t: 'Dos cajas venden la última unidad a la vez', d: 'IN-01-D1: el stock se lee y se escribe sin bloqueo; las dos ventas se registran y el stock queda mal.',
+        ok: 'no', exp: 'Corregirlo exige un bloqueo o <code>@Version</code>, y entonces una de las dos ventas debe fallar: el comportamiento <strong>cambia</strong>. Es un defecto, no un <em>smell</em>.' },
+      { t: 'Controllers con CBO 25 y 26', d: '<code>ProductoController</code> y <code>VentaController</code> superan CBO 20, pero gran parte de sus dependencias son anotaciones de Spring.',
+        ok: 'fp', exp: 'El inventario los marcó como falso positivo parcial y la deuda técnica los acepta (DT-04) con la razón escrita. Refactorizar «para bajar el número» no mejoraría nada.' },
+      { t: 'El par (desde, hasta) viaja junto', d: '<code>buscar</code>, <code>reporte</code> y <code>topProductos</code> reciben <code>(desde, hasta)</code> y los tres llaman a <code>validarRango(desde, hasta)</code>, <code>inicioDe</code> y <code>finDe</code>.',
+        ok: 'po', exp: 'Un objeto <code>RangoFechas</code> agrupa los dos parámetros y su validación. Es una lectura del curso: no está en el inventario porque ninguna herramienta mide esto.' }
+    ];
+    var contJuego = document.querySelector('[data-juego]');
+    var marcadorJuego = document.querySelector('[data-marcador-juego]');
+    var aciertos = 0, respondidas = 0;
+    function marcar() {
+      var mejor = Curso.almacen.leer('semana-08-juego', 0);
+      marcadorJuego.innerHTML = '<div class="cifra"><b>' + respondidas + ' / ' + CASOS.length + '</b><span>respondidas</span></div>' +
+        '<div class="cifra"><b>' + aciertos + '</b><span>aciertos</span></div><div class="cifra"><b>' + mejor + '</b><span>tu mejor puntaje</span></div>';
+    }
+    function dibujarJuego() {
+      aciertos = 0; respondidas = 0;
+      contJuego.innerHTML = '';
+      CASOS.forEach(function (c, i) {
+        var caja = el('div', { class: 'juego-caso' });
+        caja.appendChild(el('h4', { id: 'caso-' + i, texto: (i + 1) + '. ' + c.t }));
+        caja.appendChild(el('p', { html: c.d, class: 'pequeno', style: 'margin:.1rem 0 .5rem' }));
+        var grupo = el('div', { class: 'tecnicas', role: 'group', 'aria-labelledby': 'caso-' + i });
+        var retro = el('div', { class: 'retro-juego', 'aria-live': 'polite' });
+        TECNICAS.forEach(function (tq) {
+          var b = el('button', { type: 'button', texto: tq[1] });
+          b.addEventListener('click', function () {
+            var ok = tq[0] === c.ok;
+            respondidas++; if (ok) aciertos++;
+            Array.prototype.forEach.call(grupo.children, function (x, k) {
+              x.disabled = true;
+              if (TECNICAS[k][0] === c.ok) x.classList.add('correcta');
+            });
+            if (!ok) b.classList.add('incorrecta');
+            var nombre = TECNICAS.filter(function (x) { return x[0] === c.ok; })[0][1];
+            retro.innerHTML = (ok ? '✅ <strong>Correcto.</strong> ' : '❌ <strong>Era «' + esc(nombre) + '».</strong> ') + c.exp;
+            if (respondidas === CASOS.length && aciertos > Curso.almacen.leer('semana-08-juego', 0)) Curso.almacen.guardar('semana-08-juego', aciertos);
+            marcar();
+          });
+          grupo.appendChild(b);
+        });
+        caja.appendChild(grupo);
+        caja.appendChild(retro);
+        contJuego.appendChild(caja);
+      });
+      marcar();
+    }
+    document.querySelector('[data-reiniciar-juego]').addEventListener('click', dibujarJuego);
+    dibujarJuego();
+
+    // =====================================================================
+    // 4. Calculadora de valoración
+    // Funciones: criterios-valoracion.md §1; escala: §2; veto: §3 (rama semana-08).
+    // Umbrales B y A: herramientas/medicion/niveles.json. Valores: medicion-antes/, medicion-despues/,
+    // medicion-despues-intento-1/ (resumen.csv y clases.csv). Los marcados «hipotético» no son del caso.
+    // =====================================================================
+    var EJEMPLOS = {
+      prop: [
+        { t: 'Clases con CBO ≤ 20, antes: 44 de 50', v: { c: 44, n: 50 } },
+        { t: 'Clases con CBO ≤ 20, después: 47 de 52', v: { c: 47, n: 52 } }
+      ],
+      menos: [
+        { t: 'Duplicación antes: 0.32 % (B 3, A 5)', v: { v: 0.32, b: 3, a: 5 } },
+        { t: 'Duplicación intento 1: 0.36 % (B 3, A 5)', v: { v: 0.36, b: 3, a: 5 } },
+        { t: 'Hipotético: duplicación 4 % (B 3, A 5)', v: { v: 4, b: 3, a: 5 } },
+        { t: 'Hipotético: duplicación 7.5 % (B 3, A 5)', v: { v: 7.5, b: 3, a: 5 } }
+      ],
+      mas: [
+        { t: 'Cobertura de ramas: 60.3 % (B 70, A 55)', v: { v: 60.3, b: 70, a: 55 } },
+        { t: 'Cobertura de líneas después: 85.7 % (B 80, A 70)', v: { v: 85.7, b: 80, a: 70 } },
+        { t: 'Hipotético: cobertura de ramas 44 % (B 70, A 55)', v: { v: 44, b: 70, a: 55 } }
+      ],
+      cero: [
+        { t: 'Defectos mayores abiertos: 1 (IN-01-D1)', v: { v: 1 } },
+        { t: 'Pruebas que fallan, después: 0', v: { v: 0 } }
+      ]
+    };
+    var CAMPOS = {
+      prop: [['c', 'Cumplen', 1], ['n', 'Medidos', 1]],
+      menos: [['v', 'Valor medido (v)', 0.01], ['b', 'Umbral bueno (B)', 0.01], ['a', 'Umbral aceptable (A)', 0.01]],
+      mas: [['v', 'Valor medido (v)', 0.1], ['b', 'Umbral bueno (B)', 0.1], ['a', 'Umbral aceptable (A)', 0.1]],
+      cero: [['v', 'Conteo', 1]]
+    };
+    var selEj = document.querySelector('[data-ejemplo]');
+    var contCampos = document.querySelector('[data-campos]');
+    var contRes = document.querySelector('[data-resultado]');
+    var funcion = 'prop';
+    function r1(x) { return Math.round(x * 10) / 10; }
+    function f1(x) { return r1(x).toFixed(1); }
+    function nivel(p) {
+      if (p >= 9) return ['Excelente', 'ok', 'n-exc', 'Cumple la meta con margen'];
+      if (p >= 7) return ['Satisfactorio', 'acento', 'n-sat', 'Cumple o casi; vigilar'];
+      if (p >= 5) return ['Mínimamente aceptable', 'aviso', 'n-min', 'Requiere un plan de mejora'];
+      return ['Inaceptable', 'error', 'n-ina', 'Debe corregirse antes de crecer a la segunda tienda'];
+    }
+    function prepararFuncion(cargar) {
+      selEj.innerHTML = '';
+      selEj.appendChild(el('option', { value: '', texto: 'Mis propios valores…' }));
+      EJEMPLOS[funcion].forEach(function (e, i) { selEj.appendChild(el('option', { value: String(i), texto: e.t })); });
+      contCampos.innerHTML = '';
+      CAMPOS[funcion].forEach(function (c) {
+        var id = 'campo-' + funcion + '-' + c[0];
+        var caja = el('div', { class: 'campo', style: 'margin:0' });
+        caja.appendChild(el('label', { for: id, texto: c[1], style: 'font-weight:500;font-size:.85rem' }));
+        caja.appendChild(el('input', { id: id, type: 'number', step: String(c[2]), min: '0', 'data-v': c[0] }));
+        contCampos.appendChild(caja);
+      });
+      contCampos.querySelectorAll('input').forEach(function (inp) {
+        inp.addEventListener('input', function () { selEj.value = ''; calcular(); });
+      });
+      if (cargar) { selEj.value = '0'; cargarEjemplo(); }
+    }
+    function cargarEjemplo() {
+      var e = EJEMPLOS[funcion][+selEj.value];
+      if (!e) return;
+      Object.keys(e.v).forEach(function (k) { var inp = contCampos.querySelector('[data-v="' + k + '"]'); if (inp) inp.value = e.v[k]; });
+      calcular();
+    }
+    function val(k) { var inp = contCampos.querySelector('[data-v="' + k + '"]'); return inp && inp.value !== '' ? parseFloat(inp.value) : NaN; }
+    function calcular() {
+      var p = null, form = '', error = '';
+      if (funcion === 'prop') {
+        var c = val('c'), n = val('n');
+        if (isNaN(c) || isNaN(n)) error = 'Escribe cuántos elementos cumplen y cuántos se midieron.';
+        else if (n <= 0) error = 'Los elementos medidos deben ser más que 0.';
+        else if (c < 0 || c > n) error = 'Los que cumplen no pueden ser más que los medidos.';
+        else { p = 10 * c / n; form = '10 × ' + c + ' / ' + n + ' = ' + f1(p); }
+      } else if (funcion === 'menos') {
+        var v = val('v'), b = val('b'), a = val('a');
+        if ([v, b, a].some(isNaN)) error = 'Completa v, B y A.';
+        else if (b >= a) error = 'En «menos es mejor», B (bueno) debe ser menor que A (aceptable). ¿Los invertiste?';
+        else if (v <= b) { p = 10; form = 'v = ' + v + ' ≤ B = ' + b + ' → 10'; }
+        else if (v <= a) { p = 10 - 4 * (v - b) / (a - b); form = '10 − 4 × (' + v + ' − ' + b + ') / (' + a + ' − ' + b + ') = ' + f1(p); }
+        else { p = 6 * a / v; form = 'v = ' + v + ' > A → 6 × ' + a + ' / ' + v + ' = ' + f1(p); }
+      } else if (funcion === 'mas') {
+        var v2 = val('v'), b2 = val('b'), a2 = val('a');
+        if ([v2, b2, a2].some(isNaN)) error = 'Completa v, B y A.';
+        else if (b2 <= a2) error = 'En «más es mejor», B (bueno) debe ser mayor que A (aceptable). ¿Los invertiste?';
+        else if (v2 >= b2) { p = 10; form = 'v = ' + v2 + ' ≥ B = ' + b2 + ' → 10'; }
+        else if (v2 >= a2) { p = 6 + 4 * (v2 - a2) / (b2 - a2); form = '6 + 4 × (' + v2 + ' − ' + a2 + ') / (' + b2 + ' − ' + a2 + ') = ' + f1(p); }
+        else { p = 6 * v2 / a2; form = 'v = ' + v2 + ' < A → 6 × ' + v2 + ' / ' + a2 + ' = ' + f1(p); }
+      } else {
+        var k = val('v');
+        if (isNaN(k) || k < 0) error = 'Escribe un conteo (0, 1, 2…).';
+        else { p = k === 0 ? 10 : 0; form = k === 0 ? 'conteo = 0 → 10' : 'conteo = ' + k + ' ≥ 1 → 0'; }
+      }
+      if (error) { contRes.innerHTML = '<div class="estado aviso"><span class="icono">✏️</span><div>' + esc(error) + '</div></div>'; return; }
+      var nv = nivel(r1(p));
+      var html = '<div class="puntuacion"><b>' + f1(p) + '</b><span>de 10</span>' + chip(nv[0], nv[1]) + '</div>' +
+        '<div class="escala"><div class="medidor ' + nv[2] + '" role="img" aria-label="Puntuación ' + f1(p) + ' de 10"><span style="width:' + Math.max(0, Math.min(100, p * 10)) + '%"></span></div>' +
+        '<div class="marcas" aria-hidden="true"><span style="left:0;transform:none">0</span><span style="left:50%">5</span><span style="left:70%">7</span><span style="left:90%">9</span><span style="left:100%;transform:translateX(-100%)">10</span></div></div>' +
+        '<p class="formula">' + esc(form) + '</p><p>' + esc(nv[3]) + '.</p>';
+      if (funcion === 'cero' && p === 0) html += '<div class="estado error"><span class="icono">⛔</span><div><strong>Activa la regla de veto</strong>si la métrica es de corrección funcional o de confidencialidad. Pruébalo abajo.</div></div>';
+      if (funcion === 'menos' && val('v') > val('a')) html += '<p class="pequeno">Por encima de A la puntuación cae debajo de 6: el umbral aceptable coincide con el borde de «Mínimamente aceptable».</p>';
+      if (funcion === 'mas' && val('v') < val('a')) html += '<p class="pequeno">Por debajo de A la puntuación cae debajo de 6: el umbral aceptable coincide con el borde de «Mínimamente aceptable».</p>';
+      contRes.innerHTML = html;
+    }
+    document.querySelectorAll('input[name="funcion"]').forEach(function (r) {
+      r.addEventListener('change', function () { funcion = r.value; prepararFuncion(true); });
+    });
+    selEj.addEventListener('change', function () { if (selEj.value !== '') cargarEjemplo(); });
+    prepararFuncion(true);
+
+    // Regla de veto (ilustrativa)
+    var inpProm = document.querySelector('[data-promedio]');
+    var chkVeto = document.querySelector('[data-hay-veto]');
+    var resVeto = document.querySelector('[data-resultado-veto]');
+    function aplicarVeto() {
+      var p = parseFloat(inpProm.value);
+      if (isNaN(p) || p < 0 || p > 10) { resVeto.innerHTML = '<div class="estado aviso"><span class="icono">✏️</span><div>Escribe un promedio entre 0 y 10.</div></div>'; return; }
+      var fin = chkVeto.checked ? Math.min(p, 6.9) : p;
+      var nv = nivel(r1(fin));
+      var limitado = chkVeto.checked && p > 6.9;
+      resVeto.innerHTML = '<p>Promedio: <strong>' + f1(p) + '</strong> → resultado de la característica: <strong>' + f1(fin) + '</strong> ' + chip(nv[0], nv[1]) + '</p>' +
+        (limitado ? '<p class="pequeno">El veto limitó la característica a «Mínimamente aceptable». Un promedio alto no compensa vender dos veces la última unidad.</p>' : '');
+    }
+    inpProm.addEventListener('input', aplicarVeto);
+    chkVeto.addEventListener('change', aplicarVeto);
+    aplicarVeto();
+
+    // =====================================================================
+    // 5. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué define mejor una <strong>refactorización</strong>?',
+          opciones: ['Cualquier cambio que reduzca los avisos del analizador', 'Cambiar la estructura interna sin cambiar el comportamiento observable, con las pruebas en verde antes y después', 'Corregir los defectos que encuentra la inspección', 'Reescribir el módulo desde cero con mejor diseño'],
+          correcta: 1, explicacion: 'La evidencia de que el comportamiento no cambió son las mismas pruebas, sin tocarlas, en verde antes y después: 124 de 124 en el caso guía.' },
+        { texto: 'Cobertura de ramas 60.3 %, con B = 70 y A = 55 («más es mejor»). ¿Qué puntuación le corresponde?',
+          opciones: ['8.6', '6.0', '7.4', '10'],
+          correcta: 2, explicacion: 'Está entre A y B: 6 + 4 × (60.3 − 55)/(70 − 55) = 7.4, Satisfactorio. Cumple lo aceptable pero no la meta de MC-08 (70 %).' },
+        { texto: 'La primera medición «después» encontró un <em>smell</em> nuevo. ¿Cuál era y cómo se corrigió?',
+          opciones: ['Un método largo en ErroresHttpHandler; con Extract Method', 'El método construir() duplicado en los dos handlers (53 tokens); se movió a CuerpoError.respuesta()', 'Un CBO de 30 en CuerpoError; se dividió la clase', 'No hubo smells nuevos; la medición confirmó todo'],
+          correcta: 1, explicacion: 'Al separar la clase en RF-02, construir() quedó copiado. La corrección b14c5d2 (Move Method) lo llevó a CuerpoError.respuesta(): 7 smells → 6, duplicación 0.36 % → 0 %.' },
+        { texto: '¿Por qué <code>ErroresHttpHandler</code> lleva <code>@Order(Ordered.HIGHEST_PRECEDENCE)</code>?',
+          opciones: ['Para que se cargue más rápido', 'Porque Spring exige un orden en todas las clases', 'Para que el handler de Exception de GlobalExceptionHandler no le gane y responda 500 donde antes se respondía 405, por ejemplo', 'Para bajar su CBO'],
+          correcta: 2, explicacion: 'Sin la prioridad, separar la clase podría cambiar las respuestas: ya no sería una refactorización. ErroresHttpIT comprueba 400, 404, 405 y 415.' },
+        { texto: 'RF-03 bajó <code>crear</code> de 24 a 16 líneas. ¿Qué pasó con <code>VentaServiceImpl</code>?',
+          opciones: ['Salió del inventario de smells', 'Su CBO subió de 26 a 27 y su LCOM de 6 a 13', 'Su cobertura subió al 100 %', 'No cambió ninguna métrica de la clase'],
+          correcta: 1, explicacion: 'Refactorizar es elegir: el método se lee mejor, pero la clase ganó una dependencia y sigue por encima de CBO 20. Queda como DT-03, prioridad alta.' },
+        { texto: '¿Por qué el defecto IN-01-D1 no se corrigió como parte de las refactorizaciones?',
+          opciones: ['Porque es demasiado difícil', 'Porque corregirlo cambia el comportamiento (una de las dos ventas debe fallar): es una corrección, no una refactorización', 'Porque no afecta a la calidad', 'Porque ya estaba corregido en SW1'],
+          correcta: 1, explicacion: 'Se reporta como hallazgo y pesa en la regla de veto. Lo que sí entra en la deuda es DT-09: la falta de una prueba de ventas concurrentes.' },
+        { texto: 'En la deuda técnica, ¿qué es el <strong>interés</strong>?',
+          opciones: ['Las horas que cuesta corregirla', 'Cuánto encarece cada cambio mientras la deuda no se paga', 'El porcentaje de código afectado', 'La prioridad que le da el auditor'],
+          correcta: 1, explicacion: 'El principal son las horas para corregirla; el interés, lo que cobra mientras no se paga. Por eso DT-03 (la clase central de ventas) tiene prioridad alta aunque su principal sea 10 h.' },
+        { texto: 'Una característica tiene promedio 9.0, pero hay un defecto mayor abierto en corrección funcional. Con la regla de veto, ¿cómo queda?',
+          opciones: ['Excelente: manda el promedio', 'No puede quedar por encima de «Mínimamente aceptable»', 'Se excluye de la evaluación', 'Se le restan 2 puntos'],
+          correcta: 1, explicacion: 'La regla de veto existe para que un promedio no esconda un defecto grave: nueve métricas excelentes no compensan vender dos veces la última unidad.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

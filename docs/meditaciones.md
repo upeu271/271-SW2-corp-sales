@@ -19,6 +19,11 @@ desde la Biblia), idea central del pasaje, reflexión breve, una pregunta para d
 | 3 | 29/03–04/04/2027 | ISO/IEC 29110: Gestión del Proyecto | [Calcular antes de construir](curso/meditaciones/semana-03.md) | Ejecución | Lucas 14:28-30 |
 | 4 | 05/04–11/04/2027 | ISO/IEC 29110: Implementación de Software (ingeniería) | [Sobre la roca, antes de la lluvia](curso/meditaciones/semana-04.md) | Ejecución | Mateo 7:24-27 |
 | 5 | 12/04–18/04/2027 | Evaluación de la Unidad I | [El oído que escucha la corrección](curso/meditaciones/semana-05.md) | Constancia en el esfuerzo | Proverbios 15:31-32 |
+| 6 | 19/04–25/04/2027 | ISO/IEC 25010: modelo de calidad, características internas y externas | [Lo primero, primero](curso/meditaciones/semana-06.md) | Firmeza de propósito | Mateo 6:33 |
+| 7 | 26/04–02/05/2027 | ISO/IEC 25010: métricas de código fuente y code smells | [Examinar nuestros caminos](curso/meditaciones/semana-07.md) | Constancia en el esfuerzo | Lamentaciones 3:40 |
+| 8 | 03/05–09/05/2027 | ISO/IEC 25010: criterios de valoración y refactorización | [Renovar por dentro y comprobarlo](curso/meditaciones/semana-08.md) | Ejecución | Romanos 12:2 |
+| 9 | 10/05–16/05/2027 | ISO/IEC 25010: evaluación del software y documentación de resultados | [Hablar verdad con el prójimo](curso/meditaciones/semana-09.md) | Firmeza de propósito | Efesios 4:25 |
+| 10 | 17/05–23/05/2027 | Evaluación de la Unidad II | [A mitad del camino](curso/meditaciones/semana-10.md) | Constancia en el esfuerzo | Gálatas 6:9 |
 
 > [!TIP]
 > Cada meditación aparece también al inicio de su guía de sesión. El texto se edita en un solo lugar,

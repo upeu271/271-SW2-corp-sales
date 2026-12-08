@@ -27,8 +27,15 @@ Cada decisión indica **qué** se decidió, **por qué** y **cómo revertirla**.
 | D21 | Las metas y prácticas específicas de CMMI-DEV v1.3 y las reglas de SCAMPI A v1.3 se verificaron en los PDF oficiales del SEI archivados en la Wayback Machine (KiltHub solo conserva el registro de metadatos); se agregan a `fuentes.md` §4(d) y §4(e), solo títulos | Los checklists de las semanas 12 a 14 necesitan las prácticas exactas | — |
 | D22 | El curso caracteriza **prácticas específicas** (no genéricas) y resume cada área con la regla de agregación de SCAMPI (`herramientas/calidad/caracterizar.py`); no se asigna nivel de madurez (clase C) | Alcance realista para un curso y fiel al método | Agregar GP 2.x al checklist |
 | D23 | Las rutas absolutas y el nombre de usuario se quitan de los reportes que genera `medir.sh` | No publicar datos personales de la máquina que mide | — |
+| D24 | La prueba que reproduce IN-01-D1 (`VentaConcurrenciaAuditoria`) vive en `sistema-auditado` pero su nombre no termina en `Test` ni en `IT`: no entra en la suite del Equipo Puente y `medir.sh` sigue midiendo lo mismo; se ejecuta con `herramientas/auditoria/concurrencia.sh` | Evidencia del auditor sin alterar la medición del producto auditado | Renombrarla a `*IT.java` |
+| D25 | Del frontend se reúne evidencia de funcionamiento (pruebas, build, presupuesto, `npm audit` con fecha), no métricas de código | El enunciado de trabajo excluye las métricas del frontend | Agregar ESLint/jscpd a `frontend.sh` |
+| D26 | Riesgo de hallazgos = probabilidad × impacto (1–5); crítico ≥ 15, alto 10–14, medio 5–9, bajo ≤ 4 | Misma escala que el registro de riesgos del plan | Cambiar los cortes en `hallazgos.csv` |
+| D27 | Los scripts de `herramientas/calidad/` leen CSV con `utf-8-sig` | Excel guarda «CSV UTF-8» con BOM; los CSV de plantillas llevan BOM | — |
 
 ## Incidencias
+
+- 08/12/2026: en la semana 13 se caracterizó «sin especificación de API»; en la semana 14 apareció el contrato OpenAPI (springdoc). Se corrigió en la rama `semana-13` (RD SP 2.3 → LI, PI SP 2.1 → PI, MC-15 80 % → 82 %) y se propagó; la guía de la semana 13 lo usa como lección.
+- 08/12/2026: los agentes de las guías 6 a 10 reportaron inconsistencias en los artefactos (javadoc desplazado por RF-03, filas del modelo de calidad sin meta, nombres de la 25019 no verificados, guion sin bloque para Julia y Helena, conteo de smells). Se corrigieron en la rama de origen y se propagaron con merges.
 
 - 08/12/2026: el workflow de `main` falló en `generar.mjs --check` porque los enlaces de las ramas dependen de qué ramas existen en `origin`; se resolvió publicando las ramas `semana-NN` antes que `main`. Regla: publicar primero las ramas.
 - 08/12/2026: las revisiones de los agentes encontraron inconsistencias en los artefactos del caso (mapa 12207: 6.4.8 y 7.2.8; plan 29110; OU1-05; afirmación sobre riesgos). Se corrigieron en su rama de origen y se propagaron con merges (sin reescribir historia).

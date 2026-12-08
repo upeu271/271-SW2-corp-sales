@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 7 · ISO/IEC 25010: métricas de código fuente y code smells · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el pipeline de medir.sh, calcula la complejidad ciclomática de fragmentos reales del Sistema de Ventas, detecta code smells con los umbrales de niveles.json y explora las métricas de las 74 clases en una tabla y un mapa de calor.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .pequeno { font-size: .85rem; color: var(--texto-suave); }
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .punta { fill: var(--texto-suave); }
+    .diagrama .flecha.opcional { stroke-dasharray: 6 4; }
+    .diagrama .nodo.docker rect { fill: var(--superficie); stroke-dasharray: 5 3; }
+    .diagrama .nodo.docker.activo rect { fill: var(--aviso-suave); stroke: var(--aviso); stroke-dasharray: none; }
+    .diagrama .salida rect { fill: var(--superficie); stroke: var(--borde); stroke-width: 1.5; }
+    .diagrama .salida text { fill: var(--texto-suave); font-family: var(--mono); font-size: 11px; text-anchor: middle; }
+    .diagrama .salida.activo rect { fill: var(--ok-suave); stroke: var(--ok); }
+    .diagrama .salida.activo text { fill: var(--texto); }
+    .diagrama .jdk { font-family: var(--fuente); font-size: 11px; fill: var(--texto-suave); text-anchor: middle; }
+    .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; margin: .6rem 0; }
+    .cifra { border: 1px solid var(--borde); border-radius: 10px; padding: .45rem .6rem; background: var(--superficie); }
+    .cifra b { display: block; font-size: 1.25rem; line-height: 1.15; }
+    .cifra span { font-size: .8rem; color: var(--texto-suave); }
+    .fila-campos { display: grid; gap: .5rem .9rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; }
+    .fila-campos select, .fila-campos input[type="text"] { width: 100%; max-width: 100%; box-sizing: border-box; }
+    .check { display: flex; gap: .4rem; align-items: center; font-size: .9rem; }
+    textarea.codigo { width: 100%; box-sizing: border-box; min-height: 16rem; font-family: var(--mono); font-size: .8rem; line-height: 1.45; white-space: pre; overflow: auto; tab-size: 4; }
+    pre.resaltado { font-size: .78rem; line-height: 1.45; max-height: 24rem; overflow: auto; margin: .4rem 0 0; }
+    pre.resaltado mark { border-radius: 3px; padding: 0 1px; }
+    pre.resaltado mark.d { background: #ffd866; color: #10161f; font-weight: 700; }
+    pre.resaltado mark.d sup { font-size: .65em; margin-left: 1px; }
+    pre.resaltado mark.n { background: #ff9e9e; color: #10161f; }
+    .leyenda-cod { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .82rem; color: var(--texto-suave); margin-top: .35rem; }
+    .leyenda-cod i { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: -2px; margin-right: .25rem; }
+    .medida { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .5rem; margin: .5rem 0; }
+    .medida .caja { border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .6rem; background: var(--superficie); }
+    .medida .caja b { display: block; font-size: 1.5rem; line-height: 1.1; }
+    .medida .caja span { display: block; font-size: .8rem; color: var(--texto-suave); }
+    .medida .caja.bueno { border-left: 5px solid var(--ok); }
+    .medida .caja.aceptable { border-left: 5px solid var(--aviso); }
+    .medida .caja.inaceptable { border-left: 5px solid var(--error); }
+    .desglose { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .88rem; }
+    .lista-smells { list-style: none; padding: 0; margin: .4rem 0 0; }
+    .lista-smells li { border: 1px solid var(--borde); border-radius: 8px; padding: .45rem .6rem; margin-bottom: .4rem; font-size: .9rem; }
+    .lista-smells li.rojo { border-left: 5px solid var(--error); background: var(--error-suave); }
+    .lista-smells li.aviso { border-left: 5px solid var(--aviso); background: var(--aviso-suave); }
+    .lista-smells li.ok { border-left: 5px solid var(--ok); background: var(--ok-suave); }
+    table.tabla td.num, table.tabla th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tabla td.n-bueno { background: var(--ok-suave); }
+    table.tabla td.n-aceptable { background: var(--aviso-suave); }
+    table.tabla td.n-inaceptable { background: var(--error-suave); font-weight: 700; }
+    table.tabla th button.orden { font: inherit; font-weight: 700; background: none; border: 0; color: inherit; cursor: pointer; padding: 0; text-align: inherit; }
+    table.tabla th button.orden:hover { text-decoration: underline; }
+    table.tabla tr.sin-ck td { color: var(--texto-suave); }
+    .tabla-alta { max-height: 30rem; overflow: auto; }
+    .tabla-alta table.tabla th, .tabla-alta table.tabla td { white-space: nowrap; }
+    .tabla-alta table.tabla td.smells { white-space: normal; min-width: 15rem; font-size: .85rem; }
+    .tabla-alta table.tabla thead th { position: sticky; top: 0; z-index: 1; }
+    .calor-grupo { margin-bottom: .8rem; }
+    .calor-grupo h4 { margin: 0 0 .35rem; font-size: .9rem; color: var(--texto-suave); font-weight: 600; }
+    .calor { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 2px; }
+    .celda { font: inherit; text-align: left; border: 0; border-radius: 4px; padding: .35rem .45rem; min-height: 52px; cursor: pointer; color: var(--texto); background: var(--superficie-2); box-shadow: inset 4px 0 0 var(--borde); }
+    .celda small { display: block; font-size: .7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .celda b { font-size: 1.05rem; }
+    .celda.bueno { background: var(--ok-suave); box-shadow: inset 4px 0 0 var(--ok); }
+    .celda.aceptable { background: var(--aviso-suave); box-shadow: inset 4px 0 0 var(--aviso); }
+    .celda.inaceptable { background: var(--error-suave); box-shadow: inset 4px 0 0 var(--error); }
+    .celda:hover, .celda:focus-visible, .celda[aria-pressed="true"] { outline: 2px solid var(--acento); outline-offset: 1px; }
+    .leyenda-calor { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .85rem; margin: .5rem 0; }
+    .leyenda-calor span::before { content: ""; display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: -2px; margin-right: .3rem; }
+    .leyenda-calor .bueno::before { background: var(--ok-suave); box-shadow: inset 4px 0 0 var(--ok); }
+    .leyenda-calor .aceptable::before { background: var(--aviso-suave); box-shadow: inset 4px 0 0 var(--aviso); }
+    .leyenda-calor .inaceptable::before { background: var(--error-suave); box-shadow: inset 4px 0 0 var(--error); }
+    @media (min-width: 821px) { .detalle-fijo { align-self: start; position: sticky; top: 4.5rem; } }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Semana 7 · <span data-dato="fecha"></span></span>
+      <h1>ISO/IEC 25010: métricas de código fuente y code smells</h1>
+      <p>El Equipo Faro midió el código del Sistema de Ventas con un solo comando: <code>medir.sh</code>. Recorre su pipeline, calcula tú la <strong>complejidad ciclomática</strong> de métodos reales del sistema (o del código que escribas), detecta <em>code smells</em> con los umbrales de <code>niveles.json</code> y explora las métricas de las 74 clases para descubrir dónde se concentran los problemas, y qué no ven las métricas.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-07</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El pipeline de <code>medir.sh</code>, paso a paso</h2>
+      <p class="bajada">De compilar al resumen: qué herramienta corre en cada paso, con qué JDK, qué archivo deja y qué cifra real produjo en la medición «antes» del Equipo Faro. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del pipeline de medición (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 960 280" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Pipeline de medición de medir.sh</title>
+            <desc id="svg-desc">De izquierda a derecha: Compilar, Pruebas, PMD y CPD, Checkstyle, SpotBugs, CK, JaCoCo y Resumen. Sobre Pruebas, un Oracle desechable en Docker (puerto 1522) que solo se usa con la opción --integracion. Bajo cada paso, el archivo que produce. Compilar, pruebas y las herramientas corren con JDK 21; CK necesita JDK 25 o superior.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="punta" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-salidas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>1</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Calculadora ===================== -->
+    <section id="calculadora" aria-labelledby="t-calc">
+      <h2 id="t-calc">2. Calculadora de complejidad ciclomática y detector de smells</h2>
+      <p class="bajada">Elige un método real del sistema auditado o escribe el tuyo. La página cuenta las decisiones (<code>if</code>, <code>for</code>, <code>while</code>, <code>do</code>, <code>case</code>, <code>catch</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>?:</code> y, como PMD, <code>throw</code>), cuenta las líneas y marca el nivel con los umbrales de <code>niveles.json</code>. Es una aproximación didáctica: lee el texto, no el árbol sintáctico como PMD.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="fila-campos">
+            <div class="campo">
+              <label for="frag">Fragmento</label>
+              <select id="frag" data-frag></select>
+            </div>
+            <label class="check"><input type="checkbox" data-throw checked> Contar <code>throw</code> como PMD 7</label>
+          </div>
+          <div class="campo" style="margin-top:.6rem">
+            <label for="codigo">Código Java (puedes editarlo)</label>
+            <textarea id="codigo" class="codigo" data-codigo spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          </div>
+          <p class="pequeno" data-origen></p>
+        </div>
+
+        <div class="tarjeta detalle-fijo">
+          <h3 style="margin-top:0">Resultado</h3>
+          <div data-resultado aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h3 style="margin-top:0">Dónde están las decisiones</h3>
+        <pre class="resaltado" data-resaltado tabindex="0" aria-label="Código con las decisiones resaltadas"></pre>
+        <div class="leyenda-cod"><span><i style="background:#ffd866"></i>Decisión que suma 1 (el número dice el orden)</span><span><i style="background:#ff9e9e"></i>Número mágico (Checkstyle ignora 0, 1 y 2)</span><span>Los comentarios y el texto entre comillas no cuentan.</span></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Explorador ===================== -->
+    <section id="explorador" aria-labelledby="t-explorador">
+      <h2 id="t-explorador">3. Explorador del inventario: las 74 clases</h2>
+      <p class="bajada">Datos de <code>proyecto/05-codigo/medicion-antes/clases.csv</code> (rama <code>semana-07</code>). Cada celda de WMC, CBO y LCOM se colorea con su nivel. Filtra, busca y ordena (clic en el encabezado). Los <em>record</em> (DTO) y los <code>package-info</code> no los mide CK: aparecen sin métricas de clase.</p>
+      <div class="tarjeta">
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="f-buscar">Buscar clase</label>
+            <input id="f-buscar" type="text" data-f-buscar placeholder="p. ej. Venta">
+          </div>
+          <div class="campo">
+            <label for="f-modulo">Módulo</label>
+            <select id="f-modulo" data-f-modulo></select>
+          </div>
+          <div class="campo">
+            <label for="f-nivel">Nivel</label>
+            <select id="f-nivel" data-f-nivel>
+              <option value="todas">Todas las clases</option>
+              <option value="rojo">Con alguna métrica 🔴 (en el inventario)</option>
+              <option value="amarillo">Con alguna métrica 🟡 o 🔴</option>
+              <option value="medidas">Solo las medidas por CK</option>
+              <option value="sin">Solo las que CK no midió</option>
+            </select>
+          </div>
+        </div>
+        <p data-f-resumen aria-live="polite" class="pequeno" style="margin:.6rem 0"></p>
+        <div class="tabla-marco tabla-alta" tabindex="0" role="region" aria-label="Tabla de clases con sus métricas">
+          <table class="tabla" data-tabla-clases>
+            <thead><tr></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="pequeno" style="margin-top:.5rem">Umbrales (<code>niveles.json</code>): WMC 🟢 ≤ 10 · 🟡 ≤ 20 · 🔴 &gt; 20 · CBO 🟢 ≤ 14 · 🟡 ≤ 20 · 🔴 &gt; 20 · LCOM 🟢 ≤ 20 · 🟡 ≤ 50 · 🔴 &gt; 50 (LCOM solo se evalúa en clases, no en interfaces). La cobertura es por clase, solo informativa: el umbral de cobertura se aplica al sistema.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Mapa de calor ===================== -->
+    <section id="mapa" aria-labelledby="t-mapa">
+      <h2 id="t-mapa">4. Mapa de calor: dónde se concentran los problemas</h2>
+      <p class="bajada">Una casilla por cada clase que midió CK, agrupadas por módulo. Elige la métrica; pasa el puntero o enfoca una casilla para ver su detalle. ¿Qué clase aparece en rojo con casi todas las métricas?</p>
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="fila-campos">
+            <div class="campo">
+              <label for="m-metrica">Métrica</label>
+              <select id="m-metrica" data-m-metrica>
+                <option value="cbo">CBO (acoplamiento)</option>
+                <option value="wmc">WMC (tamaño ponderado)</option>
+                <option value="lcom">LCOM (falta de cohesión)</option>
+                <option value="cov">Cobertura de líneas (informativa)</option>
+              </select>
+            </div>
+          </div>
+          <div class="leyenda-calor" data-leyenda-calor></div>
+          <div data-calor></div>
+        </div>
+        <div class="tarjeta detalle-fijo" data-detalle-clase aria-live="polite">
+          <p class="bajada">Pasa el puntero, enfoca o pulsa una casilla para ver todas las métricas de la clase y sus smells.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Norma: ISO/IEC 25010:2023 (mantenibilidad: modularidad, reusabilidad, analizabilidad, modificabilidad, capacidad de prueba; nombres en español del glosario del curso). Los umbrales vienen de <code>herramientas/medicion/niveles.json</code>, que declara su origen; tres son decisión del equipo auditor. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 7;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+    var REPO = 'https://github.com/upeu271/271-SW2-corp-sales/blob/semana-07/';
+
+    // ---------------- Umbrales ----------------
+    // Fuente: herramientas/medicion/niveles.json (rama semana-07). «aceptable» es el límite superior aceptado.
+    var U = {
+      cc: { bueno: 5, aceptable: 10 }, cog: { bueno: 7, aceptable: 15 }, lineas: { bueno: 10, aceptable: 20 },
+      cbo: { bueno: 14, aceptable: 20 }, wmc: { bueno: 10, aceptable: 20 }, lcom: { bueno: 20, aceptable: 50 },
+      cov: { bueno: 80, aceptable: 70 }
+    };
+    function nivel(m, v) {
+      if (v === null || v === undefined || v === '') return null;
+      var u = U[m];
+      if (m === 'cov') return v >= u.bueno ? 'bueno' : (v >= u.aceptable ? 'aceptable' : 'inaceptable');
+      return v <= u.bueno ? 'bueno' : (v <= u.aceptable ? 'aceptable' : 'inaceptable');
+    }
+    var ICONO = { bueno: '🟢', aceptable: '🟡', inaceptable: '🔴' };
+    var NOMBRE = { bueno: 'Bueno', aceptable: 'Aceptable', inaceptable: 'Inaceptable' };
+
+    // ---------------- 1. Recorrido ----------------
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var Y = 140, W = 100, H = 54;
+    // Pasos de medir.sh (rama semana-07): 3 compilación y pruebas, 4 PMD y CPD, 5 Checkstyle, 6 SpotBugs, 7 CK, 8 JaCoCo, 9 resumen.
+    var NODOS = [
+      { id: 'comp', t: 'Compilar', u: 'Maven', out: 'target/classes', jdk: 'JDK 21' },
+      { id: 'prue', t: 'Pruebas', u: 'Surefire', out: 'pruebas.log', jdk: 'JDK 21' },
+      { id: 'pmd', t: 'PMD y CPD', u: '7.7.0', out: 'pmd.xml cpd.xml', jdk: 'JDK 21' },
+      { id: 'chk', t: 'Checkstyle', u: '10.21.4', out: 'checkstyle.xml', jdk: 'JDK 21' },
+      { id: 'spb', t: 'SpotBugs', u: '4.9.3', out: 'spotbugs.xml', jdk: 'JDK 21' },
+      { id: 'ck', t: 'CK', u: '0.7.0', out: 'ck-clases.csv', jdk: 'JDK 25+' },
+      { id: 'jac', t: 'JaCoCo', u: '0.8.13', out: 'jacoco.csv', jdk: 'JDK 21' },
+      { id: 'res', t: 'Resumen', u: 'resumir.py', out: 'resumen.csv', jdk: 'Python 3' }
+    ];
+    NODOS.forEach(function (n, i) { n.x = 60 + i * 120; });
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]'), gS = document.querySelector('[data-salidas]');
+    var nodosSvg = {}, flechas = {}, salidas = {};
+    NODOS.forEach(function (n, i) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - W / 2, y: Y - H / 2, width: W, height: H, rx: 10 }));
+      var t = s('text', { x: n.x, y: Y - 4 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: Y + 14, class: 'sub' }); u.textContent = n.u; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+      var j = s('text', { x: n.x, y: Y - H / 2 - 8, class: 'jdk' }); j.textContent = n.jdk; gN.appendChild(j);
+      var gs = s('g', { class: 'salida' });
+      gs.appendChild(s('rect', { x: n.x - 54, y: 222, width: 108, height: 28, rx: 6 }));
+      var ts = s('text', { x: n.x, y: 240 }); ts.textContent = n.out; gs.appendChild(ts);
+      gS.appendChild(gs); salidas[n.id] = gs;
+      gS.appendChild(s('path', { class: 'conector', d: 'M' + n.x + ' ' + (Y + H / 2) + ' V222', stroke: 'var(--borde)', 'stroke-width': '1.5', 'stroke-dasharray': '3 3' }));
+      if (i > 0) {
+        var a = NODOS[i - 1];
+        var f = s('path', { class: 'flecha ida', d: 'M' + (a.x + W / 2) + ' ' + Y + ' H' + (n.x - W / 2 - 2), 'marker-end': 'url(#punta)' });
+        gF.appendChild(f); flechas[n.id] = f;
+      }
+    });
+    // Oracle desechable (solo con --integracion)
+    var gD = s('g', { class: 'nodo docker' });
+    gD.appendChild(s('rect', { x: 120, y: 14, width: 160, height: 46, rx: 10 }));
+    var td = s('text', { x: 200, y: 34 }); td.textContent = 'Oracle en Docker'; gD.appendChild(td);
+    var td2 = s('text', { x: 200, y: 50, class: 'sub' }); td2.textContent = 'puerto 1522'; gD.appendChild(td2);
+    gN.appendChild(gD);
+    var fD = s('path', { class: 'flecha vuelta opcional', d: 'M200 60 V' + (Y - H / 2 - 22), 'marker-end': 'url(#punta)' });
+    gF.appendChild(fD);
+    var rd = s('text', { x: 290, y: 86, class: 'rotulo' }); rd.textContent = 'solo con --integracion'; gF.appendChild(rd);
+
+    function cifras(lista) {
+      return '<div class="cifras">' + lista.map(function (c) { return '<div class="cifra"><b>' + c[0] + '</b><span>' + c[1] + '</span></div>'; }).join('') + '</div>';
+    }
+    // Cifras: proyecto/05-codigo/medicion-antes/resumen.csv y reporte-medicion-antes.md (rama semana-07).
+    var PASOS = [
+      { titulo: 'Compilar con JDK 21', nodo: 'comp', txt: '1',
+        html: '<p>Antes de medir, <code>medir.sh</code> genera las claves de desarrollo si faltan, arma el <em>classpath</em> de cada herramienta con las <strong>versiones fijas</strong> de <code>herramientas/medicion/pom.xml</code> y compila el sistema con <strong>JDK 21</strong> (Spring Boot 4, Java 21).</p>' +
+          '<div class="estado aviso"><span class="icono">⚠️</span><div><strong>El JDK no se toma de tu JAVA_HOME.</strong> El script busca un JDK 21 con <code>JAVA21</code> o <code>/usr/libexec/java_home -v 21</code>. Si no lo encuentra se detiene: «Define JAVA21 con la carpeta de un JDK 21».</div></div>' +
+          cifras([['74', 'clases Java en src/main'], ['2 198', 'líneas de código'], ['2 154', 'líneas de pruebas']]) },
+      { titulo: 'Pruebas: unitarias y, con --integracion, de integración', nodo: 'prue', docker: true, txt: '2',
+        html: '<p>Sin opciones corre <code>./mvnw test</code>: las pruebas unitarias, sin base de datos. Con <code>--integracion</code> levanta un <strong>Oracle desechable en Docker, puerto 1522</strong> (para no tocar tu Oracle del 1521), corre <code>./mvnw verify</code> y lo apaga al terminar. Todo queda en <code>pruebas.log</code>; JaCoCo registra qué líneas se ejecutaron.</p>' +
+          cifras([['104', 'pruebas unitarias'], ['20', 'pruebas de integración'], ['0', 'pruebas fallidas (MC-09 🟢)']]) },
+      { titulo: 'PMD y CPD: complejidad, tamaño y duplicación', nodo: 'pmd', txt: '3',
+        html: '<p>PMD aplica <code>pmd-reglas.xml</code> con los umbrales de reporte en <strong>1</strong> para obtener el inventario completo de cada método y clase (quien decide qué es aceptable es <code>niveles.json</code>, no PMD). CPD busca bloques repetidos de 50 <em>tokens</em> o más.</p>' +
+          cifras([['163', 'métodos medidos'], ['1.3', 'CC promedio'], ['7', 'CC máxima (AuthServiceImpl.registrar)'], ['0', 'métodos con CC > 10 (MC-05 🟢)'], ['1', 'bloque duplicado de 7 líneas'], ['0.32 %', 'densidad de duplicación (MC-07 🟢)']]) },
+      { titulo: 'Checkstyle: umbrales de tamaño y números mágicos', nodo: 'chk', txt: '4',
+        html: '<p>Checkstyle revisa solo umbrales de tamaño y complejidad (<code>checkstyle-reglas.xml</code>). Su regla <code>ClassFanOutComplexity</code>, con máximo 20, es el origen del umbral de CBO.</p>' +
+          cifras([['32', 'avisos'], ['26', 'números mágicos (3600, 2048, 120…)'], ['6', 'avisos de fan-out: las mismas 6 clases con CBO > 20']]) },
+      { titulo: 'SpotBugs: defectos probables en el bytecode', nodo: 'spb', txt: '5',
+        html: '<p>SpotBugs analiza las clases compiladas (no el código fuente) buscando patrones de defectos.</p>' +
+          cifras([['26', 'avisos de prioridad media'], ['0', 'de prioridad alta (MC-12 🟢)'], ['22', 'EI_EXPOSE_REP / EI_EXPOSE_REP2']]) +
+          '<p class="pequeno">Los 22 avisos de exposición de la representación interna están sobre todo en entidades JPA y configuración, donde es el patrón esperado: el inventario los registra como deuda menor.</p>' },
+      { titulo: 'CK con JDK 25+: CBO, WMC y LCOM por clase', nodo: 'ck', txt: '6',
+        html: '<p>CK calcula las métricas de Chidamber y Kemerer por clase y las líneas por método. Es el único paso que necesita un <strong>JDK 25 o superior</strong> (<code>JAVA_CK</code>, la ruta del ejecutable <code>java</code>). Esa exigencia costó +4 h a la tarea T-07.</p>' +
+          cifras([['26', 'CBO máximo'], ['6', 'clases con CBO > 20 (MC-06 🔴, meta ≤ 2)'], ['26', 'WMC máximo (GlobalExceptionHandler)'], ['136', 'LCOM de GlobalExceptionHandler']]) +
+          '<div class="estado error"><span class="icono">🕳️</span><div><strong>Si no hay JDK 25+, CK se omite</strong> y queda <code>ck-omitido.txt</code>. El resumen dirá «0 clases con CBO &gt; 20» y no habrá smells de acoplamiento, cohesión, tamaño de clase ni método largo: no porque no existan, sino porque <strong>no se midieron</strong>.</div></div>' },
+      { titulo: 'JaCoCo: cobertura de las pruebas del paso 2', nodo: 'jac', txt: '7',
+        html: '<p>JaCoCo convierte el registro de ejecución de las pruebas en cobertura de líneas y de ramas. Las clases generadas por MapStruct (<code>*MapperImpl</code>) no se cuentan.</p>' +
+          cifras([['85.8 %', 'líneas (unitarias + integración) 🟢'], ['60.3 %', 'ramas 🟡: no llega a la meta de 70 % (MC-08 parcial)'], ['64.6 % / 48.7 %', 'solo con unitarias']]) },
+      { titulo: 'Resumen: resumir.py aplica niveles.json', nodo: 'res', txt: '✓',
+        html: '<p><code>resumir.py</code> convierte los reportes crudos en CSV legibles y aplica los umbrales de <code>niveles.json</code> para generar el inventario. Los CSV no llevan fecha: <strong>dos mediciones del mismo código producen CSV idénticos</strong>. Iván reprodujo la medición en su equipo con el mismo resultado.</p>' +
+          cifras([['24', 'métricas en resumen.csv'], ['74', 'filas en clases.csv'], ['163', 'filas en metodos.csv'], ['11', 'code smells en smells.csv']]) +
+          '<div class="estado aviso"><span class="icono">🔎</span><div><strong>Lo que ningún paso ve.</strong> El defecto de concurrencia IN-01-D1 (dos cajas venden la última unidad) está en un método de CC 3, 8 líneas y cubierto por las pruebas. Medir no reemplaza inspeccionar.</div></div>' }
+    ];
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    var ordenIds = NODOS.map(function (n) { return n.id; });
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var hasta = ordenIds.indexOf(paso.nodo);
+        ordenIds.forEach(function (id, j) {
+          nodosSvg[id].classList.toggle('activo', j === hasta);
+          nodosSvg[id].classList.toggle('visitado', j < hasta);
+          salidas[id].classList.toggle('activo', j <= hasta);
+          if (flechas[id]) flechas[id].classList.toggle('activa', j <= hasta);
+        });
+        gD.classList.toggle('activo', !!paso.docker);
+        fD.classList.toggle('activa', !!paso.docker);
+        var n = NODOS[hasta];
+        paquete.setAttribute('transform', 'translate(' + (n.x + 40) + ',' + (Y - 30) + ')');
+        circulo.style.fill = paso.nodo === 'ck' ? 'var(--aviso)' : (paso.nodo === 'res' ? 'var(--ok)' : 'var(--acento)');
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // ---------------- 2. Calculadora ----------------
+    // Fragmentos reales: sistema-auditado/sales-backend (rama semana-07, copia de LP2 c74c651).
+    // Valores medidos: proyecto/05-codigo/medicion-antes/metodos.csv (CC y cognitiva de PMD, líneas de CK).
+    var TEXTO = {
+      "crear": "public VentaResponse crear(VentaRequest request, String vendedor) {\n    Venta venta = new Venta();\n    venta.setFecha(LocalDateTime.now());\n    venta.setEstado(EstadoVenta.REGISTRADA);\n    venta.setVendedor(vendedor);\n\n    BigDecimal total = BigDecimal.ZERO;\n    for (DetalleVentaRequest linea : request.detalles()) {\n        ProductoResponse producto = productoService.obtener(linea.productoId());   // 404 si no existe\n        productoService.descontarStock(linea.productoId(), linea.cantidad());     // 409 si no alcanza\n\n        BigDecimal subtotal = producto.precio().multiply(BigDecimal.valueOf(linea.cantidad()));\n\n        DetalleVenta detalle = new DetalleVenta();\n        detalle.setProductoId(producto.id());\n        detalle.setNombreProducto(producto.nombre());\n        detalle.setCantidad(linea.cantidad());\n        detalle.setPrecioUnitario(producto.precio());   // precio vigente, no el que mande el cliente\n        detalle.setSubtotal(subtotal);\n        venta.agregarDetalle(detalle);\n\n        total = total.add(subtotal);\n    }\n    venta.setTotal(total);\n\n    venta = ventaRepository.save(venta);   // cascade = ALL: INSERT de VENTAS y de cada DETALLE_VENTAS\n    log.info(\"Venta registrada id={} vendedor={} lineas={} total={}\", venta.getId(), vendedor,\n            venta.getDetalles().size(), total);\n    return ventaMapper.toResponse(venta);\n}",
+      "typemismatch": "public ResponseEntity<Map<String, Object>> handleTypeMismatch(MethodArgumentTypeMismatchException ex,\n                                                              HttpServletRequest request) {\n    String mensaje = \"El parámetro '\" + ex.getName() + \"' tiene un valor inválido: \" + ex.getValue();\n    Class<?> tipo = ex.getRequiredType();\n    if (tipo == LocalDate.class) {\n        mensaje += \" (formato esperado: yyyy-MM-dd)\";\n    } else if (tipo != null && tipo.isEnum()) {\n        mensaje += \" (valores permitidos: \" + Arrays.toString(tipo.getEnumConstants()) + \")\";\n    }\n    return construir(HttpStatus.BAD_REQUEST, mensaje, request);\n}",
+      "registrar": "public UsuarioResponse registrar(RegistroRequest request) {\n    if (usuarioRepository.existsByUsernameIgnoreCase(request.username())) {\n        throw new ConflictException(\"Ya existe el usuario '\" + request.username() + \"'\");\n    }\n    if (usuarioRepository.existsByEmailIgnoreCase(request.email())) {\n        throw new ConflictException(\"Ya existe un usuario con el correo \" + request.email());\n    }\n    Set<String> pedidos = request.roles().stream().map(String::toUpperCase).collect(Collectors.toSet());\n    List<Rol> roles = rolRepository.findByNombreIn(pedidos);\n    if (roles.size() != pedidos.size()) {\n        Set<String> desconocidos = new TreeSet<>(pedidos);\n        roles.forEach(rol -> desconocidos.remove(rol.getNombre()));\n        throw new SolicitudInvalidaException(\"Rol desconocido: \" + String.join(\", \", desconocidos)\n                + \" (valores permitidos: ADMIN, SUPERVISOR, VENDEDOR)\");\n    }\n\n    Usuario usuario = new Usuario();\n    usuario.setUsername(request.username());\n    usuario.setEmail(request.email());\n    usuario.setNombre(request.nombre());\n    usuario.setPassword(passwordEncoder.encode(request.password()));   // nunca en texto plano\n    usuario.setRoles(new HashSet<>(roles));\n    usuario = usuarioRepository.save(usuario);\n    log.info(\"Usuario registrado username={} roles={}\", usuario.getUsername(), pedidos);\n    return toResponse(usuario);\n}",
+      "inesperado": "public ResponseEntity<Map<String, Object>> handleInesperado(Exception ex, HttpServletRequest request) {\n    if (ex instanceof ErrorResponse conocido) {\n        HttpStatusCode codigo = conocido.getStatusCode();\n        String detalle = conocido.getBody().getDetail();\n        HttpStatus status = HttpStatus.resolve(codigo.value());\n        return construir(status == null ? HttpStatus.INTERNAL_SERVER_ERROR : status,\n                detalle == null ? \"No se pudo procesar la petición\" : detalle, request);\n    }\n    String traza = MDC.get(\"traceId\");\n    log.error(\"Error inesperado en {} {}\", request.getMethod(), request.getRequestURI(), ex);\n    return construir(HttpStatus.INTERNAL_SERVER_ERROR, \"Error interno del servidor\"\n            + (traza == null ? \"\" : \". Código de traza: \" + traza), request);\n}",
+      "stock": "public void descontarStock(Long id, Integer cantidad) {\n    Producto producto = buscarOFallar(id);\n    if (producto.getStock() < cantidad) {\n        throw new StockInsuficienteException(\"Stock insuficiente para \" + producto.getNombre()\n                + \": disponible \" + producto.getStock() + \", solicitado \" + cantidad);\n    }\n    producto.setStock(producto.getStock() - cantidad);\n    log.debug(\"Stock descontado productoId={} cantidad={} nuevoStock={}\", id, cantidad, producto.getStock());\n}"
+    };
+    var FRAGMENTOS = [
+      { id: 'crear', t: 'VentaServiceImpl.crear (registrar una venta)', cod: TEXTO.crear, cc: 2, cog: 1, lin: 24,
+        nota: 'Método largo: es el smell CS-11 (24 líneas > 20). Su complejidad es baja; el problema es el tamaño. Prioridad 6: RF-03 en la semana 8.',
+        ruta: 'ventas/venta/service/VentaServiceImpl.java' },
+      { id: 'typemismatch', t: 'GlobalExceptionHandler.handleTypeMismatch', cod: TEXTO.typemismatch, cc: 4, cog: 3, lin: 11,
+        nota: 'Fíjate en Class<?>: ese signo de interrogación es un comodín de genéricos, no un operador ?: y no suma. La clase entera sí es un problema: concentra 4 de los 11 smells.',
+        ruta: 'exception/GlobalExceptionHandler.java' },
+      { id: 'registrar', t: 'AuthServiceImpl.registrar (CC máxima del sistema)', cod: TEXTO.registrar, cc: 7, cog: 3, lin: 24,
+        nota: 'CC 7, la más alta del sistema: 3 if + 3 throw + 1. Desmarca «Contar throw» y verás 4. También es método largo (CS-10), pero quedó como deuda: casi no cambia.',
+        ruta: 'seguridad/auth/service/AuthServiceImpl.java' },
+      { id: 'inesperado', t: 'GlobalExceptionHandler.handleInesperado', cod: TEXTO.inesperado, cc: 5, cog: 6, lin: 11,
+        nota: 'Tres operadores ?: más un if. Su complejidad cognitiva (6) supera a la ciclomática (5): los ?: anidados dentro de una llamada cuestan más leerlos que contarlos.',
+        ruta: 'exception/GlobalExceptionHandler.java' },
+      { id: 'stock', t: 'ProductoServiceImpl.descontarStock (aquí vive IN-01-D1)', cod: TEXTO.stock, cc: 3, cog: 1, lin: 8,
+        nota: 'Todo en verde… y aquí está el defecto más grave del sistema: lee el stock, lo compara y lo escribe sin bloqueo. Dos ventas simultáneas pueden vender la última unidad dos veces. Las métricas no ven la concurrencia.',
+        ruta: 'catalogo/producto/service/ProductoServiceImpl.java' },
+      { id: 'lab', t: 'Fragmento de laboratorio (inventado, no es del sistema)', cod: [
+        'public BigDecimal descuento(Venta venta, String cupon, int dia) {',
+        '    BigDecimal total = venta.getTotal();',
+        '    if (cupon != null) {',
+        '        switch (cupon) {',
+        '            case "PUENTE10": total = total.multiply(new BigDecimal("0.90")); break;',
+        '            case "PUENTE20": total = total.multiply(new BigDecimal("0.80")); break;',
+        '            default: break;',
+        '        }',
+        '    }',
+        '    for (DetalleVenta d : venta.getDetalles()) {',
+        '        if (d.getCantidad() > 12) {',
+        '            if (dia == 6 || dia == 7) {',
+        '                if (d.getSubtotal().compareTo(new BigDecimal("500")) > 0) {',
+        '                    total = total.subtract(new BigDecimal("15"));',
+        '                }',
+        '            }',
+        '        } else if (d.getCantidad() == 0) {',
+        '            throw new SolicitudInvalidaException("Cantidad 0");',
+        '        }',
+        '    }',
+        '    // Si el descuento deja el total negativo, se cobra cero',
+        '    return total.signum() < 0 ? BigDecimal.ZERO : total;',
+        '}'].join('\n'),
+        nota: 'Inventado para la clase: tiene un switch, ifs anidados en tres niveles y números mágicos. Prueba a extraer el bloque del for a otro método y mira cómo baja la CC.' },
+      { id: 'tuyo', t: 'Escribe o pega tu propio método', cod: '', nota: 'Pega un método de tu proyecto (en Java, o en un lenguaje con sintaxis parecida: JavaScript, TypeScript, C#). Recuerda que es una aproximación: compara con la herramienta real de tu lenguaje.' }
+    ];
+    var selFrag = document.querySelector('[data-frag]');
+    var area = document.querySelector('[data-codigo]');
+    var chkThrow = document.querySelector('[data-throw]');
+    var resultado = document.querySelector('[data-resultado]');
+    var resaltado = document.querySelector('[data-resaltado]');
+    var origen = document.querySelector('[data-origen]');
+    FRAGMENTOS.forEach(function (f) { selFrag.appendChild(el('option', { value: f.id, texto: f.t })); });
+    var CLAVE_COD = 'semana-07-codigo';
+    var fragActual = null;
+
+    // Separa el texto en segmentos de código, texto entre comillas y comentarios.
+    function segmentar(t) {
+      var seg = [], i = 0, ini = 0, n = t.length;
+      function cortar(tipo, fin) { if (i > ini) seg.push({ t: 'c', s: t.slice(ini, i) }); seg.push({ t: tipo, s: t.slice(i, fin) }); i = fin; ini = fin; }
+      while (i < n) {
+        var c = t[i], d = t[i + 1];
+        if (c === '/' && d === '/') { var e = t.indexOf('\n', i); cortar('k', e < 0 ? n : e); }
+        else if (c === '/' && d === '*') { var e2 = t.indexOf('*/', i + 2); cortar('k', e2 < 0 ? n : e2 + 2); }
+        else if (c === '"' || c === '\'') {
+          var j = i + 1;
+          while (j < n && t[j] !== c && t[j] !== '\n') { if (t[j] === '\\') j++; j++; }
+          cortar('s', Math.min(n, j + 1));
+        } else i++;
+      }
+      if (i > ini) seg.push({ t: 'c', s: t.slice(ini, i) });
+      return seg;
+    }
+    var RE = /\b(if|for|while|do|case|catch|throw)\b|&&|\|\||\?|\b\d+(?:\.\d+)?[lLfFdD]?\b/g;
+    function analizar(texto, contarThrow) {
+      var seg = segmentar(texto);
+      // Versión «solo código» (comillas y comentarios en blanco, sin perder los saltos de línea)
+      var soloCodigo = seg.map(function (g) { return g.t === 'c' ? g.s : (g.t === 's' ? g.s.replace(/[^\n]/g, 'x') : g.s.replace(/[^\n]/g, ' ')); }).join('');
+      var dec = { if: 0, for: 0, while: 0, do: 0, case: 0, catch: 0, throw: 0, '&&': 0, '||': 0, '?:': 0 };
+      var magicos = [], orden = 0, html = '';
+      seg.forEach(function (g) {
+        if (g.t !== 'c') { html += esc(g.s); return; }
+        var ult = 0;
+        g.s.replace(RE, function (m, kw, pos) {
+          html += esc(g.s.slice(ult, pos)); ult = pos + m.length;
+          if (/^\d/.test(m)) {
+            var v = parseFloat(m);
+            if (v === 0 || v === 1 || v === 2) { html += esc(m); return m; }
+            magicos.push(m); html += '<mark class="n">' + esc(m) + '</mark>'; return m;
+          }
+          var tipo = kw || m;
+          if (m === '?') {
+            var antes = g.s.slice(0, pos).replace(/\s+$/, '');
+            var prev = antes.slice(-1);
+            if (prev === '<' || prev === ',' || g.s[pos + 1] === '>') { html += esc(m); return m; } // comodín de genéricos
+            tipo = '?:';
+          }
+          if (tipo === 'throw' && !contarThrow) { html += esc(m); return m; }
+          dec[tipo]++; orden++;
+          html += '<mark class="d">' + esc(m) + '<sup>' + orden + '</sup></mark>';
+          return m;
+        });
+        html += esc(g.s.slice(ult));
+      });
+      var cc = 1 + orden;
+      var lineas = soloCodigo.split('\n').filter(function (l) { return l.trim() !== ''; }).length;
+      // Anidamiento de if (como AvoidDeeplyNestedIfStmts de PMD, aproximado: solo bloques con llaves)
+      var pila = [], pendiente = null, maxIf = 0;
+      soloCodigo.replace(/\b(if|else|for|while|do|switch|try|catch|finally)\b|[{}]/g, function (m) {
+        if (m === 'if') { var prof = pila.filter(function (x) { return x === 'if'; }).length + 1; maxIf = Math.max(maxIf, prof); pendiente = 'if'; }
+        else if (m === 'else') pendiente = 'if';
+        else if (m === '{') { pila.push(pendiente || 'otro'); pendiente = null; }
+        else if (m === '}') pila.pop();
+        else pendiente = 'otro';
+        return m;
+      });
+      // Parámetros: el primer «nombre(» que no sea una anotación ni una palabra reservada
+      var params = 0, reParam = /(^|[^@\w.])([A-Za-z_]\w*)\s*\(/g, mm;
+      while ((mm = reParam.exec(soloCodigo))) {
+        if (/^(if|for|while|switch|catch|return|new|throw|synchronized)$/.test(mm[2])) continue;
+        var k = mm.index + mm[0].length, prof2 = 1, ang = 0, actual = '', lista = [];
+        while (k < soloCodigo.length && prof2 > 0) {
+          var ch = soloCodigo[k];
+          if (ch === '(') prof2++; else if (ch === ')') prof2--; else if (ch === '<') ang++; else if (ch === '>') ang--;
+          if (prof2 === 0) break;
+          if (ch === ',' && prof2 === 1 && ang === 0) { lista.push(actual); actual = ''; } else actual += ch;
+          k++;
+        }
+        if (actual.trim()) lista.push(actual);
+        params = lista.filter(function (x) { return x.trim(); }).length;
+        break;
+      }
+      return { cc: cc, dec: dec, lineas: lineas, maxIf: maxIf, params: params, magicos: magicos, html: html };
+    }
+
+    function caja(valor, etiqueta, niv) {
+      return '<div class="caja ' + (niv || '') + '"><b>' + valor + '</b><span>' + etiqueta + '</span>' +
+        (niv ? '<span>' + ICONO[niv] + ' ' + NOMBRE[niv] + '</span>' : '') + '</div>';
+    }
+    function calcular() {
+      var r = analizar(area.value, chkThrow.checked);
+      var f = fragActual;
+      resaltado.innerHTML = r.html || '<span class="pequeno">(sin código)</span>';
+      if (!area.value.trim()) { resultado.innerHTML = '<p class="bajada">Escribe o pega un método para medirlo.</p>'; return; }
+      var nCC = nivel('cc', r.cc), nL = nivel('lineas', r.lineas);
+      var h = '<div class="medida">' + caja(r.cc, 'complejidad ciclomática', nCC) + caja(r.lineas, 'líneas sin blancos ni comentarios', nL) +
+        caja(r.params, 'parámetros') + caja(r.maxIf, 'niveles de if anidados') + '</div>';
+      var partes = Object.keys(r.dec).filter(function (k) { return r.dec[k]; }).map(function (k) { return '<li><code>' + esc(k) + '</code>: ' + r.dec[k] + '</li>'; });
+      h += '<p style="margin:.3rem 0 0"><strong>CC = 1 + ' + (r.cc - 1) + ' decisiones = ' + r.cc + '</strong></p>' + (partes.length ? '<ul class="desglose">' + partes.join('') + '</ul>' : '<p class="pequeno">Sin decisiones: un solo camino.</p>');
+      if (f && f.cc) {
+        var coincide = r.cc === f.cc && chkThrow.checked;
+        h += '<div class="estado ' + (coincide ? 'ok' : 'aviso') + '" style="margin-top:.6rem"><span class="icono">' + (coincide ? '✅' : 'ℹ️') + '</span><div><strong>Medido por las herramientas (metodos.csv)</strong>' +
+          'CC ' + f.cc + ' (PMD) · cognitiva ' + f.cog + ' (PMD) · ' + f.lin + ' líneas (CK). ' +
+          (coincide ? 'Tu cálculo coincide con PMD.' : (chkThrow.checked ? 'Si editaste el código, la cifra cambia.' : 'Sin contar throw la cifra difiere de PMD, que sí lo cuenta.')) +
+          ' CK cuenta las líneas sobre el código que reformatea su analizador: puede diferir en una o dos del conteo de esta página.</div></div>';
+      }
+      // Detector de smells
+      var smells = [];
+      if (nL === 'inaceptable') smells.push(['rojo', '🔴 Método largo', r.lineas + ' líneas > 20 (niveles.json). Entra al inventario. Modificabilidad.']);
+      else if (nL === 'aceptable') smells.push(['aviso', '🟡 Método que crece', r.lineas + ' líneas: entre 11 y 20. Vigilar en la próxima medición.']);
+      if (nCC === 'inaceptable') smells.push(['rojo', '🔴 Alta complejidad', 'CC ' + r.cc + ' > 10 (McCabe; niveles.json). Entra al inventario. Modificabilidad y analizabilidad.']);
+      else if (nCC === 'aceptable') smells.push(['aviso', '🟡 Complejidad en vigilancia', 'CC ' + r.cc + ': entre 6 y 10.']);
+      if (r.maxIf >= 3) smells.push(['aviso', '⚠️ If anidados en ' + r.maxIf + ' niveles', 'Regla AvoidDeeplyNestedIfStmts de pmd-reglas.xml (profundidad 3). Sube la complejidad cognitiva.']);
+      if (r.params >= 5) smells.push(['aviso', '⚠️ Lista larga de parámetros', r.params + ' parámetros (regla ExcessiveParameterList de pmd-reglas.xml, desde 5).']);
+      if (r.magicos.length) smells.push(['aviso', '⚠️ ' + r.magicos.length + ' número(s) mágico(s): ' + esc(r.magicos.join(', ')), 'Checkstyle MagicNumber. En el caso guía son 26 y quedaron como deuda menor.']);
+      if (!smells.length) smells.push(['ok', '🟢 Sin smells a nivel de método', 'Que el método esté en verde no prueba que sea correcto: solo que es fácil de leer y de cambiar.']);
+      h += '<h4 style="margin:.9rem 0 .2rem">Detector de smells</h4><ul class="lista-smells">' + smells.map(function (x) { return '<li class="' + x[0] + '"><strong>' + x[1] + '</strong><br>' + x[2] + '</li>'; }).join('') + '</ul>';
+      if (f && f.nota) h += '<p class="pequeno" style="margin-top:.6rem">💡 ' + esc(f.nota) + '</p>';
+      resultado.innerHTML = h;
+    }
+    function cargar(id) {
+      fragActual = FRAGMENTOS.filter(function (f) { return f.id === id; })[0];
+      area.value = id === 'tuyo' ? Curso.almacen.leer(CLAVE_COD, '') : fragActual.cod;
+      origen.innerHTML = fragActual.ruta ? 'Fuente: <a href="' + REPO + 'sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/' + fragActual.ruta + '" target="_blank" rel="noopener"><code>' + esc(fragActual.ruta.split('/').pop()) + '</code></a> (rama <code>semana-07</code>).' :
+        (id === 'lab' ? 'Fragmento inventado para la clase: no pertenece al sistema auditado.' : 'Lo que escribas aquí se guarda en este navegador.');
+      calcular();
+    }
+    selFrag.addEventListener('change', function () { cargar(selFrag.value); });
+    area.addEventListener('input', function () {
+      if (fragActual && fragActual.id === 'tuyo') Curso.almacen.guardar(CLAVE_COD, area.value);
+      calcular();
+    });
+    chkThrow.addEventListener('change', calcular);
+    cargar('crear');
+
+    // ---------------- 3. Explorador ----------------
+    // Fuente: proyecto/05-codigo/medicion-antes/clases.csv (rama semana-07).
+    // Columnas: clase, paquete, tipo, lineas_codigo, metodos, wmc, cbo, lcom, cobertura_lineas (null = CK o JaCoCo no lo midió).
+    var FILAS = [["CacheConfig","(raíz)","class",42,2,2,8,1,42.9],
+      ["CorsConfig","(raíz)","class",19,1,1,4,0,100.0],
+      ["HelloController","(raíz)","class",10,1,1,2,0,100.0],
+      ["OpenApiConfig","(raíz)","class",26,1,1,7,0,100.0],
+      ["SalesBackendApplication","(raíz)","class",9,1,1,2,0,33.3],
+      ["CategoriaController","catalogo.categoria.controller","class",78,6,6,20,0,100.0],
+      ["CategoriaRequest","catalogo.categoria.dto","",10,null,null,null,null,100.0],
+      ["CategoriaResponse","catalogo.categoria.dto","",3,null,null,null,null,100.0],
+      ["CategoriaResumen","catalogo.categoria.dto","",3,null,null,null,null,100.0],
+      ["Categoria","catalogo.categoria.entity","class",25,0,0,8,0,null],
+      ["CategoriaMapper","catalogo.categoria.mapper","interface",17,4,4,7,6,null],
+      ["CategoriaRepository","catalogo.categoria.repository","interface",7,2,2,1,1,null],
+      ["CategoriaCacheConfig","catalogo.categoria.service","class",36,2,2,9,1,83.3],
+      ["CategoriaService","catalogo.categoria.service","interface",11,5,5,2,10,null],
+      ["CategoriaServiceImpl","catalogo.categoria.service","class",85,6,9,18,0,66.7],
+      ["ProductoController","catalogo.producto.controller","class",92,6,6,25,0,100.0],
+      ["PaginaResponse","catalogo.producto.dto","",10,null,null,null,null,100.0],
+      ["ProductoRequest","catalogo.producto.dto","",20,null,null,null,null,100.0],
+      ["ProductoResponse","catalogo.producto.dto","",6,null,null,null,null,100.0],
+      ["package-info","catalogo.producto.dto","",2,null,null,null,null,null],
+      ["Producto","catalogo.producto.entity","class",35,0,0,11,0,null],
+      ["ProductoMapper","catalogo.producto.mapper","interface",18,3,3,7,3,null],
+      ["ProductoRepository","catalogo.producto.repository","interface",34,8,8,8,28,null],
+      ["ProductoService","catalogo.producto.service","interface",18,10,10,4,45,null],
+      ["ProductoServiceImpl","catalogo.producto.service","class",127,12,17,21,0,64.7],
+      ["package-info","catalogo.producto.service","",2,null,null,null,null,null],
+      ["ConflictException","exception","class",6,1,1,0,0,100.0],
+      ["GlobalExceptionHandler","exception","class",168,17,26,26,136,93.8],
+      ["ResourceNotFoundException","exception","class",6,1,1,0,0,100.0],
+      ["SolicitudInvalidaException","exception","class",6,1,1,0,0,100.0],
+      ["StockInsuficienteException","exception","class",6,1,1,1,0,100.0],
+      ["VentaYaAnuladaException","exception","class",6,1,1,1,0,100.0],
+      ["CorrelationIdFilter","filter","class",34,1,3,6,0,100.0],
+      ["AuthController","seguridad.auth.controller","class",62,4,4,19,0,100.0],
+      ["JwksController","seguridad.auth.controller","class",22,1,1,8,0,100.0],
+      ["LoginRequest","seguridad.auth.dto","",8,null,null,null,null,100.0],
+      ["RefreshRequest","seguridad.auth.dto","",6,null,null,null,null,100.0],
+      ["RegistroRequest","seguridad.auth.dto","",25,null,null,null,null,100.0],
+      ["TokenResponse","seguridad.auth.dto","",4,null,null,null,null,100.0],
+      ["UsuarioResponse","seguridad.auth.dto","",5,null,null,null,null,100.0],
+      ["AuthService","seguridad.auth.service","interface",12,4,4,5,6,null],
+      ["AuthServiceImpl","seguridad.auth.service","class",117,6,11,24,1,56.2],
+      ["JwtService","seguridad.auth.service","class",76,7,7,13,0,100.0],
+      ["AutenticacionConfig","seguridad.config","class",18,1,1,7,0,100.0],
+      ["JsonAccessDeniedHandler","seguridad.config","class",26,1,2,9,0,100.0],
+      ["JsonAuthenticationEntryPoint","seguridad.config","class",25,1,2,9,0,100.0],
+      ["JwtKeyConfig","seguridad.config","class",73,4,7,17,6,100.0],
+      ["JwtProperties","seguridad.config","",12,null,null,null,null,100.0],
+      ["RespuestaErrorJson","seguridad.config","class",27,2,2,4,1,100.0],
+      ["SecurityConfig","seguridad.config","class",88,4,7,19,6,97.8],
+      ["package-info","seguridad","",4,null,null,null,null,null],
+      ["Rol","seguridad.usuario.entity","class",23,0,0,8,0,null],
+      ["Usuario","seguridad.usuario.entity","class",41,0,0,12,0,null],
+      ["RolRepository","seguridad.usuario.repository","interface",8,1,1,2,0,null],
+      ["UsuarioRepository","seguridad.usuario.repository","interface",13,4,4,3,6,null],
+      ["UsuarioDetailsService","seguridad.usuario.service","class",26,1,1,7,0,100.0],
+      ["package-info","ventas","",4,null,null,null,null,null],
+      ["VentaController","ventas.venta.controller","class",100,6,6,26,0,100.0],
+      ["DetalleVentaRequest","ventas.venta.dto","",10,null,null,null,null,100.0],
+      ["DetalleVentaResponse","ventas.venta.dto","",5,null,null,null,null,100.0],
+      ["ProductoVendido","ventas.venta.dto","",5,null,null,null,null,100.0],
+      ["VentaAgregado","ventas.venta.dto","",10,null,null,null,null,100.0],
+      ["VentaReporte","ventas.venta.dto","",5,null,null,null,null,100.0],
+      ["VentaRequest","ventas.venta.dto","",9,null,null,null,null,100.0],
+      ["VentaResponse","ventas.venta.dto","",8,null,null,null,null,100.0],
+      ["VentaResumen","ventas.venta.dto","",7,null,null,null,null,100.0],
+      ["DetalleVenta","ventas.venta.entity","class",38,0,0,11,0,null],
+      ["EstadoVenta","ventas.venta.entity","enum",5,0,0,0,0,100.0],
+      ["Venta","ventas.venta.entity","class",46,1,1,13,0,100.0],
+      ["VentaMapper","ventas.venta.mapper","interface",11,2,2,5,1,null],
+      ["VentaRepository","ventas.venta.repository","interface",66,6,6,11,15,null],
+      ["VentaCacheConfig","ventas.venta.service","class",26,1,1,8,0,100.0],
+      ["VentaService","ventas.venta.service","interface",16,6,6,5,15,null],
+      ["VentaServiceImpl","ventas.venta.service","class",129,9,17,26,6,92.9]];
+    // Smells por clase. Fuente: proyecto/05-codigo/medicion-antes/smells.csv (rama semana-07).
+    var SMELLS = {
+      AuthServiceImpl: ['CS-01 CBO 24', 'CS-10 método largo registrar (24)'],
+      GlobalExceptionHandler: ['CS-02 CBO 26', 'CS-07 LCOM 136', 'CS-08 WMC 26', 'CS-09 duplicado con RespuestaErrorJson (75 tokens)'],
+      ProductoController: ['CS-03 CBO 25'],
+      ProductoServiceImpl: ['CS-04 CBO 21'],
+      VentaController: ['CS-05 CBO 26'],
+      VentaServiceImpl: ['CS-06 CBO 26', 'CS-11 método largo crear (24)'],
+      RespuestaErrorJson: ['CS-09 duplicado con GlobalExceptionHandler']
+    };
+    var CLASES = FILAS.map(function (r) {
+      return { clase: r[0], paquete: r[1], modulo: r[1].split('.')[0], tipo: r[2] || '—', loc: r[3], metodos: r[4], wmc: r[5], cbo: r[6], lcom: r[7], cov: r[8] };
+    });
+    function nivelLcom(c) { return c.tipo === 'class' ? nivel('lcom', c.lcom) : null; }
+    function peorNivel(c) {
+      var ns = [nivel('wmc', c.wmc), nivel('cbo', c.cbo), nivelLcom(c)];
+      if (ns.indexOf('inaceptable') >= 0 || SMELLS[c.clase]) return 'inaceptable';
+      if (ns.indexOf('aceptable') >= 0) return 'aceptable';
+      return c.cbo === null ? null : 'bueno';
+    }
+    var COLS = [
+      ['clase', 'Clase', false], ['paquete', 'Paquete', false], ['tipo', 'Tipo', false], ['loc', 'LOC', true], ['metodos', 'Métodos', true],
+      ['wmc', 'WMC', true], ['cbo', 'CBO', true], ['lcom', 'LCOM', true], ['cov', 'Cobertura %', true], ['smells', 'Smells', false]
+    ];
+    var orden = { col: 'cbo', desc: true };
+    var tabla = document.querySelector('[data-tabla-clases]');
+    var trHead = tabla.querySelector('thead tr'), tbody = tabla.querySelector('tbody');
+    var fBuscar = document.querySelector('[data-f-buscar]'), fModulo = document.querySelector('[data-f-modulo]'), fNivel = document.querySelector('[data-f-nivel]');
+    var fResumen = document.querySelector('[data-f-resumen]');
+    fModulo.appendChild(el('option', { value: '', texto: 'Todos los módulos' }));
+    CLASES.map(function (c) { return c.modulo; }).filter(function (m, i, a) { return a.indexOf(m) === i; }).sort().forEach(function (m) {
+      fModulo.appendChild(el('option', { value: m, texto: m }));
+    });
+    var botonesOrden = {};
+    COLS.forEach(function (c) {
+      var th = el('th', { scope: 'col', class: c[2] ? 'num' : '' });
+      if (c[0] !== 'smells') {
+        var b = el('button', { type: 'button', class: 'orden', texto: c[1] });
+        b.addEventListener('click', function () {
+          if (orden.col === c[0]) orden.desc = !orden.desc; else { orden.col = c[0]; orden.desc = c[2]; }
+          dibujarTabla();
+        });
+        th.appendChild(b); botonesOrden[c[0]] = th;
+      } else th.textContent = c[1];
+      trHead.appendChild(th);
+    });
+    function fmt(v) { return v === null || v === undefined ? '—' : String(v); }
+    function dibujarTabla() {
+      var q = fBuscar.value.trim().toLowerCase(), mod = fModulo.value, niv = fNivel.value;
+      var lista = CLASES.filter(function (c) {
+        if (q && c.clase.toLowerCase().indexOf(q) < 0) return false;
+        if (mod && c.modulo !== mod) return false;
+        var p = peorNivel(c);
+        if (niv === 'rojo' && p !== 'inaceptable') return false;
+        if (niv === 'amarillo' && p !== 'inaceptable' && p !== 'aceptable') return false;
+        if (niv === 'medidas' && c.cbo === null) return false;
+        if (niv === 'sin' && c.cbo !== null) return false;
+        return true;
+      });
+      lista.sort(function (a, b) {
+        var x = a[orden.col], y = b[orden.col];
+        if (x === null || x === undefined) return 1;
+        if (y === null || y === undefined) return -1;
+        var r = typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'es');
+        if (r === 0) r = a.clase.localeCompare(b.clase, 'es');
+        return orden.desc ? -r : r;
+      });
+      Object.keys(botonesOrden).forEach(function (k) {
+        botonesOrden[k].setAttribute('aria-sort', k === orden.col ? (orden.desc ? 'descending' : 'ascending') : 'none');
+      });
+      tbody.innerHTML = '';
+      lista.forEach(function (c) {
+        var tr = el('tr', { class: c.cbo === null ? 'sin-ck' : '' });
+        tr.appendChild(el('th', { scope: 'row', texto: c.clase }));
+        tr.appendChild(el('td', { texto: c.paquete }));
+        tr.appendChild(el('td', { texto: c.tipo }));
+        [['loc'], ['metodos'], ['wmc', nivel('wmc', c.wmc)], ['cbo', nivel('cbo', c.cbo)], ['lcom', nivelLcom(c)]].forEach(function (x) {
+          var n = x[1];
+          tr.appendChild(el('td', { class: 'num' + (n ? ' n-' + n : ''), texto: fmt(c[x[0]]) + (n && n !== 'bueno' ? ' ' + ICONO[n] : ''), title: n ? NOMBRE[n] : '' }));
+        });
+        tr.appendChild(el('td', { class: 'num', texto: fmt(c.cov) }));
+        tr.appendChild(el('td', { class: 'smells', texto: SMELLS[c.clase] ? SMELLS[c.clase].join(' · ') : '' }));
+        tbody.appendChild(tr);
+      });
+      var medidas = lista.filter(function (c) { return c.cbo !== null; }).length;
+      fResumen.textContent = 'Mostrando ' + lista.length + ' de ' + CLASES.length + ' clases (' + medidas + ' medidas por CK). Ordenado por ' +
+        COLS.filter(function (c) { return c[0] === orden.col; })[0][1] + (orden.desc ? ', de mayor a menor.' : ', de menor a mayor.');
+    }
+    [fBuscar, fModulo, fNivel].forEach(function (x) { x.addEventListener('input', dibujarTabla); x.addEventListener('change', dibujarTabla); });
+    dibujarTabla();
+
+    // ---------------- 4. Mapa de calor ----------------
+    var contCalor = document.querySelector('[data-calor]'), selM = document.querySelector('[data-m-metrica]');
+    var leyenda = document.querySelector('[data-leyenda-calor]'), detalle = document.querySelector('[data-detalle-clase]');
+    var ETIQ = { cbo: 'CBO', wmc: 'WMC', lcom: 'LCOM', cov: 'Cobertura de líneas %' };
+    var celdaActiva = null;
+    function nivelDe(c, m) { return m === 'lcom' ? nivelLcom(c) : nivel(m, c[m]); }
+    function mostrarClase(c) {
+      var filas = [['LOC', c.loc, null], ['Métodos', c.metodos, null], ['WMC', c.wmc, nivel('wmc', c.wmc)], ['CBO', c.cbo, nivel('cbo', c.cbo)],
+        ['LCOM', c.lcom, nivelLcom(c)], ['Cobertura de líneas', c.cov === null ? null : c.cov + ' %', null]];
+      var h = '<h3 style="margin-top:0">' + esc(c.clase) + '</h3><p class="pequeno">' + esc(c.paquete) + ' · ' + esc(c.tipo) + '</p>' +
+        '<div class="medida">' + filas.map(function (f) { return caja(fmt(f[1]), f[0], f[2]); }).join('') + '</div>';
+      var sm = SMELLS[c.clase];
+      h += sm ? '<div class="estado error"><span class="icono">🔴</span><div><strong>En el inventario de code smells</strong>' + esc(sm.join(' · ')) + '</div></div>'
+        : '<div class="estado ok"><span class="icono">🟢</span><div><strong>Sin smells en el inventario</strong>Ninguna métrica pasó el nivel aceptable.</div></div>';
+      if (/Controller$/.test(c.clase) && c.cbo > 20) h += '<p class="pequeno" style="margin-top:.5rem">⚖️ Falso positivo parcial: WMC ' + c.wmc + ' (lógica mínima). Buena parte del CBO son anotaciones de Spring, Swagger, Lombok y Jakarta Validation que CK cuenta como dependencias.</p>';
+      if (c.clase === 'GlobalExceptionHandler') h += '<p class="pequeno" style="margin-top:.5rem">LCOM 136 = 17 × 16 / 2: ningún par de sus 17 métodos comparte atributos. Concentra 4 de los 11 smells, y 3 de las 5 correcciones del historial fueron del manejo de errores.</p>';
+      if (c.clase === 'CategoriaController') h += '<p class="pequeno" style="margin-top:.5rem">CBO 20: justo en el límite aceptable. Una dependencia más y entra al inventario.</p>';
+      detalle.innerHTML = h;
+    }
+    function dibujarCalor() {
+      var m = selM.value;
+      leyenda.innerHTML = m === 'cov'
+        ? '<span class="bueno">🟢 ≥ 80 %</span><span class="aceptable">🟡 70–79.9 %</span><span class="inaceptable">🔴 &lt; 70 %</span><span>Sin color: sin dato de JaCoCo</span>'
+        : '<span class="bueno">🟢 Bueno ≤ ' + U[m].bueno + '</span><span class="aceptable">🟡 Aceptable ≤ ' + U[m].aceptable + '</span><span class="inaceptable">🔴 Inaceptable &gt; ' + U[m].aceptable + '</span>' + (m === 'lcom' ? '<span>Sin color: interfaces (LCOM no se evalúa)</span>' : '');
+      contCalor.innerHTML = '';
+      var medidas = CLASES.filter(function (c) { return c.cbo !== null; });
+      var modulos = medidas.map(function (c) { return c.modulo; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).sort();
+      modulos.forEach(function (mod) {
+        var g = el('div', { class: 'calor-grupo' });
+        g.appendChild(el('h4', { texto: mod }));
+        var rej = el('div', { class: 'calor', role: 'group', 'aria-label': 'Clases del módulo ' + mod });
+        medidas.filter(function (c) { return c.modulo === mod; }).sort(function (a, b) { return a.clase.localeCompare(b.clase, 'es'); }).forEach(function (c) {
+          var n = nivelDe(c, m), v = c[m];
+          var b = el('button', { type: 'button', class: 'celda' + (n ? ' ' + n : ''), 'aria-pressed': 'false',
+            'aria-label': c.clase + ': ' + ETIQ[m] + ' ' + fmt(v) + (n ? ', ' + NOMBRE[n] : '') + (SMELLS[c.clase] ? ', en el inventario' : ''), title: c.clase + ' · ' + ETIQ[m] + ' ' + fmt(v) });
+          b.appendChild(el('small', { texto: c.clase }));
+          b.appendChild(el('b', { texto: fmt(v) + (n && n !== 'bueno' ? ' ' + ICONO[n] : '') }));
+          function activar() { if (celdaActiva) celdaActiva.setAttribute('aria-pressed', 'false'); celdaActiva = b; b.setAttribute('aria-pressed', 'true'); mostrarClase(c); }
+          b.addEventListener('mouseenter', activar); b.addEventListener('focus', activar);
+          b.addEventListener('click', function () { activar(); if (window.matchMedia && window.matchMedia('(max-width: 820px)').matches) detalle.scrollIntoView({ block: 'start' }); });
+          rej.appendChild(b);
+        });
+        g.appendChild(rej);
+        contCalor.appendChild(g);
+      });
+    }
+    selM.addEventListener('change', dibujarCalor);
+    dibujarCalor();
+
+    // ---------------- 5. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Cuál es la complejidad ciclomática de un método con un <code>if (a &amp;&amp; b)</code> y un <code>for</code>, contada como PMD?',
+          opciones: ['2', '3', '4', '5'],
+          correcta: 2, explicacion: '1 por el método + 1 por el if + 1 por el && + 1 por el for = 4. Cada operador lógico de una condición abre un camino más.' },
+        { texto: '¿Por qué <code>AuthServiceImpl.registrar</code> mide CC 7 en PMD si solo tiene tres <code>if</code>?',
+          opciones: ['Porque PMD cuenta cada línea del método', 'Porque cuenta las llamadas a repositorios', 'Porque es un método largo', 'Porque PMD 7 también suma cada throw: 1 + 3 if + 3 throw'],
+          correcta: 3, explicacion: 'PMD 7 suma los throw como decisiones. Otras herramientas no lo hacen: compara siempre la misma herramienta y versión.' },
+        { texto: 'Los umbrales de líneas por método, WMC y LCOM del Equipo Faro…',
+          opciones: ['Vienen de la ISO/IEC 25010:2023', 'Son decisión del equipo auditor y el documento lo declara', 'Los fija PMD por defecto', 'Se ajustaron después de medir para que salieran bien'],
+          correcta: 1, explicacion: 'La 25010 dice qué medir, no cuánto es suficiente. Esos tres umbrales son decisión del equipo, declarada en niveles-medicion.md, y se fijaron antes de medir.' },
+        { texto: '¿Qué clase concentra 4 de los 11 code smells del inventario?',
+          opciones: ['VentaServiceImpl', 'VentaController', 'GlobalExceptionHandler', 'AuthServiceImpl'],
+          correcta: 2, explicacion: 'GlobalExceptionHandler: CBO 26, LCOM 136, WMC 26 y el bloque duplicado con RespuestaErrorJson. El historial confirma el foco: 3 de las 5 correcciones fueron del manejo de errores.' },
+        { texto: 'VentaController tiene CBO 26 y WMC 6. ¿Qué decidió el Equipo Faro?',
+          opciones: ['Refactorizarlo primero porque tiene el CBO más alto', 'Subir el umbral de CBO a 26', 'Documentarlo como falso positivo parcial: las anotaciones de Spring inflan el CBO', 'Borrarlo del CSV'],
+          correcta: 2, explicacion: 'Prioridad 1 (impacto 1, esfuerzo 3). El número de CK no se corrige a mano: se interpreta y se documenta.' },
+        { texto: 'Mides sin un JDK 25+ y el resumen dice «clases_cbo_mayor_20: 0». ¿Qué concluyes?',
+          opciones: ['Que CK se omitió: el acoplamiento no se midió (mira ck-omitido.txt)', 'Que no hay problemas de acoplamiento', 'Que el umbral de CBO es demasiado alto', 'Que las pruebas fallaron'],
+          correcta: 0, explicacion: 'Sin CK no hay CBO, WMC, LCOM ni líneas por método. Un cero por falta de medición no es un cero real.' },
+        { texto: 'La cobertura es 85.8 % y descontarStock tiene CC 3. ¿Por qué IN-01-D1 sigue abierto?',
+          opciones: ['Porque la cobertura debería ser 100 %', 'Porque CK no midió esa clase', 'Porque las métricas de código indican mantenibilidad, no corrección: ninguna prueba ejecuta ventas simultáneas', 'Porque es un code smell de prioridad baja'],
+          correcta: 2, explicacion: 'IN-01-D1 es un defecto de corrección funcional que encontró la inspección. No es un smell y no se «refactoriza»: medir no reemplaza inspeccionar.' },
+        { texto: 'Con la fórmula del Equipo Faro, prioridad = impacto × (4 − esfuerzo). ¿Qué prioridad tiene un smell de impacto 3 y esfuerzo 1?',
+          opciones: ['3', '4', '6', '9'],
+          correcta: 3, explicacion: '3 × (4 − 1) = 9: es el caso de CS-09, el bloque duplicado, que se refactoriza primero (RF-01).' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

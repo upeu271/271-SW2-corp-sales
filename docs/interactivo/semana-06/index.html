@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 6 · ISO/IEC 25010: modelo de calidad y priorización · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre cómo el Equipo Faro pasó del contexto de Rosa a un modelo de calidad priorizado, explora las 9 características y 40 subcaracterísticas de la ISO/IEC 25010:2023 con sus cambios frente a 2011, y prioriza tu propio contexto con un comparador por pares que recalcula pesos, ranking, corte del 70 % y sensibilidad.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .pequeno { font-size: .85rem; color: var(--texto-suave); }
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .rotulo.fuerte { fill: var(--texto); font-weight: 700; }
+    .diagrama .rotulo.centro { text-anchor: middle; }
+    .diagrama .punta { fill: var(--texto-suave); }
+    .diagrama .eje { stroke: var(--borde); stroke-width: 1.5; }
+    .diagrama .barra { fill: var(--acento); transform-box: fill-box; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.4, 0, .2, 1), opacity .4s; }
+    .diagrama .barra.fuera { opacity: .3; }
+    .diagrama .valor { font-size: 12px; fill: var(--texto); font-family: var(--fuente); text-anchor: middle; font-weight: 700; transition: opacity .4s; }
+    .diagrama .corte { stroke: var(--error); stroke-width: 2; stroke-dasharray: 6 4; transition: opacity .4s; }
+    .diagrama .corte-texto { fill: var(--error); font-size: 12px; font-weight: 700; font-family: var(--fuente); transition: opacity .4s; }
+    .diagrama .etq { font-size: 11px; fill: var(--texto); font-family: var(--fuente); text-anchor: middle; transition: opacity .4s; }
+    .diagrama .etq.mc { fill: var(--ok); font-weight: 700; }
+    .diagrama .etq.lim { fill: var(--aviso); font-weight: 700; }
+    .diagrama .invisible { opacity: 0; }
+    .rejilla-car { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); margin-bottom: .75rem; }
+    .car { text-align: left; font: inherit; font-size: .9rem; line-height: 1.25; padding: .55rem .6rem; min-height: 74px;
+      border: 1px solid var(--borde); border-left: 5px solid var(--borde); border-radius: 8px; background: var(--superficie); color: var(--texto); cursor: pointer; transition: opacity .3s; }
+    .car:hover { border-color: var(--acento); }
+    .car[aria-pressed="true"] { background: var(--acento-suave); border-color: var(--acento); }
+    .car.entra { border-left-color: var(--ok); }
+    .car small { display: block; font-size: .78rem; color: var(--texto-suave); margin-top: .2rem; }
+    .car .chip { margin-top: .3rem; }
+    .solo-cambios .car:not(.cambio) { opacity: .35; }
+    .subs { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .35rem; }
+    .subs li { border: 1px solid var(--borde); border-radius: 8px; padding: .4rem .6rem; background: var(--superficie); }
+    .subs li.elegida { border-color: var(--ok); }
+    .subs li em { color: var(--texto-suave); font-size: .85rem; }
+    .subs .chip { margin: .2rem .25rem 0 0; }
+    .solo-cambios .subs li:not(.cambio) { opacity: .4; }
+    .barra-herr { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .25rem 0 .75rem; }
+    .filtros { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .filtros button[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); }
+    .lista-pares { display: grid; gap: .55rem; }
+    @media (min-width: 821px) { .lista-pares { max-height: 78vh; overflow-y: auto; padding-right: .3rem; } }
+    fieldset.par { border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .7rem .6rem; margin: 0; background: var(--superficie); }
+    fieldset.par.decidido { border-left: 5px solid var(--acento); }
+    fieldset.par.critico { border-color: var(--aviso); border-left-color: var(--aviso); }
+    fieldset.par legend { font-weight: 600; font-size: .92rem; padding: 0 .25rem; }
+    fieldset.par legend .num { font-family: var(--mono); color: var(--acento); margin-right: .3rem; }
+    fieldset.par .opciones label { font-size: .85rem; padding: .25rem .6rem; }
+    fieldset.par input[type="text"] { width: 100%; margin-top: .45rem; font-size: .88rem; }
+    .nota-par { font-size: .82rem; color: var(--texto-suave); margin: .35rem 0 0; }
+    .nota-par .chip { margin-right: .3rem; }
+    .resultado .tabla td, .resultado .tabla th { padding: .35rem .45rem; font-size: .86rem; }
+    .resultado tbody th { background: transparent; font-weight: 600; }
+    .resultado td.centro { white-space: nowrap; }
+    .resultado tr.entra td:first-child { box-shadow: inset 4px 0 0 var(--ok); }
+    .resultado tr.corte-linea td { border-bottom: 3px dashed var(--error); }
+    .medidor { height: 8px; border-radius: 4px; background: var(--superficie-2); min-width: 60px; overflow: hidden; }
+    .medidor span { display: block; height: 100%; background: var(--acento); transition: width .4s; }
+    tr.fuera .medidor span { background: var(--texto-suave); }
+    .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: .5rem; margin-bottom: .75rem; }
+    .cifra { border: 1px solid var(--borde); border-radius: 10px; padding: .45rem .6rem; background: var(--superficie); }
+    .cifra b { display: block; font-size: 1.3rem; line-height: 1.1; }
+    .cifra span { font-size: .78rem; color: var(--texto-suave); }
+    .enlace-par { font: inherit; background: none; border: 0; padding: 0; color: var(--acento); text-decoration: underline; cursor: pointer; }
+    @media (min-width: 821px) { .detalle-fijo { align-self: start; position: sticky; top: 4.5rem; } }
+    pre.csv { max-height: 260px; overflow: auto; white-space: pre; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Semana 6 · <span data-dato="fecha"></span></span>
+      <h1>ISO/IEC 25010: modelo de calidad y priorización</h1>
+      <p>Nueve características, cuarenta subcaracterísticas y una patrocinadora que no puede pagar todas. Recorre cómo el Equipo Faro pasó del contexto de Rosa a un modelo priorizado, explora la ISO/IEC 25010:2023 con lo que cambió desde 2011 y prioriza tu propio contexto con un comparador por pares que hace lo mismo que <code>priorizar.py</code>.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-06</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Del contexto de Rosa al modelo priorizado, paso a paso</h2>
+      <p class="bajada">Arriba, la cadena de trabajo del Equipo Faro; abajo, cómo cambia el peso de las 9 características en cada paso. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de la priorización (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 960 340" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Del contexto de uso al modelo de calidad priorizado</title>
+            <desc id="svg-desc">Arriba, siete etapas unidas por flechas: contexto de Rosa, modelo ISO/IEC 25010:2023 con 9 características, 36 comparaciones por pares, priorizar.py, corte del 70 %, subcaracterísticas y filas MC-05 a MC-12 de la matriz. Abajo, un gráfico de barras con el peso de cada característica: adecuación funcional 20.8 %, seguridad 19.4 %, fiabilidad 18.1 %, mantenibilidad 13.9 %, eficiencia de desempeño, capacidad de interacción y flexibilidad 8.3 % cada una, compatibilidad y protección 1.4 % cada una. Una línea de corte separa las cuatro primeras, que suman 72.2 %.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="punta" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g data-grafico></g>
+            <g class="paquete" data-paquete transform="translate(116,22)">
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>1</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Explorador ===================== -->
+    <section id="explorador" aria-labelledby="t-explorador">
+      <h2 id="t-explorador">2. Explorador del modelo ISO/IEC 25010:2023</h2>
+      <p class="bajada">9 características y 40 subcaracterísticas con los nombres del glosario del curso (traducción propia; entre paréntesis, el nombre en inglés). Las marcas de cambio siguen el prólogo oficial de la norma resumido en <code>docs/curso/fuentes.md</code> §3.2. El borde verde indica las características que entraron al corte del Equipo Faro.</p>
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="barra-herr">
+            <div class="opciones"><label><input type="checkbox" data-solo-cambios> Resaltar solo lo que cambió respecto a 2011</label></div>
+          </div>
+          <div data-rejilla-car>
+            <div class="rejilla-car" data-caracteristicas role="group" aria-label="Características de la ISO/IEC 25010:2023"></div>
+          </div>
+          <div class="estado aviso"><span class="icono">📦</span><div><strong>¿Y la calidad en uso?</strong>En 2011 estaba dentro de la 25010. La edición 2023 solo trae el modelo del <b>producto</b>: la calidad en uso pasó a la ISO/IEC 25019:2023 (tres características cuyos nombres el curso aún no verificó) y la visión general de los modelos, a la ISO/IEC 25002.</div></div>
+        </div>
+        <div class="tarjeta detalle-fijo" data-detalle-car aria-live="polite" tabindex="-1">
+          <p class="bajada">Elige una característica para ver sus subcaracterísticas, lo que cambió y cómo la usa el Sistema de Ventas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Comparador por pares ===================== -->
+    <section id="comparador" aria-labelledby="t-comparador">
+      <h2 id="t-comparador">3. Comparador por pares: prioriza tu contexto</h2>
+      <p class="bajada">Elige el ganador de cada par (o empate) pensando en <strong>tu</strong> sistema y tu patrocinador. Los pesos, el ranking y el corte del 70 % se recalculan en vivo con la misma regla que <code>priorizar.py</code>: 1 punto al ganador o 0.5 a cada una si empatan, peso = puntos ÷ 36, y en empate de puntos queda primero la que aparece antes en el archivo. Tus decisiones se guardan en este navegador.</p>
+
+      <div class="tarjeta" style="margin-bottom:1rem">
+        <div class="campo" style="margin-bottom:.6rem">
+          <label for="pregunta">Tu pregunta de comparación (la misma para los 36 pares)</label>
+          <input type="text" id="pregunta" data-pregunta placeholder="Ej.: para la directora y sus dos sedes, ¿cuál de las dos importa más?">
+        </div>
+        <div class="barra-herr">
+          <button class="boton primario chico" type="button" data-accion="faro">🔦 Cargar las 36 decisiones del Equipo Faro</button>
+          <button class="boton chico" type="button" data-accion="borrar">Borrar mis decisiones</button>
+          <button class="boton chico" type="button" data-accion="csv" aria-expanded="false" aria-controls="caja-csv">📄 Ver mi CSV para priorizar.py</button>
+        </div>
+        <div id="caja-csv" class="oculto">
+          <p class="pequeno">Copia este texto en <code>proyecto/04-calidad-25010/comparacion-pares.csv</code> (UTF-8, con o sin BOM) y ejecuta <code>python3 herramientas/calidad/priorizar.py proyecto/04-calidad-25010/comparacion-pares.csv proyecto/04-calidad-25010/prioridad-caracteristicas.csv</code>.</p>
+          <pre class="csv" data-csv tabindex="0" aria-label="Contenido del CSV"></pre>
+        </div>
+        <div data-aviso-faro aria-live="polite"></div>
+      </div>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="barra-herr">
+            <span class="pequeno">Mostrar:</span>
+            <div class="filtros" role="group" aria-label="Filtrar pares">
+              <button class="boton chico" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+              <button class="boton chico" type="button" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+              <button class="boton chico" type="button" data-filtro="criticos" aria-pressed="false">⚠ Críticos</button>
+              <button class="boton chico" type="button" data-filtro="distintos" aria-pressed="false">≠ Faro</button>
+            </div>
+          </div>
+          <p class="pequeno" data-filtro-vacio hidden>No hay pares con este filtro.</p>
+          <div class="lista-pares" data-pares></div>
+        </div>
+
+        <div class="tarjeta detalle-fijo resultado">
+          <h3 style="margin-top:0">Ranking en vivo</h3>
+          <div class="cifras" data-cifras aria-live="polite"></div>
+          <div data-estado-calculo aria-live="polite"></div>
+          <div class="tabla-marco" tabindex="0" role="region" aria-label="Ranking de características">
+            <table class="tabla" data-ranking>
+              <thead><tr><th scope="col">#</th><th scope="col">Característica</th><th scope="col" class="centro">Pts</th><th scope="col" class="centro">Peso</th><th scope="col" class="centro">Acum.</th><th scope="col" aria-label="Barra de peso"></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="pequeno">La línea roja discontinua marca el corte: entran las características hasta que el acumulado llega al 70 % o más.</p>
+          <div data-sensibilidad aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Norma: ISO/IEC 25010:2023 (9 características, 40 subcaracterísticas). Los nombres en español son traducción del curso (glosario de fuentes.md) y las descripciones, propias; no se reproduce texto de la norma. La regla de corte del 70 % es una decisión del curso, no de la norma. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 6;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // ---------------- Datos del caso ----------------
+    // Orden de las características: el de proyecto/04-calidad-25010/comparacion-pares.csv (rama semana-06).
+    // priorizar.py desempata por este mismo orden (orden de primera aparición en el archivo).
+    var CAR = ['Adecuación funcional', 'Eficiencia de desempeño', 'Compatibilidad', 'Capacidad de interacción',
+      'Fiabilidad', 'Seguridad', 'Mantenibilidad', 'Flexibilidad', 'Protección'];
+    var CORTA = ['Adecuación', 'Eficiencia', 'Compatib.', 'Interacción', 'Fiabilidad', 'Seguridad', 'Manten.', 'Flexibilidad', 'Protección'];
+    var PARES = [];
+    for (var i = 0; i < CAR.length; i++) for (var j = i + 1; j < CAR.length; j++) PARES.push([i, j]);
+
+    // Decisiones del Equipo Faro: proyecto/04-calidad-25010/comparacion-pares.csv (rama semana-06), validadas con Rosa el 21/04/2027.
+    // 'a' = gana la columna a, 'b' = gana la columna b, 'e' = empate. Razones copiadas tal cual.
+    var FARO = [
+      ['a', 'Una venta mal calculada cuesta más que una venta lenta'],
+      ['a', 'El sistema no convive con otros sistemas de la tienda'],
+      ['a', 'Los vendedores ya aprendieron la interfaz; importa que el total y el stock sean correctos'],
+      ['a', 'Rosa: «prefiero que el sistema se caiga a que cobre mal»'],
+      ['e', 'Cobrar bien y que nadie anule ventas sin permiso pesan igual para Rosa (OE-2 y OE-4 del Charter de SW1)'],
+      ['a', 'El objetivo OE-2 (0 ventas sin stock) es el que motivó el sistema'],
+      ['a', 'Sin corrección no tiene sentido llevarlo a otra tienda'],
+      ['a', 'No hay riesgo físico para personas'],
+      ['a', 'Tres cajas en hora punta exigen respuesta rápida; no hay integraciones'],
+      ['e', 'Rapidez del sistema y rapidez del vendedor apuntan al mismo objetivo OE-1 (venta en ≤ 1 min)'],
+      ['b', 'Una caja caída detiene la venta; una caja lenta no'],
+      ['b', 'Hay anulaciones y roles; una brecha cuesta más que unos segundos'],
+      ['b', 'La segunda tienda exigirá cambios; el sistema hoy responde rápido'],
+      ['e', 'Escalar a dos tiendas es a la vez tema de capacidad y de flexibilidad'],
+      ['a', 'No hay riesgo físico'],
+      ['b', 'Los vendedores usan el sistema todo el día; no hay otros sistemas con los que convivir'],
+      ['b', 'Sin integraciones, la compatibilidad casi no se ejerce'],
+      ['b', 'Ídem'],
+      ['b', 'Ídem'],
+      ['b', 'La segunda tienda se instalará en otro equipo'],
+      ['e', 'Ninguna de las dos se ejerce en este contexto'],
+      ['b', 'La interfaz ya pasó pruebas de usabilidad en SW1 (RNF-04)'],
+      ['b', 'Las anulaciones sin control afectan el dinero de la tienda'],
+      ['b', 'El problema de Rosa es crecer, no aprender a usar el sistema'],
+      ['e', 'Una tienda nueva necesita tanto instalar el sistema como capacitar vendedores'],
+      ['a', 'No hay riesgo físico'],
+      ['e', 'Una caída y una anulación indebida cuestan parecido en una tienda pequeña'],
+      ['a', 'Primero debe funcionar todos los días'],
+      ['a', 'Ídem'],
+      ['a', 'No hay riesgo físico'],
+      ['a', 'Las 5 correcciones del historial no tocaron la seguridad, pero hay una clave privada versionada en LP2'],
+      ['a', 'Ídem'],
+      ['a', 'No hay riesgo físico'],
+      ['a', 'Para la segunda tienda habrá que cambiar el código antes de instalarlo'],
+      ['a', 'No hay riesgo físico'],
+      ['a', 'No hay riesgo físico']
+    ];
+
+    // ---------------- Cálculo (misma regla que herramientas/calidad/priorizar.py) ----------------
+    function calcular(dec) {
+      var pts = CAR.map(function () { return 0; });
+      dec.forEach(function (g, k) {
+        var p = PARES[k];
+        if (g === 'a') pts[p[0]] += 1;
+        else if (g === 'b') pts[p[1]] += 1;
+        else if (g === 'e') { pts[p[0]] += 0.5; pts[p[1]] += 0.5; }
+      });
+      var orden = CAR.map(function (_, i) { return i; }).sort(function (x, y) { return (pts[y] - pts[x]) || (x - y); });
+      var acum = 0, filas = [], entran = [];
+      orden.forEach(function (c) {
+        var peso = 100 * pts[c] / PARES.length;
+        var antes = acum;
+        acum += peso;
+        var entra = antes < 70 - 1e-9 && pts[c] > 0;
+        if (entra) entran.push(c);
+        filas.push({ c: c, pts: pts[c], peso: peso, acum: acum, entra: entra });
+      });
+      var acumCorte = 0;
+      filas.forEach(function (f) { if (f.entra) acumCorte = f.acum; });
+      return { filas: filas, entran: entran, acumCorte: acumCorte, completo: dec.every(function (g) { return g === 'a' || g === 'b' || g === 'e'; }) };
+    }
+    function conjunto(r) { return r.entran.slice().sort().join(','); }
+    function f1(x) { return x.toFixed(1); }
+    function ptsTxt(x) { return String(x); }
+
+    var resFaro = calcular(FARO.map(function (x) { return x[0]; }));
+
+    // ---------------- 1. Recorrido ----------------
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, texto) {
+      var n = document.createElementNS(svgNS, tag);
+      Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (texto != null) n.textContent = texto;
+      return n;
+    }
+    var NY = 52, NW = 112, NH = 56;
+    var NODOS = [
+      { t: 'Contexto', u: 'Rosa · 3 cajas' },
+      { t: '25010:2023', u: '9 características' },
+      { t: 'Pares', u: '36 decisiones' },
+      { t: 'priorizar.py', u: 'pesos y ranking' },
+      { t: 'Corte 70 %', u: '4 entran' },
+      { t: 'Subcaract.', u: '12 elegidas' },
+      { t: 'Matriz', u: 'MC-05 a MC-12' }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]'), gG = document.querySelector('[data-grafico]');
+    var nodosSvg = [], flechas = [];
+    NODOS.forEach(function (n, k) {
+      n.x = 72 + k * 136;
+      var g = s('g', { class: 'nodo' });
+      g.appendChild(s('rect', { x: n.x - NW / 2, y: NY - NH / 2, width: NW, height: NH, rx: 10 }));
+      g.appendChild(s('text', { x: n.x, y: NY - 3 }, n.t));
+      g.appendChild(s('text', { x: n.x, y: NY + 15, class: 'sub' }, n.u));
+      gN.appendChild(g); nodosSvg.push(g);
+      if (k > 0) {
+        var f = s('path', { class: 'flecha ida', d: 'M' + (n.x - 136 + NW / 2) + ' ' + NY + ' H' + (n.x - NW / 2 - 2), 'marker-end': 'url(#punta)' });
+        gF.appendChild(f); flechas.push(f);
+      }
+    });
+    // Gráfico de barras: escala 25 % = 120 px
+    var BASE = 292, ESC = 120 / 25, X0 = 150, PASO = 84, BW = 52;
+    gG.appendChild(s('line', { class: 'eje', x1: 110, y1: BASE, x2: 900, y2: BASE }));
+    gG.appendChild(s('text', { x: 24, y: 128, class: 'rotulo fuerte' }, 'Peso de cada característica'));
+    var tInfo = s('text', { x: 24, y: 146, class: 'rotulo' }, '');
+    gG.appendChild(tInfo);
+    // Posición en el gráfico: orden del ranking del Equipo Faro
+    var barras = {}, valores = {}, etiquetas = {}, extras = {};
+    resFaro.filas.forEach(function (f, k) {
+      var x = X0 + k * PASO;
+      var b = s('rect', { class: 'barra', x: x - BW / 2, y: BASE - 25 * ESC, width: BW, height: 25 * ESC, rx: 4 });
+      b.style.transform = 'scaleY(0)';
+      gG.appendChild(b); barras[f.c] = b;
+      var v = s('text', { class: 'valor invisible', x: x, y: BASE - 4 }, ''); gG.appendChild(v); valores[f.c] = v;
+      var e = s('text', { class: 'etq', x: x, y: BASE + 16 }, CORTA[f.c]); gG.appendChild(e); etiquetas[f.c] = e;
+      var ex = s('text', { class: 'etq invisible', x: x, y: BASE + 31 }, ''); gG.appendChild(ex); extras[f.c] = ex;
+    });
+    var xCorte = X0 + 3.5 * PASO;
+    var lCorte = s('line', { class: 'corte invisible', x1: xCorte, y1: 118, x2: xCorte, y2: BASE + 4 });
+    var tCorte = s('text', { class: 'corte-texto invisible', x: xCorte + 6, y: 130 }, 'Corte: 72.2 % ≥ 70 %');
+    gG.appendChild(lCorte); gG.appendChild(tCorte);
+
+    var SUBS_FARO = { 0: '2 subc. · MC-10', 5: '3 subc. · MC-11 y 12', 4: '2 subc. · MC-09', 6: '5 subc. · MC-05 a 08' };
+
+    function pintarBarras(modo) {
+      resFaro.filas.forEach(function (f, k) {
+        var b = barras[f.c], v = valores[f.c], ex = extras[f.c];
+        var peso = modo === 'igual' ? 100 / 9 : (modo === 'cero' ? 0 : f.peso);
+        var alto = peso * ESC;
+        b.style.transform = 'scaleY(' + (peso / 25) + ')';
+        v.setAttribute('y', BASE - alto - 5);
+        v.textContent = modo === 'cero' ? '' : f1(peso) + ' %';
+        v.classList.toggle('invisible', modo === 'cero');
+        b.classList.remove('fuera');
+        ex.classList.add('invisible'); ex.classList.remove('mc', 'lim');
+      });
+    }
+    function marcarCorte(ver) {
+      lCorte.classList.toggle('invisible', !ver); tCorte.classList.toggle('invisible', !ver);
+      resFaro.filas.forEach(function (f) { barras[f.c].classList.toggle('fuera', ver && !f.entra); });
+    }
+    function extrasDe(fn, clase) {
+      resFaro.filas.forEach(function (f) {
+        var t = fn(f);
+        extras[f.c].textContent = t || '';
+        extras[f.c].classList.toggle('invisible', !t);
+        if (clase) extras[f.c].classList.add(clase);
+      });
+    }
+
+    function dato(t) { return '<span class="chip acento">' + t + '</span>'; }
+    var PASOS = [
+      { titulo: 'El contexto de uso: lo que Rosa necesita', nodo: 0, barras: 'igual',
+        info: ['Sin contexto, todas las', 'características parecen iguales'],
+        html: '<p>El modelo empieza por quién usa el sistema y qué viene: una tienda con ' + dato('3 cajas') + ' ' + dato('4 vendedores') + ' y una gerente, Rosa, que quiere abrir una <strong>segunda tienda</strong> a fines de 2027.</p><p>La pregunta que el Equipo Faro usará 36 veces: <em>«para Rosa y su segunda tienda, ¿cuál de las dos importa más?»</em></p>' },
+      { titulo: 'El modelo de referencia: 9 características', nodo: 1, barras: 'igual',
+        info: ['Sin priorizar, cada una', 'valdría 1/9 = 11.1 %'],
+        html: '<p>La ISO/IEC 25010:2023 divide la calidad del producto en <strong>9 características</strong> y <strong>40 subcaracterísticas</strong>. Medir todas con el mismo esfuerzo es caro y diluye la atención: si nadie prioriza, cada una pesa lo mismo.</p><p class="pequeno">La calidad en uso no está aquí: pasó a la ISO/IEC 25019:2023. Explora el modelo completo en la sección 2.</p>' },
+      { titulo: '36 comparaciones por pares, con razón', nodo: 2, barras: 'igual',
+        info: ['36 pares: 30 con ganador', 'y 6 empates'],
+        html: '<p>En lugar de discutir las nueve a la vez, el equipo las comparó de <strong>dos en dos</strong>: 9 × 8 / 2 = 36 pares. En cada uno, una gana (1 punto) o empatan (0.5 cada una), y la razón queda escrita en <code>comparacion-pares.csv</code>.</p><div class="estado ok"><span class="icono">🗣️</span><div><strong>Adecuación funcional frente a fiabilidad</strong>Ganó la adecuación funcional. Razón: Rosa, «prefiero que el sistema se caiga a que cobre mal».</div></div>' },
+      { titulo: 'priorizar.py calcula los pesos', nodo: 3, barras: 'real',
+        info: ['peso = puntos ÷ 36', '7.5 ÷ 36 = 20.8 %'],
+        html: '<p>El script suma los puntos y calcula <strong>peso = puntos ÷ 36</strong>. Adecuación funcional suma 7.5 (ganó 7 y empató 1): 20.8 %. Seguridad, 7 (19.4 %); fiabilidad, 6.5 (18.1 %); mantenibilidad, 5 (13.9 %).</p><pre><code>python3 herramientas/calidad/priorizar.py \\\n  proyecto/04-calidad-25010/comparacion-pares.csv /tmp/prioridad-s06.csv</code></pre><p class="pequeno">La salida es idéntica al <code>prioridad-caracteristicas.csv</code> versionado: el ranking sale del script, no de una hoja editada a mano.</p>' },
+      { titulo: 'La regla de corte del 70 %', nodo: 4, barras: 'real', corte: true,
+        info: ['20.8 → 40.3 → 58.3 →', '72.2 %: entran 4'],
+        html: '<p>Se suman los pesos en orden hasta llegar al <strong>70 %</strong>: 20.8 → 40.3 → 58.3 → <strong>72.2 %</strong>. Entran <strong>4 características</strong>. Eficiencia de desempeño, capacidad de interacción y flexibilidad empatan en 8.3 % y quedan fuera; compatibilidad y protección, con 1.4 %, también.</p><div class="estado aviso"><span class="icono">⚖️</span><div><strong>Un corte frágil</strong>72.2 % está a solo 2.2 puntos del umbral, menos de lo que vale un par (2.8 %). Basta que una de las cuatro primeras pierda un punto para que entre una quinta. Pruébalo en el comparador (sección 3).</div></div>' },
+      { titulo: 'De características a subcaracterísticas', nodo: 5, barras: 'real', corte: true, extras: 'subs',
+        info: ['12 subcaracterísticas', 'con una pregunta cada una'],
+        html: '<p>Cada característica que entró baja a subcaracterísticas con una <strong>pregunta sobre el Sistema de Ventas</strong>: 2 de adecuación funcional, 3 de seguridad, 2 de fiabilidad y 5 de mantenibilidad (12 en total).</p><ul><li><strong>Corrección funcional:</strong> ¿calcula bien totales y stock, también con ventas simultáneas?</li><li><strong>Responsabilidad:</strong> ¿queda registrado quién anuló cada venta?</li><li><strong>Tolerancia a fallos:</strong> ¿un error deja la venta a medias?</li><li><strong>Modularidad:</strong> ¿un cambio en una clase obliga a cambiar muchas?</li></ul>' },
+      { titulo: 'De preguntas a métricas y filas de la matriz', nodo: 6, barras: 'real', corte: true, extras: 'mc',
+        info: ['8 de 12 preguntas', 'terminan en una fila MC'],
+        html: '<p>Ocho preguntas terminan en una <strong>métrica</strong> con meta e instrumento: las filas <strong>MC-05 a MC-12</strong> de la matriz de calidad. Las otras cuatro (completitud funcional, responsabilidad y tolerancia a fallos, con evidencia manual en la semana 9; analizabilidad, sin meta) no tienen fila propia. Ninguna fila mide una característica que quedó fuera del corte.</p><div class="tabla-marco"><table class="tabla"><thead><tr><th scope="col">Fila</th><th scope="col">Subcaracterística</th><th scope="col">Métrica · meta</th></tr></thead><tbody>' +
+          '<tr><td>MC-05</td><td>Modificabilidad</td><td>Métodos con complejidad ciclomática &gt; 10 · 0</td></tr>' +
+          '<tr><td>MC-06</td><td>Modularidad</td><td>Clases con CBO &gt; 20 · ≤ 2</td></tr>' +
+          '<tr><td>MC-07</td><td>Reusabilidad</td><td>Densidad de código duplicado · &lt; 3 %</td></tr>' +
+          '<tr><td>MC-08</td><td>Capacidad de prueba</td><td>Cobertura de líneas / ramas · ≥ 80 % / ≥ 70 %</td></tr>' +
+          '<tr><td>MC-09</td><td>Ausencia de fallos</td><td>Pruebas automatizadas que fallan · 0</td></tr>' +
+          '<tr><td>MC-10</td><td>Corrección funcional</td><td>Defectos mayores abiertos en reglas de negocio · 0 (hoy en rojo: IN-01-D1)</td></tr>' +
+          '<tr><td>MC-11</td><td>Confidencialidad</td><td>Secretos versionados en el repositorio · 0</td></tr>' +
+          '<tr><td>MC-12</td><td>Integridad</td><td>Advertencias SpotBugs de prioridad alta · 0</td></tr></tbody></table></div>' },
+      { titulo: 'Lo que queda fuera se declara, no se esconde', nodo: 6, barras: 'real', corte: true, extras: 'lim',
+        info: ['Fuera del corte:', 'limitaciones del informe'],
+        html: '<p>Las cinco características que no entraron no desaparecen: quedan como <strong>limitaciones</strong> en el §3 del modelo.</p><ul><li>Sin pruebas de carga, la <strong>eficiencia de desempeño</strong> queda fuera aunque la segunda tienda la vuelva más importante: se recomienda evaluarla después.</li><li>La <strong>capacidad de interacción</strong> ya se probó con usuarios en SW1 (RNF-04).</li><li>Solo el backend tiene métricas de código; el frontend se revisa con checklist en la semana 14.</li><li>Las métricas de mantenibilidad son <strong>indicadores</strong>: un CBO alto es una señal, no un defecto.</li></ul><p>Modelo v1.0 del 21/04/2027: elaborado por Iván, revisado por Helena, validado con Rosa.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        nodosSvg.forEach(function (g, k) {
+          g.classList.toggle('activo', k === paso.nodo);
+          g.classList.toggle('visitado', k < paso.nodo);
+        });
+        flechas.forEach(function (f, k) { f.classList.toggle('activa', k + 1 <= paso.nodo); });
+        pintarBarras(paso.barras);
+        marcarCorte(!!paso.corte);
+        if (paso.extras === 'subs') extrasDe(function (f) { return SUBS_FARO[f.c] ? SUBS_FARO[f.c].split(' · ')[0] : ''; }, 'mc');
+        if (paso.extras === 'mc') extrasDe(function (f) { return SUBS_FARO[f.c] ? SUBS_FARO[f.c].split(' · ')[1] : ''; }, 'mc');
+        if (paso.extras === 'lim') extrasDe(function (f) { return f.entra ? '' : 'limitación'; }, 'lim');
+        tInfo.textContent = paso.info[0] + ' ' + paso.info[1];
+        var n = NODOS[paso.nodo];
+        paquete.setAttribute('transform', 'translate(' + (n.x + 44) + ',' + (NY - 30) + ')');
+        circulo.style.fill = paso.extras === 'lim' ? 'var(--aviso)' : (paso.corte ? 'var(--ok)' : 'var(--acento)');
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = String(i + 1);
+      }
+    });
+
+    // ---------------- 2. Explorador del modelo ----------------
+    // Fuente: docs/curso/fuentes.md §3.1 (nombres en inglés), §3.2 (cambios frente a 2011) y glosario (nombres en español).
+    // Uso en el caso: proyecto/04-calidad-25010/modelo-calidad.md §2 (rama semana-06).
+    var MODELO = [
+      { n: 'Adecuación funcional', en: 'Functional suitability', q: '¿Hace lo que debe, completo y correcto?',
+        subs: [['completitud funcional', 'Functional completeness'], ['corrección funcional', 'Functional correctness'], ['pertinencia funcional', 'Functional appropriateness']],
+        sv: '¿Calcula bien totales y stock, también con ventas simultáneas? ¿Cubre los 13 RF de la línea base?',
+        faro: { 'completitud funcional': '— (evidencia manual)', 'corrección funcional': 'MC-10' } },
+      { n: 'Eficiencia de desempeño', en: 'Performance efficiency', q: '¿Responde a tiempo con los recursos que tiene?',
+        subs: [['comportamiento temporal', 'Time behaviour'], ['utilización de recursos', 'Resource utilization'], ['capacidad', 'Capacity']],
+        sv: '¿Las 3 cajas responden rápido en hora punta? Fuera del corte: sin pruebas de carga (excluidas en el Charter).' },
+      { n: 'Compatibilidad', en: 'Compatibility', q: '¿Convive e intercambia información con otros sistemas?',
+        subs: [['coexistencia', 'Co-existence'], ['interoperabilidad', 'Interoperability']],
+        sv: '«El sistema no convive con otros sistemas de la tienda»: sin integraciones, casi no se ejerce.' },
+      { n: 'Capacidad de interacción', en: 'Interaction capability', q: '¿Las personas pueden usarlo bien, aprenderlo y no equivocarse?',
+        cambio: ['Renombrada: en 2011 era usabilidad (usability)'],
+        subs: [['reconocibilidad de adecuación', 'Appropriateness recognizability'], ['aprendizaje', 'Learnability'], ['operabilidad', 'Operability'],
+          ['protección contra errores del usuario', 'User error protection'],
+          ['involucramiento del usuario', 'User engagement', 'Reemplaza a la estética de la interfaz de usuario de 2011'],
+          ['inclusividad', 'Inclusivity', 'Nueva en 2023; con la asistencia al usuario, sale de dividir la accesibilidad de 2011'],
+          ['asistencia al usuario', 'User assistance', 'Sale de dividir la accesibilidad de 2011'],
+          ['autodescriptividad', 'Self-descriptiveness', 'Nueva en 2023']],
+        sv: 'Los vendedores ya aprendieron la interfaz; pasó pruebas de usabilidad en SW1 (RNF-04).' },
+      { n: 'Fiabilidad', en: 'Reliability', q: '¿Funciona sin fallar, está disponible y se recupera?',
+        subs: [['ausencia de fallos', 'Faultlessness', 'Reemplaza a la madurez (maturity) de 2011'], ['disponibilidad', 'Availability'], ['tolerancia a fallos', 'Fault tolerance'], ['recuperabilidad', 'Recoverability']],
+        sv: '«Una caja caída detiene la venta; una caja lenta no.» ¿Un error deja la venta a medias?',
+        faro: { 'ausencia de fallos': 'MC-09', 'tolerancia a fallos': '— (evidencia manual)' } },
+      { n: 'Seguridad', en: 'Security', q: '¿Protege la información y deja rastro de quién hizo qué?',
+        subs: [['confidencialidad', 'Confidentiality'], ['integridad', 'Integrity'], ['no repudio', 'Non-repudiation'], ['responsabilidad (rendición de cuentas)', 'Accountability'], ['autenticidad', 'Authenticity'], ['resistencia', 'Resistance', 'Nueva en 2023']],
+        sv: 'Hay anulaciones y roles; «hay una clave privada versionada en LP2». ¿Queda registrado quién anuló cada venta?',
+        faro: { 'confidencialidad': 'MC-11', 'integridad': 'MC-12', 'responsabilidad (rendición de cuentas)': '— (evidencia manual)' } },
+      { n: 'Mantenibilidad', en: 'Maintainability', q: '¿Se puede entender, cambiar y probar sin romperlo?',
+        subs: [['modularidad', 'Modularity'], ['reusabilidad', 'Reusability'], ['analizabilidad', 'Analysability'], ['modificabilidad', 'Modifiability'], ['capacidad de prueba', 'Testability']],
+        sv: '«Para la segunda tienda habrá que cambiar el código antes de instalarlo.»',
+        faro: { 'modularidad': 'MC-06', 'reusabilidad': 'MC-07', 'analizabilidad': '— (sin meta)', 'modificabilidad': 'MC-05', 'capacidad de prueba': 'MC-08' } },
+      { n: 'Flexibilidad', en: 'Flexibility', q: '¿Se adapta, crece, se instala o se reemplaza en otro entorno?',
+        cambio: ['Renombrada: en 2011 era portabilidad (portability)'],
+        subs: [['adaptabilidad', 'Adaptability'], ['escalabilidad', 'Scalability', 'Nueva en 2023'], ['instalabilidad', 'Installability'], ['reemplazabilidad', 'Replaceability']],
+        sv: '«La segunda tienda se instalará en otro equipo.» Fuera del corte por 8.3 %.' },
+      { n: 'Protección', en: 'Safety', q: '¿Evita poner en peligro a personas, bienes o el entorno?',
+        cambio: ['Característica nueva en 2023, con sus 5 subcaracterísticas'],
+        subs: [['restricción operativa', 'Operational constraint', 'Nueva en 2023'], ['identificación de riesgos', 'Risk identification', 'Nueva en 2023'], ['a prueba de fallos', 'Fail safe', 'Nueva en 2023'], ['advertencia de peligro', 'Hazard warning', 'Nueva en 2023'], ['integración segura', 'Safe integration', 'Nueva en 2023']],
+        sv: '«No hay riesgo físico para personas.» No confundir con seguridad (security), que protege la información.' }
+    ];
+    var pesoFaro = {};
+    resFaro.filas.forEach(function (f, k) { pesoFaro[f.c] = { peso: f.peso, pos: k + 1, entra: f.entra }; });
+
+    var contCar = document.querySelector('[data-caracteristicas]');
+    var detalleCar = document.querySelector('[data-detalle-car]');
+    var rejillaCar = document.querySelector('[data-rejilla-car]');
+    var botonesCar = MODELO.map(function (c, i) {
+      var cambia = !!c.cambio || c.subs.some(function (s2) { return s2[2]; });
+      var pf = pesoFaro[i];
+      var b = el('button', { type: 'button', class: 'car' + (pf.entra ? ' entra' : '') + (cambia ? ' cambio' : ''), 'aria-pressed': 'false',
+        'aria-label': c.n + ', ' + c.subs.length + ' subcaracterísticas' + (cambia ? ', con cambios respecto a 2011' : '') + (pf.entra ? ', en el corte del Equipo Faro' : '') });
+      b.appendChild(el('strong', { texto: c.n }));
+      b.appendChild(el('small', { texto: c.en + ' · ' + c.subs.length + ' subc.' }));
+      if (c.cambio) b.appendChild(el('span', { class: 'chip aviso', texto: /nueva/i.test(c.cambio[0]) ? '★ Nueva' : '↻ Renombrada' }));
+      else if (cambia) b.appendChild(el('span', { class: 'chip aviso', texto: 'Δ subcaract.' }));
+      b.addEventListener('click', function () {
+        mostrarCar(i);
+        if (window.matchMedia && window.matchMedia('(max-width: 820px)').matches) detalleCar.scrollIntoView({ block: 'start' });
+      });
+      contCar.appendChild(b);
+      return b;
+    });
+    function mostrarCar(i) {
+      var c = MODELO[i], pf = pesoFaro[i];
+      botonesCar.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      var h = '<h3 style="margin-top:0">' + esc(c.n) + '</h3><p class="pequeno"><em>' + esc(c.en) + '</em> · ' + c.subs.length + ' subcaracterísticas</p>' +
+        '<p><strong>Qué pregunta:</strong> ' + esc(c.q) + '</p>';
+      if (c.cambio) h += '<div class="estado aviso"><span class="icono">↻</span><div><strong>Cambio respecto a 2011</strong>' + esc(c.cambio[0]) + '</div></div>';
+      h += '<ul class="subs">' + c.subs.map(function (s2) {
+        var mc = c.faro && c.faro[s2[0]];
+        return '<li class="' + (s2[2] ? 'cambio ' : '') + (mc ? 'elegida' : '') + '"><strong>' + esc(s2[0]) + '</strong> <em>(' + esc(s2[1]) + ')</em><br>' +
+          (s2[2] ? '<span class="chip aviso">' + esc(s2[2]) + '</span>' : '') +
+          (mc ? '<span class="chip ok">Equipo Faro → ' + mc + '</span>' : '') + '</li>';
+      }).join('') + '</ul>';
+      h += '<div class="estado ' + (pf.entra ? 'ok' : 'aviso') + '" style="margin-top:.75rem"><span class="icono">' + (pf.entra ? '✅' : '➖') + '</span><div><strong>En el Sistema de Ventas: puesto ' + pf.pos + ' · ' + f1(pf.peso) + ' % · ' + (pf.entra ? 'entra al corte' : 'fuera del corte (limitación)') + '</strong>' + esc(c.sv) + '</div></div>';
+      detalleCar.innerHTML = h;
+    }
+    document.querySelector('[data-solo-cambios]').addEventListener('change', function (e) {
+      rejillaCar.classList.toggle('solo-cambios', e.target.checked);
+      detalleCar.classList.toggle('solo-cambios', e.target.checked);
+    });
+
+    // ---------------- 3. Comparador por pares ----------------
+    var CLAVE = 's06-pares';
+    var estado = Curso.almacen.leer(CLAVE, null);
+    if (!estado || !estado.dec || estado.dec.length !== PARES.length) estado = { dec: PARES.map(function () { return ''; }), raz: PARES.map(function () { return ''; }), pregunta: '', faro: false };
+    function guardar() { Curso.almacen.guardar(CLAVE, estado); }
+
+    var contPares = document.querySelector('[data-pares]');
+    var inPregunta = document.querySelector('[data-pregunta]');
+    inPregunta.value = estado.pregunta || '';
+    inPregunta.addEventListener('input', function () { estado.pregunta = inPregunta.value; guardar(); });
+
+    function nombreGanador(k, g) { return g === 'a' ? CAR[PARES[k][0]] : g === 'b' ? CAR[PARES[k][1]] : g === 'e' ? 'empate' : ''; }
+    function num(k) { return 'P' + String(k + 1).padStart(2, '0'); }
+
+    var vistasPar = PARES.map(function (p, k) {
+      var fs = el('fieldset', { class: 'par', id: 'par-' + (k + 1) });
+      fs.appendChild(el('legend', { html: '<span class="num">' + num(k) + '</span>' + esc(CAR[p[0]]) + ' <em>vs</em> ' + esc(CAR[p[1]]) }));
+      var ops = el('div', { class: 'opciones' });
+      [['a', CAR[p[0]]], ['e', '= Empate'], ['b', CAR[p[1]]]].forEach(function (o) {
+        var inp = el('input', { type: 'radio', name: 'par-' + k, value: o[0] });
+        if (estado.dec[k] === o[0]) inp.checked = true;
+        inp.addEventListener('change', function () { estado.dec[k] = o[0]; guardar(); recalcular(); });
+        var lab = el('label', {}, [inp, document.createTextNode(o[1])]);
+        ops.appendChild(lab);
+      });
+      fs.appendChild(ops);
+      var raz = el('input', { type: 'text', placeholder: 'Razón (para tu CSV)', 'aria-label': 'Razón de la decisión ' + num(k) });
+      raz.value = estado.raz[k] || '';
+      raz.addEventListener('input', function () { estado.raz[k] = raz.value; guardar(); escribirCSV(); });
+      fs.appendChild(raz);
+      var nota = el('div', { class: 'nota-par' });
+      fs.appendChild(nota);
+      contPares.appendChild(fs);
+      return { fs: fs, nota: nota, raz: raz, radios: fs.querySelectorAll('input[type="radio"]') };
+    });
+
+    var filtro = 'todos';
+    var criticos = [];
+    var tbRank = document.querySelector('[data-ranking] tbody');
+    var cajaCifras = document.querySelector('[data-cifras]');
+    var cajaEstado = document.querySelector('[data-estado-calculo]');
+    var cajaSens = document.querySelector('[data-sensibilidad]');
+    var vacio = document.querySelector('[data-filtro-vacio]');
+
+    function listaNombres(ids) { return ids.map(function (c) { return CAR[c]; }).join(', '); }
+    function enlacePar(k) { return '<button type="button" class="enlace-par" data-ir="' + k + '">' + num(k) + '</button>'; }
+
+    function recalcular() {
+      var r = calcular(estado.dec);
+      var decididos = estado.dec.filter(function (g) { return g; }).length;
+      var empates = estado.dec.filter(function (g) { return g === 'e'; }).length;
+      var distintos = [];
+      estado.dec.forEach(function (g, k) { if (g && g !== FARO[k][0]) distintos.push(k); });
+
+      cajaCifras.innerHTML = '<div class="cifra"><b>' + decididos + '/36</b><span>decididos</span></div>' +
+        '<div class="cifra"><b>' + empates + '</b><span>empates</span></div>' +
+        '<div class="cifra"><b>' + r.entran.length + '</b><span>entran al corte</span></div>' +
+        '<div class="cifra"><b>' + (r.entran.length ? f1(r.acumCorte) + ' %' : '—') + '</b><span>acumulado del corte</span></div>';
+
+      // Ranking
+      tbRank.innerHTML = '';
+      var ultimoEntra = -1;
+      r.filas.forEach(function (f, k) { if (f.entra) ultimoEntra = k; });
+      r.filas.forEach(function (f, k) {
+        var tr = el('tr', { class: (f.entra ? 'entra' : 'fuera') + (k === ultimoEntra ? ' corte-linea' : '') });
+        tr.appendChild(el('td', { texto: String(k + 1) }));
+        tr.appendChild(el('th', { scope: 'row', html: esc(CAR[f.c]) + (f.entra ? '&nbsp;✅' : '') }));
+        tr.appendChild(el('td', { class: 'centro', texto: ptsTxt(f.pts) }));
+        tr.appendChild(el('td', { class: 'centro', texto: f1(f.peso) + ' %' }));
+        tr.appendChild(el('td', { class: 'centro', texto: f1(f.acum) + ' %' }));
+        var m = el('td', {}, [el('div', { class: 'medidor', 'aria-hidden': 'true' }, [el('span', {})])]);
+        m.querySelector('span').style.width = Math.min(100, f.peso * 4) + '%';
+        tr.appendChild(m);
+        tbRank.appendChild(tr);
+      });
+
+      // Estado del cálculo
+      var h = '';
+      if (!r.completo) {
+        h += '<div class="estado aviso"><span class="icono">⏳</span><div><strong>Faltan ' + (36 - decididos) + ' decisiones</strong>Los pesos parciales ya se dividen entre 36, así que el acumulado no llega al 100 %. <code>priorizar.py</code> rechazaría este archivo («Ganador inválido») hasta que decidas los 36 pares.</div></div>';
+      } else {
+        h += '<div class="estado ok"><span class="icono">✅</span><div><strong>Entran ' + r.entran.length + ' características (' + f1(r.acumCorte) + ' %)</strong>' + esc(listaNombres(r.entran)) + '.</div></div>';
+        if (empates > 8) h += '<div class="estado aviso"><span class="icono">〰️</span><div><strong>Muchos empates (' + empates + ')</strong>Aplanan el ranking. Revisa si tu pregunta de comparación tiene suficiente contexto.</div></div>';
+      }
+      var mismo = conjunto(r) === conjunto(resFaro);
+      if (decididos) {
+        h += '<div class="estado ' + (mismo && r.completo ? 'ok' : 'aviso') + '"><span class="icono">🔦</span><div><strong>Frente al Equipo Faro: ' + distintos.length + (distintos.length === 1 ? ' decisión distinta' : ' decisiones distintas') + '</strong>' +
+          'Faro: ' + esc(listaNombres(resFaro.entran)) + ' (72.2 %).' +
+          (r.completo && !mismo ? ' <br>Con tus decisiones ' + difTexto(resFaro.entran, r.entran) + '.' : '') +
+          (distintos.length && distintos.length <= 12 ? '<br>Pares distintos: ' + distintos.map(enlacePar).join(' ') : '') + '</div></div>';
+      }
+      cajaEstado.innerHTML = h;
+
+      // Sensibilidad (solo con los 36 pares decididos)
+      criticos = [];
+      var notas = PARES.map(function () { return ''; });
+      if (r.completo) {
+        var base = conjunto(r), alternativas = 0, cambian = 0;
+        estado.dec.forEach(function (g, k) {
+          var efectos = [];
+          ['a', 'e', 'b'].forEach(function (alt) {
+            if (alt === g) return;
+            alternativas++;
+            var d = estado.dec.slice(); d[k] = alt;
+            var r2 = calcular(d);
+            if (conjunto(r2) !== base) { cambian++; efectos.push('con «' + nombreGanador(k, alt) + '» ' + difTexto(r.entran, r2.entran)); }
+          });
+          if (efectos.length) { criticos.push(k); notas[k] = '<span class="chip aviso">⚠ Crítica</span>' + esc(efectos.join('; ')) + '.'; }
+        });
+        cajaSens.innerHTML = '<h4 style="margin:.75rem 0 .35rem">Análisis de sensibilidad</h4>' +
+          '<p class="pequeno" style="margin-top:0">Se prueba cada decisión con sus otras dos opciones (' + alternativas + ' alternativas). <strong>' + cambian + '</strong> cambiarían el conjunto que entra al corte, en <strong>' + criticos.length + '</strong> de 36 pares. Esas razones son las que debes poder defender.</p>' +
+          (criticos.length ? '<p class="pequeno">Pares críticos: ' + criticos.map(enlacePar).join(' ') + '</p>' : '<div class="estado ok"><span class="icono">🧱</span><div><strong>Corte robusto</strong>Ninguna decisión individual cambia el conjunto evaluado.</div></div>');
+      } else {
+        cajaSens.innerHTML = '<p class="pequeno">El análisis de sensibilidad aparece cuando decides los 36 pares.</p>';
+      }
+
+      // Notas por par
+      vistasPar.forEach(function (v, k) {
+        var g = estado.dec[k];
+        v.fs.classList.toggle('decidido', !!g);
+        v.fs.classList.toggle('critico', criticos.indexOf(k) >= 0);
+        var t = notas[k];
+        if (estado.faro || (g && g !== FARO[k][0])) {
+          var f = FARO[k];
+          var dif = g && g !== f[0];
+          t += (t ? '<br>' : '') + (dif ? '<span class="chip error">≠ Faro</span>' : '') + 'Equipo Faro: <strong>' + esc(nombreGanador(k, f[0])) + '</strong> · «' + esc(f[1]) + '»';
+        }
+        v.nota.innerHTML = t;
+        v.fs.dataset.distinto = g && g !== FARO[k][0] ? '1' : '';
+      });
+      aplicarFiltro();
+      escribirCSV();
+    }
+    function difTexto(antes, despues) {
+      var entran = despues.filter(function (c) { return antes.indexOf(c) < 0; });
+      var salen = antes.filter(function (c) { return despues.indexOf(c) < 0; });
+      var partes = [];
+      if (entran.length) partes.push('entra ' + listaNombres(entran));
+      if (salen.length) partes.push('sale ' + listaNombres(salen));
+      return partes.length ? partes.join(' y ') : 'el corte no cambia';
+    }
+    function aplicarFiltro() {
+      var visibles = 0;
+      vistasPar.forEach(function (v, k) {
+        var g = estado.dec[k];
+        var ver = filtro === 'todos' || (filtro === 'pendientes' && !g) || (filtro === 'criticos' && criticos.indexOf(k) >= 0) || (filtro === 'distintos' && v.fs.dataset.distinto === '1');
+        v.fs.hidden = !ver;
+        if (ver) visibles++;
+      });
+      vacio.hidden = visibles > 0;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-filtro]'), function (b) {
+      b.addEventListener('click', function () {
+        filtro = b.getAttribute('data-filtro');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-filtro]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        aplicarFiltro();
+      });
+    });
+    document.querySelector('#comparador').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ir]');
+      if (!b) return;
+      var k = +b.getAttribute('data-ir');
+      if (vistasPar[k].fs.hidden) { filtro = 'todos'; document.querySelector('[data-filtro="todos"]').click(); }
+      vistasPar[k].fs.scrollIntoView({ block: 'center' });
+      var r0 = vistasPar[k].fs.querySelector('input:checked') || vistasPar[k].radios[0];
+      r0.focus();
+    });
+
+    // CSV con el formato de priorizar.py
+    var preCSV = document.querySelector('[data-csv]');
+    function celda(t) { t = String(t || ''); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+    function escribirCSV() {
+      var lineas = ['a,b,ganador,razon'];
+      PARES.forEach(function (p, k) { lineas.push([CAR[p[0]], CAR[p[1]], nombreGanador(k, estado.dec[k]), estado.raz[k] || ''].map(celda).join(',')); });
+      preCSV.textContent = lineas.join('\n');
+    }
+    var bCSV = document.querySelector('[data-accion="csv"]');
+    bCSV.addEventListener('click', function () {
+      var caja = document.getElementById('caja-csv');
+      var abrir = caja.classList.contains('oculto');
+      caja.classList.toggle('oculto', !abrir);
+      bCSV.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    });
+
+    function aplicarDecisiones() {
+      vistasPar.forEach(function (v, k) {
+        Array.prototype.forEach.call(v.radios, function (r) { r.checked = r.value === estado.dec[k]; });
+        v.raz.value = estado.raz[k] || '';
+      });
+      guardar(); recalcular();
+    }
+    var avisoFaro = document.querySelector('[data-aviso-faro]');
+    document.querySelector('[data-accion="faro"]').addEventListener('click', function () {
+      estado.dec = FARO.map(function (x) { return x[0]; });
+      estado.raz = FARO.map(function (x) { return x[1]; });
+      estado.faro = true;
+      if (!estado.pregunta) { estado.pregunta = 'Para Rosa y su segunda tienda, ¿cuál de las dos importa más?'; inPregunta.value = estado.pregunta; }
+      aplicarDecisiones();
+      avisoFaro.innerHTML = '<div class="estado ok" style="margin:.5rem 0 0"><span class="icono">🔦</span><div><strong>Cargadas las 36 decisiones del Equipo Faro</strong>Ahora cambia una decisión y mira qué pasa con el corte. Prueba <button type="button" class="enlace-par" data-ir="12">P13 Eficiencia de desempeño vs Mantenibilidad</button>: si gana la eficiencia, el acumulado de cuatro baja a 69.4 % y entra una quinta. El filtro «⚠ Críticos» muestra las decisiones que cambian el corte.</div></div>';
+    });
+    document.querySelector('[data-accion="borrar"]').addEventListener('click', function () {
+      estado.dec = PARES.map(function () { return ''; });
+      estado.raz = PARES.map(function () { return ''; });
+      estado.faro = false;
+      avisoFaro.innerHTML = '';
+      aplicarDecisiones();
+    });
+
+    recalcular();
+
+    // ---------------- 4. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Cuántas características y subcaracterísticas tiene el modelo de calidad del producto de la ISO/IEC 25010:2023?',
+          opciones: ['8 características y 31 subcaracterísticas', '9 características y 40 subcaracterísticas', '9 características y 36 subcaracterísticas', '11 características: 8 de producto y 3 de uso'],
+          correcta: 1, explicacion: 'Son 9 características y 40 subcaracterísticas. La calidad en uso ya no está en la 25010: pasó a la ISO/IEC 25019:2023.' },
+        { texto: 'En la edición 2023, ¿qué pasó con la usabilidad y la portabilidad de 2011?',
+          opciones: ['Se eliminaron del modelo', 'Pasaron a la ISO/IEC 25019', 'Se reemplazaron por capacidad de interacción y flexibilidad', 'Se fusionaron en una sola característica'],
+          correcta: 2, explicacion: 'Usabilidad pasó a capacidad de interacción y portabilidad a flexibilidad. Además se agregó la característica protección (safety).' },
+        { texto: 'El Sistema de Ventas no pone en riesgo físico a nadie. ¿Qué característica de 2023 recibe por eso casi cero peso en el caso?',
+          opciones: ['Seguridad (security)', 'Protección (safety)', 'Fiabilidad', 'Compatibilidad, porque no hay integraciones'],
+          correcta: 1, explicacion: 'Protección (safety) trata del peligro para personas, bienes o el entorno: «No hay riesgo físico». Seguridad (security) protege la información y quedó segunda. Compatibilidad también sacó 1.4 %, pero por otra razón: no hay integraciones.' },
+        { texto: 'En la comparación por pares, adecuación funcional ganó 7 pares y empató 1. ¿Cuál es su peso?',
+          opciones: ['7 ÷ 9 = 77.8 %', '7.5 ÷ 36 = 20.8 %', '8 ÷ 36 = 22.2 %', '7 ÷ 36 = 19.4 %'],
+          correcta: 1, explicacion: 'Cada victoria vale 1 y el empate 0.5: 7.5 puntos. peso = puntos ÷ 36 comparaciones = 20.8 %.' },
+        { texto: 'Con la regla de corte del 70 %, ¿cuántas características entran al modelo del Equipo Faro?',
+          opciones: ['3, porque 58.3 % ya es mayoría', '4, porque el acumulado llega a 72.2 %', '7, todas las que tienen más de 5 %', '9, porque todas son importantes'],
+          correcta: 1, explicacion: '20.8 → 40.3 → 58.3 → 72.2 %: al llegar a mantenibilidad se pasa el 70 %. Las demás se declaran como limitación.' },
+        { texto: 'Si Rosa cambia una sola decisión y mantenibilidad pierde su par contra eficiencia de desempeño, ¿qué pasa con el corte?',
+          opciones: ['Nada: el ranking no cambia', 'Mantenibilidad sale del modelo', 'El acumulado de cuatro baja a 69.4 % y entra una quinta característica', 'El script rechaza el archivo'],
+          correcta: 2, explicacion: 'Mantenibilidad y eficiencia quedan con 4 puntos (11.1 %); la cuarta suma 69.4 % y hace falta una quinta para llegar al 70 %. El corte del caso es frágil: 72.2 % está a menos de un par del umbral.' },
+        { texto: '¿Cuál de estas métricas es de mirada <strong>interna</strong> (el producto sin ejecutarlo)?',
+          opciones: ['Pruebas automatizadas que fallan (MC-09)', 'Clases con CBO > 20 (MC-06)', 'Defectos de venta con dos cajas a la vez observados en una prueba', 'Tiempo de respuesta de una caja en hora punta'],
+          correcta: 1, explicacion: 'El acoplamiento (CBO) se calcula sobre el código con CK, sin ejecutarlo. Las pruebas que fallan y el comportamiento con dos cajas se observan con el sistema funcionando.' },
+        { texto: 'El modelo pregunta «¿queda registrado quién anuló cada venta?». ¿A qué subcaracterística de 2023 pertenece?',
+          opciones: ['Seguridad: responsabilidad (rendición de cuentas)', 'Fiabilidad: ausencia de fallos', 'Capacidad de interacción: operabilidad', 'Adecuación funcional: pertinencia funcional'],
+          correcta: 0, explicacion: 'Responsabilidad (accountability) es la subcaracterística de seguridad que permite rastrear las acciones hasta quien las hizo.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -22,3 +22,12 @@ Cópiala al repositorio de tu equipo y llénala con tu proyecto.
 | [Matriz de calidad](matriz-calidad.md) · [CSV](csv/matriz-calidad.csv) | 4 |
 | [Levantamiento de observaciones](observaciones-levantamiento.md) · [CSV](csv/observaciones.csv) | 5 |
 | [Guion de sustentación](guion-sustentacion.md) | 5 |
+| [Modelo de calidad ISO/IEC 25010](modelo-calidad-25010.md) | 6 |
+| [Comparación por pares](comparacion-pares.md) · [CSV](csv/comparacion-pares.csv) | 6 |
+| [Niveles de medición](niveles-medicion.md) | 7 |
+| [Inventario de code smells](inventario-code-smells.md) · [CSV](csv/inventario-code-smells.csv) | 7 |
+| [Criterios de valoración](criterios-valoracion.md) | 8 |
+| [Ficha de refactorización](ficha-refactorizacion.md) | 8 |
+| [Registro de deuda técnica](deuda-tecnica.md) · [CSV](csv/deuda-tecnica.csv) | 8 |
+| [Resultados de la valoración](resultados-valoracion.md) · [CSV de evidencias manuales](csv/evidencias-manuales.csv) | 9 |
+| [Reporte de avance](reporte-avance.md) | 10 |
