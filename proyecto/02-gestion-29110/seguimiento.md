@@ -17,3 +17,36 @@
 
 **Evaluación (PM.3):** la desviación es menor al 10 % que fija el criterio de control del [plan](plan-proyecto.md) §9. La causa principal (+5 h en T-02) fue
 definir cómo clasificar los commits de LP2; la decisión queda documentada y no se repetirá. **Acción:** ninguna; se mantiene el plan.
+
+## Estado al 07/04/2027 (semana 4)
+
+| Indicador | Valor |
+|---|---|
+| Tareas terminadas | 4 de 16 (T-01 a T-04) |
+| Horas planificadas / reales a la fecha | 100 / 109 |
+| Desviación del esfuerzo | +9 h (+9 %) |
+
+**Evaluación (PM.3):** la desviación se acerca al umbral del 10 %. La causa de esta semana (+3 h en T-04) fue acordar las metas de la
+matriz de calidad con la patrocinadora. **Acción:** se mantiene el plan, pero se vigila T-05 (sustentación): si la desviación pasa del 10 %, se replanifica.
+
+## Estado al 14/04/2027 (semana 5, cierre de la Unidad I)
+
+| Indicador | Valor |
+|---|---|
+| Tareas terminadas | 5 de 16 (T-01 a T-05) |
+| Horas planificadas / reales a la fecha | 125 / 131 |
+| Desviación del esfuerzo | +6 h (+4.8 %) |
+
+**Evaluación (PM.3):** la sustentación tomó 3 h menos de lo previsto y la desviación bajó a +4.8 %. Se mantiene el plan; el plan pasa a la
+versión 1.1 por la observación OU1-04 (T-09 la valora Gabriel y se agrega el riesgo RA-06).
+
+## Estado al 19/05/2027 (semana 10, cierre de la Unidad II)
+
+| Indicador | Valor |
+|---|---|
+| Tareas terminadas | 10 de 16 (T-01 a T-10) |
+| Horas planificadas / reales a la fecha | 250 / 267 |
+| Desviación del esfuerzo | +17 h (+6.8 %) |
+
+**Evaluación (PM.3):** las tareas técnicas (T-07 y T-08) concentraron la desviación. Detalle en el [reporte integrado de avance](../07-avance/reporte-avance-u2.md).
+

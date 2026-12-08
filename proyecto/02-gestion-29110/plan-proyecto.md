@@ -6,7 +6,7 @@
 | Entrada | [Enunciado de trabajo](enunciado-trabajo.md) v1.0 |
 | Elaborado por | Fernanda (gerente del proyecto) · revisado por Gabriel (líder técnico) |
 | Aprobado por | Rosa (cliente), 02/04/2027 |
-| Fecha | 01/04/2027 (semana 3) · Versión 1.0 |
+| Fecha | 01/04/2027 (semana 3) · Versión 1.1 del 14/04/2027 (semana 5): T-09 y RA-06 por la observación OU1-04 |
 
 > Las secciones siguen el contenido del Plan del proyecto que describe la guía del perfil Básico (versión TR 2011).
 > PENDIENTE: contrastar la lista de secciones con la cláusula 9 de la ISO/IEC 29110-5-1-2:2025 (no disponible en la vista previa pública).
@@ -43,7 +43,7 @@ Julia es responsable del registro de evidencias y del formato APA 7 (rol de apoy
 | T-06 | Modelo de calidad y priorización 25010 | Iván | 6 | Modelo de calidad | Validación con el cliente |
 | T-07 | Medir el código e inventariar code smells | Gabriel | 7 | Mediciones «antes», inventario | Reproducción con `medir.sh` |
 | T-08 | Criterios de valoración y refactorización | Iván | 8 | Fichas RF, mediciones «después», deuda técnica | Pruebas en verde antes y después |
-| T-09 | Valorar y documentar resultados 25010 | Iván, Julia | 9 | E-02 | Revisión cruzada |
+| T-09 | Valorar y documentar resultados 25010 | Gabriel, Julia (Iván solo aporta los datos: OU1-04) | 9 | E-02 | Revisión cruzada |
 | T-10 | Control de avance de la Unidad II | Fernanda | 10 | Reporte de avance | Evaluación de la Unidad II |
 | T-11 | Mapear el proyecto a CMMI | Helena | 11 | Mapeo de madurez | Revisión cruzada |
 | T-12 | Auditar la gestión del proyecto (29110 PM) | Fernanda, Helena | 12 | Checklist de gestión | Entrevista de validación |
@@ -109,6 +109,7 @@ No hay costo monetario: el proyecto es académico y las herramientas son libres.
 | RA-03 | Sesgo del auditor: juzgar sin evidencia | 2 | 5 | 10 | Regla del acta: sin evidencia no se escribe; revisión cruzada de cada hallazgo |
 | RA-04 | La refactorización rompe el sistema | 2 | 4 | 8 | Pruebas unitarias e integración en verde antes y después; un commit por refactorización |
 | RA-05 | Falta de tiempo en las semanas de evaluación | 4 | 3 | 12 | Avance semanal en la rama; el informe se llena desde la semana 3 |
+| RA-06 | Quien refactoriza valora su propia refactorización (v1.1) | 3 | 4 | 12 | La valoración de la semana 9 la hace Gabriel, no Iván |
 
 ## 7. Estrategia de control de versiones
 
