@@ -1,0 +1,22 @@
+# Oracle desechable SOLO para medir (pruebas de integración y cobertura completa).
+# Usa el puerto 1522 y no tiene volumen: no choca con el Oracle de desarrollo (1521) ni conserva datos.
+# Lo levanta y lo apaga medir.sh --integracion.
+name: sw2-medicion
+
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    ports:
+      - "1522:1521"
+    environment:
+      ORACLE_PASSWORD: medicion-local
+      APP_USER: SALES_APP
+      APP_USER_PASSWORD: "123456"   # el mismo que espera application-dev.yml del sistema auditado
+    volumes:
+      - ../../sistema-auditado/sales-backend/db:/container-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s

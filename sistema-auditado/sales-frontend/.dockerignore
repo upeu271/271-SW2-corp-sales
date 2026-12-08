@@ -1,0 +1,14 @@
+# Lo que NO se envía a "docker build": se reinstala/recompila dentro de la imagen.
+node_modules/
+dist/
+.angular/
+coverage/
+.git
+.vscode/
+.idea/
+Dockerfile
+README.md
+e2e/
+playwright-report/
+test-results/
+playwright.config.ts

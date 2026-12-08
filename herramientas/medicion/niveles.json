@@ -1,0 +1,15 @@
+{
+  "descripcion": "Umbrales de las métricas de código del caso guía (semana 7). 'aceptable' es el límite superior aceptado; por encima, el elemento entra al inventario de code smells. Cada umbral indica su origen: los que no vienen de una fuente publicada son decisiones del equipo auditor y se declaran como tales.",
+  "umbrales": {
+    "complejidad_ciclomatica": { "bueno": 5, "aceptable": 10, "origen": "McCabe (1976) y Watson y McCabe (1996, NIST SP 500-235): límite recomendado de 10 por módulo" },
+    "complejidad_cognitiva": { "bueno": 7, "aceptable": 15, "origen": "Campbell (2018), SonarSource: 15 es el umbral por defecto de la regla de SonarQube" },
+    "lineas_metodo": { "bueno": 10, "aceptable": 20, "origen": "Decisión del equipo auditor (Martin, 2008, recomienda funciones pequeñas sin fijar un número)" },
+    "cbo": { "bueno": 14, "aceptable": 20, "origen": "Checkstyle ClassFanOutComplexity: 20 es su máximo por defecto" },
+    "wmc": { "bueno": 10, "aceptable": 20, "origen": "Decisión del equipo auditor (Chidamber y Kemerer, 1994, definen la métrica sin umbral)" },
+    "lcom": { "bueno": 20, "aceptable": 50, "origen": "Decisión del equipo auditor: LCOM de Chidamber y Kemerer (1994) cuenta pares de métodos que no comparten atributos" },
+    "duplicacion_tokens": 50,
+    "densidad_duplicacion": { "bueno": 3, "aceptable": 5, "origen": "SonarQube, perfil Sonar way: 3 % de líneas duplicadas en código nuevo" },
+    "cobertura_lineas": { "bueno": 80, "aceptable": 70, "origen": "SonarQube, perfil Sonar way (80 % en código nuevo) y el propio pom.xml del sistema (jacoco.lineas.minimo = 0.80)" },
+    "cobertura_ramas": { "bueno": 70, "aceptable": 55, "origen": "pom.xml del sistema auditado (jacoco.ramas.minimo = 0.55)" }
+  }
+}

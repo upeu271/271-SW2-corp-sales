@@ -1,0 +1,27 @@
+# Sitio compilado y entornos
+site/
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.env
+*.log
+!proyecto/**/pruebas.log
+.DS_Store
+
+# Compilación del sistema auditado
+target/
+sistema-auditado/sales-frontend/dist/
+sistema-auditado/sales-frontend/.angular/
+
+# Claves de desarrollo: se generan con herramientas/medicion/preparar-claves.sh, nunca se suben
+sistema-auditado/sales-backend/src/main/resources/keys/
+
+# Archivos temporales de Word / LibreOffice
+~$*
+.~lock.*
+
+# IDE
+.idea/
+.vscode/

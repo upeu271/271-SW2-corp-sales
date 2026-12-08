@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proyecto auxiliar: declara las herramientas de medición con versiones fijas, un perfil por herramienta
+     (así sus dependencias no se mezclan). No se compila: medir.sh le pide a Maven el classpath de cada perfil
+     y ejecuta la herramienta por su CLI. El pom.xml del sistema auditado no se modifica para medirlo. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>pe.edu.upeu.sw2</groupId>
+  <artifactId>herramientas-medicion</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <profiles>
+    <profile>
+      <id>pmd</id>
+      <dependencies>
+        <dependency><groupId>net.sourceforge.pmd</groupId><artifactId>pmd-cli</artifactId><version>7.7.0</version></dependency>
+        <dependency><groupId>net.sourceforge.pmd</groupId><artifactId>pmd-java</artifactId><version>7.7.0</version></dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <id>checkstyle</id>
+      <dependencies>
+        <dependency><groupId>com.puppycrawl.tools</groupId><artifactId>checkstyle</artifactId><version>10.21.4</version></dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <id>spotbugs</id>
+      <dependencies>
+        <dependency><groupId>com.github.spotbugs</groupId><artifactId>spotbugs</artifactId><version>4.9.3</version></dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <id>jacoco</id>
+      <dependencies>
+        <dependency><groupId>org.jacoco</groupId><artifactId>org.jacoco.cli</artifactId><version>0.8.13</version><classifier>nodeps</classifier></dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <id>ck</id>
+      <dependencies>
+        <dependency><groupId>com.github.mauricioaniche</groupId><artifactId>ck</artifactId><version>0.7.0</version></dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

@@ -1,0 +1,11 @@
+{
+  "descripcion": "Reglas para clasificar cada commit del historial de LP2 por su mensaje (se aplica la primera que coincide). Una 'correccion' es un commit que repara un comportamiento defectuoso ya entregado: es el conteo de defectos del proceso.",
+  "tipos": ["funcionalidad", "correccion", "pruebas", "documentacion", "gestion"],
+  "reglas": [
+    { "tipo": "correccion", "patron": "^(Corrige|Uniformiza los errores|Responde 400 claro|Traduce a 409|Muestra \"Página no encontrada\")" },
+    { "tipo": "pruebas", "patron": "^(Prueba |Separa pruebas|Agrega pruebas|Agrega la prueba|Verifica )" },
+    { "tipo": "documentacion", "patron": "^Documenta" },
+    { "tipo": "gestion", "patron": "^(Prepara|Marca|Primer commit|cambios$)" }
+  ],
+  "por_defecto": "funcionalidad"
+}
