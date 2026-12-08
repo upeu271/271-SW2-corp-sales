@@ -25,7 +25,7 @@ def estado(c):
 
 
 def main(entrada, salida=None):
-    with open(entrada, encoding="utf-8") as f:
+    with open(entrada, encoding="utf-8-sig") as f:
         filas = list(csv.DictReader(f))
     areas = OrderedDict()
     for fl in filas:
