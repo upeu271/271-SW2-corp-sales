@@ -6,7 +6,7 @@
 | Patrocinadora | Rosa, gerente del Minimarket El Puente |
 | Equipo | Equipo Faro: Fernanda (auditora líder y gerente del proyecto), Gabriel, Helena, Iván, Julia |
 | Base | [Enunciado de trabajo](../02-gestion-29110/enunciado-trabajo.md) · [Plan del proyecto](../02-gestion-29110/plan-proyecto.md) · [Problema](../00-equipo/problema-auditoria.md) |
-| Fecha | 07/04/2027 (semana 4) · Versión 1.0 |
+| Fecha | 14/04/2027 (semana 5) · Versión 1.1 — levanta las [observaciones de la Unidad I](observaciones-u1.md); la v1.0 es del 07/04/2027 |
 
 ## 1. Propósito y justificación
 
@@ -18,8 +18,8 @@ y le dice qué corregir primero. Para el Equipo Puente, el informe es una ruta d
 | ID | Objetivo | Indicador de éxito |
 |---|---|---|
 | OA-1 | Determinar qué procesos del ciclo de vida se ejecutaron con evidencia | Mapa 12207 y checklists 29110 con el 100 % de los procesos valorados y cada valoración enlazada a su evidencia |
-| OA-2 | Evaluar la calidad del producto con la ISO/IEC 25010:2023 | Las 12 filas de producto y proceso de la [matriz de calidad](matriz-calidad.csv) medidas y reproducibles |
-| OA-3 | Estimar el nivel de madurez del proceso con CMMI | Caracterización de las prácticas de nivel 2 y de Ingeniería con la escala SCAMPI |
+| OA-2 | Evaluar la calidad del producto con la ISO/IEC 25010:2023 | Las 8 filas de producto (MC-05 a MC-12) de la [matriz de calidad](matriz-calidad.csv) medidas y reproducibles |
+| OA-3 | Estimar el nivel de madurez del proceso con CMMI | Caracterización con la escala SCAMPI de las prácticas específicas de las áreas fijadas en MC-13 y MC-15 |
 | OA-4 | Entregar hallazgos accionables | 100 % de los hallazgos con criterio, evidencia, impacto, riesgo y acción recomendada |
 
 ## 3. Alcance
@@ -67,7 +67,8 @@ auditoría: Rosa la aprobó y el informe final responderá fila por fila. Versi�
 | MC-10 | Producto | Adecuación funcional: corrección | Defectos mayores abiertos en reglas de negocio | 0 | Inspección y pruebas | 2, 14 |
 | MC-11 | Producto | Seguridad: confidencialidad | Secretos versionados en el repositorio | 0 | Revisión del repositorio | 14 |
 | MC-12 | Producto | Seguridad: integridad | Advertencias SpotBugs de prioridad alta | 0 | `medir.sh` (SpotBugs) | 7, 14 |
-| MC-13 | Madurez | Prácticas de gestión e ingeniería (CMMI) | Prácticas caracterizadas FI o LI | ≥ 70 % | Checklists + SCAMPI C | 11–14 |
+| MC-13 | Madurez | Gestión de nivel 2 (CMMI): REQM, PP, PMC, CM, PPQA, MA | Prácticas específicas caracterizadas FI o LI | ≥ 70 % | Checklists + SCAMPI C | 11–13 |
+| MC-15 | Madurez | Ingeniería de nivel 3 (CMMI): RD, TS, PI, VER, VAL | Prácticas específicas caracterizadas FI o LI | ≥ 70 % | Checklists + SCAMPI C | 11, 13, 14 |
 | MC-14 | Auditoría | Calidad del informe | Hallazgos completos (criterio, evidencia, impacto, riesgo) | 100 % | Revisión cruzada | 15, 16 |
 
 > Las metas de MC-05 a MC-08 vienen de [`niveles.json`](../../herramientas/medicion/niveles.json), donde cada umbral cita su origen.
@@ -76,7 +77,8 @@ auditoría: Rosa la aprobó y el informe final responderá fila por fila. Versi�
 
 ## 7. Riesgos principales
 
-Ver el [plan del proyecto](../02-gestion-29110/plan-proyecto.md) §6 (RA-01 a RA-05). El de mayor exposición es **RA-01** (el Equipo Puente no
+Ver el [plan del proyecto](../02-gestion-29110/plan-proyecto.md) §6 (RA-01 a RA-05), más **RA-06** (v1.1): quien refactoriza valora su propia refactorización
+(probabilidad 3, impacto 4, exposición 12); respuesta: la valoración de la semana 9 la hace Gabriel, no Iván. El de mayor exposición es **RA-01** (el Equipo Puente no
 entrega evidencias a tiempo) junto con **RA-05** (falta de tiempo en semanas de evaluación), ambos con exposición 12.
 
 ## 8. Supuestos y restricciones
@@ -85,10 +87,23 @@ entrega evidencias a tiempo) junto con **RA-05** (falta de tiempo en semanas de 
 - La independencia del auditor: el Equipo Faro no corrige el sistema del Equipo Puente; la refactorización de la semana 8 es demostrativa.
 - Las mediciones se ejecutan con las versiones fijadas de las herramientas; un cambio de versión se registra.
 
-## 9. Aprobación
+## 9. Esfuerzo
+
+400 horas-persona en 16 semanas (detalle en el [plan del proyecto](../02-gestion-29110/plan-proyecto.md) §5). Sin costo monetario: las herramientas son libres.
+
+## 10. Interesados y comunicación
+
+| Interesado | Qué necesita saber | Medio | Frecuencia |
+|---|---|---|---|
+| Rosa (patrocinadora) | Avance, hallazgos críticos apenas se confirmen, informe final | Reunión de 15 min y correo | Quincenal y en cada hito |
+| Equipo Puente (auditado) | Solicitudes de evidencia, entrevistas, hallazgos preliminares para validar | Correo y reunión | Semanas 11 a 15 |
+| Docente del curso | Productos de cada unidad | Repositorio y sustentación | Semanas 5, 10, 15 y 16 |
+| Equipo Faro | Tareas, bloqueos, decisiones | Reunión de seguimiento y registro de avance | Semanal (miércoles) |
+
+## 11. Aprobación
 
 | Rol | Nombre | Firma | Fecha |
 |---|---|---|---|
-| Patrocinadora | Rosa | Rosa | 09/04/2027 |
+| Patrocinadora | Rosa | Rosa | 09/04/2027 (v1.0) · 15/04/2027 (v1.1) |
 | Auditora líder | Fernanda | Fernanda | 07/04/2027 |
-| Docente del curso | (revisión en la sustentación de la Unidad I) | — | 12/04/2027 |
+| Docente del curso | Aprobado con observaciones en la sustentación de la Unidad I | — | 12/04/2027 |
