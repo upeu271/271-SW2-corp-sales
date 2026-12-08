@@ -28,3 +28,15 @@ definir cómo clasificar los commits de LP2; la decisión queda documentada y no
 
 **Evaluación (PM.3):** la desviación se acerca al umbral del 10 %. La causa de esta semana (+3 h en T-04) fue acordar las metas de la
 matriz de calidad con la patrocinadora. **Acción:** se mantiene el plan, pero se vigila T-05 (sustentación): si la desviación pasa del 10 %, se replanifica.
+
+## Estado al 14/04/2027 (semana 5, cierre de la Unidad I)
+
+| Indicador | Valor |
+|---|---|
+| Tareas terminadas | 5 de 16 (T-01 a T-05) |
+| Horas planificadas / reales a la fecha | 125 / 131 |
+| Desviación del esfuerzo | +6 h (+4.8 %) |
+
+**Evaluación (PM.3):** la sustentación tomó 3 h menos de lo previsto y la desviación bajó a +4.8 %. Se mantiene el plan; el plan pasa a la
+versión 1.1 por la observación OU1-04 (T-09 la valora Gabriel y se agrega el riesgo RA-06).
+

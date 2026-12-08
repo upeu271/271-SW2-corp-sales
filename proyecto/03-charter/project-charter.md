@@ -79,8 +79,8 @@ auditoría: Rosa la aprobó y el informe final responderá fila por fila. Versi�
 ## 7. Riesgos principales
 
 Ver el [plan del proyecto](../02-gestion-29110/plan-proyecto.md) §6 (RA-01 a RA-05), más **RA-06** (v1.1): quien refactoriza valora su propia refactorización
-(probabilidad 3, impacto 4, exposición 12); respuesta: la valoración de la semana 9 la hace Gabriel, no Iván. El de mayor exposición es **RA-01** (el Equipo Puente no
-entrega evidencias a tiempo) junto con **RA-05** (falta de tiempo en semanas de evaluación), ambos con exposición 12.
+(probabilidad 3, impacto 4, exposición 12), que empata con ellos; respuesta: la valoración de la semana 9 la hace Gabriel, no Iván. Los de mayor exposición son **RA-01** (el Equipo Puente no
+entrega evidencias a tiempo) y **RA-05** (falta de tiempo en semanas de evaluación), ambos con exposición 12.
 
 ## 8. Supuestos y restricciones
 
