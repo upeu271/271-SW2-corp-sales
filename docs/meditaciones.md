@@ -24,6 +24,11 @@ desde la Biblia), idea central del pasaje, reflexión breve, una pregunta para d
 | 8 | 03/05–09/05/2027 | ISO/IEC 25010: criterios de valoración y refactorización | [Renovar por dentro y comprobarlo](curso/meditaciones/semana-08.md) | Ejecución | Romanos 12:2 |
 | 9 | 10/05–16/05/2027 | ISO/IEC 25010: evaluación del software y documentación de resultados | [Hablar verdad con el prójimo](curso/meditaciones/semana-09.md) | Firmeza de propósito | Efesios 4:25 |
 | 10 | 17/05–23/05/2027 | Evaluación de la Unidad II | [A mitad del camino](curso/meditaciones/semana-10.md) | Constancia en el esfuerzo | Gálatas 6:9 |
+| 11 | 24/05–30/05/2027 | CMMI: niveles de madurez y áreas de proceso de Ingeniería | [Avanzar hacia la madurez, un nivel a la vez](curso/meditaciones/semana-11.md) | Ejecución | Hebreos 6:1 |
+| 12 | 31/05–06/06/2027 | SCAMPI: auditoría del ciclo de vida · gestión del proyecto | [Juzgar sin mirar a quién](curso/meditaciones/semana-12.md) | Firmeza de propósito | Deuteronomio 1:16-17 |
+| 13 | 07/06–13/06/2027 | SCAMPI: auditoría del ciclo de vida · ingeniería | [Oír antes de responder](curso/meditaciones/semana-13.md) | Constancia en el esfuerzo | Proverbios 18:13, 17 |
+| 14 | 14/06–20/06/2027 | SCAMPI: auditoría del software | [Pesas justas, inventario que cuadra](curso/meditaciones/semana-14.md) | Ejecución | Proverbios 11:1 |
+| 15 | 21/06–27/06/2027 | Evaluación de la Unidad III | [Las heridas del amigo fiel](curso/meditaciones/semana-15.md) | Firmeza de propósito | Proverbios 27:6 |
 
 > [!TIP]
 > Cada meditación aparece también al inicio de su guía de sesión. El texto se edita en un solo lugar,

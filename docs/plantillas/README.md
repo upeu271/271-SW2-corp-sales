@@ -31,3 +31,13 @@ Cópiala al repositorio de tu equipo y llénala con tu proyecto.
 | [Registro de deuda técnica](deuda-tecnica.md) · [CSV](csv/deuda-tecnica.csv) | 8 |
 | [Resultados de la valoración](resultados-valoracion.md) · [CSV de evidencias manuales](csv/evidencias-manuales.csv) | 9 |
 | [Reporte de avance](reporte-avance.md) | 10 |
+| [Mapeo a CMMI](mapeo-cmmi.md) · [CSV](csv/mapeo-cmmi.csv) | 11 |
+| [Plan de auditoría](plan-auditoria.md) | 12 |
+| [Checklist de gestión](checklist-gestion.md) · [CSV CMMI](csv/checklist-gestion-cmmi.csv) · [CSV 29110](csv/checklist-gestion-29110.csv) | 12 |
+| [Acta de entrevista](acta-entrevista.md) | 12 |
+| [Checklist de ingeniería](checklist-ingenieria.md) · [CSV CMMI](csv/checklist-ingenieria-cmmi.csv) · [CSV 29110](csv/checklist-ingenieria-29110.csv) | 13 |
+| [Checklist del producto](checklist-producto.md) · [CSV](csv/checklist-producto.csv) | 14 |
+| [Prueba de auditoría](prueba-auditoria.md) | 14 |
+| [Registro de hallazgos](registro-hallazgos.md) · [CSV](csv/hallazgos.csv) | 15 |
+| [Plan de acción](plan-accion.md) · [CSV](csv/plan-accion.csv) | 15 |
+| [Informe de auditoría APA 7](informe/README.md): plantilla, variante de desarrollo y caso guía (`.docx`) | 16 |

@@ -1,0 +1,13 @@
+﻿id,actividad,criterio,cumple,evidencia
+SI-01,SI.1,El equipo revisó el plan del proyecto y se comprometió con las tareas,,
+SI-02,SI.2,Hay una especificación de requerimientos verificada por el equipo y validada por el cliente,,
+SI-03,SI.2,La especificación incluye las interfaces,,
+SI-04,SI.3,Hay un diseño arquitectónico y detallado verificado,,
+SI-05,SI.3,Los casos de prueba se diseñan a partir de los requerimientos,,
+SI-06,SI.4,Los componentes se construyen y prueban de forma unitaria,,
+SI-07,SI.4,El código se verifica contra el diseño,,
+SI-08,SI.5,Se integra el software y se ejecutan las pruebas de integración,,
+SI-09,SI.5,Los defectos se registran y se corrigen hasta su cierre,,
+SI-10,SI.5,La documentación de usuario y de operación se verifica,,
+SI-11,SI.6,La configuración del software se entrega con su documentación,,
+SI-12,SI.6,El cliente recibe el producto y lo acepta,,

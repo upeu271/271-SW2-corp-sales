@@ -29,8 +29,12 @@ Cada decisión indica **qué** se decidió, **por qué** y **cómo revertirla**.
 | D23 | Las rutas absolutas y el nombre de usuario se quitan de los reportes que genera `medir.sh` | No publicar datos personales de la máquina que mide | — |
 | D24 | La prueba que reproduce IN-01-D1 (`VentaConcurrenciaAuditoria`) vive en `sistema-auditado` pero su nombre no termina en `Test` ni en `IT`: no entra en la suite del Equipo Puente y `medir.sh` sigue midiendo lo mismo; se ejecuta con `herramientas/auditoria/concurrencia.sh` | Evidencia del auditor sin alterar la medición del producto auditado | Renombrarla a `*IT.java` |
 | D25 | Del frontend se reúne evidencia de funcionamiento (pruebas, build, presupuesto, `npm audit` con fecha), no métricas de código | El enunciado de trabajo excluye las métricas del frontend | Agregar ESLint/jscpd a `frontend.sh` |
-| D26 | Riesgo de hallazgos = probabilidad × impacto (1–5); crítico ≥ 15, alto 10–14, medio 5–9, bajo ≤ 4 | Misma escala que el registro de riesgos del plan | Cambiar los cortes en `hallazgos.csv` |
+| D26 | Riesgo de hallazgos = probabilidad × impacto (1–5); crítico ≥ 15, alto 10–14, medio 5–9, bajo ≤ 4 | Misma exposición P × I que el registro de riesgos del plan (§6), que no definía niveles | Cambiar los cortes en `hallazgos.csv` |
 | D27 | Los scripts de `herramientas/calidad/` leen CSV con `utf-8-sig` | Excel guarda «CSV UTF-8» con BOM; los CSV de plantillas llevan BOM | — |
+| D28 | El informe APA 7 se genera con python-docx (`herramientas/informe/generar_informe.py`) reutilizando `apa.py` de SW1; las tablas del caso guía se leen de los CSV con `git show semana-16:<ruta>` y las figuras se dibujan con matplotlib desde esos CSV | Reproducible: si cambia un CSV, se regenera el informe sin copiar cifras a mano | Editar el `.docx` a mano y dejar de regenerarlo |
+| D29 | Convenciones APA 7 en español: «y» (o «e» antes de «i») entre autores, «7.ª ed.», normas con autor corporativo (ISO e IEC; INACAL) y número de la norma entre paréntesis tras el título | Es un informe en español; APA admite adaptar las palabras al idioma del trabajo | Cambiar las cadenas en `secciones.py` |
+| D30 | La variante «Informe de desarrollo de software» es la estructura del informe de SW1 (`secciones_desarrollo.py`) con tres secciones de calidad agregadas antes de las conclusiones: aseguramiento del proceso, calidad del producto y autoevaluación de madurez | El enunciado pide reutilizar la plantilla de SW1 y agregarle las secciones de calidad | Quitar las tres secciones de `secciones_desarrollo.py` |
+| D31 | Dos errores de los artefactos del caso se dejaron a propósito y se convirtieron en «hallazgos que el Equipo Faro no detectó» en el caso práctico de la semana 15: (1) RF-11, RF-12 y RF-13 figuran aprobados y probados en SW1, pero el código auditado no tiene módulo de clientes ni stock mínimo por producto, y aun así VAL SP 1.1 y 2.1 quedaron FI; (2) la retrospectiva del sprint 1 de SW1 y los eventos del sprint 2 registran acciones correctivas con responsable y cierre, contra lo que dicen PM-08, HP-G4 y PMC SP 2.3 | Corregirlos obligaba a recalcular checklists, hallazgos, figuras e informe de cinco semanas; como ejercicio enseñan que una auditoría también se equivoca y que la evidencia se busca en más de un lugar | Recaracterizar en `semana-12`/`semana-13`, propagar con merges y regenerar el informe |
 
 ## Incidencias
 
@@ -42,8 +46,10 @@ Cada decisión indica **qué** se decidió, **por qué** y **cómo revertirla**.
 
 | Fecha | Incidencia | Qué se hizo |
 |---|---|---|
+| 08/12/2026 | La exportación a PDF con Microsoft Word por AppleScript falló: Word no abría el documento (un diálogo de Word bloqueaba la automatización) y no se pudo instalar LibreOffice | Los `.docx` se verificaron con python-docx (papel, márgenes, fuente, interlineado, sangría, estilos de título, índice, 22 tablas y figuras, encabezado con número de página). El PDF queda pendiente: `python3 herramientas/informe/generar_informe.py --pdf` con Word cerrado y sin diálogos |
 
 ## Pendientes (`PENDIENTE:`)
 
 | Dónde | Qué falta |
 |---|---|
+| `docs/plantillas/informe/*.pdf` | Exportar los tres PDF con Word (`generar_informe.py --pdf`) y comprobar que coinciden con los `.docx` |

@@ -19,10 +19,14 @@ nav:
   # gen:nav
   - Plantillas:
       - Todas las plantillas: plantillas/README.md
+      - "Acta de entrevista de validación": plantillas/acta-entrevista.md
       - "Acta de conformación del equipo": plantillas/acta-equipo.md
       - "Acta de inspección": plantillas/acta-inspeccion.md
       - "Acta de revisión": plantillas/acta-revision.md
       - "Checklist de aseguramiento de la calidad": plantillas/checklist-aseguramiento.md
+      - "Checklist de auditoría de gestión (CMMI nivel 2 e ISO/IEC 29110 PM)": plantillas/checklist-gestion.md
+      - "Checklist de auditoría de ingeniería": plantillas/checklist-ingenieria.md
+      - "Checklist de auditoría del producto (ISO/IEC 25010)": plantillas/checklist-producto.md
       - "Comparación por pares de características de calidad": plantillas/comparacion-pares.md
       - "Criterios de valoración de métricas": plantillas/criterios-valoracion.md
       - "Registro de deuda técnica": plantillas/deuda-tecnica.md
@@ -32,14 +36,19 @@ nav:
       - "Guion de sustentación": plantillas/guion-sustentacion.md
       - "Inventario de code smells": plantillas/inventario-code-smells.md
       - "Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)": plantillas/mapa-procesos-12207.md
+      - "Mapeo del proyecto a CMMI": plantillas/mapeo-cmmi.md
       - "Matriz de calidad": plantillas/matriz-calidad.md
       - "Modelo de calidad del producto (ISO/IEC 25010:2023)": plantillas/modelo-calidad-25010.md
       - "Niveles de medición de las métricas de código": plantillas/niveles-medicion.md
       - "Observaciones y su levantamiento": plantillas/observaciones-levantamiento.md
+      - "Plan de acción": plantillas/plan-accion.md
+      - "Plan de auditoría (inspirado en SCAMPI clase C)": plantillas/plan-auditoria.md
       - "Plan del proyecto (ISO/IEC 29110)": plantillas/plan-proyecto-29110.md
       - "Problema que resuelve la auditoría (o el desarrollo)": plantillas/problema-auditoria.md
       - "Proceso de Implementación de Software (SI) aplicado": plantillas/proceso-implementacion-si.md
       - "Project Charter": plantillas/project-charter.md
+      - "Prueba de auditoría (reproducir un defecto)": plantillas/prueba-auditoria.md
+      - "Registro de hallazgos": plantillas/registro-hallazgos.md
       - "Registro de seguimiento (estado de avance)": plantillas/registro-seguimiento.md
       - "Reporte integrado de avance": plantillas/reporte-avance.md
       - "Resultados de la valoración de calidad (ISO/IEC 25010)": plantillas/resultados-valoracion.md
@@ -55,6 +64,12 @@ nav:
       - "S8 · ISO/IEC 25010: criterios de valoración y refactorización": curso/sesiones/semana-08-iso25010-valoracion-refactorizacion.md
       - "S9 · ISO/IEC 25010: evaluación del software y documentación de resultados": curso/sesiones/semana-09-iso25010-evaluacion-resultados.md
       - "S10 · Evaluación de la Unidad II": curso/sesiones/semana-10-evaluacion-unidad-2.md
+  - "U3. Modelo de madurez y desarrollo de la auditoría":
+      - "S11 · CMMI: niveles de madurez y áreas de proceso de Ingeniería": curso/sesiones/semana-11-cmmi-niveles-ingenieria.md
+      - "S12 · SCAMPI: auditoría del ciclo de vida · gestión del proyecto": curso/sesiones/semana-12-scampi-auditoria-gestion.md
+      - "S13 · SCAMPI: auditoría del ciclo de vida · ingeniería": curso/sesiones/semana-13-scampi-auditoria-ingenieria.md
+      - "S14 · SCAMPI: auditoría del software": curso/sesiones/semana-14-scampi-auditoria-software.md
+      - "S15 · Evaluación de la Unidad III": curso/sesiones/semana-15-evaluacion-unidad-3.md
   - Meditaciones:
       - Índice: meditaciones.md
       - "S1 · De corazón, aunque nadie revise": curso/meditaciones/semana-01.md
@@ -67,6 +82,11 @@ nav:
       - "S8 · Renovar por dentro y comprobarlo": curso/meditaciones/semana-08.md
       - "S9 · Hablar verdad con el prójimo": curso/meditaciones/semana-09.md
       - "S10 · A mitad del camino": curso/meditaciones/semana-10.md
+      - "S11 · Avanzar hacia la madurez, un nivel a la vez": curso/meditaciones/semana-11.md
+      - "S12 · Juzgar sin mirar a quién": curso/meditaciones/semana-12.md
+      - "S13 · Oír antes de responder": curso/meditaciones/semana-13.md
+      - "S14 · Pesas justas, inventario que cuadra": curso/meditaciones/semana-14.md
+      - "S15 · Las heridas del amigo fiel": curso/meditaciones/semana-15.md
   # /gen:nav
 
 theme:
