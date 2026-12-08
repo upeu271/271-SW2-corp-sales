@@ -1,0 +1,16 @@
+id,atributo,meta,resultado,cumple,evidencia
+MC-01,Cobertura de procesos 12207,≥ 70 %,53 %,❌,mapa-procesos-12207.md
+MC-02,Validez de las métricas de proceso,4 fichas reproducibles,4 fichas; tiempos no válidos (OBS-01),✅,fichas-metricas.md
+MC-03,Gestión del proyecto (29110 PM),≥ 80 %,75 %,❌,checklist-gestion.md
+MC-04,Implementación del software (29110 SI),≥ 80 %,67 %,❌,checklist-ingenieria.md
+MC-05,Mantenibilidad: complejidad,0 métodos CC > 10,0,✅,medicion-despues
+MC-06,Mantenibilidad: modularidad,≤ 2 clases CBO > 20,5,❌,medicion-despues
+MC-07,Mantenibilidad: duplicación,< 3 %,0 %,✅,medicion-despues
+MC-08,Mantenibilidad: capacidad de prueba,≥ 80 % / ≥ 70 %,85.7 % / 60.3 %,❌,medicion-despues
+MC-09,Fiabilidad: ausencia de fallos,0 pruebas fallidas,0,✅,medicion-despues
+MC-10,Corrección funcional,0 defectos mayores,1 (H-01),❌,concurrencia-in01d1.csv
+MC-11,Seguridad: confidencialidad,0 secretos,2 (H-02),❌,evidencias-manuales.csv
+MC-12,Seguridad: integridad,0 SpotBugs alta,0,✅,medicion-despues
+MC-13,Gestión de nivel 2 (CMMI),≥ 70 % FI o LI,79 %,✅,checklist-gestion.md
+MC-14,Calidad del informe,100 % de hallazgos con 4 elementos,9 de 9 en este registro; se verifica en el informe (S16),🟡,hallazgos.csv
+MC-15,Ingeniería (CMMI),≥ 70 % FI o LI,82 %,✅,checklist-ingenieria.md
