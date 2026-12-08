@@ -1,0 +1,21 @@
+id,componente,caracteristica,subcaracteristica,criterio,cumple,evidencia,matriz_o_candidato
+PR-01,Backend,Adecuación funcional,Corrección funcional,Las ventas simultáneas del mismo producto respetan el stock,No,herramientas/auditoria/concurrencia.sh → concurrencia-in01d1.csv: 5 de 5 rondas con 8 ventas de 1 unidad sobre stock 5; 7 unidades sin descontar por ronda,"MC-10, CH-04"
+PR-02,Proceso de pruebas,Adecuación funcional,Completitud funcional,Cada requerimiento Must tiene un caso de prueba que pasa,Sí,SW1 reporte-ejecucion.md §2: 12 de 12,—
+PR-03,Backend,Fiabilidad,Ausencia de fallos,Las pruebas automatizadas del backend pasan,Sí,"medicion-despues/resumen.csv: 124 pruebas, 0 fallidas",MC-09
+PR-04,Proceso de pruebas,Fiabilidad,Ausencia de fallos,Los escenarios críticos tienen prueba automatizada en la suite del equipo,No,No hay prueba de ventas concurrentes en la suite de LP2 (IN-01-D2); la del Equipo Faro es de auditoría y no se integra,CH-04
+PR-05,Backend,Fiabilidad,Tolerancia a fallos,Una venta que falla a mitad no deja cambios,Sí,VentaRollbackIT pasa,—
+PR-06,Backend,Seguridad,Confidencialidad,No hay secretos versionados en el repositorio,No,LP2 semana-16: keys/dev-private.pem (repositorio público) y contraseña 123456 en application-dev.yml,"MC-11, CH-05"
+PR-07,Backend,Seguridad,Responsabilidad,Las operaciones sensibles registran quién y por qué,No,PATCH /api/v1/ventas/{id}/anular recibe solo el id; la interfaz tampoco pide motivo (venta-detalle.ts). Contradicción: el acta de aceptación de SW1 marca OE-4 ✅ («2 de 2 anulaciones» con usuario y motivo),CH-06
+PR-08,Backend,Seguridad,Integridad,Sin advertencias SpotBugs de prioridad alta,Sí,medicion-despues: 0 de prioridad alta,MC-12
+PR-09,Backend,Seguridad,Autenticidad,"El control de acceso por rol se aplica en la API, no solo en la interfaz",Sí,SecurityConfig: requestMatchers con hasRole (anular solo SUPERVISOR o ADMIN),DA-04 de SW1
+PR-10,Backend,Mantenibilidad,Modificabilidad,Ningún método con complejidad ciclomática > 10,Sí,medicion-despues: 0 métodos,MC-05
+PR-11,Backend,Mantenibilidad,Modularidad,A lo más 2 clases con CBO > 20,No,medicion-despues: 5 clases (controladores y servicios con Spring),MC-06
+PR-12,Backend,Mantenibilidad,Reusabilidad,Duplicación < 3 %,Sí,medicion-despues: 0 %,MC-07
+PR-13,Backend,Mantenibilidad,Capacidad de prueba,Cobertura de líneas ≥ 80 % y de ramas ≥ 70 %,Parcial,85.7 % de líneas; 60.3 % de ramas,"MC-08, CH-07"
+PR-14,Frontend,Fiabilidad,Ausencia de fallos,Las pruebas unitarias del frontend pasan,Sí,"frontend/resumen-frontend.csv: 24 archivos, 126 pruebas, 0 fallidas",—
+PR-15,Frontend,Eficiencia de desempeño,Utilización de recursos,El bundle inicial está dentro del presupuesto de angular.json,Sí,353.65 kB (aviso a 400 kB); 95.28 kB transferidos,—
+PR-16,Frontend,Seguridad,Resistencia,Dependencias sin vulnerabilidades altas o críticas,Sí,npm audit del 08/12/2026: 0 avisos (cambia con la fecha),—
+PR-17,Frontend,Seguridad,Autenticidad,Las rutas protegidas exigen sesión y rol,Sí,"auth-guard.ts, rol-guard.ts con pruebas (guards.spec.ts)",—
+PR-18,Frontend,Seguridad,Confidencialidad,El token no persiste en disco,Sí,auth-service.ts: sessionStorage con la decisión documentada (XSS sigue siendo el riesgo),—
+PR-19,Frontend,Mantenibilidad,Analizabilidad,Los errores HTTP se manejan en un solo lugar,Sí,core/interceptors/error-interceptor.ts,—
+PR-20,Frontend,Mantenibilidad,Analizabilidad,El código sigue un formato uniforme,Sí,prettier --check sin diferencias,—
