@@ -10,6 +10,6 @@ MC-08,Producto,Mantenibilidad: capacidad de prueba,ISO/IEC 25010:2023 Mantenibil
 MC-09,Producto,Fiabilidad: ausencia de fallos,ISO/IEC 25010:2023 Fiabilidad - ausencia de fallos,Pruebas automatizadas que fallan,0,medir.sh (Maven),Iván,7 y 14
 MC-10,Producto,Corrección funcional,ISO/IEC 25010:2023 Adecuación funcional - corrección funcional,Defectos mayores abiertos en reglas de negocio,0,Inspección y pruebas,Iván,2 y 14
 MC-11,Producto,Seguridad: confidencialidad,ISO/IEC 25010:2023 Seguridad - confidencialidad,Secretos versionados en el repositorio,0,Revisión del repositorio,Iván,14
-MC-12,Producto,Seguridad: código,ISO/IEC 25010:2023 Seguridad - integridad,Advertencias SpotBugs de prioridad alta,0,medir.sh (SpotBugs),Gabriel,7 y 14
+MC-12,Producto,Seguridad: integridad,ISO/IEC 25010:2023 Seguridad - integridad,Advertencias SpotBugs de prioridad alta,0,medir.sh (SpotBugs),Gabriel,7 y 14
 MC-13,Madurez,Prácticas de gestión e ingeniería,CMMI-DEV v1.3 nivel 2 y nivel 3 (Ingeniería),Áreas de proceso caracterizadas FI o LI,>= 70 % de las prácticas revisadas,Checklists + SCAMPI C,Helena,11 a 14
 MC-14,Auditoría,Calidad del informe,APA 7 y rúbrica del curso,Hallazgos con criterio + evidencia + impacto + riesgo,100 %,Revisión cruzada del informe,Julia,15 y 16
