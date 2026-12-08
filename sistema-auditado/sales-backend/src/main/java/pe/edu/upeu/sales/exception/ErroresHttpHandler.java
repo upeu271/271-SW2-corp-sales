@@ -134,4 +134,5 @@ public class ErroresHttpHandler {
         String recibido = tipo == null ? "(ninguno)" : tipo.getType() + "/" + tipo.getSubtype();   // sin ";charset=..."
         return CuerpoError.respuesta(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "El tipo de contenido " + recibido
                 + " no está soportado; envía " + MediaType.APPLICATION_JSON_VALUE, request);
-    }}
+    }
+}

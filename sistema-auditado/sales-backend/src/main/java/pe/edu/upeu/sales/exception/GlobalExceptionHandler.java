@@ -112,4 +112,5 @@ public class GlobalExceptionHandler {
         log.error("Error inesperado en {} {}", request.getMethod(), request.getRequestURI(), ex);
         return CuerpoError.respuesta(HttpStatus.INTERNAL_SERVER_ERROR, "Error interno del servidor"
                 + (traza == null ? "" : ". Código de traza: " + traza), request);
-    }}
+    }
+}
