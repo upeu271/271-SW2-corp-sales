@@ -17,6 +17,8 @@ nav:
   - Fuentes verificadas: curso/fuentes.md
   - Sistema auditado y mediciones: curso/sistema-auditado.md
   # gen:nav
+  - Plantillas:
+      - Todas las plantillas: plantillas/README.md
   # /gen:nav
 
 theme:

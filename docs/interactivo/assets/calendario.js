@@ -1,0 +1,236 @@
+// Generado por curso/generar.mjs a partir de curso/calendario.json. No lo edites a mano.
+window.CURSO = {
+  "curso": "Ingeniería de Software II",
+  "sigla": "SW2",
+  "proyecto": "Sistema de Ventas",
+  "semestre": "2027-1",
+  "urlRepo": "https://github.com/upeu271/271-SW2-corp-sales",
+  "urlPages": "https://upeu271.github.io/271-SW2-corp-sales/",
+  "unidades": [
+    {
+      "numero": 1,
+      "nombre": "Calidad en los procesos de desarrollo de software",
+      "producto": "Project Charter del proyecto integrador fundamentado en la NTP ISO/IEC 12207 y la ISO/IEC 29110"
+    },
+    {
+      "numero": 2,
+      "nombre": "Calidad del software con ISO/IEC 25010",
+      "producto": "Avance del proyecto integrador con la evaluación de calidad según la ISO/IEC 25010"
+    },
+    {
+      "numero": 3,
+      "nombre": "Modelo de madurez y desarrollo de la auditoría",
+      "producto": "Informe de auditoría (o de desarrollo) basado en CMMI y SCAMPI"
+    }
+  ],
+  "semanas": [
+    {
+      "numero": 1,
+      "unidad": 1,
+      "fechas": "15/03–21/03/2027",
+      "tema": "NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-01",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-01-iso12207-modelamiento-procesos.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-01-iso12207-modelamiento-procesos.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-01.html"
+    },
+    {
+      "numero": 2,
+      "unidad": 1,
+      "fechas": "22/03–28/03/2027",
+      "tema": "NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-02",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-02-iso12207-metricas-aseguramiento.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-02-iso12207-metricas-aseguramiento.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-02.html"
+    },
+    {
+      "numero": 3,
+      "unidad": 1,
+      "fechas": "29/03–04/04/2027",
+      "tema": "ISO/IEC 29110: Gestión del Proyecto",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-03",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-03-iso29110-gestion-proyecto.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-03-iso29110-gestion-proyecto.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-03.html"
+    },
+    {
+      "numero": 4,
+      "unidad": 1,
+      "fechas": "05/04–11/04/2027",
+      "tema": "ISO/IEC 29110: Implementación de Software (ingeniería)",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-04",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-04-iso29110-implementacion-software.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-04-iso29110-implementacion-software.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-04.html"
+    },
+    {
+      "numero": 5,
+      "unidad": 1,
+      "fechas": "12/04–18/04/2027",
+      "tema": "Evaluación de la Unidad I",
+      "evaluacion": true,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-05",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-05-evaluacion-unidad-1.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-05-evaluacion-unidad-1.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-05.html"
+    },
+    {
+      "numero": 6,
+      "unidad": 2,
+      "fechas": "19/04–25/04/2027",
+      "tema": "ISO/IEC 25010: modelo de calidad, características internas y externas",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-06",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-06-iso25010-modelo-calidad.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-06-iso25010-modelo-calidad.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-06.html"
+    },
+    {
+      "numero": 7,
+      "unidad": 2,
+      "fechas": "26/04–02/05/2027",
+      "tema": "ISO/IEC 25010: métricas de código fuente y code smells",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-07",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-07-iso25010-metricas-code-smells.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-07-iso25010-metricas-code-smells.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-07.html"
+    },
+    {
+      "numero": 8,
+      "unidad": 2,
+      "fechas": "03/05–09/05/2027",
+      "tema": "ISO/IEC 25010: criterios de valoración y refactorización",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-08",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-08-iso25010-valoracion-refactorizacion.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-08-iso25010-valoracion-refactorizacion.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-08.html"
+    },
+    {
+      "numero": 9,
+      "unidad": 2,
+      "fechas": "10/05–16/05/2027",
+      "tema": "ISO/IEC 25010: evaluación del software y documentación de resultados",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-09",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-09-iso25010-evaluacion-resultados.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-09-iso25010-evaluacion-resultados.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-09.html"
+    },
+    {
+      "numero": 10,
+      "unidad": 2,
+      "fechas": "17/05–23/05/2027",
+      "tema": "Evaluación de la Unidad II",
+      "evaluacion": true,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-10",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-10-evaluacion-unidad-2.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-10-evaluacion-unidad-2.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-10.html"
+    },
+    {
+      "numero": 11,
+      "unidad": 3,
+      "fechas": "24/05–30/05/2027",
+      "tema": "CMMI: niveles de madurez y áreas de proceso de Ingeniería",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-11",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-11-cmmi-niveles-ingenieria.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-11-cmmi-niveles-ingenieria.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-11.html"
+    },
+    {
+      "numero": 12,
+      "unidad": 3,
+      "fechas": "31/05–06/06/2027",
+      "tema": "SCAMPI: auditoría del ciclo de vida · gestión del proyecto",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-12",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-12-scampi-auditoria-gestion.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-12-scampi-auditoria-gestion.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-12.html"
+    },
+    {
+      "numero": 13,
+      "unidad": 3,
+      "fechas": "07/06–13/06/2027",
+      "tema": "SCAMPI: auditoría del ciclo de vida · ingeniería",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-13",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-13-scampi-auditoria-ingenieria.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-13-scampi-auditoria-ingenieria.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-13.html"
+    },
+    {
+      "numero": 14,
+      "unidad": 3,
+      "fechas": "14/06–20/06/2027",
+      "tema": "SCAMPI: auditoría del software",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-14",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-14-scampi-auditoria-software.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-14-scampi-auditoria-software.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-14.html"
+    },
+    {
+      "numero": 15,
+      "unidad": 3,
+      "fechas": "21/06–27/06/2027",
+      "tema": "Evaluación de la Unidad III",
+      "evaluacion": true,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-15",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-15-evaluacion-unidad-3.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-15-evaluacion-unidad-3.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-15.html"
+    },
+    {
+      "numero": 16,
+      "unidad": 3,
+      "fechas": "28/06–04/07/2027",
+      "tema": "Proyecto integrador: examen teórico y sustentación",
+      "evaluacion": true,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-16",
+      "guia": "https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-16-proyecto-integrador-sustentacion.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW2-corp-sales/blob/main/docs/curso/sesiones/semana-16-proyecto-integrador-sustentacion.md",
+      "meditacion": "https://upeu271.github.io/271-SW2-corp-sales/curso/meditaciones/semana-16.html"
+    }
+  ]
+};
