@@ -25,7 +25,7 @@
 |---|---|---|---|---|---|
 | IN-01-D1 | `ProductoServiceImpl.descontarStock`, líneas 124–129 | **Actualización perdida con ventas simultáneas.** El método lee el stock, lo compara y escribe el nuevo valor sin bloqueo (`@Lock`) ni control de versión (`@Version` no existe en ninguna entidad). Si dos cajas venden la última unidad a la vez, ambas leen `stock = 1`, ambas pasan la validación y ambas escriben `stock = 0`: se registran **dos ventas con una sola unidad**. Contradice el objetivo OE-2 del Charter | CA-08 | Lógica / concurrencia | **Mayor** |
 | IN-01-D2 | `src/test/` | No hay ninguna prueba que ejecute ventas concurrentes; las pruebas de stock (`VentaRollbackIT`) son secuenciales, por eso IN-01-D1 pasa desapercibido | CA-11 | Pruebas | Mayor |
-| IN-01-D3 | `VentaServiceImpl.crear`, líneas 98–127 | El método tiene 24 líneas y mezcla tres responsabilidades: crear la cabecera, construir cada detalle y calcular el total | CA-10 | Mantenibilidad | Menor |
+| IN-01-D3 | `VentaServiceImpl.crear`, líneas 98–127 | El método tiene 24 líneas de código según CK (el rango 98–127 incluye líneas vacías y comentarios) y mezcla tres responsabilidades: crear la cabecera, construir cada detalle y calcular el total | CA-10 | Mantenibilidad | Menor |
 | IN-01-D4 | `VentaServiceImpl.crear`, líneas 106–107 | Por cada línea se llama a `productoService.obtener` y luego a `descontarStock`, que vuelve a buscar el producto: dos búsquedas por línea (Hibernate las resuelve con una consulta gracias al contexto de persistencia, pero el diseño no lo deja claro) | CA-10 | Diseño | Menor |
 | IN-01-D5 | `VentaServiceImpl.crear`, línea 124 | El log de nivel INFO registra el usuario vendedor de cada venta | CA-12 | Seguridad (datos personales en logs) | Trivial: es útil para auditoría; se acepta si los logs están protegidos |
 
@@ -36,7 +36,7 @@ y CA-04 (el precio unitario se toma del producto en el servidor, no del cliente)
 
 | Métrica | Valor |
 |---|---|
-| Tiempo de preparación | 4 personas × 30 min = 120 min |
+| Tiempo de preparación | 4 personas × 30 min = 120 min (lector e inspectores: Iván, Julia, Gabriel y Helena; la moderadora verifica la preparación, no se prepara como inspectora) |
 | Tiempo de reunión | 5 personas × 45 min = 225 min |
 | Esfuerzo total | 345 min (5.75 horas-persona) |
 | Defectos encontrados | 5 (2 mayores, 2 menores, 1 trivial) |

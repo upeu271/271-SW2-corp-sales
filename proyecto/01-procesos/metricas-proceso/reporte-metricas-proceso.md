@@ -71,7 +71,7 @@ es explícita. La densidad (0.85 correcciones/KLOC) es baja, pero recuerda la li
 
 **Las métricas de tiempo (MP-03 y MP-04) no son válidas para este historial.** El plan de LP2 es de 16 semanas (15/03/2027 al 04/07/2027),
 pero los 57 commits ocurren en **8.6 horas** de un mismo día (07/12/2026). En 6 semanas con dos o más commits (2, 3, 4, 5, 7 y 8) todos los commits
-tienen la misma marca de tiempo, al segundo: se hicieron **en lote**. Un lead time de 18 minutos no describe cómo trabajó el equipo; describe
+tienen la misma marca de tiempo o difieren en 1 segundo (semanas 3 y 4): se hicieron **en lote**. Un lead time de 18 minutos no describe cómo trabajó el equipo; describe
 cómo se registró el historial.
 
 > **Observación para la auditoría (OBS-01):** las marcas de tiempo del repositorio no corresponden al cronograma declarado del proyecto,
