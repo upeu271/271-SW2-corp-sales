@@ -14,3 +14,4 @@ semana,fecha,tarea,estado,avance_pct,horas_plan,horas_real,desviacion,acciones,r
 13,2027-06-11,T-13 Auditar la ingeniería (29110 SI),Terminada,100,25,27,+2 h: verificar los pull requests en la API de GitHub,Reproducir IN-01-D1 con una prueba en la auditoría del producto,Julia
 14,2027-06-18,T-14 Auditar el producto (25010),Terminada,100,25,29,+4 h: prueba de concurrencia contra Oracle y evidencia del frontend,Consolidar los hallazgos con el comité,Julia
 15,2027-06-23,T-15 Consolidar hallazgos impacto y riesgo,Terminada,100,25,26,+1 h: comité de hallazgos,Redactar el informe final desde el registro,Julia
+16,2027-06-30,T-16 Informe final y sustentación,Terminada,100,25,27,+2 h: generar el informe y ensayar la sustentación,Cerrar el proyecto con el acta de aceptación,Julia

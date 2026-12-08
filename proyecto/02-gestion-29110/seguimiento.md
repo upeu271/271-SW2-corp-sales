@@ -50,3 +50,13 @@ versión 1.1 por la observación OU1-04 (T-09 la valora Gabriel y se agrega el r
 
 **Evaluación (PM.3):** las tareas técnicas (T-07 y T-08) concentraron la desviación. Detalle en el [reporte integrado de avance](../07-avance/reporte-avance-u2.md).
 
+## Estado al cierre (30/06/2027, semana 16)
+
+| Indicador | Valor |
+|---|---|
+| Tareas terminadas | 16 de 16 |
+| Horas planificadas / reales | 400 / 432 |
+| Desviación acumulada | +32 h (+8.0 %): por debajo del criterio de control del 10 % (plan §9); no se replanificó |
+| Tareas con mayor desviación | T-08 (+6 h, refactorización con un smell nuevo) y T-12 (+5 h, caracterizar 48 prácticas) |
+| Riesgos | RA-01 a RA-06 cerrados; RA-02 se materializó una vez (CK requiere JDK 25+) y se resolvió con la respuesta prevista |
+| Cierre | [Acta de aceptación](../12-cierre/acta-aceptacion.md) firmada por la patrocinadora |
