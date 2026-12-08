@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 1 · NTP ISO/IEC 12207: modelamiento de procesos · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Sigue una venta del Minimarket El Puente por los grupos de procesos de la 12207, explora el mapa de los 43 procesos con la evidencia del Equipo Faro y clasifica procesos tú mismo.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .filtros { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .25rem 0 .75rem; }
+    .filtros .etq { font-size: .85rem; color: var(--texto-suave); margin-right: .25rem; }
+    .filtro { font: inherit; font-size: .85rem; padding: .3rem .6rem; border-radius: 999px; border: 1px solid var(--borde);
+      background: var(--superficie); color: var(--texto); cursor: pointer; }
+    .filtro[aria-pressed="true"] { background: var(--acento-suave); border-color: var(--acento); font-weight: 600; }
+    .filtros select { font: inherit; font-size: .85rem; padding: .3rem .4rem; border-radius: 8px; border: 1px solid var(--borde);
+      background: var(--superficie); color: var(--texto); max-width: 100%; }
+    .grupo-proc { margin-bottom: .9rem; }
+    .grupo-proc h3 { font-size: .95rem; margin: .2rem 0 .4rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; }
+    .grupo-proc h3 .cuenta { font-weight: 400; font-size: .8rem; color: var(--texto-suave); }
+    .rejilla-proc { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .proc { text-align: left; font: inherit; font-size: .82rem; line-height: 1.25; padding: .45rem .5rem; min-height: 58px;
+      border: 1px solid var(--borde); border-left-width: 5px; border-radius: 8px; background: var(--superficie); color: var(--texto); cursor: pointer; }
+    .proc:hover { border-color: var(--acento); }
+    .proc[aria-pressed="true"] { background: var(--acento-suave); border-color: var(--acento); }
+    .proc .cod { display: flex; justify-content: space-between; font-weight: 700; font-size: .72rem; color: var(--texto-suave); }
+    .proc.e-ok { border-left-color: var(--ok); } .proc.e-par { border-left-color: var(--aviso); }
+    .proc.e-sin { border-left-color: var(--error); } .proc.e-na { border-left-color: var(--borde); }
+    .proc.atenuado { opacity: .35; }
+    .resumen-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .5rem; margin-bottom: .75rem; }
+    .cifra { border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .6rem; background: var(--superficie); }
+    .cifra b { display: block; font-size: 1.4rem; line-height: 1.1; }
+    .cifra span { font-size: .8rem; color: var(--texto-suave); }
+    .caso { border: 1px solid var(--borde); border-radius: 10px; padding: .75rem; margin-bottom: .75rem; background: var(--superficie); }
+    .caso h3 { font-size: 1rem; margin: 0 0 .35rem; }
+    .caso .marcas { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+    .caso .marcas button { font: inherit; font-size: .85rem; padding: .35rem .6rem; border-radius: 8px; border: 1px solid var(--borde);
+      background: var(--fondo); color: var(--texto); cursor: pointer; }
+    .caso .marcas button[aria-pressed="true"] { border-color: var(--acento); background: var(--acento-suave); font-weight: 600; }
+    .leyenda-estados { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .85rem; margin: .25rem 0 .5rem; }
+    .diagrama .grupo-nodo.atenuado rect { stroke-dasharray: 5 4; opacity: .6; }
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .pequeno { font-size: .85rem; color: var(--texto-suave); }
+    @media (min-width: 821px) { .detalle-fijo { align-self: start; position: sticky; top: 4.5rem; } }
+    .tabla-marco table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+    .tabla-marco th, .tabla-marco td { border: 1px solid var(--borde); padding: .3rem .45rem; text-align: center; }
+    .tabla-marco th:first-child, .tabla-marco td:first-child { text-align: left; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Semana 1 · <span data-dato="fecha"></span></span>
+      <h1>NTP ISO/IEC 12207: modelamiento de procesos</h1>
+      <p>El Sistema de Ventas del Minimarket El Puente funciona y pasa sus pruebas. Pero ¿qué procesos lo produjeron y cuáles dejaron rastro? Sigue el viaje de una venta por los grupos de procesos de la norma, explora el mapa de los 43 procesos con la evidencia que encontró el Equipo Faro y clasifica algunos tú.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-01</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El viaje de una venta por los grupos de procesos</h2>
+      <p class="bajada">Rosa, la gerente, necesitaba dejar de anotar las ventas en un cuaderno. Sigue cómo esa necesidad atravesó los grupos de la ISO/IEC 12207:2008 hasta convertirse en un sistema, y qué evidencia dejó cada grupo. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de grupos de procesos (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 290" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Grupos de procesos de la ISO/IEC 12207:2008 que recorre una venta</title>
+            <desc id="svg-desc">Arriba, procesos del contexto del sistema (cláusula 6): 6.1 Acuerdo, 6.3 Proyecto y 6.4 Técnicos, con 6.2 Habilitación organizacional debajo de Proyecto. Abajo, procesos específicos del software (cláusula 7): 7.3 Reutilización, sin uso en el proyecto, 7.1 Implementación y 7.2 Soporte.</desc>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>V</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador ===================== -->
+    <section id="mapa" aria-labelledby="t-mapa">
+      <h2 id="t-mapa">2. Mapa navegable de los 43 procesos</h2>
+      <p class="bajada">Datos del mapa real del Equipo Faro (rama <code>semana-01</code>). En «Explorar», filtra por estado o por grupo y elige un proceso para ver su actividad y su evidencia. En «Clasifica tú», decide la marca de ocho procesos y compara con el equipo.</p>
+
+      <div class="pestanas" role="tablist" aria-label="Modo del mapa">
+        <button role="tab" aria-selected="true" aria-controls="panel-explorar" id="tab-explorar" type="button">🔎 Explorar el mapa</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-clasifica" id="tab-clasifica" type="button">✍️ Clasifica tú</button>
+      </div>
+
+      <div id="panel-explorar" role="tabpanel" aria-labelledby="tab-explorar">
+        <div class="resumen-cifras" data-cifras aria-live="polite"></div>
+
+        <div class="filtros" role="group" aria-label="Filtrar por estado" data-filtros-estado>
+          <span class="etq">Estado:</span>
+        </div>
+        <div class="filtros">
+          <label class="etq" for="filtro-grupo">Grupo:</label>
+          <select id="filtro-grupo" data-filtro-grupo>
+            <option value="">Los 7 grupos</option>
+          </select>
+          <button class="boton chico" type="button" data-accion="limpiar">Quitar filtros</button>
+        </div>
+
+        <div class="rejilla-2">
+          <div class="tarjeta" data-mapa role="group" aria-label="Procesos de la ISO/IEC 12207:2008"></div>
+          <div class="tarjeta detalle-fijo" aria-live="polite" data-detalle tabindex="-1">
+            <p class="bajada">Elige un proceso del mapa para ver la actividad del Sistema de Ventas que le corresponde y su evidencia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-clasifica" role="tabpanel" aria-labelledby="tab-clasifica" class="oculto">
+        <div class="tarjeta">
+          <p>Para cada proceso tienes lo que el Equipo Faro encontró en los repositorios. Elige la marca que pondrías tú. Recuerda: <strong>✅</strong> hay registro completo · <strong>🟡</strong> hay rastro incompleto · <strong>❌</strong> debía hacerse y no hay registro · <strong>➖</strong> no corresponde al alcance, con justificación.</p>
+          <div data-casos></div>
+          <p class="puntaje" data-clasifica-puntaje aria-live="polite"></p>
+          <button class="boton chico" type="button" data-accion="borrar-clasifica">Borrar mis respuestas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Norma: NTP-ISO/IEC 12207:2016, que adopta la ISO/IEC 12207:2008. Los nombres de los procesos en español son traducción del curso; las descripciones son propias. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 1;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // ---------------- Datos ----------------
+    // Fuente: proyecto/01-procesos/mapa-procesos-12207.md (rama semana-01), elaborado por Helena, revisado por Fernanda.
+    // e: estado (ok = ✅, par = 🟡, sin = ❌, na = ➖); a: actividad; v: evidencia; p: por qué (nota del mapa).
+    var ESTADOS = {
+      ok:  { m: '✅', t: 'Evidenciado', chip: 'ok' },
+      par: { m: '🟡', t: 'Parcial', chip: 'aviso' },
+      sin: { m: '❌', t: 'Sin evidencia', chip: 'error' },
+      na:  { m: '➖', t: 'No aplica', chip: '' }
+    };
+    var ORDEN_E = ['ok', 'par', 'sin', 'na'];
+    var GRUPOS = [
+      { id: '6.1', es: 'Acuerdo', en: 'Agreement Processes' },
+      { id: '6.2', es: 'Habilitación organizacional del proyecto', en: 'Organizational Project-Enabling Processes' },
+      { id: '6.3', es: 'Proyecto', en: 'Project Processes' },
+      { id: '6.4', es: 'Técnicos', en: 'Technical Processes' },
+      { id: '7.1', es: 'Implementación del software', en: 'Software Implementation Processes' },
+      { id: '7.2', es: 'Soporte del software', en: 'Software Support Processes' },
+      { id: '7.3', es: 'Reutilización del software', en: 'Software Reuse Processes' }
+    ];
+    var P_PROY = 'Las decisiones solo cubren la arquitectura; el registro de riesgos no muestra seguimiento después de la semana 13; la medición existe, pero nadie definió qué medir ni para qué.';
+    var P_ORG = 'El modelo de ciclo de vida y la infraestructura existen, pero están definidos para este proyecto, no como estándar de la organización.';
+    var P_TEC = 'La prueba de humo y la calificación cubren el flujo principal de venta, pero no todos los requerimientos no funcionales.';
+    var P_INST = 'No se instaló en el minimarket dentro del proyecto: las imágenes Docker solo preparan una instalación futura. Si la patrocinadora lo usa en la segunda tienda, pasa a ser obligatorio.';
+    var P_REU = 'No hay una línea de productos ni componentes pensados para reutilizar.';
+    var PROC = [
+      ['6.1.1', 'Adquisición', 'Acquisition', 'na', 'El minimarket no compra software a un tercero: el equipo es interno.', '—', 'El equipo es interno.'],
+      ['6.1.2', 'Suministro', 'Supply', 'par', 'El Equipo Puente «suministra» el sistema a la patrocinadora: enunciado de trabajo, Charter y acta de aceptación.', 'SW1 02-requerimientos/enunciado-trabajo.md, 10-integrador/acta-aceptacion.md', 'No hay un acuerdo firmado de alcance, plazos y condiciones de aceptación antes de empezar; el Charter cumple parte de ese papel.'],
+      ['6.2.1', 'Gestión del modelo de ciclo de vida', 'Life Cycle Model Management', 'par', 'Se eligió Scrum y luego se adaptó a OpenUP.', 'SW1 05-scrum/proceso-scrum.md, 06-openup/proceso-openup.md', P_ORG],
+      ['6.2.2', 'Gestión de la infraestructura', 'Infrastructure Management', 'par', 'Repositorio, contenedores de Oracle y Redis, CI en GitHub Actions.', 'LP2 sales-backend/compose-dev.yml, deploy/compose.yml, .github/workflows/ci.yml', P_ORG],
+      ['6.2.3', 'Gestión del portafolio de proyectos', 'Project Portfolio Management', 'na', 'El minimarket tiene un solo proyecto.', '—', 'Un solo proyecto: no hay portafolio que gestionar.'],
+      ['6.2.4', 'Gestión de recursos humanos', 'Human Resource Management', 'na', 'Organización de equipo propia de un curso; no hay gestión de personal de la organización.', '—', 'Equipo de curso, sin gestión de personal.'],
+      ['6.2.5', 'Gestión de la calidad', 'Quality Management', 'na', 'No existe una política de calidad de la organización: la calidad se gestiona solo dentro del proyecto.', '—', 'Decisión discutible en una organización de una sola tienda; se revisará en la semana 11 (madurez).'],
+      ['6.3.1', 'Planificación del proyecto', 'Project Planning', 'ok', 'Charter, EDT, Product Backlog, plan del proyecto OpenUP.', 'SW1 04-charter/project-charter.md, 04-charter/edt.md, 06-openup/plan-proyecto.md', ''],
+      ['6.3.2', 'Evaluación y control del proyecto', 'Project Assessment and Control', 'ok', 'Dailies, burndown, Sprint Review, evaluaciones de iteración.', 'SW1 05-scrum/sprint-01/, sprint-02/, 06-openup/evaluacion-iteracion-c2.md', ''],
+      ['6.3.3', 'Gestión de decisiones', 'Decision Management', 'par', 'Decisiones de arquitectura (DA-01…) en el documento de arquitectura.', 'SW1 07-arquitectura/documento-arquitectura.md', P_PROY],
+      ['6.3.4', 'Gestión de riesgos', 'Risk Management', 'par', 'Registro de riesgos del Charter.', 'SW1 04-charter/riesgos.csv', P_PROY],
+      ['6.3.5', 'Gestión de la configuración', 'Configuration Management', 'ok', 'Plan de GCS, líneas base, solicitudes de cambio SC-001 a SC-003.', 'SW1 03-configuracion/', ''],
+      ['6.3.6', 'Gestión de la información', 'Information Management', 'par', 'Repositorio como fuente única; manuales.', 'SW1 09-entrega/; LP2 README.md', P_PROY],
+      ['6.3.7', 'Medición', 'Measurement', 'par', 'Velocidad y burndown en Scrum; cobertura en LP2.', 'SW1 05-scrum/sprint-01/metricas.md; LP2 umbral de JaCoCo en pom.xml', P_PROY],
+      ['6.4.1', 'Definición de requisitos de las partes interesadas', 'Stakeholder Requirements Definition', 'ok', 'Entrevista con la patrocinadora y problema de negocio.', 'SW1 02-requerimientos/entrevista-01.md, problema.md', ''],
+      ['6.4.2', 'Análisis de requisitos del sistema', 'System Requirements Analysis', 'ok', 'Matriz de requerimientos (RF y RNF).', 'SW1 02-requerimientos/matriz-requerimientos.md', ''],
+      ['6.4.3', 'Diseño arquitectónico del sistema', 'System Architectural Design', 'ok', 'Arquitectura de despliegue (backend, frontend, Oracle, Redis, nginx).', 'SW1 07-arquitectura/documento-arquitectura.md; LP2 deploy/compose.yml', ''],
+      ['6.4.4', 'Implementación', 'Implementation', 'ok', 'El sistema completo se construye (ver el grupo 7.1).', 'LP2', ''],
+      ['6.4.5', 'Integración del sistema', 'System Integration', 'par', 'Pila completa con Docker Compose y prueba de humo.', 'LP2 deploy/compose.yml, deploy/smoke.sh', P_TEC],
+      ['6.4.6', 'Pruebas de calificación del sistema', 'System Qualification Testing', 'par', 'Casos de prueba ejecutados contra los requerimientos.', 'SW1 08-pruebas/reporte-ejecucion.md', P_TEC],
+      ['6.4.7', 'Instalación del software', 'Software Installation', 'na', 'No se instaló en el minimarket dentro del proyecto; las imágenes Docker de LP2 (sales-backend/Dockerfile, sales-frontend/Dockerfile) solo preparan una instalación futura.', '—', P_INST],
+      ['6.4.8', 'Soporte a la aceptación del software', 'Software Acceptance Support', 'ok', 'Acta de aceptación firmada por la patrocinadora y capacitación de los usuarios.', 'SW1 10-integrador/acta-aceptacion.md, 09-entrega/capacitacion.md', ''],
+      ['6.4.9', 'Operación del software', 'Software Operation', 'na', 'El sistema no está en producción.', '—', 'No está en producción.'],
+      ['6.4.10', 'Mantenimiento del software', 'Software Maintenance', 'na', 'Aún no hay mantenimiento: el proyecto termina en la entrega.', '—', 'El proyecto termina en la entrega.'],
+      ['6.4.11', 'Retiro del software', 'Software Disposal', 'na', 'No corresponde.', '—', 'No corresponde.'],
+      ['7.1.1', 'Implementación del software', 'Software Implementation', 'ok', 'Construcción semana a semana en ramas.', 'LP2 ramas semana-01 a semana-16', ''],
+      ['7.1.2', 'Análisis de requisitos del software', 'Software Requirements Analysis', 'ok', 'Contrato OpenAPI y criterios de aceptación de las historias.', 'LP2 OpenApiConfig.java; SW1 05-scrum/historias-usuario.md', ''],
+      ['7.1.3', 'Diseño arquitectónico del software', 'Software Architectural Design', 'ok', 'Módulos verificados con Spring Modulith (catálogo, ventas, seguridad).', 'SA ModularityTests.java', ''],
+      ['7.1.4', 'Diseño detallado del software', 'Software Detailed Design', 'par', 'Diagramas de clases, secuencia y estados; diccionario de datos.', 'SW1 diagramas/, 07-arquitectura/diccionario-datos.md', 'Los diagramas se dibujaron en SW1 después de programar en LP2: describen el sistema, pero no guiaron su construcción.'],
+      ['7.1.5', 'Construcción del software', 'Software Construction', 'ok', '74 archivos Java (backend) y la SPA Angular, con pruebas unitarias.', 'SA sales-backend/src/, sales-frontend/src/', ''],
+      ['7.1.6', 'Integración del software', 'Software Integration', 'ok', 'Pruebas de integración contra Oracle (*IT).', 'SA FlujoVentaIT.java, ErroresHttpIT.java', ''],
+      ['7.1.7', 'Pruebas de calificación del software', 'Software Qualification Testing', 'ok', '104 pruebas unitarias + 20 de integración + E2E con Playwright.', 'SA src/test/, sales-frontend/e2e/', ''],
+      ['7.2.1', 'Gestión de la documentación del software', 'Software Documentation Management', 'ok', 'README por componente, manual técnico y de usuario.', 'LP2 README.md, CHANGELOG.md; SW1 09-entrega/', ''],
+      ['7.2.2', 'Gestión de la configuración del software', 'Software Configuration Management', 'ok', 'Git, ramas por semana, líneas base.', 'LP2 ramas; SW1 03-configuracion/lineas-base.md', ''],
+      ['7.2.3', 'Aseguramiento de la calidad del software', 'Software Quality Assurance', 'sin', 'No hay plan de aseguramiento ni registros de revisión independiente.', '—', 'Nadie distinto de los desarrolladores revisó la calidad. Es el único proceso sin evidencia y el vacío que justifica la auditoría.'],
+      ['7.2.4', 'Verificación del software', 'Software Verification', 'ok', 'Pruebas automatizadas y umbral de cobertura (80 % líneas, 55 % ramas).', 'SA pom.xml (JaCoCo); LP2 .github/workflows/ci.yml', ''],
+      ['7.2.5', 'Validación del software', 'Software Validation', 'par', 'Sprint Review con la patrocinadora.', 'SW1 05-scrum/sprint-01/sprint-review.md', 'Valida con la patrocinadora solo en las Sprint Review, sin criterios de validación del producto final.'],
+      ['7.2.6', 'Revisión del software', 'Software Review', 'par', 'Pull requests con plantilla de revisión en SW1; no hay registros de revisión del código en LP2.', 'SW1 .github/pull_request_template.md', 'Hay una plantilla de revisión en SW1, pero ningún registro de revisión del código de LP2.'],
+      ['7.2.7', 'Auditoría del software', 'Software Audit', 'par', 'Auditoría de la configuración (AC-01 a AC-16) en SW1; nunca una auditoría del producto.', 'SW1 06-openup/auditoria-configuracion.md', 'Solo se auditó la configuración, nunca el producto.'],
+      ['7.2.8', 'Resolución de problemas del software', 'Software Problem Resolution', 'par', 'Registro de defectos con causa, corrección y cierre, pero solo para los 3 defectos de la ejecución final de pruebas (SW1, semana 15); las correcciones hechas durante la construcción en LP2 no tienen registro.', 'SW1 08-pruebas/registro-defectos.csv', 'Registra problemas solo al final (3 defectos de la semana 15), no durante la construcción, donde hubo 5 correcciones sin registro.'],
+      ['7.3.1', 'Ingeniería del dominio', 'Domain Engineering', 'na', '—', '—', P_REU],
+      ['7.3.2', 'Gestión de activos reutilizables', 'Reuse Asset Management', 'na', '—', '—', P_REU],
+      ['7.3.3', 'Gestión del programa de reutilización', 'Reuse Program Management', 'na', '—', '—', P_REU]
+    ].map(function (r) { return { c: r[0], es: r[1], en: r[2], e: r[3], a: r[4], v: r[5], p: r[6], g: r[0].split('.').slice(0, 2).join('.') }; });
+
+    function chip(e) { return '<span class="chip ' + ESTADOS[e].chip + '">' + ESTADOS[e].m + ' ' + ESTADOS[e].t + '</span>'; }
+
+    // ---------------- 1. Recorrido ----------------
+    var NODOS = [
+      { id: '6.1', x: 110, y: 60, t: '6.1 Acuerdo', s: '🟡 1 · ➖ 1' },
+      { id: '6.3', x: 330, y: 60, t: '6.3 Proyecto', s: '✅ 3 · 🟡 4' },
+      { id: '6.4', x: 570, y: 60, t: '6.4 Técnicos', s: '✅ 5 · 🟡 2 · ➖ 4' },
+      { id: '6.2', x: 330, y: 140, t: '6.2 Habilitación', s: '🟡 2 · ➖ 3' },
+      { id: '7.1', x: 570, y: 250, t: '7.1 Implementación', s: '✅ 6 · 🟡 1' },
+      { id: '7.2', x: 800, y: 250, t: '7.2 Soporte', s: '✅ 3 · 🟡 4 · ❌ 1' },
+      { id: '7.3', x: 330, y: 250, t: '7.3 Reutilización', s: '➖ 3', atenuado: true }
+    ];
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var FLECHAS = [
+      { id: '6.3', d: 'M195 60 H245' },
+      { id: '6.4', d: 'M415 60 H485' },
+      { id: '7.1', d: 'M570 86 V224' },
+      { id: '7.2', d: 'M715 250 H655', vuelta: true },
+      { id: '6.2', d: 'M330 114 V86', vuelta: true }
+    ];
+    FLECHAS.forEach(function (f) { gF.appendChild(s('path', { class: 'flecha ' + (f.vuelta ? 'vuelta' : 'ida'), 'data-f': f.id, d: f.d })); });
+    gF.appendChild(s('path', { class: 'flecha', d: 'M20 195 H880', 'stroke-dasharray': '6 6' }));
+    var r1 = s('text', { x: 20, y: 187, class: 'rotulo' }); r1.textContent = 'Cláusula 6 · contexto del sistema'; gF.appendChild(r1);
+    var r2 = s('text', { x: 20, y: 213, class: 'rotulo' }); r2.textContent = 'Cláusula 7 · específicos del software'; gF.appendChild(r2);
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo grupo-nodo' + (n.atenuado ? ' atenuado' : ''), 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - 85, y: n.y - 26, width: 170, height: 52, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'Acuerdo: Rosa pide un sistema', nodo: '6.1', color: 'var(--aviso)', txt: '🟡',
+        html: '<p>Rosa necesita registrar sus ventas sin cuaderno. El Equipo Puente actúa como <strong>proveedor</strong>: escribe el enunciado de trabajo y el Charter (6.1.2 Suministro). No hay adquisición a un tercero (6.1.1 ➖).</p><p>' + chip('par') + ' Falta un acuerdo firmado de alcance, plazos y condiciones de aceptación <em>antes</em> de empezar.</p>' },
+      { titulo: 'Habilitación: con qué reglas se trabaja', nodo: '6.2', color: 'var(--aviso)', txt: '🟡',
+        html: '<p>El equipo elige Scrum, luego lo adapta a OpenUP, y monta repositorio, contenedores de Oracle y Redis y CI en GitHub Actions (6.2.1 y 6.2.2).</p><p>' + chip('par') + ' Existen, pero solo para <strong>este</strong> proyecto, no como estándar de la organización. Portafolio, recursos humanos y gestión de la calidad quedan ➖ (la última, de forma discutible).</p>' },
+      { titulo: 'Proyecto: planificar y controlar', nodo: '6.3', color: 'var(--ok)', txt: '✅',
+        html: '<p>Charter, EDT, Product Backlog y plan OpenUP (6.3.1 ✅); dailies, burndown y revisiones (6.3.2 ✅); plan de GCS con SC-001 a SC-003 (6.3.5 ✅).</p><p>' + chip('par') + ' en decisiones, riesgos, información y medición: el registro de riesgos no muestra seguimiento después de la semana 13 y nadie definió <em>qué</em> medir ni <em>para qué</em>.</p>' },
+      { titulo: 'Técnicos: de la necesidad al requisito', nodo: '6.4', color: 'var(--ok)', txt: '✅',
+        html: '<p>La entrevista con Rosa y el problema de negocio (6.4.1), la matriz de RF y RNF (6.4.2) y la arquitectura de despliegue con backend, frontend, Oracle, Redis y nginx (6.4.3): los tres ✅.</p><p>Al final, la patrocinadora firma el acta de aceptación y se capacita a los usuarios (6.4.8 ✅).</p><p class="pequeno">Instalación, operación, mantenimiento y retiro quedan ➖: el sistema no se instaló en la tienda ni está en producción.</p>' },
+      { titulo: 'Implementación: se construye la venta', nodo: '7.1', color: 'var(--ok)', txt: '✅',
+        html: '<p>En LP2, semana a semana: contrato OpenAPI, módulos verificados con Spring Modulith, <strong>74 archivos Java</strong> en el backend, la SPA Angular, <strong>104 pruebas unitarias, 20 de integración</strong> y E2E con Playwright. Seis de siete procesos ✅.</p><p>' + chip('par') + ' 7.1.4 Diseño detallado: los diagramas se dibujaron <em>después</em> de programar.</p>' },
+      { titulo: 'De vuelta a lo técnico: integrar y calificar', nodo: '6.4', color: 'var(--aviso)', txt: '🟡',
+        html: '<p>La pila completa se levanta con Docker Compose y una prueba de humo (6.4.5), y los casos de prueba se ejecutan contra los requerimientos (6.4.6).</p><p>' + chip('par') + ' Cubren el flujo principal de venta, pero no todos los requerimientos no funcionales.</p>' },
+      { titulo: 'Soporte: verificar, documentar, versionar', nodo: '7.2', color: 'var(--ok)', txt: '✅',
+        html: '<p>Documentación (7.2.1), configuración con ramas y líneas base (7.2.2) y verificación con pruebas automáticas y un umbral de JaCoCo de <strong>80 % de líneas y 55 % de ramas</strong> (7.2.4): ✅.</p><p>' + chip('par') + ' Validación (solo en las Sprint Review), revisión (sin registros de revisión del código en LP2) y auditoría (solo de la configuración, nunca del producto).</p>' },
+      { titulo: 'Soporte: el vacío y la cobertura a medias', nodo: '7.2', color: 'var(--error)', txt: '❌',
+        html: '<p><strong>7.2.3 Aseguramiento de la calidad</strong> ' + chip('sin') + ': nadie distinto de los desarrolladores revisó la calidad. Es el único ❌ del mapa.<br><strong>7.2.8 Resolución de problemas</strong> ' + chip('par') + ': hay registro con causa y cierre, pero solo de los 3 defectos de la semana 15; las 5 correcciones de la construcción en LP2 no se registraron.</p><p>La venta funciona, pero nada garantiza que el <em>próximo</em> cambio salga bien. Esa es la pregunta de la auditoría para la segunda tienda.</p>' },
+      { titulo: 'Reutilización: fuera del alcance', nodo: '7.3', color: 'var(--texto-suave)', txt: '➖',
+        html: '<p>No hay línea de productos ni componentes pensados para reutilizar: los tres procesos de 7.3 quedan ➖. En la ISO/IEC/IEEE 12207:2017, este grupo ya no existe como tal.</p><p><strong>Balance:</strong> 43 procesos, 11 no aplican, 32 aplican; de ellos 17 ✅ (53 %), 14 🟡 y 1 ❌.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) { f.classList.toggle('activa', !!visitados[f.getAttribute('data-f')]); });
+        paquete.setAttribute('transform', 'translate(' + (n.x + 70) + ',' + (n.y - 30) + ')');
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // ---------------- 2. Mapa navegable ----------------
+    var mapa = document.querySelector('[data-mapa]');
+    var detalle = document.querySelector('[data-detalle]');
+    var cifras = document.querySelector('[data-cifras]');
+    var selGrupo = document.querySelector('[data-filtro-grupo]');
+    var contEst = document.querySelector('[data-filtros-estado]');
+    var filtroE = {}; // estados activos; vacío = todos
+    var seleccion = null;
+
+    GRUPOS.forEach(function (g) { selGrupo.appendChild(el('option', { value: g.id, texto: g.id + ' ' + g.es })); });
+    var botonesE = {};
+    ORDEN_E.forEach(function (e) {
+      var b = el('button', { type: 'button', class: 'filtro', 'aria-pressed': 'false', texto: ESTADOS[e].m + ' ' + ESTADOS[e].t });
+      b.addEventListener('click', function () {
+        filtroE[e] = !filtroE[e];
+        b.setAttribute('aria-pressed', filtroE[e] ? 'true' : 'false');
+        dibujarMapa();
+      });
+      contEst.appendChild(b); botonesE[e] = b;
+    });
+    selGrupo.addEventListener('change', dibujarMapa);
+    document.querySelector('[data-accion="limpiar"]').addEventListener('click', function () {
+      filtroE = {}; ORDEN_E.forEach(function (e) { botonesE[e].setAttribute('aria-pressed', 'false'); });
+      selGrupo.value = ''; dibujarMapa();
+    });
+
+    function pasaFiltro(p) {
+      var hayE = ORDEN_E.some(function (e) { return filtroE[e]; });
+      return (!hayE || filtroE[p.e]) && (!selGrupo.value || p.g === selGrupo.value);
+    }
+
+    function dibujarCifras(lista) {
+      var c = { ok: 0, par: 0, sin: 0, na: 0 };
+      lista.forEach(function (p) { c[p.e]++; });
+      var aplican = lista.length - c.na;
+      var pct = aplican ? Math.round(c.ok * 100 / aplican) : 0;
+      var ambito = selGrupo.value ? 'del grupo ' + selGrupo.value : 'de la norma';
+      cifras.innerHTML = '';
+      [[lista.length, 'procesos ' + ambito], [c.ok, '✅ evidenciados'], [c.par, '🟡 parciales'], [c.sin, '❌ sin evidencia'], [c.na, '➖ no aplican'],
+        [aplican ? pct + ' %' : '—', '✅ sobre los ' + aplican + ' que aplican']].forEach(function (x) {
+        cifras.appendChild(el('div', { class: 'cifra' }, [el('b', { texto: String(x[0]) }), el('span', { texto: x[1] })]));
+      });
+    }
+
+    function dibujarMapa() {
+      mapa.innerHTML = '';
+      var visibles = 0;
+      var enGrupo = PROC.filter(function (p) { return !selGrupo.value || p.g === selGrupo.value; });
+      dibujarCifras(enGrupo);
+      GRUPOS.forEach(function (g) {
+        if (selGrupo.value && g.id !== selGrupo.value) return;
+        var procs = PROC.filter(function (p) { return p.g === g.id; });
+        var bloque = el('div', { class: 'grupo-proc' });
+        bloque.appendChild(el('h3', { html: esc(g.id + ' ' + g.es) + ' <span class="cuenta">' + procs.length + ' procesos · <em>' + esc(g.en) + '</em></span>' }));
+        var rej = el('div', { class: 'rejilla-proc' });
+        procs.forEach(function (p) {
+          var ok = pasaFiltro(p);
+          if (ok) visibles++;
+          var b = el('button', { type: 'button', class: 'proc e-' + p.e + (ok ? '' : ' atenuado'), 'aria-pressed': seleccion === p.c ? 'true' : 'false',
+            'aria-label': p.c + ' ' + p.es + ', estado: ' + ESTADOS[p.e].t + (ok ? '' : ' (fuera del filtro)') });
+          b.appendChild(el('span', { class: 'cod' }, [el('span', { texto: p.c }), el('span', { texto: ESTADOS[p.e].m, 'aria-hidden': 'true' })]));
+          b.appendChild(document.createTextNode(p.es));
+          b.addEventListener('click', function () {
+            seleccion = p.c; dibujarMapa(); mostrar(p);
+            if (window.matchMedia && window.matchMedia('(max-width: 820px)').matches) detalle.scrollIntoView({ block: 'start' });
+          });
+          rej.appendChild(b);
+        });
+        bloque.appendChild(rej);
+        mapa.appendChild(bloque);
+      });
+      mapa.setAttribute('aria-label', 'Procesos de la ISO/IEC 12207:2008; ' + visibles + ' coinciden con el filtro');
+    }
+
+    function mostrar(p) {
+      var g = GRUPOS.filter(function (x) { return x.id === p.g; })[0];
+      detalle.innerHTML = '<h3>' + esc(p.c + ' ' + p.es) + '</h3>' +
+        '<p class="pequeno"><em>' + esc(p.en) + '</em> · Grupo ' + esc(g.id + ' ' + g.es) + '</p>' +
+        '<p>' + chip(p.e) + '</p>' +
+        '<p><strong>Actividad del Sistema de Ventas:</strong> ' + esc(p.a) + '</p>' +
+        '<p><strong>Evidencia:</strong> ' + (p.v === '—' ? '<em>ninguna citada</em>' : '<code>' + esc(p.v) + '</code>') + '</p>' +
+        (p.p ? '<p><strong>' + (p.e === 'na' ? 'Justificación' : 'Por qué esta marca') + ':</strong> ' + esc(p.p) + '</p>' : '') +
+        '<p class="pequeno">Fuentes: SA = <code>sistema-auditado/</code> · LP2 = repositorio de construcción · SW1 = gestión del Equipo Puente (rama <code>semana-16</code>).</p>';
+    }
+
+    dibujarMapa();
+
+    // ---------------- 2b. Clasifica tú ----------------
+    var CASOS = ['6.3.1', '6.3.4', '6.2.3', '7.1.4', '7.1.7', '7.2.3', '7.2.8', '6.4.9'];
+    var casos = document.querySelector('[data-casos]');
+    var puntajeC = document.querySelector('[data-clasifica-puntaje]');
+    function misRespuestas() { return Curso.almacen.leer('s01-clasifica', {}); }
+
+    function dibujarCasos() {
+      casos.innerHTML = '';
+      var r = misRespuestas();
+      CASOS.forEach(function (c, i) {
+        var p = PROC.filter(function (x) { return x.c === c; })[0];
+        var caja = el('div', { class: 'caso' });
+        caja.appendChild(el('h3', { id: 'caso-' + i, texto: (i + 1) + '. ' + p.c + ' ' + p.es }));
+        caja.appendChild(el('p', { html: '<strong>Lo que se encontró:</strong> ' + esc(p.a) + '<br><strong>Evidencia:</strong> ' + (p.v === '—' ? 'ninguna' : '<code>' + esc(p.v) + '</code>') }));
+        var grupo = el('div', { class: 'marcas', role: 'group', 'aria-labelledby': 'caso-' + i });
+        ORDEN_E.forEach(function (e) {
+          var b = el('button', { type: 'button', 'aria-pressed': r[c] === e ? 'true' : 'false', texto: ESTADOS[e].m + ' ' + ESTADOS[e].t });
+          b.addEventListener('click', function () {
+            var rr = misRespuestas(); rr[c] = e; Curso.almacen.guardar('s01-clasifica', rr);
+            dibujarCasos();
+            var foco = casos.querySelectorAll('.caso')[i].querySelector('[aria-pressed="true"]');
+            if (foco) foco.focus();
+          });
+          grupo.appendChild(b);
+        });
+        caja.appendChild(grupo);
+        if (r[c]) {
+          var igual = r[c] === p.e;
+          caja.appendChild(el('div', { class: 'estado ' + (igual ? 'ok' : 'aviso'), 'aria-live': 'polite', html:
+            '<span class="icono">' + (igual ? '✅' : '💬') + '</span><div><strong>' +
+            (igual ? 'Coincides con el Equipo Faro.' : 'El Equipo Faro marcó ' + ESTADOS[p.e].m + ' ' + ESTADOS[p.e].t + '.') + '</strong> ' +
+            esc(p.p || 'Hay artefactos completos que lo muestran.') + '</div>' }));
+        }
+        casos.appendChild(caja);
+      });
+      var resp = CASOS.filter(function (c) { return r[c]; });
+      var aciertos = resp.filter(function (c) { return r[c] === PROC.filter(function (x) { return x.c === c; })[0].e; }).length;
+      puntajeC.textContent = 'Clasificaste ' + resp.length + ' de ' + CASOS.length + ' · Coincides con el Equipo Faro en ' + aciertos +
+        (resp.length === CASOS.length ? (aciertos === CASOS.length ? ' · ¡Mapa calibrado! 🎉' : ' · Donde difieres, ¿qué evidencia cambiaría tu marca?') : '');
+    }
+    document.querySelector('[data-accion="borrar-clasifica"]').addEventListener('click', function () {
+      Curso.almacen.borrar('s01-clasifica'); dibujarCasos();
+    });
+    dibujarCasos();
+
+    Curso.pestanas(document.querySelector('.pestanas'));
+
+    // ---------------- 3. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué edición internacional adopta la NTP-ISO/IEC 12207:2016 y cuántos procesos tiene?',
+          opciones: ['ISO/IEC/IEEE 12207:2017, con 30 procesos', 'ISO/IEC 12207:2008, con 43 procesos', 'ISO/IEC 12207:1995, con 17 procesos', 'ISO/IEC 29110, con 2 procesos'],
+          correcta: 1, explicacion: 'La NTP de 2016 adopta la ISO/IEC 12207:2008: 7 grupos y 43 procesos. La 2017 (4 grupos, 30 procesos) se publicó después de la NTP.' },
+        { texto: 'En la edición 2008, ¿cómo se llama el grupo que contiene Planificación, Riesgos, Configuración y Medición?',
+          opciones: ['Gestión técnica', 'Procesos del proyecto', 'Soporte del software', 'Habilitación organizacional'],
+          correcta: 1, explicacion: 'En la 2008 es <strong>6.3 Procesos del proyecto</strong>. «Gestión técnica» es el nombre del grupo equivalente en la 2017.' },
+        { texto: 'Un proceso debió ejecutarse y no se encontró ningún registro. ¿Qué marca le corresponde?',
+          opciones: ['✅ Evidenciado', '🟡 Parcial', '❌ Sin evidencia', '➖ No aplica'],
+          correcta: 2, explicacion: '❌. Si no corresponde al alcance, sería ➖, pero <em>con justificación</em>. «No lo hicimos» nunca es ➖.' },
+        { texto: 'En el mapa del Sistema de Ventas, ¿cuántos procesos aplican y qué porcentaje de ellos está evidenciado?',
+          opciones: ['43 procesos, 40 %', '32 procesos, 53 %', '31 procesos, 52 %', '17 procesos, 100 %'],
+          correcta: 1, explicacion: '43 − 11 que no aplican = 32. De ellos, 17 están ✅: 17/32 ≈ 53 %. Los otros: 14 🟡 y 1 ❌.' },
+        { texto: '¿Cuál es el único proceso sin evidencia (❌) del Sistema de Ventas?',
+          opciones: ['7.1.5 Construcción del software', '6.3.5 Gestión de la configuración', '7.2.3 Aseguramiento de la calidad del software', '6.4.9 Operación del software'],
+          correcta: 2, explicacion: 'Nadie distinto de los desarrolladores revisó la calidad (7.2.3). 7.2.8 Resolución de problemas es 🟡: hay registro con cierre, pero solo de los 3 defectos finales. Operación es ➖, no ❌.' },
+        { texto: '7.1.4 Diseño detallado quedó 🟡 aunque hay diagramas de clases, secuencia y estados. ¿Por qué?',
+          opciones: ['Porque los diagramas están en Mermaid', 'Porque se dibujaron después de programar: describen el sistema, pero no guiaron su construcción', 'Porque faltan diagramas de casos de uso', 'Porque el diseño no es un proceso de la norma'],
+          correcta: 1, explicacion: 'El rastro existe, pero incompleto: no hay evidencia de que el diseño viniera antes que el código.' },
+        { texto: '¿Cuál de estos acuerdos del Equipo Faro protege la <strong>independencia</strong> de la auditoría?',
+          opciones: ['Reunión semanal los miércoles a las 19:00', 'Quien construyó o refactorizó algo no audita ese mismo elemento', 'Las entregas internas se suben el sábado a las 20:00', 'Se usa Mermaid para los diagramas'],
+          correcta: 1, explicacion: 'La independencia separa a quien hace de quien evalúa. Es lo que le falta, justamente, al proceso 7.2.3 del proyecto auditado.' },
+        { texto: '¿Qué le pasó al grupo de Reutilización (7.3) en la ISO/IEC/IEEE 12207:2017?',
+          opciones: ['Se amplió a 6 procesos', 'Ya no existe como grupo propio', 'Pasó a llamarse Gestión del conocimiento', 'Se fusionó con Acuerdo'],
+          correcta: 1, explicacion: 'La 2017 tiene 4 grupos (acuerdo, habilitación organizacional, gestión técnica y técnicos); la reutilización ya no es un grupo. Gestión del conocimiento es un proceso nuevo de habilitación organizacional.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

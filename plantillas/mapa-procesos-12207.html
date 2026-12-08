@@ -1,0 +1,1259 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · Calidad y madurez del software: NTP ISO/IEC 12207, ISO/IEC 29110, ISO/IEC 25010, CMMI y SCAMPI">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW2-corp-sales/plantillas/mapa-procesos-12207.html">
+      
+      
+        <link rel="prev" href="acta-equipo.html">
+      
+      
+        <link rel="next" href="../curso/sesiones/semana-01-iso12207-modelamiento-procesos.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software II · Sistema de Ventas - Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)</title>
+  
+
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#plantilla-mapa-de-procesos-del-ciclo-de-vida-ntp-isoiec-122072016" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software II · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software II · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curso/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curso/fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curso/sistema-auditado.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema auditado y mediciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de conformación del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="mapa-procesos-12207.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#instrucciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrucciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plantilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plantilla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejemplo-lleno-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo lleno: caso guía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curso/sesiones/semana-01-iso12207-modelamiento-procesos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curso/meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · De corazón, aunque nadie revise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#instrucciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrucciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plantilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plantilla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejemplo-lleno-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo lleno: caso guía
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW2-corp-sales/raw/main/docs/plantillas/mapa-procesos-12207.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="plantilla-mapa-de-procesos-del-ciclo-de-vida-ntp-isoiec-122072016">Plantilla · Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)<a class="headerlink" href="#plantilla-mapa-de-procesos-del-ciclo-de-vida-ntp-isoiec-122072016" title="Permanent link">&para;</a></h1>
+<p><strong>Para qué sirve y cuándo se llena (semana 1).</strong> El mapa ubica cada actividad de tu proyecto en uno de los 43 procesos de la
+ISO/IEC 12207:2008, que adopta la NTP-ISO/IEC 12207:2016, y anota dónde está la evidencia. No evalúa todavía si el proceso es bueno:
+solo dice si existe y deja rastro. En la <strong>ruta de auditoría</strong> buscas la evidencia de lo que el proyecto ya hizo; en la <strong>ruta de desarrollo</strong>
+escribes el artefacto que dejará cada proceso y la semana en que lo tendrás (modo plan). Se llena en la semana 1 y se vuelve a revisar en
+la Unidad 3, cuando llegan los checklists de auditoría.</p>
+<h2 id="instrucciones">Instrucciones<a class="headerlink" href="#instrucciones" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Descarga el <a href="csv/mapa-procesos-12207.csv">CSV con los 43 procesos</a> (UTF-8, separado por comas; abre en Excel o LibreOffice) y guárdalo
+   como <code>proyecto/01-procesos/mapa-procesos-12207.csv</code>. El CSV es la <strong>fuente</strong>; el <code>.md</code> es la vista que se lee en GitHub.</li>
+<li>Llena una fila por proceso: <code>actividad</code> (qué hizo o hará tu proyecto), <code>evidencia</code> (enlace o ruta del archivo, commit o reporte) y
+   <code>estado</code> con una de las cuatro marcas: ✅ evidenciado · 🟡 parcial · ❌ sin evidencia · ➖ no aplica.</li>
+<li>Todo ➖ lleva su justificación de alcance. «No lo hicimos» no es ➖: es ❌.</li>
+<li>Debajo de cada grupo, explica en una línea <strong>por qué</strong> cada 🟡 y cada ❌.</li>
+<li>Cierra con la tabla resumen, el porcentaje de ✅ sobre los procesos que <strong>aplican</strong> (43 menos los ➖) y los vacíos que guiarán el trabajo.</li>
+<li>Los nombres en español son traducción del curso: mantén el nombre en inglés entre paréntesis la primera vez que cites un proceso.</li>
+</ol>
+<h2 id="plantilla">Plantilla<a class="headerlink" href="#plantilla" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="gh"># Mapa de procesos del ciclo de vida · &lt;nombre del sistema&gt;</span>
+
+| Campo | Valor |
+|---|---|
+| Norma de referencia | NTP-ISO/IEC 12207:2016 (adopta la ISO/IEC 12207:2008: 7 grupos y 43 procesos) |
+| Ruta | &lt;Auditoría: evidencia de lo hecho / Desarrollo: plan de evidencias&gt; |
+| Objeto | &lt;proyecto y organización&gt; |
+| Elaborado por | &lt;nombre (rol)&gt;, revisado por &lt;nombre (rol)&gt; |
+| Fecha | &lt;dd/mm/aaaa&gt; (semana 1) |
+| Versión | 1.0 |
+
+<span class="gu">## 1. Escala</span>
+
+| Marca | Significado |
+|---|---|
+| ✅ Evidenciado | Hay un artefacto o registro que muestra que el proceso se ejecutó |
+| 🟡 Parcial | Hay rastro, pero incompleto (falta un registro, una aprobación o una parte) |
+| ❌ Sin evidencia | El proceso debió ejecutarse y no se encontró registro |
+| ➖ No aplica | No corresponde al alcance (se justifica) |
+
+<span class="gs">**Fuentes de evidencia**</span>
+
+| Código | Fuente | Enlace |
+|---|---|---|
+| &lt;COD&gt; | &lt;repositorio o carpeta&gt; | &lt;URL&gt; |
+
+<span class="gu">## 2. Mapa por grupo de procesos</span>
+
+<span class="gu">### 6.1 Procesos de acuerdo</span>
+
+| Proceso | Actividad del proyecto | Evidencia | Estado |
+|---|---|---|:---:|
+| 6.1.1 Adquisición (<span class="ge">*Acquisition*</span>) | &lt;...&gt; | &lt;enlace&gt; | &lt;✅/🟡/❌/➖&gt; |
+| 6.1.2 Suministro (<span class="ge">*Supply*</span>) | &lt;...&gt; | &lt;enlace&gt; | &lt;...&gt; |
+
+<span class="ge">*Por qué parciales o sin evidencia:*</span> &lt;...&gt;
+
+<span class="gu">### 6.2 Procesos de habilitación organizacional del proyecto</span>
+
+| Proceso | Actividad del proyecto | Evidencia | Estado |
+|---|---|---|:---:|
+| 6.2.1 Gestión del modelo de ciclo de vida | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.2.2 Gestión de la infraestructura | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.2.3 Gestión del portafolio de proyectos | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.2.4 Gestión de recursos humanos | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.2.5 Gestión de la calidad | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+
+<span class="gu">### 6.3 Procesos del proyecto</span>
+
+| Proceso | Actividad del proyecto | Evidencia | Estado |
+|---|---|---|:---:|
+| 6.3.1 Planificación del proyecto | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.3.2 Evaluación y control del proyecto | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.3.3 Gestión de decisiones | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.3.4 Gestión de riesgos | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.3.5 Gestión de la configuración | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.3.6 Gestión de la información | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.3.7 Medición | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+
+<span class="gu">### 6.4 Procesos técnicos</span>
+
+| Proceso | Actividad del proyecto | Evidencia | Estado |
+|---|---|---|:---:|
+| 6.4.1 Definición de requisitos de las partes interesadas | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.2 Análisis de requisitos del sistema | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.3 Diseño arquitectónico del sistema | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.4 Implementación | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.5 Integración del sistema | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.6 Pruebas de calificación del sistema | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.7 Instalación del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.8 Soporte a la aceptación del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.9 Operación del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.10 Mantenimiento del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 6.4.11 Retiro del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+
+<span class="gu">### 7.1 Procesos de implementación del software</span>
+
+| Proceso | Actividad del proyecto | Evidencia | Estado |
+|---|---|---|:---:|
+| 7.1.1 Implementación del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.1.2 Análisis de requisitos del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.1.3 Diseño arquitectónico del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.1.4 Diseño detallado del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.1.5 Construcción del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.1.6 Integración del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.1.7 Pruebas de calificación del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+
+<span class="gu">### 7.2 Procesos de soporte del software</span>
+
+| Proceso | Actividad del proyecto | Evidencia | Estado |
+|---|---|---|:---:|
+| 7.2.1 Gestión de la documentación del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.2.2 Gestión de la configuración del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.2.3 Aseguramiento de la calidad del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.2.4 Verificación del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.2.5 Validación del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.2.6 Revisión del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.2.7 Auditoría del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.2.8 Resolución de problemas del software | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+
+<span class="gu">### 7.3 Procesos de reutilización del software</span>
+
+| Proceso | Actividad del proyecto | Evidencia | Estado |
+|---|---|---|:---:|
+| 7.3.1 Ingeniería del dominio | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.3.2 Gestión de activos reutilizables | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+| 7.3.3 Gestión del programa de reutilización | &lt;...&gt; | &lt;...&gt; | &lt;...&gt; |
+
+<span class="gu">## 3. Resumen</span>
+
+| Grupo | Procesos | ✅ | 🟡 | ❌ | ➖ |
+|---|:---:|:---:|:---:|:---:|:---:|
+| 6.1 Acuerdo | 2 | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; |
+| 6.2 Habilitación organizacional | 5 | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; |
+| 6.3 Proyecto | 7 | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; |
+| 6.4 Técnicos | 11 | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; |
+| 7.1 Implementación del software | 7 | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; |
+| 7.2 Soporte del software | 8 | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; |
+| 7.3 Reutilización | 3 | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; |
+| <span class="gs">**Total**</span> | <span class="gs">**43**</span> | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; | &lt;n&gt; |
+
+De los &lt;43 − ➖&gt; procesos que aplican, &lt;n&gt; tienen evidencia completa (&lt;%&gt;), &lt;n&gt; parcial y &lt;n&gt; ninguna.
+
+<span class="gs">**Lectura del equipo:**</span> &lt;dónde es fuerte el proyecto, dónde es débil y qué pregunta guiará la auditoría o el desarrollo&gt;.
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Puedes contar las marcas desde la terminal: <code>grep -c "^| [67]\.[0-9]\.[0-9]*.*| ❌ |" proyecto/01-procesos/mapa-procesos-12207.md</code>.</p>
+</div>
+<h2 id="ejemplo-lleno-caso-guia">Ejemplo lleno: caso guía<a class="headerlink" href="#ejemplo-lleno-caso-guia" title="Permanent link">&para;</a></h2>
+<p>Resumen del <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-01/proyecto/01-procesos/mapa-procesos-12207.md">mapa de procesos del Sistema de Ventas</a>
+(rama <code>semana-01</code>, elaborado por Helena y revisado por Fernanda el 17/03/2027). Fuentes de evidencia: LP2 (construcción y 57 commits),
+SW1 (gestión del Equipo Puente, rama <code>semana-16</code>) y SA (<code>sistema-auditado/</code>).</p>
+<p>Algunas filas, tal como están en el mapa:</p>
+<table>
+<thead>
+<tr>
+<th>Proceso</th>
+<th>Actividad del Sistema de Ventas</th>
+<th>Evidencia</th>
+<th style="text-align: center;">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1.1 Adquisición</td>
+<td>El minimarket no compra software a un tercero: el equipo es interno</td>
+<td>—</td>
+<td style="text-align: center;">➖</td>
+</tr>
+<tr>
+<td>6.3.1 Planificación del proyecto</td>
+<td>Charter, EDT, Product Backlog, plan del proyecto OpenUP</td>
+<td>SW1 <code>04-charter/</code>, <code>06-openup/plan-proyecto.md</code></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>6.3.7 Medición</td>
+<td>Velocidad y burndown en Scrum; cobertura en LP2</td>
+<td>SW1 <code>05-scrum/sprint-01/metricas.md</code>; LP2 umbral de JaCoCo</td>
+<td style="text-align: center;">🟡</td>
+</tr>
+<tr>
+<td>7.1.4 Diseño detallado del software</td>
+<td>Diagramas de clases, secuencia y estados; diccionario de datos</td>
+<td>SW1 <code>diagramas/</code>, <code>07-arquitectura/diccionario-datos.md</code></td>
+<td style="text-align: center;">🟡</td>
+</tr>
+<tr>
+<td>7.2.3 Aseguramiento de la calidad del software</td>
+<td>No hay plan de aseguramiento ni registros de revisión independiente</td>
+<td>—</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td>6.4.8 Soporte a la aceptación del software</td>
+<td>Acta de aceptación firmada por la patrocinadora y capacitación de los usuarios</td>
+<td>SW1 <code>10-integrador/acta-aceptacion.md</code>, <code>09-entrega/capacitacion.md</code></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>7.2.8 Resolución de problemas del software</td>
+<td>Registro de defectos con causa, corrección y cierre, pero solo de los 3 defectos de la ejecución final de pruebas; las correcciones de la construcción en LP2 no tienen registro</td>
+<td>SW1 <code>08-pruebas/registro-defectos.csv</code></td>
+<td style="text-align: center;">🟡</td>
+</tr>
+</tbody>
+</table>
+<p>Resumen del caso guía:</p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th style="text-align: center;">Procesos</th>
+<th style="text-align: center;">✅</th>
+<th style="text-align: center;">🟡</th>
+<th style="text-align: center;">❌</th>
+<th style="text-align: center;">➖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1 Acuerdo</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td>6.2 Habilitación organizacional</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td>6.3 Proyecto</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td>6.4 Técnicos</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td>7.1 Implementación del software</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td>7.2 Soporte del software</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td>7.3 Reutilización</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: center;"><strong>43</strong></td>
+<td style="text-align: center;"><strong>17</strong></td>
+<td style="text-align: center;"><strong>14</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><strong>11</strong></td>
+</tr>
+</tbody>
+</table>
+<p>De los 32 procesos que aplican, 17 tienen evidencia completa (53 %), 14 parcial y 1 ninguna (7.2.3 Aseguramiento de la calidad). La lectura del equipo: el proyecto es fuerte en
+construir y probar, y débil en lo que <strong>asegura</strong> la calidad (aseguramiento independiente, resolución de problemas, medición con propósito).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

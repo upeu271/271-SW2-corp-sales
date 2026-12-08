@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Recorrido del curso Ingeniería de Software II</title>
+  <desc id="desc">Un proyecto recorre cinco estaciones: calidad de los procesos con la NTP ISO/IEC 12207 y la ISO/IEC 29110 (semanas 1 a 5), calidad del producto con la ISO/IEC 25010 (semanas 6 a 10), madurez con CMMI (semana 11), auditoría con el método SCAMPI (semanas 12 a 15) e informe final de auditoría (semana 16). En cada estación se ilumina el artefacto que el equipo produce.</desc>
+  <style>
+    :root { --fondo:#ffffff; --borde:#d5dbe3; --caja:#f3f6fa; --texto:#18202b; --suave:#5b6675; --azul:#0b63c5; --verde:#157347; --morado:#6d28d9; --naranja:#b45309; --rojo:#b42318; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fondo:#0d1117; --borde:#30363d; --caja:#161b22; --texto:#e6edf3; --suave:#9aa6b2; --azul:#4c9aff; --verde:#3fb950; --morado:#a78bfa; --naranja:#e3a341; --rojo:#ff7b72; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; fill: var(--texto); }
+    .fondo { fill: var(--fondo); stroke: var(--borde); }
+    .titulo { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: var(--suave); }
+    .via { stroke: var(--borde); stroke-width: 4; stroke-linecap: round; fill: none; }
+    .via-viva { stroke: var(--azul); stroke-width: 4; stroke-linecap: round; fill: none; stroke-dasharray: 760; stroke-dashoffset: 760; animation: via 20s linear infinite; }
+    .est circle.base { fill: var(--caja); stroke: var(--borde); stroke-width: 2; }
+    .est .anillo { fill: none; stroke-width: 4; opacity: 0; }
+    .est .icono { font-size: 22px; text-anchor: middle; dominant-baseline: central; }
+    .est .nombre { font-size: 15px; font-weight: 700; text-anchor: middle; }
+    .est .semanas { font-size: 12px; fill: var(--suave); text-anchor: middle; }
+    .art { opacity: .35; }
+    .art rect { fill: var(--caja); stroke: var(--borde); stroke-width: 1.5; }
+    .art text { font-size: 11.5px; text-anchor: middle; }
+    .unidad rect { stroke: none; opacity: .14; }
+    .unidad text { font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .u1 rect { fill: var(--azul); } .u1 text { fill: var(--azul); }
+    .u2 rect { fill: var(--verde); } .u2 text { fill: var(--verde); }
+    .u3 rect { fill: var(--morado); } .u3 text { fill: var(--morado); }
+    .ficha circle { fill: var(--naranja); stroke: var(--fondo); stroke-width: 3; }
+    .ficha text { font-size: 10px; font-weight: 800; fill: #ffffff; text-anchor: middle; dominant-baseline: central; font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .ficha { animation: ficha 20s ease-in-out infinite; }
+
+    .e1 .anillo { stroke: var(--azul); animation: e1 20s linear infinite; }
+    .e2 .anillo { stroke: var(--verde); animation: e2 20s linear infinite; }
+    .e3 .anillo { stroke: var(--morado); animation: e3 20s linear infinite; }
+    .e4 .anillo { stroke: var(--morado); animation: e4 20s linear infinite; }
+    .e5 .anillo { stroke: var(--naranja); animation: e5 20s linear infinite; }
+    .a1 { animation: a1 20s linear infinite; }
+    .a2 { animation: a2 20s linear infinite; }
+    .a3 { animation: a3 20s linear infinite; }
+    .a4 { animation: a4 20s linear infinite; }
+    .a5 { animation: a5 20s linear infinite; }
+
+    @keyframes ficha {
+      0%, 12% { transform: translate(100px, 150px); }
+      20%, 32% { transform: translate(290px, 150px); }
+      40%, 52% { transform: translate(480px, 150px); }
+      60%, 72% { transform: translate(670px, 150px); }
+      80%, 96% { transform: translate(860px, 150px); }
+      100% { transform: translate(100px, 150px); }
+    }
+    @keyframes via { 0% { stroke-dashoffset: 760; } 80%, 96% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 760; } }
+    @keyframes e1 { 0%, 14% { opacity: 1; } 18%, 100% { opacity: 0; } }
+    @keyframes e2 { 0%, 18% { opacity: 0; } 20%, 34% { opacity: 1; } 38%, 100% { opacity: 0; } }
+    @keyframes e3 { 0%, 38% { opacity: 0; } 40%, 54% { opacity: 1; } 58%, 100% { opacity: 0; } }
+    @keyframes e4 { 0%, 58% { opacity: 0; } 60%, 74% { opacity: 1; } 78%, 100% { opacity: 0; } }
+    @keyframes e5 { 0%, 78% { opacity: 0; } 80%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes a1 { 0%, 96% { opacity: 1; } 100% { opacity: .35; } }
+    @keyframes a2 { 0%, 18% { opacity: .35; } 20%, 96% { opacity: 1; } 100% { opacity: .35; } }
+    @keyframes a3 { 0%, 38% { opacity: .35; } 40%, 96% { opacity: 1; } 100% { opacity: .35; } }
+    @keyframes a4 { 0%, 58% { opacity: .35; } 60%, 96% { opacity: 1; } 100% { opacity: .35; } }
+    @keyframes a5 { 0%, 78% { opacity: .35; } 80%, 96% { opacity: 1; } 100% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ficha, .via-viva, .anillo, .art { animation: none !important; }
+      .art { opacity: 1; }
+      .ficha { transform: translate(860px, 150px); }
+      .via-viva { stroke-dashoffset: 0; }
+    }
+  </style>
+
+  <rect class="fondo" x="1" y="1" width="958" height="328" rx="14"/>
+  <text class="titulo" x="30" y="38">Recorrido del curso: de los procesos al informe de auditoría</text>
+  <text class="sub" x="30" y="60">Un mismo proyecto, el Sistema de Ventas, se evalúa en cinco estaciones. Cada estación deja un artefacto con evidencia.</text>
+
+  <!-- Unidades -->
+  <g class="unidad u1"><rect x="20" y="68" width="160" height="24" rx="6"/><text x="100" y="85">Unidad 1 · Procesos</text></g>
+  <g class="unidad u2"><rect x="210" y="68" width="160" height="24" rx="6"/><text x="290" y="85">Unidad 2 · Producto</text></g>
+  <g class="unidad u3"><rect x="400" y="68" width="540" height="24" rx="6"/><text x="670" y="85">Unidad 3 · Madurez y auditoría</text></g>
+
+  <!-- Vía -->
+  <path class="via" d="M100 150 H860"/>
+  <path class="via-viva" d="M100 150 H860"/>
+
+  <!-- Estaciones -->
+  <g class="est e1">
+    <circle class="base" cx="100" cy="150" r="30"/><circle class="anillo" cx="100" cy="150" r="37"/>
+    <text class="icono" x="100" y="150">⚙️</text>
+    <text class="nombre" x="100" y="205">12207 · 29110</text><text class="semanas" x="100" y="223">semanas 1–5</text>
+  </g>
+  <g class="est e2">
+    <circle class="base" cx="290" cy="150" r="30"/><circle class="anillo" cx="290" cy="150" r="37"/>
+    <text class="icono" x="290" y="150">🔬</text>
+    <text class="nombre" x="290" y="205">ISO/IEC 25010</text><text class="semanas" x="290" y="223">semanas 6–10</text>
+  </g>
+  <g class="est e3">
+    <circle class="base" cx="480" cy="150" r="30"/><circle class="anillo" cx="480" cy="150" r="37"/>
+    <text class="icono" x="480" y="150">📶</text>
+    <text class="nombre" x="480" y="205">Madurez CMMI</text><text class="semanas" x="480" y="223">semana 11</text>
+  </g>
+  <g class="est e4">
+    <circle class="base" cx="670" cy="150" r="30"/><circle class="anillo" cx="670" cy="150" r="37"/>
+    <text class="icono" x="670" y="150">🔎</text>
+    <text class="nombre" x="670" y="205">Auditoría SCAMPI</text><text class="semanas" x="670" y="223">semanas 12–15</text>
+  </g>
+  <g class="est e5">
+    <circle class="base" cx="860" cy="150" r="30"/><circle class="anillo" cx="860" cy="150" r="37"/>
+    <text class="icono" x="860" y="150">📄</text>
+    <text class="nombre" x="860" y="205">Informe</text><text class="semanas" x="860" y="223">semana 16</text>
+  </g>
+
+  <!-- Artefactos -->
+  <g class="art a1"><rect x="25" y="240" width="150" height="60" rx="8"/><text x="100" y="263">Mapa de procesos</text><text x="100" y="283">Charter · matriz de calidad</text></g>
+  <g class="art a2"><rect x="215" y="240" width="150" height="60" rx="8"/><text x="290" y="263">Métricas · code smells</text><text x="290" y="283">Refactorización · valoración</text></g>
+  <g class="art a3"><rect x="405" y="240" width="150" height="60" rx="8"/><text x="480" y="263">Nivel de madurez</text><text x="480" y="283">TS · PI · VER</text></g>
+  <g class="art a4"><rect x="595" y="240" width="150" height="60" rx="8"/><text x="670" y="263">Checklists con evidencia</text><text x="670" y="283">Hallazgos · riesgos</text></g>
+  <g class="art a5"><rect x="785" y="240" width="150" height="60" rx="8"/><text x="860" y="263">Informe APA 7</text><text x="860" y="283">Plan de acción</text></g>
+
+  <!-- Ficha del proyecto -->
+  <g class="ficha"><circle r="16" cx="0" cy="-42"/><text x="0" y="-42">SV</text></g>
+</svg>

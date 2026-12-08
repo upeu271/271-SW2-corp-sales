@@ -1,0 +1,2414 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · Calidad y madurez del software: NTP ISO/IEC 12207, ISO/IEC 29110, ISO/IEC 25010, CMMI y SCAMPI">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-01-iso12207-modelamiento-procesos.html">
+      
+      
+        <link rel="prev" href="../../plantillas/mapa-procesos-12207.html">
+      
+      
+        <link rel="next" href="../../meditaciones.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software II · Sistema de Ventas - S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-1-ntp-isoiec-12207-modelamiento-de-procesos-del-ciclo-de-vida-del-software" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software II · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software II · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sistema-auditado.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema auditado y mediciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de conformación del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-procesos-12207.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-01-iso12207-modelamiento-procesos.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-de-corazon-aunque-nadie-revise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · De corazón, aunque nadie revise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-curso-en-una-pantalla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El curso en una pantalla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-es-un-proceso-y-por-que-evaluarlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es un proceso y por qué evaluarlo?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-ntp-isoiec-122072016" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La NTP-ISO/IEC 12207:2016
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelar-el-proceso-el-mapa-con-cuatro-marcas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelar el proceso: el mapa con cuatro marcas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-122072017-en-una-tabla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La 12207:2017, en una tabla
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-conoce-el-curso-el-repositorio-y-las-ramas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Conoce el curso, el repositorio y las ramas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-acta-del-equipo-faro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El acta del Equipo Faro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-mapa-de-procesos-12207-del-sistema-de-ventas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El mapa de procesos 12207 del Sistema de Ventas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-caceria-de-evidencias-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «Cacería de evidencias» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-los-siete-grupos-de-memoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Los siete grupos de memoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-discute-un" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Discute un ➖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-del-mapa-a-la-pregunta-de-auditoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Del mapa a la pregunta de auditoría
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · De corazón, aunque nadie revise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-de-corazon-aunque-nadie-revise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · De corazón, aunque nadie revise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-curso-en-una-pantalla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El curso en una pantalla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-es-un-proceso-y-por-que-evaluarlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es un proceso y por qué evaluarlo?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-ntp-isoiec-122072016" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La NTP-ISO/IEC 12207:2016
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelar-el-proceso-el-mapa-con-cuatro-marcas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelar el proceso: el mapa con cuatro marcas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-122072017-en-una-tabla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La 12207:2017, en una tabla
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-conoce-el-curso-el-repositorio-y-las-ramas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Conoce el curso, el repositorio y las ramas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-acta-del-equipo-faro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El acta del Equipo Faro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-mapa-de-procesos-12207-del-sistema-de-ventas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El mapa de procesos 12207 del Sistema de Ventas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-caceria-de-evidencias-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «Cacería de evidencias» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-los-siete-grupos-de-memoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Los siete grupos de memoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-discute-un" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Discute un ➖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-del-mapa-a-la-pregunta-de-auditoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Del mapa a la pregunta de auditoría
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW2-corp-sales/raw/main/docs/curso/sesiones/semana-01-iso12207-modelamiento-procesos.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-1-ntp-isoiec-12207-modelamiento-de-procesos-del-ciclo-de-vida-del-software">Semana 1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software<a class="headerlink" href="#semana-1-ntp-isoiec-12207-modelamiento-de-procesos-del-ciclo-de-vida-del-software" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Calidad en los procesos de desarrollo de software</td>
+<td style="text-align: center;">1 de 16</td>
+<td>15/03–21/03/2027</td>
+<td>ninguna (empiezas desde cero)</td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-01"><code>semana-01</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 1 h autónoma</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-de-corazon-aunque-nadie-revise">🙏 Meditación (3–5 min) · De corazón, aunque nadie revise<a class="headerlink" href="#meditacion-35-min-de-corazon-aunque-nadie-revise" title="Permanent link">&para;</a></h2>
+<p><strong>Dimensión del carácter:</strong> Firmeza de propósito</p>
+<p><strong>Lectura:</strong> Colosenses 3:23</p>
+<p><strong>Idea central del pasaje:</strong> Pablo invita a hacer todo trabajo con entrega completa, como un servicio a Dios y no solo para quedar bien ante las personas. El valor de lo que hacemos no depende de quién nos está mirando.</p>
+<p>Hoy encontrarás, en el mapa de procesos del Sistema de Ventas, un vacío curioso: no hay evidencia de aseguramiento de la calidad. Nadie distinto de quienes programaron revisó el trabajo. Y, sin embargo, el sistema funciona y pasa sus pruebas. ¿Cómo es posible? Porque mucha de la calidad que existe en el software no la pone una norma ni un auditor: la pone una persona que decidió hacer las cosas bien aunque nadie fuera a revisarlas. Este curso te enseñará a auditar, a exigir evidencias y a no confiar en la palabra de nadie. Pero empieza por algo más profundo: la excelencia como propósito propio. Un equipo que trabaja «de corazón» escribe la prueba que nadie pidió, anota el defecto que nadie vio y documenta la decisión que nadie preguntó. Esa firmeza de propósito no reemplaza al proceso, pero le da alma: los registros dejan de ser trámite y se vuelven el rastro honesto de un trabajo bien hecho.</p>
+<p><strong>Para dialogar:</strong> ¿Qué harías distinto en tu proyecto si supieras que nadie lo va a revisar nunca? ¿Y si supieras que lo revisará alguien a quien respetas mucho?</p>
+<p><strong>Aplicación práctica:</strong> Al firmar el acta de tu equipo, escribe un acuerdo de calidad que cumplirías aunque el docente no lo evaluara, y cúmplelo desde esta semana.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>Hoy empiezas un curso distinto a los anteriores. En LP2 <strong>programaste</strong> el Sistema de Ventas y en SW1 lo <strong>gestionaste</strong>. Ahora vas a
+<strong>evaluarlo con evidencia</strong>: qué tan buenos son sus procesos, qué tan bueno es el producto y qué tan maduro es el equipo que lo hizo.</p>
+<p>Al terminar la sesión, tu equipo tendrá <strong>dos artefactos</strong> en su repositorio:</p>
+<ol>
+<li>El <strong>acta de conformación del equipo</strong>, con la ruta elegida (auditoría o desarrollo), los roles y unos acuerdos que se puedan verificar.</li>
+<li>El <strong>mapa de procesos del ciclo de vida</strong> según la NTP-ISO/IEC 12207:2016: los 43 procesos de la norma, cada uno con la actividad
+   de tu proyecto que le corresponde, la evidencia y un estado (✅ 🟡 ❌ ➖).</li>
+</ol>
+<p>¿Para qué sirve? El producto de la Unidad 1 es un <strong>Project Charter fundamentado en la 12207 y la 29110</strong>. No puedes fundamentar nada
+en una norma si no sabes qué procesos existen en tu proyecto y dónde está su rastro. El mapa de hoy es la base de ese Charter y la
+primera página de tu informe final.</p>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Lee este caso. Es <strong>hipotético</strong> (lo armamos para la clase), pero se parece mucho a lo que pasa en organizaciones pequeñas.</p>
+<blockquote>
+<p>Una ferretería de barrio usa desde hace dos años un sistema de facturación hecho por un practicante. <strong>Funciona</strong>: emite comprobantes,
+calcula el stock y nunca se ha caído. Un día cambia una tasa de impuesto y hay que modificar el cálculo. El practicante ya no está.
+El nuevo programador descubre que hay <strong>tres copias</strong> del código en distintas computadoras y nadie sabe cuál está instalada en la caja.
+No hay registro de los errores que se corrigieron, ni pruebas, ni un documento que diga qué debía hacer el sistema.
+El cambio, que era de una línea, toma <strong>tres semanas</strong>: dos para averiguar qué versión era la buena y una para probar «a mano» que no se rompió nada.</p>
+</blockquote>
+<p>En grupos de tres, durante <strong>7 minutos</strong>:</p>
+<ol>
+<li>El sistema funcionaba. ¿Entonces cuál era el problema de <strong>calidad</strong>?</li>
+<li>Hagan una lista de <strong>lo que faltaba</strong> (no de lo que estaba mal en el código).</li>
+<li>¿Qué <strong>evidencia</strong> le pedirían al dueño para saber, <em>antes</em> del cambio, si el sistema era confiable?</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Lo que faltaba no eran líneas de código sino <strong>procesos</strong>: controlar las versiones (gestión de la configuración), registrar y cerrar
+los problemas (resolución de problemas), documentar (gestión de la documentación) y que alguien distinto revisara la calidad
+(aseguramiento de la calidad). La NTP-ISO/IEC 12207 les pone nombre a todos ellos. Al final del taller verás que el Sistema de Ventas,
+que también <strong>funciona</strong>, no tiene ningún registro de uno de ellos (aseguramiento de la calidad) y solo registra a medias otro (resolución de problemas).</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<h3 id="el-curso-en-una-pantalla">El curso en una pantalla<a class="headerlink" href="#el-curso-en-una-pantalla" title="Permanent link">&para;</a></h3>
+<p>Este curso responde una pregunta: <strong>¿qué tan bueno es un software y qué tan maduro es el equipo que lo hace?</strong> Se responde con normas,
+cada una mirando una cosa distinta:</p>
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th>Mira…</th>
+<th>Norma o modelo</th>
+<th>Pregunta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Los <strong>procesos</strong></td>
+<td>NTP-ISO/IEC 12207:2016 e ISO/IEC 29110</td>
+<td>¿El proyecto hizo lo que había que hacer, y quedó registrado?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>El <strong>producto</strong></td>
+<td>ISO/IEC 25010:2023</td>
+<td>¿El software es mantenible, seguro, fiable…?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>La <strong>madurez</strong></td>
+<td>CMMI-DEV v1.3 y el método SCAMPI</td>
+<td>¿El equipo trabaja de forma gestionada y repetible?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dos rutas.</strong> Tu equipo elige hoy una ruta y la mantiene todo el semestre:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>🔎 Ruta de <strong>auditoría</strong></th>
+<th>🛠️ Ruta de <strong>desarrollo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué haces</td>
+<td>Auditas un proyecto que ya existe (de un curso anterior, de tu trabajo o de una organización cercana)</td>
+<td>Desarrollas un sistema pequeño aplicando las normas desde el primer día</td>
+</tr>
+<tr>
+<td>Mapa de procesos de hoy</td>
+<td>Buscas la <strong>evidencia</strong> de cada proceso en lo que el proyecto ya hizo</td>
+<td>Decides qué procesos <strong>vas a ejecutar</strong> y qué evidencia dejará cada uno</td>
+</tr>
+<tr>
+<td>Informe final</td>
+<td>Informe de auditoría de calidad y madurez</td>
+<td>Informe de desarrollo de software con secciones de calidad</td>
+</tr>
+</tbody>
+</table>
+<p>El caso guía sigue la ruta de auditoría: el <em>Equipo Faro</em> (ficticio) audita el Sistema de Ventas del <em>Minimarket El Puente</em> (ficticio).
+El sistema auditado es <strong>real</strong>: es el código de LP2 copiado en <code>sistema-auditado/</code>.</p>
+<h3 id="que-es-un-proceso-y-por-que-evaluarlo">¿Qué es un proceso y por qué evaluarlo?<a class="headerlink" href="#que-es-un-proceso-y-por-que-evaluarlo" title="Permanent link">&para;</a></h3>
+<p>Un <strong>proceso</strong> es un conjunto de actividades relacionadas que se hacen con un <strong>propósito</strong> y dejan un <strong>resultado</strong> que se puede comprobar.
+«Programar» es una actividad; «gestionar la configuración» es un proceso: tiene un propósito (saber siempre qué versión es la buena),
+actividades (identificar elementos, controlar cambios, registrar su estado, auditarlos) y deja rastro (líneas base, solicitudes de cambio, etiquetas en git).</p>
+<p>La idea de fondo de este curso: <strong>la calidad del producto depende de la calidad del proceso que lo produce</strong>. Un sistema puede pasar sus
+pruebas hoy por suerte o por talento individual; un proceso controlado hace que el próximo cambio también salga bien.</p>
+<!-- PENDIENTE: contrastar con el texto de la NTP cómo describe la norma cada proceso (propósito, resultados, actividades y tareas). Aquí se usa una definición propia del curso. -->
+
+<h3 id="la-ntp-isoiec-122072016">La NTP-ISO/IEC 12207:2016<a class="headerlink" href="#la-ntp-isoiec-122072016" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+<th>Confianza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Norma</td>
+<td><strong>NTP-ISO/IEC 12207:2016</strong>, «Ingeniería de software y sistemas. Procesos del ciclo de vida del software», 3.ª edición</td>
+<td>Verificado (CTN-ISSI)</td>
+</tr>
+<tr>
+<td>Adopta</td>
+<td>La <strong>ISO/IEC 12207:2008</strong>: <strong>7 grupos y 43 procesos</strong></td>
+<td>Muy probable (ver <a href="../fuentes.html">fuentes</a>)</td>
+</tr>
+<tr>
+<td>En el Estado peruano</td>
+<td>Su uso es obligatorio en las entidades del Sistema Nacional de Informática (R.M. N.° 041-2017-PCM)</td>
+<td>Parcial: citada en directivas públicas</td>
+</tr>
+<tr>
+<td>Edición internacional posterior</td>
+<td>ISO/IEC/IEEE 12207:2017: <strong>4 grupos y 30 procesos</strong></td>
+<td>Verificado</td>
+</tr>
+</tbody>
+</table>
+<p>La 12207 <strong>no es una metodología</strong>: no te dice si usar Scrum u OpenUP. Es un <strong>catálogo de procesos</strong> que todo ciclo de vida debería cubrir,
+y un lenguaje común para comparar proyectos. Además, su Anexo A trae un proceso de <strong>adaptación</strong> (<em>Tailoring</em>): ningún proyecto ejecuta
+los 43 procesos; decides cuáles aplican y lo <strong>justificas</strong>.</p>
+<p>Los 43 procesos se reparten en dos cláusulas y siete grupos. Los nombres en español son traducción del curso (la NTP es de pago); cuando cites
+la norma, da también el nombre en inglés.</p>
+<table>
+<thead>
+<tr>
+<th>Cláusula</th>
+<th>Grupo</th>
+<th style="text-align: center;">Procesos</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 · Contexto del sistema</td>
+<td>6.1 Acuerdo (<em>Agreement</em>)</td>
+<td style="text-align: center;">2</td>
+<td>Adquisición, Suministro</td>
+</tr>
+<tr>
+<td></td>
+<td>6.2 Habilitación organizacional del proyecto (<em>Organizational Project-Enabling</em>)</td>
+<td style="text-align: center;">5</td>
+<td>Modelo de ciclo de vida, Infraestructura, Calidad</td>
+</tr>
+<tr>
+<td></td>
+<td>6.3 Proyecto (<em>Project</em>)</td>
+<td style="text-align: center;">7</td>
+<td>Planificación, Riesgos, Configuración, Medición</td>
+</tr>
+<tr>
+<td></td>
+<td>6.4 Técnicos (<em>Technical</em>)</td>
+<td style="text-align: center;">11</td>
+<td>Requisitos de las partes interesadas, Integración, Operación, Mantenimiento</td>
+</tr>
+<tr>
+<td>7 · Específicos del software</td>
+<td>7.1 Implementación del software</td>
+<td style="text-align: center;">7</td>
+<td>Análisis de requisitos, Diseño, Construcción, Pruebas de calificación</td>
+</tr>
+<tr>
+<td></td>
+<td>7.2 Soporte del software</td>
+<td style="text-align: center;">8</td>
+<td>Documentación, Configuración, <strong>Aseguramiento de la calidad</strong>, Verificación, Validación, Revisión, Auditoría, Resolución de problemas</td>
+</tr>
+<tr>
+<td></td>
+<td>7.3 Reutilización del software</td>
+<td style="text-align: center;">3</td>
+<td>Ingeniería del dominio, Activos reutilizables</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td style="text-align: center;"><strong>43</strong></td>
+<td>25 de sistema + 18 de software</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    A["6.1 Acuerdo&lt;br/&gt;¿quién pide y quién entrega?"] --&gt; P["6.3 Proyecto&lt;br/&gt;planificar, controlar, medir"]
+    O["6.2 Habilitación organizacional&lt;br/&gt;ciclo de vida, infraestructura, calidad"] -. habilita .-&gt; P
+    P --&gt; T["6.4 Técnicos&lt;br/&gt;requisitos, arquitectura, integración, operación"]
+    T --&gt; I["7.1 Implementación del software&lt;br/&gt;analizar, diseñar, construir, probar"]
+    S["7.2 Soporte del software&lt;br/&gt;documentar, verificar, asegurar, resolver"] -. apoya .-&gt; I
+    R["7.3 Reutilización&lt;br/&gt;activos para varios proyectos"] -. alimenta .-&gt; I</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>En la edición 2008 el tercer grupo se llama <strong>Proyecto</strong> (<em>Project Processes</em>). «Gestión técnica» (<em>Technical Management</em>) es el nombre
+de la edición 2017. No los mezcles en tu mapa.</p>
+</div>
+<h3 id="modelar-el-proceso-el-mapa-con-cuatro-marcas">Modelar el proceso: el mapa con cuatro marcas<a class="headerlink" href="#modelar-el-proceso-el-mapa-con-cuatro-marcas" title="Permanent link">&para;</a></h3>
+<p><strong>Modelar</strong> los procesos de un proyecto, en esta semana, significa <strong>ubicar</strong> cada actividad real en un proceso de la norma y anotar
+dónde está su rastro. Todavía no se juzga si el proceso es bueno (eso llega con los checklists de la Unidad 3); solo se pregunta <em>¿existe y deja evidencia?</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Marca</th>
+<th>Significado</th>
+<th>Pregunta que lo decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">✅ Evidenciado</td>
+<td>Hay un artefacto o un registro que muestra que el proceso se ejecutó</td>
+<td>¿Puedo poner un enlace que lo pruebe?</td>
+</tr>
+<tr>
+<td style="text-align: center;">🟡 Parcial</td>
+<td>Hay rastro, pero incompleto</td>
+<td>¿Falta un registro, una aprobación o una parte del proceso?</td>
+</tr>
+<tr>
+<td style="text-align: center;">❌ Sin evidencia</td>
+<td>Debió ejecutarse y no hay registro que lo muestre</td>
+<td>¿El proyecto lo necesitaba y no lo hizo (o no lo dejó escrito)?</td>
+</tr>
+<tr>
+<td style="text-align: center;">➖ No aplica</td>
+<td>No corresponde al alcance, <strong>con justificación</strong></td>
+<td>¿Puedo explicar por qué no corresponde?</td>
+</tr>
+</tbody>
+</table>
+<p>Regla de oro: <strong>un ➖ sin justificación es un ❌ escondido.</strong></p>
+<h3 id="la-122072017-en-una-tabla">La 12207:2017, en una tabla<a class="headerlink" href="#la-122072017-en-una-tabla" title="Permanent link">&para;</a></h3>
+<p>La edición internacional vigente reorganiza todo en 4 grupos y 30 procesos. Lo que más te importa para este curso:</p>
+<table>
+<thead>
+<tr>
+<th>ISO/IEC 12207:2008 (la que adopta la NTP)</th>
+<th>ISO/IEC/IEEE 12207:2017</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 grupos, 43 procesos</td>
+<td>4 grupos, 30 procesos</td>
+</tr>
+<tr>
+<td>6.3 Procesos del <strong>proyecto</strong></td>
+<td>6.3 Procesos de <strong>gestión técnica</strong> (8), que incluyen 6.3.8 <strong>Aseguramiento de la calidad</strong></td>
+</tr>
+<tr>
+<td>6.2 Habilitación organizacional (5)</td>
+<td>6.2 Habilitación organizacional (6): agrega <strong>Gestión del conocimiento</strong></td>
+</tr>
+<tr>
+<td>7.1 Implementación y 7.2 Soporte del software</td>
+<td>Ya no son grupos propios: su contenido se reparte entre los 14 procesos técnicos (6.4), como Verificación y Validación, y la gestión técnica</td>
+</tr>
+<tr>
+<td>7.3 Reutilización (3 procesos)</td>
+<td>Ya no es un grupo propio</td>
+</tr>
+</tbody>
+</table>
+<p>El Anexo I de la 2017 trae la correspondencia completa entre ambas ediciones. El curso usa la 2008 porque es la que adopta la norma peruana vigente; la 2017 la usas para <strong>comparar</strong> y para leer artículos recientes.</p>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 1:</strong> <a href="https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-01/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-01/index.html"><code>docs/interactivo/semana-01/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>Rosa, gerente del <em>Minimarket El Puente</em>, quiere abrir una <strong>segunda tienda</strong> con el mismo Sistema de Ventas. Antes de invertir, pide una
+auditoría: ¿puede confiar en el sistema y en el equipo que lo hizo? El <em>Equipo Faro</em> acepta el encargo. Todo lo que hizo en su primera
+semana está en la rama <code>semana-01</code>.</p>
+<h3 id="bloque-a-conoce-el-curso-el-repositorio-y-las-ramas">Bloque A · Conoce el curso, el repositorio y las ramas<a class="headerlink" href="#bloque-a-conoce-el-curso-el-repositorio-y-las-ramas" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Clona el repositorio del curso y entra en él:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:upeu271/271-SW2-corp-sales.git
+<span class="nb">cd</span><span class="w"> </span><span class="m">271</span>-SW2-corp-sales
+</code></pre></div>
+<p>Si no tienes una clave SSH configurada en GitHub, usa <code>https://github.com/upeu271/271-SW2-corp-sales.git</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira qué ramas hay. La rama <code>main</code> tiene el curso (guías, plantillas, herramientas); cada rama <code>semana-NN</code> tiene los artefactos
+  del caso guía <strong>tal como quedan al final de esa sesión</strong>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>branch<span class="w"> </span>-r<span class="w">              </span><span class="c1"># origin/main, origin/semana-01, ...</span>
+git<span class="w"> </span>switch<span class="w"> </span>semana-01
+ls<span class="w"> </span>proyecto/<span class="w">               </span><span class="c1"># 00-equipo  01-procesos  README.md</span>
+ls<span class="w"> </span>sistema-auditado/<span class="w">       </span><span class="c1"># ORIGEN.md  deploy  sales-backend  sales-frontend</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-01/proyecto/README.md"><code>proyecto/README.md</code></a>: tiene la tabla de
+  qué artefacto se agrega cada semana. Esa tabla crecerá hasta la semana 16.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-01/sistema-auditado/ORIGEN.md"><code>sistema-auditado/ORIGEN.md</code></a> y ubica tres datos:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>De dónde viene el código</td>
+<td>Repositorio de LP2, rama <code>semana-16</code>, commit <code>c74c651</code></td>
+</tr>
+<tr>
+<td>Qué se copió</td>
+<td><code>sales-backend/</code> (Spring Boot 4, Java 21, Oracle), <code>sales-frontend/</code> (Angular) y <code>deploy/</code> (Docker Compose)</td>
+</tr>
+<tr>
+<td>Qué se cambió al copiar</td>
+<td>Se quitaron las claves RSA de desarrollo que el repositorio de origen versiona: eso ya es un <strong>hallazgo</strong> (semana 14)</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Entiende las <strong>tres fuentes de evidencia</strong> que usará toda la auditoría:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Fuente</th>
+<th>Qué prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SA</strong></td>
+<td><code>sistema-auditado/</code> (este repositorio)</td>
+<td>Cómo es el producto</td>
+</tr>
+<tr>
+<td><strong>LP2</strong></td>
+<td><a href="https://github.com/upeu271/271-LP2-corp-sales">upeu271/271-LP2-corp-sales</a></td>
+<td>Cómo se construyó (código, pruebas, CI, historial de commits)</td>
+</tr>
+<tr>
+<td><strong>SW1</strong></td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-16/proyecto">upeu271/271-SW1-corp-sales</a></td>
+<td>Cómo se gestionó (Charter, backlog, cambios, pruebas)</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara dos semanas sin cambiarte de rama (lo harás cada semana):</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>diff<span class="w"> </span>semana-01<span class="w"> </span>semana-02<span class="w"> </span>--stat<span class="w"> </span>--<span class="w"> </span>proyecto/
+git<span class="w"> </span>show<span class="w"> </span>semana-01:proyecto/01-procesos/mapa-procesos-12207.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+git<span class="w"> </span>switch<span class="w"> </span>main<span class="w">            </span><span class="c1"># vuelve a la rama del curso</span>
+</code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Sin abrir GitHub, responde: ¿en qué rama está el código que se audita, en qué repositorio está el historial
+de cómo se construyó y en cuál está la gestión del proyecto? (SA en este repositorio; LP2 para la construcción; SW1, rama <code>semana-16</code>, para la gestión.)</p>
+</div>
+<h3 id="bloque-b-el-acta-del-equipo-faro">Bloque B · El acta del Equipo Faro<a class="headerlink" href="#bloque-b-el-acta-del-equipo-faro" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-01/proyecto/00-equipo/acta-equipo.md"><code>proyecto/00-equipo/acta-equipo.md</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica la <strong>ruta</strong> (auditoría) y el <strong>objeto</strong> de la auditoría en tres capas: el producto (<code>sistema-auditado/</code>), el proceso de
+  construcción (historial de LP2) y la gestión (artefactos de SW1).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distingue a los dos equipos: el <strong>Equipo Faro</strong> audita; el <strong>Equipo Puente</strong> (Ana, Bruno, Carla, Diego y Elena) es el auditado.
+  La <strong>patrocinadora</strong> es Rosa. Un auditor sin patrocinador no tiene a quién responder.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa los <strong>roles de auditoría</strong>. Fíjate en que cada rol corresponde a una parte de la norma o del curso:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Integrante</th>
+<th>Rol</th>
+<th>Normas y semanas donde lidera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fernanda</td>
+<td>Auditora líder: plan, entrevistas, informe</td>
+<td>SCAMPI e informe (Unidad 3)</td>
+</tr>
+<tr>
+<td>Gabriel</td>
+<td>Métricas y herramientas: <code>medir.sh</code>, reportes</td>
+<td>Métricas de proceso y de código</td>
+</tr>
+<tr>
+<td>Helena</td>
+<td>Procesos</td>
+<td>12207 y 29110 (Unidad 1); hizo el mapa de hoy</td>
+</tr>
+<tr>
+<td>Iván</td>
+<td>Producto</td>
+<td>25010, code smells y refactorización (Unidad 2)</td>
+</tr>
+<tr>
+<td>Julia</td>
+<td>Documentación y registro de evidencias</td>
+<td>Informe APA 7</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee los <strong>ocho acuerdos</strong> y clasifícalos. Un acuerdo sirve si al final del semestre alguien puede decir <strong>sí se cumplió</strong> o <strong>no se cumplió</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Acuerdo</th>
+<th>¿Cómo se verifica?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. <strong>Toda afirmación lleva su evidencia</strong> (enlace a archivo, commit o reporte)</td>
+<td>Se abre cualquier hallazgo y se sigue el enlace</td>
+</tr>
+<tr>
+<td>3. <strong>Las cifras salen de un script</strong> (<code>medir.sh</code>, <code>historial.py</code>)</td>
+<td>Se vuelve a correr el script y se compara</td>
+</tr>
+<tr>
+<td>5. <strong>Revisión cruzada</strong>: pull request aprobado por otro integrante</td>
+<td>Historial de pull requests en GitHub</td>
+</tr>
+<tr>
+<td>6. <strong>Independencia</strong>: quien construyó o refactorizó algo no lo audita</td>
+<td>Autor del commit frente a autor de la ficha de auditoría</td>
+</tr>
+<tr>
+<td>8. Los hallazgos describen hechos, <strong>nunca juicios sobre personas</strong></td>
+<td>Revisión del informe</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Detente en el acuerdo 6. La <strong>independencia</strong> es lo que distingue una auditoría de una autoevaluación. En la semana 8 el Equipo Faro
+  refactorizará código; por este acuerdo, quien refactorice no podrá auditar ese mismo módulo después.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Reescribe como acuerdo verificable esta frase: <em>«Seremos objetivos en la auditoría»</em>.
+(Una opción: «Cada hallazgo cita al menos un archivo, commit o reporte, y lo revisa un integrante que no lo redactó».)</p>
+</div>
+<h3 id="bloque-c-el-mapa-de-procesos-12207-del-sistema-de-ventas">Bloque C · El mapa de procesos 12207 del Sistema de Ventas<a class="headerlink" href="#bloque-c-el-mapa-de-procesos-12207-del-sistema-de-ventas" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-01/proyecto/01-procesos/mapa-procesos-12207.md"><code>proyecto/01-procesos/mapa-procesos-12207.md</code></a>.
+Lo hizo Helena (procesos) y lo revisó Fernanda (auditora líder).</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en la nota del inicio: los nombres en español son <strong>traducción del equipo</strong> y quedó un <code>PENDIENTE</code> para contrastarlos con la NTP.
+  Declarar lo que no pudiste verificar también es evidencia de rigor.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recorre la tabla de un grupo completo, por ejemplo <strong>6.3 Proyecto</strong>, y lee las cuatro columnas: proceso, actividad del Sistema de Ventas,
+  evidencia (con enlace) y estado.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Proceso</th>
+<th>Evidencia</th>
+<th style="text-align: center;">Estado</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.3.1 Planificación del proyecto</td>
+<td>Charter, EDT y plan del proyecto OpenUP (SW1)</td>
+<td style="text-align: center;">✅</td>
+<td>Hay artefactos completos</td>
+</tr>
+<tr>
+<td>6.3.4 Gestión de riesgos</td>
+<td><code>riesgos.csv</code> del Charter (SW1)</td>
+<td style="text-align: center;">🟡</td>
+<td>No muestra seguimiento después de la semana 13</td>
+</tr>
+<tr>
+<td>6.3.5 Gestión de la configuración</td>
+<td>Plan de GCS, líneas base, SC-001 a SC-003 (SW1)</td>
+<td style="text-align: center;">✅</td>
+<td>Hay plan, líneas base y cambios registrados</td>
+</tr>
+<tr>
+<td>6.3.7 Medición</td>
+<td>Velocidad, burndown y umbral de JaCoCo</td>
+<td style="text-align: center;">🟡</td>
+<td>Se midió, pero nadie definió <strong>qué</strong> medir ni <strong>para qué</strong></td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Verifica el <strong>resumen</strong> con tus propios ojos. Cuenta las marcas de cada grupo y compáralas con la tabla del final del mapa:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th style="text-align: center;">Procesos</th>
+<th style="text-align: center;">✅</th>
+<th style="text-align: center;">🟡</th>
+<th style="text-align: center;">❌</th>
+<th style="text-align: center;">➖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1 Acuerdo</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td>6.2 Habilitación organizacional</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td>6.3 Proyecto</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td>6.4 Técnicos</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td>7.1 Implementación del software</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td>7.2 Soporte del software</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td>7.3 Reutilización</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: center;"><strong>43</strong></td>
+<td style="text-align: center;"><strong>17</strong></td>
+<td style="text-align: center;"><strong>14</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><strong>11</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Puedes contar desde la terminal, solo en las filas que empiezan con un número de proceso:
+<code>git show semana-01:proyecto/01-procesos/mapa-procesos-12207.md | grep -c "^| [67]\.[0-9]\.[0-9]*.*| ❌ |"</code> devuelve 1.
+Cambia ❌ por ✅, 🟡 o ➖ y debes obtener 17, 14 y 11. (Sin el <code>^| [67]…</code> también contarías el encabezado de la tabla resumen.)</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Haz la cuenta que importa: de 43 procesos, <strong>11 no aplican</strong>, así que <strong>32 aplican</strong>. De esos 32, <strong>17 tienen evidencia completa (53 %)</strong>,
+  14 parcial y 1 ninguna.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Encuentra el <strong>vacío</strong> y la <strong>cobertura parcial</strong> que justifican la auditoría, los dos del grupo 7.2:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Proceso</th>
+<th style="text-align: center;">Estado</th>
+<th>Qué se encontró</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.2.3 Aseguramiento de la calidad del software</td>
+<td style="text-align: center;">❌</td>
+<td>No hay plan de aseguramiento ni registros de revisión independiente: nadie distinto de los desarrolladores revisó la calidad. Es el <strong>único</strong> ❌ del mapa</td>
+</tr>
+<tr>
+<td>7.2.8 Resolución de problemas del software</td>
+<td style="text-align: center;">🟡</td>
+<td><code>registro-defectos.csv</code> tiene causa, corrección y cierre, pero solo de los 3 defectos de la ejecución final de pruebas (semana 15); las 5 correcciones hechas durante la construcción en LP2 no tienen registro</td>
+</tr>
+</tbody>
+</table>
+<p>Fíjate en el matiz de 7.2.8: <strong>sí</strong> hay un registro con cierre, por eso no es ❌; pero cubre solo el final del proyecto, por eso no es ✅.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la <strong>lectura del equipo</strong>: el proyecto es fuerte en lo técnico (en 7.1, 6 de 7 procesos están ✅: construcción con 74 archivos Java,
+  104 pruebas unitarias, 20 de integración y E2E con Playwright) y débil en lo que <strong>asegura</strong> la calidad. De ahí sale la pregunta de toda la auditoría:
+  <em>¿un producto que pasa sus pruebas, construido con procesos de aseguramiento débiles, es confiable para crecer a una segunda tienda?</em></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa los ➖ con ojo crítico. El equipo marcó «no aplica» a 6.2.5 Gestión de la calidad (no hay política de calidad en una organización
+  de una sola tienda) y dejó escrito que esa decisión es <strong>discutible</strong> y se revisará en la semana 11. Así se justifica un ➖.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cierra con la <strong>equivalencia con la 2017</strong> (sección 5 del mapa): el vacío de 7.2.3 sería, en la edición internacional, un vacío en
+  6.3.8 Aseguramiento de la calidad, que allí es un proceso de <strong>gestión técnica</strong>.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> Elige un proceso marcado 🟡 y di <strong>qué evidencia</strong> faltaría para convertirlo en ✅. Por ejemplo, 7.1.4 Diseño detallado
+es parcial porque los diagramas se dibujaron en SW1 <strong>después</strong> de programar en LP2: describen el sistema, pero no guiaron su construcción.
+¿Qué registro haría falta para demostrar que el diseño vino antes que el código?</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con <strong>tu proyecto</strong>. Primero decidan la ruta: es la decisión más importante de hoy.</p>
+<p><strong>🔎 Ruta de auditoría.</strong> Necesitas un proyecto que ya exista y al que tengas acceso a su código <strong>y</strong> a su gestión (repositorios, actas,
+backlog). Lo más sencillo: el proyecto de tu equipo en LP2 y SW1, como en el caso guía.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Escriban el acta con la <a href="../../plantillas/acta-equipo.html">plantilla de acta de conformación del equipo</a>: proyecto auditado,
+  sus tres fuentes de evidencia, patrocinador, roles de auditoría y al menos seis acuerdos verificables (incluido uno de <strong>independencia</strong>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Copien la <a href="../../plantillas/mapa-procesos-12207.html">plantilla del mapa de procesos 12207</a> o su
+  <a href="../../plantillas/csv/mapa-procesos-12207.csv">CSV con los 43 procesos</a> y repartan los grupos (ver la dinámica).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Para cada proceso, escriban la actividad real del proyecto, el <strong>enlace</strong> a la evidencia y el estado. Todo ➖ lleva justificación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Cierren con la tabla resumen, el porcentaje sobre los procesos que aplican y los <strong>vacíos</strong> (❌) que guiarán su auditoría.</li>
+</ul>
+<p><strong>🛠️ Ruta de desarrollo.</strong> Vas a construir un sistema pequeño y el mapa describe el proceso que <strong>vas a seguir</strong>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Escriban el acta con la misma <a href="../../plantillas/acta-equipo.html">plantilla</a>: sistema a desarrollar, organización, patrocinador,
+  roles de desarrollo <strong>y</strong> un responsable de aseguramiento de la calidad que no programe lo que revisa.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Llenen el <a href="../../plantillas/mapa-procesos-12207.html">mapa de procesos 12207</a> en modo <strong>plan</strong>: en «Evidencia» escriban el artefacto
+  que dejará cada proceso y la semana en que lo tendrán; hoy casi todo estará en ❌ y está bien.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Justifiquen cada ➖ (en un proyecto de curso, 6.2.3 Portafolio o 7.3 Reutilización suelen no aplicar).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Marquen con 🎯 los procesos que <strong>no</strong> pueden quedar en ❌ ni en 🟡 al final del semestre: como mínimo 6.3.5, 7.2.3 y 7.2.8.</li>
+</ul>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+<th style="text-align: center;">Ruta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/00-equipo/acta-equipo.md</code></td>
+<td>Ruta, objeto (auditoría) o sistema (desarrollo), integrantes con rol, propósito, 6 o más acuerdos verificables, herramientas y conformidad</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/01-procesos/mapa-procesos-12207.md</code></td>
+<td>Los 43 procesos con actividad, evidencia y estado; justificación de cada ➖; tabla resumen</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/01-procesos/mapa-procesos-12207.csv</code></td>
+<td>La fuente del mapa (columnas <code>grupo,proceso,actividad,evidencia,estado</code>)</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td>Pull request del mapa</td>
+<td>Revisado y aprobado por un integrante que no lo escribió</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-caceria-de-evidencias-25-min">🤝 Dinámica de equipo: «Cacería de evidencias» (25 min)<a class="headerlink" href="#dinamica-de-equipo-caceria-de-evidencias-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> que todo el equipo entienda los 43 procesos y que el mapa no dependa de una sola persona. Se juega sobre los repositorios
+de LP2 y SW1 de tu equipo (ruta de auditoría) o sobre los del caso guía (ruta de desarrollo, para practicar).</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué busca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cazador 1</td>
+<td>1 integrante</td>
+<td>6.1 Acuerdo y 6.2 Habilitación organizacional (7 procesos)</td>
+</tr>
+<tr>
+<td>Cazador 2</td>
+<td>1 integrante</td>
+<td>6.3 Proyecto (7 procesos)</td>
+</tr>
+<tr>
+<td>Cazador 3</td>
+<td>1 integrante</td>
+<td>6.4 Técnicos (11 procesos)</td>
+</tr>
+<tr>
+<td>Cazador 4</td>
+<td>1 integrante</td>
+<td>7.1 Implementación y 7.3 Reutilización (10 procesos)</td>
+</tr>
+<tr>
+<td>Cazador 5 y juez</td>
+<td>1 integrante</td>
+<td>7.2 Soporte (8 procesos) y, al final, revisa las evidencias de los demás</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(12 min)</strong> Cada cazador busca evidencia de sus procesos con el navegador de GitHub o con la terminal
+   (<code>git log --oneline</code>, <code>ls</code>, <code>grep -ril "riesgo" proyecto/</code>). Por cada proceso anota en el CSV: actividad, <strong>enlace</strong> y estado propuesto.</li>
+<li><strong>(8 min)</strong> Ronda de jueces: cada cazador presenta en 90 segundos su proceso más dudoso. El juez acepta un ✅ <strong>solo</strong> si puede abrir el enlace
+   y ver el registro. Si no puede, baja a 🟡 o ❌.</li>
+<li><strong>(5 min)</strong> Cuenten las marcas del equipo y comparen con el caso guía (17 ✅, 14 🟡, 1 ❌, 11 ➖). ¿Dónde se parecen? ¿Dónde no?</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Gana el equipo que encuentra <strong>más ❌ bien argumentados</strong>, no el que tiene más ✅. Un auditor que solo encuentra cosas buenas no buscó bien.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>No sabemos qué ruta elegir</b></summary>
+<p>Pregúntense: ¿tenemos acceso a un proyecto existente con código <strong>y</strong> gestión? Si sí, la ruta de auditoría es más directa (el proyecto de
+LP2 y SW1 de su equipo sirve). Si quieren construir algo nuevo y tienen un patrocinador real, elijan desarrollo. Lo que no funciona es
+auditar un proyecto del que solo tienen el código: sin gestión, la mitad de los procesos quedan sin evidencia posible.</p>
+</details>
+<details>
+<summary><b>No encuentro en qué proceso va una actividad</b></summary>
+<p>Lee primero el nombre del <strong>grupo</strong> y después el del proceso. Por ejemplo, «escribimos las pruebas unitarias» es 7.1.5 Construcción (se hacen
+al construir) y también alimenta 7.2.4 Verificación; «la patrocinadora vio la demo» es 7.2.5 Validación. Si dudas entre dos, ubícala donde
+esté su propósito principal y menciónala en el otro como evidencia complementaria. Revisa también el mapa del caso guía.</p>
+</details>
+<details>
+<summary><b>¿Por qué hay dos «Gestión de la configuración» (6.3.5 y 7.2.2)?</b></summary>
+<p>Porque la 2008 tiene procesos de <strong>sistema</strong> (cláusula 6) y procesos <strong>específicos del software</strong> (cláusula 7). En el caso guía, 6.3.5 se
+evidencia con el plan de GCS y las solicitudes de cambio de SW1 (gestión del proyecto), y 7.2.2 con las ramas y líneas base del código.
+En un proyecto pequeño la evidencia puede ser la misma: anótala en ambos.</p>
+</details>
+<details>
+<summary><b>Todo nos sale ✅</b></summary>
+<p>Aplica la prueba del enlace: para cada ✅, ¿puedes abrir un archivo o un commit que lo muestre <strong>completo</strong>? «Hicimos reuniones» sin actas es 🟡
+como mucho. Busca en especial 7.2.3 Aseguramiento de la calidad: ¿alguien que <strong>no</strong> programó revisó algo y lo dejó escrito?</p>
+</details>
+<details>
+<summary><b>Marcamos muchos ➖ para terminar rápido</b></summary>
+<p>Cada ➖ necesita una razón de alcance («el minimarket tiene un solo proyecto», «no hay producción todavía»). «No lo hicimos» no es una razón
+para ➖: es un ❌. El caso guía tiene 12 ➖ y todos tienen su porqué escrito.</p>
+</details>
+<details>
+<summary><b>El comando <code>git switch semana-01</code> falla</b></summary>
+<p>Si tu git es anterior a la versión 2.23, usa <code>git checkout semana-01</code>. Si dice que la rama no existe, ejecuta antes <code>git fetch origin</code>.
+Si dice que tienes cambios sin guardar, haz <code>git stash</code> o un commit en tu propia rama antes de cambiarte.</p>
+</details>
+<h2 id="retos-por-niveles">🏅 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-los-siete-grupos-de-memoria">🥉 Básico · Los siete grupos de memoria<a class="headerlink" href="#basico-los-siete-grupos-de-memoria" title="Permanent link">&para;</a></h3>
+<p>Sin mirar, escribe los 7 grupos de la 12207:2008 con su número de procesos y verifica que sumen 43. Luego escribe los 4 grupos de la 2017.</p>
+<details>
+<summary>Pista</summary>
+<p>Cláusula 6: 2 + 5 + 7 + 11 = 25. Cláusula 7: 7 + 8 + 3 = 18. En la 2017: acuerdo (2), habilitación organizacional (6), gestión técnica (8) y técnicos (14) = 30.</p>
+</details>
+<h3 id="intermedio-discute-un">🥈 Intermedio · Discute un ➖<a class="headerlink" href="#intermedio-discute-un" title="Permanent link">&para;</a></h3>
+<p>El caso guía marca 6.4.7 Instalación del software como ➖: no se instaló en el minimarket dentro del proyecto, y las imágenes Docker de LP2
+solo preparan una instalación futura. Escribe un párrafo que defienda <strong>otra</strong> marca (🟡 o ❌) y otro que defienda el ➖. ¿Cuál convence más a Rosa?</p>
+<details>
+<summary>Pista</summary>
+<p>Pregúntate qué pasaría si Rosa decide usar el sistema en la segunda tienda: la instalación pasaría a ser obligatoria. Compáralo con 6.4.8 Soporte
+a la aceptación, que el equipo marcó ✅ porque sí hay un acta de aceptación firmada y una capacitación. ¿Los Dockerfiles son evidencia de
+instalación o solo de preparación?</p>
+</details>
+<h3 id="avanzado-del-mapa-a-la-pregunta-de-auditoria">🥇 Avanzado · Del mapa a la pregunta de auditoría<a class="headerlink" href="#avanzado-del-mapa-a-la-pregunta-de-auditoria" title="Permanent link">&para;</a></h3>
+<p>Toma el ❌ y tres 🟡 de tu mapa (o del caso guía) y conviértelos en <strong>preguntas de auditoría</strong> que se respondan con evidencia, por ejemplo:
+«¿Qué porcentaje de los defectos registrados tiene fecha de cierre?». Para cada pregunta, indica de qué archivo saldría la respuesta.</p>
+<details>
+<summary>Pista</summary>
+<p>Mira las «Preguntas abiertas para la semana 2» al final del mapa del caso guía: una pregunta buena se responde con un número que sale de un
+archivo o de un script, no con una opinión. Esas preguntas serán tus métricas la próxima semana.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿Qué edición de la ISO/IEC 12207 adopta la NTP-ISO/IEC 12207:2016 y cuántos grupos y procesos tiene?</b></summary>
+<p>La ISO/IEC 12207:2008: <strong>7 grupos y 43 procesos</strong> (25 de sistema y 18 específicos del software). La ISO/IEC/IEEE 12207:2017, posterior a la NTP,
+tiene 4 grupos y 30 procesos.</p>
+</details>
+<details>
+<summary><b>2. ¿Qué diferencia hay entre ❌ Sin evidencia y ➖ No aplica?</b></summary>
+<p>❌ significa que el proceso <strong>debía</strong> ejecutarse y no hay registro; ➖ significa que <strong>no corresponde</strong> al alcance y se justifica por qué.
+Un ➖ sin justificación se trata como ❌.</p>
+</details>
+<details>
+<summary><b>3. En el mapa del caso guía, ¿cuántos procesos aplican y qué porcentaje está evidenciado?</b></summary>
+<p>43 − 11 que no aplican = <strong>32</strong>. De ellos, 17 están ✅: <strong>53 %</strong>. Los otros 15 se reparten en 14 🟡 y 1 ❌.</p>
+</details>
+<details>
+<summary><b>4. ¿Cuál es el único proceso sin evidencia del Sistema de Ventas, por qué 7.2.8 quedó parcial y por qué ambos justifican la auditoría?</b></summary>
+<p><strong>7.2.3 Aseguramiento de la calidad del software</strong> es el único ❌: nadie distinto de los desarrolladores revisó la calidad.
+<strong>7.2.8 Resolución de problemas</strong> es 🟡: hay registro con causa y cierre, pero solo de los 3 defectos de la semana 15; las 5 correcciones
+de la construcción en LP2 no se registraron. Son justamente los procesos que dan confianza en que el próximo cambio
+saldrá bien, que es lo que Rosa necesita saber antes de abrir la segunda tienda.</p>
+</details>
+<details>
+<summary><b>5. ¿Por qué «Toda afirmación lleva su evidencia» es un buen acuerdo para un equipo auditor?</b></summary>
+<p>Porque es <strong>verificable</strong> (cualquiera puede abrir un hallazgo y seguir su enlace) y porque protege la objetividad: sin evidencia, un hallazgo es
+una opinión y el equipo auditado puede rechazarlo con razón.</p>
+</details>
+<h2 id="actividad-autonoma-1-h">🏠 Actividad autónoma (1 h)<a class="headerlink" href="#actividad-autonoma-1-h" title="Permanent link">&para;</a></h2>
+<p><strong>Organización del grupo de trabajo.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/00-equipo/acta-equipo.md</code> completa, con la <strong>ruta</strong> elegida, un rol por integrante y al menos <strong>seis acuerdos verificables</strong>
+  (uno de independencia y uno de evidencia), firmada por todos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/01-procesos/mapa-procesos-12207.md</code> y su CSV, con los 43 procesos clasificados, cada ➖ justificado y la tabla resumen.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un <strong>pull request</strong> con los dos archivos, revisado por un integrante distinto de quien los redactó, con al menos un comentario
+  que cambie una marca (por ejemplo, de ✅ a 🟡) y explique por qué.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un calendario de reuniones semanales del equipo (día, hora y duración) escrito en el acta.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar qué evalúa cada unidad del curso y elegir una ruta (auditoría o desarrollo) con argumentos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Moverme entre las ramas del caso guía y comparar semanas con <code>git diff</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Escribir acuerdos de equipo verificables y explicar por qué la independencia importa en una auditoría.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Nombrar los 7 grupos de procesos de la NTP-ISO/IEC 12207:2016 y ubicar en ellos las actividades de un proyecto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Clasificar un proceso con ✅ 🟡 ❌ ➖ y defender la marca con evidencia.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-01-equipo-procesos
+git<span class="w"> </span>add<span class="w"> </span>proyecto/00-equipo<span class="w"> </span>proyecto/01-procesos
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Agrega el acta del equipo y el mapa de procesos 12207"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-01-equipo-procesos<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p><strong>La próxima semana:</strong> el mapa te dijo <em>qué</em> procesos hay; ahora vas a <strong>medirlos</strong>. Calcularás métricas de proceso (defectos, <em>lead time</em>,
+<em>cycle time</em>) con <code>historial.py</code> sobre los 57 commits de LP2 y prepararás los primeros instrumentos de aseguramiento de la calidad
+(revisiones, inspecciones y checklists): justo el vacío 7.2.3 que encontraste hoy.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
