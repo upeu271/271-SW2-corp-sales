@@ -1,0 +1,8 @@
+id,descripcion,valor,fuente
+defectos_mayores_abiertos,Defectos mayores abiertos en reglas de negocio,1,IN-01-D1: actualización perdida de stock con ventas simultáneas (acta-inspeccion-01.md)
+requisitos_must,Requerimientos Must de la línea base,12,SW1 08-pruebas/reporte-ejecucion.md §2 (8 RF y 4 RNF)
+requisitos_must_con_prueba_que_pasa,Requerimientos Must con un caso de prueba que pasa,12,SW1 08-pruebas/reporte-ejecucion.md §2
+secretos_versionados,Secretos versionados en los repositorios del producto,2,LP2 semana-16: sales-backend/src/main/resources/keys/dev-private.pem (repositorio público) y password 123456 en application-dev.yml
+operaciones_sensibles_sin_registro,Operaciones sensibles sin registro de usuario y motivo,1,"PATCH /ventas/{id}/anular recibe solo el id: la entidad Venta no guarda quién anuló ni por qué (contradice OE-4 del Charter de SW1)"
+escenarios_criticos_sin_prueba,Escenarios críticos sin prueba automatizada,1,IN-01-D2: no hay prueba de ventas concurrentes
+pruebas_rollback,Pruebas de recuperación ante error a mitad de una venta,1,VentaRollbackIT (sistema-auditado)
