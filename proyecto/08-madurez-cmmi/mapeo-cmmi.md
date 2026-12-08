@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 Para el **nivel 2** se exige que las 7 áreas de nivel 2 alcancen sus metas. SAM (gestión de acuerdos con proveedores) **no aplica**:
-el proyecto no tiene proveedores (decisión D20). Para el **nivel 3** harían falta además 11 áreas más, entre ellas las 5 de Ingeniería,
+el proyecto no tiene proveedores: el Equipo Puente no contrató ni adquirió componentes a terceros (enunciado de trabajo de SW1). Para el **nivel 3** harían falta además 11 áreas más, entre ellas las 5 de Ingeniería,
 y procesos **de la organización** (OPD, OPF, OT…), que una organización de un solo proyecto no tiene. Por eso el nivel 3 queda fuera del
 alcance como objetivo; Ingeniería se evalúa porque describe cómo se construyó el producto.
 

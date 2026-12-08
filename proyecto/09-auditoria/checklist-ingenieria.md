@@ -42,7 +42,7 @@ xychart-beta
 
 | Práctica | Título (curso) | Caract. | Evidencia | Debilidad |
 |---|---|:---:|---|---|
-| SP 1.1 | Obtener las necesidades | 🟢 FI | 02-requerimientos/entrevista-01.md y problema.md (necesidades N-01 a N-0x con la patrocinadora) | — |
+| SP 1.1 | Obtener las necesidades | 🟢 FI | 02-requerimientos/entrevista-01.md y problema.md (necesidades N-01 a N-05 con la patrocinadora) | — |
 | SP 1.2 | Transformar las necesidades en requerimientos del cliente | 🟢 FI | matriz-requerimientos.md: cada RF y RNF se enlaza a una necesidad | — |
 | SP 2.1 | Establecer los requerimientos del producto y sus componentes | 🟡 LI | matriz-requerimientos.md (13 RF, 7 RNF) y documento-arquitectura.md §4 | Los RNF no se descomponen en requerimientos para el frontend y el backend por separado |
 | SP 2.2 | Asignar los requerimientos a los componentes | 🟡 LI | DA-02 (módulos de negocio); diagramas/componentes.mmd | No hay una tabla que asigne cada requerimiento a su módulo |
