@@ -1,0 +1,13 @@
+﻿id,actividad,criterio,cumple,evidencia
+PM-01,PM.1,Existe un enunciado de trabajo que inicia el proyecto,,
+PM-02,PM.1,El plan del proyecto se elaboró a partir del enunciado y el cliente lo revisó y aceptó,,
+PM-03,PM.1,"El plan define tareas, duración, recursos, riesgos y estrategia de control de versiones",,
+PM-04,PM.1,El equipo se comprometió con el plan (SI.1),,
+PM-05,PM.2,El avance se registra en un registro del estado de avance,,
+PM-06,PM.2,"Las solicitudes de cambio se reciben, analizan y deciden",,
+PM-07,PM.2,"Hay reuniones de revisión con el equipo y con el cliente, con registro",,
+PM-08,PM.3,El avance se evalúa contra el plan y se toman acciones correctivas,,
+PM-09,PM.3,Los riesgos se siguen durante el proyecto,,
+PM-10,PM.3,Los productos de trabajo se mantienen consistentes entre sí,,
+PM-11,PM.4,El producto se entrega con su configuración y documentación,,
+PM-12,PM.4,El cliente acepta formalmente el producto,,

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 13 · SCAMPI: auditoría de ingeniería · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre la cadena de ingeniería RD, TS, PI, VER y VAL del Sistema de Ventas, verifica lo que SW1 declara contra la evidencia, sigue la traza de un requerimiento hasta el código y recalcula en vivo el resumen por área.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .pequeno { font-size: .85rem; color: var(--texto-suave); }
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .punta { fill: var(--texto-suave); }
+    .diagrama .nodo.nec rect { stroke-dasharray: 5 3; }
+    .diagrama .insignia { opacity: 0; transition: opacity .3s; }
+    .diagrama .insignia.visible { opacity: 1; }
+    .diagrama .insignia circle { stroke: var(--superficie); stroke-width: 2; }
+    .diagrama .insignia text { font: 700 13px var(--fuente); text-anchor: middle; fill: #fff; }
+    .diagrama .insignia.ok circle { fill: var(--ok); }
+    .diagrama .insignia.aviso circle { fill: var(--aviso); }
+    .diagrama .insignia.error circle { fill: var(--error); }
+    :root[data-tema="oscuro"] .diagrama .insignia text { fill: #0d1117; }
+    .diagrama .corte { opacity: 0; transition: opacity .3s; }
+    .diagrama .corte.visible { opacity: 1; }
+    .diagrama .corte path { stroke: var(--error); stroke-width: 2.5; fill: none; }
+    .diagrama .corte text { fill: var(--error); font: 600 12px var(--fuente); text-anchor: middle; }
+    .diagrama .hilo { stroke: var(--borde); stroke-width: 3; stroke-dasharray: 2 6; fill: none; stroke-linecap: round; }
+    .diagrama .hilo.ok { stroke: var(--ok); stroke-dasharray: none; }
+    .diagrama .hilo.roto { stroke: var(--error); stroke-dasharray: 6 5; }
+
+    .verificador { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .ficha { border: 1px solid var(--borde); border-radius: 12px; background: var(--superficie); padding: .75rem .85rem; display: flex; flex-direction: column; gap: .5rem; }
+    .ficha h3 { margin: 0; font-size: 1rem; }
+    .ficha h3 small { display: block; font-weight: 400; color: var(--texto-suave); font-size: .82rem; }
+    .lado { border-radius: 8px; padding: .45rem .6rem; font-size: .88rem; }
+    .lado b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; margin-bottom: .15rem; }
+    .lado.declarado { background: var(--acento-suave); }
+    .lado.evidenciado { background: var(--superficie-2); }
+    .lado p { margin: .15rem 0; }
+    .escala { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .escala button { font: inherit; font-weight: 700; min-width: 3rem; padding: .35rem .6rem; border-radius: 8px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; }
+    .escala button:hover { border-color: var(--acento); }
+    .escala button[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); }
+    .razon { font-size: .88rem; }
+    .razon:empty { display: none; }
+    .estado .texto strong, .estado .texto b { display: inline; }
+    .ficha.coincide { border-left: 5px solid var(--ok); }
+    .ficha.difiere { border-left: 5px solid var(--aviso); }
+    .buscar { align-self: flex-start; }
+
+    .traza-sel { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+    .traza-sel button[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); }
+    .cadena-traza { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem; position: relative; }
+    .eslabon { position: relative; border: 2px solid var(--borde); border-radius: 10px; padding: .5rem .55rem; background: var(--superficie); font-size: .86rem; min-height: 120px; }
+    .eslabon .tipo { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); }
+    .eslabon .id { display: block; font-weight: 700; margin: .1rem 0 .2rem; }
+    .eslabon.ok { border-color: var(--ok); }
+    .eslabon.aviso { border-color: var(--aviso); background: var(--aviso-suave); }
+    .eslabon.corte { border-color: var(--error); border-style: dashed; background: var(--error-suave); }
+    .eslabon::after { content: '→'; position: absolute; right: -1.2rem; top: 45%; color: var(--texto-suave); font-weight: 700; }
+    .eslabon:last-child::after { content: none; }
+    .eslabon.corte::before { content: '✂'; position: absolute; left: -1.15rem; top: 42%; color: var(--error); font-size: 1.1rem; background: var(--fondo); }
+    .eslabon:first-child.corte::before { content: none; }
+    @media (max-width: 820px) {
+      .cadena-traza { grid-template-columns: 1fr; gap: 1.2rem; }
+      .eslabon { min-height: 0; }
+      .eslabon::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.15rem; }
+      .eslabon.corte::before { left: 50%; top: -1.25rem; transform: translateX(1rem); }
+    }
+
+    .barras { display: grid; gap: .45rem; margin: .5rem 0 .9rem; }
+    .barra-area { display: grid; grid-template-columns: 3.2rem 1fr 3.4rem; align-items: center; gap: .5rem; font-size: .88rem; }
+    .barra-area .pista { position: relative; height: 1.1rem; background: var(--superficie-2); border-radius: 6px; overflow: hidden; }
+    .barra-area .pista span { position: absolute; inset: 0 auto 0 0; background: var(--ok); border-radius: 6px; transition: width .3s; }
+    .barra-area .pista span.bajo { background: var(--error); }
+    .barra-area .pista i { position: absolute; top: 0; bottom: 0; left: 70%; border-left: 2px dashed var(--texto); }
+    .contador { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; margin-bottom: .75rem; }
+    .cifra { border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .6rem; background: var(--superficie); }
+    .cifra b { display: block; font-size: 1.35rem; line-height: 1.1; }
+    .cifra span { font-size: .8rem; color: var(--texto-suave); }
+    .acciones-sim { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 .75rem; }
+    table.tabla tr.cambiada td { background: var(--aviso-suave); }
+    table.tabla select { font: inherit; padding: .15rem .3rem; }
+    table.tabla .chip { white-space: nowrap; }
+    table.tabla td.deb { font-size: .82rem; color: var(--texto-suave); min-width: 16rem; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 13 · <span data-dato="fecha"></span></span>
+      <h1>SCAMPI: auditoría de ingeniería</h1>
+      <p>El Equipo Faro audita cómo el Equipo Puente <strong>construyó</strong> el Sistema de Ventas: 40 prácticas de Ingeniería de CMMI-DEV v1.3 (RD, TS, PI, VER, VAL) y 12 criterios de la ISO/IEC 29110 SI. La regla de la semana: lo <strong>declarado</strong> no es lo <strong>evidenciado</strong>, y antes de escribir «no existe» hay que buscar en más de un lugar. Recorre la cadena, decide como auditor, sigue una traza hasta el código y mira cómo cambia el resumen.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-13</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Del requerimiento a la validación, paso a paso</h2>
+      <p class="bajada">Sigue la necesidad N-02 de Rosa («conocer el stock real») por las cinco áreas de Ingeniería. En cada paso aparece la caracterización del Equipo Faro y, donde la cadena falla, una marca roja. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de la cadena de ingeniería (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 40 960 240" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Cadena de ingeniería del Sistema de Ventas: RD, TS, PI, VER y VAL</title>
+            <desc id="svg-desc">De izquierda a derecha: la necesidad N-02, Desarrollo de Requerimientos (RD), Solución Técnica (TS), Integración de Producto (PI), Verificación (VER) y Validación (VAL). Debajo corre el hilo de la traza. Hay tres cortes marcados en rojo: en TS, la venta no bloquea el producto; en PI, el contrato de la API no se revisa; en VER, no hay ningún pull request revisado.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="punta" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-hilo></g>
+            <g data-nodos></g>
+            <g data-insignias></g>
+            <g data-cortes></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>N</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Verificador ===================== -->
+    <section id="verificador" aria-labelledby="t-verificador">
+      <h2 id="t-verificador">2. Verificador «declarado vs. evidenciado»</h2>
+      <p class="bajada">Cada tarjeta muestra lo que SW1 <strong>declara</strong> (Definición de Terminado, decisiones de arquitectura, plan de pruebas, diagramas) y la <strong>evidencia</strong> que encontró el Equipo Faro. Decide tú: FI, LI, PI o NI. Después verás cómo caracterizó el Equipo Faro y por qué. Tus decisiones alimentan el resumen de la sección 4.</p>
+      <div class="estado aviso"><span class="icono">⚠️</span><div><strong>«PI» tiene dos sentidos.</strong> Como <em>área</em> es Integración de Producto; como <em>caracterización</em> es Parcialmente implementada. En las tarjetas, el área va en el título y la caracterización en los botones.</div></div>
+      <div class="contador" data-marcador aria-live="polite" style="margin-top:.75rem"></div>
+      <div class="verificador" data-fichas></div>
+    </section>
+
+    <!-- ===================== 3. Trazabilidad ===================== -->
+    <section id="trazabilidad" aria-labelledby="t-trazabilidad">
+      <h2 id="t-trazabilidad">3. Mapa de trazabilidad: de la necesidad al código</h2>
+      <p class="bajada">Elige un requerimiento y sigue su traza por SW1 (matriz de requerimientos, documento de arquitectura, casos de prueba) hasta el código auditado (<code>sistema-auditado/</code>). El borde punteado rojo y la tijera ✂ marcan el punto donde la traza se corta.</p>
+      <div class="tarjeta">
+        <div class="traza-sel" role="group" aria-label="Requerimiento a trazar" data-traza-sel></div>
+        <div class="cadena-traza" data-cadena aria-live="polite"></div>
+        <div data-traza-nota style="margin-top:1rem" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Resumen en vivo ===================== -->
+    <section id="resumen" aria-labelledby="t-resumen">
+      <h2 id="t-resumen">4. Resumen por área, recalculado en vivo</h2>
+      <p class="bajada">Las 40 prácticas parten de la caracterización corregida del Equipo Faro (<code>checklist-ingenieria-cmmi.csv</code>). Tus decisiones del verificador y los cambios que hagas en la tabla las reemplazan. La regla es la de <code>caracterizar.py</code>: todas FI → satisfecha; solo FI y LI → satisfecha con debilidades; alguna PI o NI → no satisfecha. Línea punteada: meta MC-15 (70 %).</p>
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="contador" data-cifras aria-live="polite"></div>
+          <div class="barras" data-barras aria-hidden="true"></div>
+          <div class="acciones-sim">
+            <button class="boton chico" type="button" data-accion="faro">Restaurar el checklist del Equipo Faro</button>
+            <button class="boton chico" type="button" data-accion="v1">Cargar la versión 1 (antes de encontrar el contrato OpenAPI)</button>
+          </div>
+          <p class="pequeno" data-origen aria-live="polite"></p>
+        </div>
+        <div class="tarjeta">
+          <div class="tabla-marco" tabindex="0" role="region" aria-label="Resumen por área">
+            <table class="tabla" data-resumen>
+              <thead><tr><th scope="col">Área</th><th scope="col" class="centro">FI</th><th scope="col" class="centro">LI</th><th scope="col" class="centro">PI</th><th scope="col" class="centro">NI</th><th scope="col" class="centro">NY</th><th scope="col" class="centro">% FI+LI</th><th scope="col">Estado</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div data-mc style="margin-top:.75rem" aria-live="polite"></div>
+        </div>
+      </div>
+      <details class="tarjeta">
+        <summary><strong>Editar las 40 prácticas</strong> (las filas en amarillo difieren del Equipo Faro)</summary>
+        <div class="tabla-marco" tabindex="0" role="region" aria-label="Las 40 prácticas de Ingeniería" style="margin-top:.75rem">
+          <table class="tabla" data-practicas>
+            <thead><tr><th scope="col">Área</th><th scope="col">Práctica</th><th scope="col">Título (curso)</th><th scope="col">Caract.</th><th scope="col">Faro</th><th scope="col">Debilidad registrada por el Equipo Faro</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Modelo: CMMI-DEV v1.3 (CMU/SEI-2010-TR-033), categoría Ingeniería; método: SCAMPI v1.3 inspirado en la clase C; ISO/IEC 29110-5-1-2:2025 perfil Básico. Los títulos de las prácticas son traducción del curso y las explicaciones, propias. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 13;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    var SW1 = 'https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/';
+    var SW2 = 'https://github.com/upeu271/271-SW2-corp-sales/blob/semana-13/';
+    var COD = SW2 + 'sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/';
+    function enlace(t, url) { return '<a href="' + url + '" target="_blank" rel="noopener">' + t + '</a>'; }
+    function chip(t, c) { return '<span class="chip ' + (c || '') + '">' + t + '</span>'; }
+    var CARAC = { FI: ['🟢 FI', 'ok'], LI: ['🟡 LI', 'aviso'], PI: ['🟠 PI', 'aviso'], NI: ['🔴 NI', 'error'], NY: ['⚪ NY', ''] };
+    function chipC(c) { return chip(CARAC[c][0], CARAC[c][1]); }
+
+    // ---------------- Datos: las 40 prácticas ----------------
+    // Fuente: proyecto/09-auditoria/checklist-ingenieria-cmmi.csv (rama semana-13, versión corregida en el commit c6828a3).
+    // Columnas: área, práctica, título (curso), caracterización del Equipo Faro, debilidad registrada.
+    var PRACTICAS = [
+      ["RD", "SP 1.1", "Obtener las necesidades", "FI", ""],
+      ["RD", "SP 1.2", "Transformar las necesidades en requerimientos del cliente", "FI", ""],
+      ["RD", "SP 2.1", "Establecer los requerimientos del producto y sus componentes", "LI", "Los RNF no se descomponen en requerimientos para el frontend y el backend por separado"],
+      ["RD", "SP 2.2", "Asignar los requerimientos a los componentes", "LI", "No hay una tabla que asigne cada requerimiento a su módulo"],
+      ["RD", "SP 2.3", "Identificar los requerimientos de interfaz", "LI", "Los requerimientos de interfaz no se escribieron antes de construir: el contrato se deriva del código y SW1 no lo cita en sus requerimientos"],
+      ["RD", "SP 3.1", "Establecer conceptos operacionales y escenarios", "FI", ""],
+      ["RD", "SP 3.2", "Definir la funcionalidad y los atributos de calidad requeridos", "FI", ""],
+      ["RD", "SP 3.3", "Analizar los requerimientos", "LI", "El escenario de dos cajas vendiendo el mismo producto a la vez no se analizó (origen de IN-01-D1)"],
+      ["RD", "SP 3.4", "Analizar los requerimientos para lograr el equilibrio", "FI", ""],
+      ["RD", "SP 3.5", "Validar los requerimientos", "FI", ""],
+      ["TS", "SP 1.1", "Desarrollar soluciones alternativas y criterios de selección", "FI", ""],
+      ["TS", "SP 1.2", "Seleccionar las soluciones de los componentes", "FI", ""],
+      ["TS", "SP 2.1", "Diseñar el producto o sus componentes", "FI", ""],
+      ["TS", "SP 2.2", "Establecer un paquete de datos técnicos", "LI", "Los diagramas no se actualizaron con el código final (Spring Modulith y módulos de LP2 no aparecen)"],
+      ["TS", "SP 2.3", "Diseñar las interfaces con criterios", "PI", "Sin criterios de diseño para la API: el formato de los errores se corrigió tres veces (MP-01: semanas 5, 14 y 14)"],
+      ["TS", "SP 2.4", "Analizar si hacer, comprar o reutilizar", "LI", "No se registra el análisis de reutilizar un sistema de ventas existente"],
+      ["TS", "SP 3.1", "Implementar el diseño", "LI", "DA-03 exige una sola transacción con el descuento de stock, pero la venta no bloquea el producto: dos ventas simultáneas pueden dejar stock negativo (IN-01-D1)"],
+      ["TS", "SP 3.2", "Desarrollar la documentación de soporte", "FI", ""],
+      ["PI", "SP 1.1", "Establecer una estrategia de integración", "LI", "La estrategia es implícita: no hay un orden de integración de los módulos escrito"],
+      ["PI", "SP 1.2", "Establecer el ambiente de integración", "FI", ""],
+      ["PI", "SP 1.3", "Establecer procedimientos y criterios de integración", "PI", "El criterio no se aplicó: LP2 no tiene ningún pull request (API pública de GitHub, consulta del 07/06/2027)"],
+      ["PI", "SP 2.1", "Revisar la completitud de las descripciones de interfaz", "PI", "La descripción existe, pero nadie la revisó contra el frontend: las correcciones 415 y 500 de la semana 14 muestran respuestas no descritas"],
+      ["PI", "SP 2.2", "Gestionar las interfaces", "PI", "Los cambios de interfaz no se registran; la corrección de la semana 14 cambió los errores 415 y 500 en ambos lados"],
+      ["PI", "SP 3.1", "Confirmar que los componentes están listos para integrarse", "LI", "No hay lista de verificación antes de integrar"],
+      ["PI", "SP 3.2", "Ensamblar los componentes", "FI", ""],
+      ["PI", "SP 3.3", "Evaluar los componentes ensamblados", "FI", ""],
+      ["PI", "SP 3.4", "Empaquetar y entregar el producto", "LI", "La clave privada de desarrollo viaja dentro del repositorio entregado (keys/dev-private.pem)"],
+      ["VER", "SP 1.1", "Seleccionar los productos de trabajo a verificar", "FI", ""],
+      ["VER", "SP 1.2", "Establecer el ambiente de verificación", "FI", ""],
+      ["VER", "SP 1.3", "Establecer procedimientos y criterios de verificación", "FI", ""],
+      ["VER", "SP 2.1", "Preparar las revisiones por pares", "NI", "La Definición de Terminado pide revisar cada pull request, pero no existe ninguno"],
+      ["VER", "SP 2.2", "Conducir las revisiones por pares", "NI", "Ídem: no hay registro de ninguna revisión por pares del código"],
+      ["VER", "SP 2.3", "Analizar los datos de las revisiones", "NI", "Sin revisiones no hay datos"],
+      ["VER", "SP 3.1", "Realizar la verificación", "FI", ""],
+      ["VER", "SP 3.2", "Analizar los resultados de la verificación", "FI", ""],
+      ["VAL", "SP 1.1", "Seleccionar los productos a validar", "FI", ""],
+      ["VAL", "SP 1.2", "Establecer el ambiente de validación", "FI", ""],
+      ["VAL", "SP 1.3", "Establecer procedimientos y criterios de validación", "FI", ""],
+      ["VAL", "SP 2.1", "Realizar la validación", "FI", ""],
+      ["VAL", "SP 2.2", "Analizar los resultados de la validación", "LI", "El indicador OE-1 (venta en ≤ 1 minuto) no se midió en la validación"]
+    ];
+    // Versión 1 (commit dd06c4b): RD SP 2.3 era PI y PI SP 2.1 era NI («no existe una especificación de la API»).
+    var V1 = { 'RD SP 2.3': 'PI', 'PI SP 2.1': 'NI' };
+    var AREAS = ['RD', 'TS', 'PI', 'VER', 'VAL'];
+    var FARO = {};
+    PRACTICAS.forEach(function (p) { FARO[p[0] + ' ' + p[1]] = p[3]; });
+
+    // ---------------- 1. Recorrido ----------------
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var Y = 110, W = 118, H = 58;
+    var NODOS = [
+      { id: 'NEC', x: 80, t: 'N-02', u: 'Stock real', nec: true },
+      { id: 'RD', x: 236, t: 'RD', u: 'Requerimientos' },
+      { id: 'TS', x: 392, t: 'TS', u: 'Solución técnica' },
+      { id: 'PI', x: 548, t: 'PI', u: 'Integración' },
+      { id: 'VER', x: 704, t: 'VER', u: 'Verificación' },
+      { id: 'VAL', x: 860, t: 'VAL', u: 'Validación' }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]'), gH = document.querySelector('[data-hilo]');
+    var gI = document.querySelector('[data-insignias]'), gC = document.querySelector('[data-cortes]');
+    var nodosSvg = {}, insignias = {}, flechas = {}, hilos = {};
+    NODOS.forEach(function (n, i) {
+      var g = s('g', { class: 'nodo' + (n.nec ? ' nec' : '') });
+      g.appendChild(s('rect', { x: n.x - W / 2, y: Y - H / 2, width: W, height: H, rx: 10 }));
+      var t = s('text', { x: n.x, y: Y - 4 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: Y + 15, class: 'sub' }); u.textContent = n.u; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+      var b = s('g', { class: 'insignia', transform: 'translate(' + (n.x + W / 2 - 6) + ',' + (Y - H / 2 - 4) + ')' });
+      b.appendChild(s('circle', { r: 13 }));
+      var bt = s('text', { y: 5 }); b.appendChild(bt);
+      gI.appendChild(b); insignias[n.id] = { g: b, t: bt };
+      if (i > 0) {
+        var a = NODOS[i - 1];
+        var f = s('path', { class: 'flecha ida', d: 'M' + (a.x + W / 2) + ' ' + Y + ' H' + (n.x - W / 2 - 2), 'marker-end': 'url(#punta)' });
+        gF.appendChild(f); flechas[n.id] = f;
+        var h = s('path', { class: 'hilo', d: 'M' + a.x + ' 205 H' + n.x });
+        gH.appendChild(h); hilos[n.id] = h;
+      }
+    });
+    var rh = s('text', { x: 80, y: 228, class: 'rotulo' }); rh.textContent = 'hilo de la traza: necesidad → requerimiento → diseño → integración → prueba → aceptación'; gH.appendChild(rh);
+    // Cortes: dónde se rompe la cadena (checklist-ingenieria.md §1 y §5)
+    var CORTES = {
+      TS: ['sin bloqueo del producto', 'IN-01-D1'],
+      PI: ['contrato sin revisar', 'PI SG 2'],
+      VER: ['0 pull requests', 'VER SG 2 en NI']
+    };
+    var cortes = {};
+    Object.keys(CORTES).forEach(function (k) {
+      var n = NODOS.filter(function (x) { return x.id === k; })[0];
+      var g = s('g', { class: 'corte' });
+      g.appendChild(s('path', { d: 'M' + (n.x - 10) + ' 195 L' + (n.x + 10) + ' 215 M' + (n.x + 10) + ' 195 L' + (n.x - 10) + ' 215' }));
+      var t1 = s('text', { x: n.x, y: 252 }); t1.textContent = CORTES[k][0]; g.appendChild(t1);
+      var t2 = s('text', { x: n.x, y: 268 }); t2.textContent = CORTES[k][1]; g.appendChild(t2);
+      gC.appendChild(g); cortes[k] = g;
+    });
+
+    function tablaArea(filas) {
+      return '<div class="tabla-marco" tabindex="0" role="region" aria-label="Prácticas del paso"><table class="tabla"><thead><tr><th scope="col">Práctica</th><th scope="col">Caract.</th><th scope="col">Evidencia o debilidad</th></tr></thead><tbody>' +
+        filas.map(function (f) { return '<tr><td>' + f[0] + '</td><td>' + chipC(f[1]) + '</td><td>' + f[2] + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    }
+    // estado: insignias que deben verse en cada paso { nodo: [símbolo, clase] }
+    var PASOS = [
+      { titulo: 'La necesidad: conocer el stock real', nodo: 'NEC', color: 'var(--acento)', txt: 'N',
+        ins: { NEC: ['✓', 'ok'] },
+        html: '<p>En la ' + enlace('entrevista con Rosa', SW1 + '02-requerimientos/entrevista-01.md') + ' apareció la necesidad <strong>N-02</strong>: «me entero de que se acabó cuando un cliente lo pide». Vamos a seguirla por las cinco áreas de Ingeniería de CMMI-DEV v1.3: RD → TS → PI → VER → VAL.</p><p class="pequeno">RD SP 1.1 (obtener las necesidades) quedó en 🟢 FI: hay entrevista y documento de problema con N-01 a N-05.</p>' },
+      { titulo: 'RD: de la necesidad a requerimientos comprobables', nodo: 'RD', color: 'var(--aviso)', txt: 'RD',
+        ins: { NEC: ['✓', 'ok'], RD: ['!', 'aviso'] },
+        html: '<p>La ' + enlace('matriz de requerimientos', SW1 + '02-requerimientos/matriz-requerimientos.md') + ' convierte N-02 en <strong>RF-05</strong> (descontar el stock y rechazar la venta si no alcanza) y <strong>RNF-05</strong> (venta y descuento juntos o nada), cada uno con criterio de aceptación y caso de prueba.</p>' +
+          tablaArea([['SP 1.2 Transformar necesidades', 'FI', 'Cada RF y RNF enlaza su necesidad'], ['SP 3.3 Analizar los requerimientos', 'LI', 'El escenario de <strong>dos cajas vendiendo el mismo producto a la vez</strong> no se analizó (origen de IN-01-D1)'], ['SP 2.3 Requerimientos de interfaz', 'LI', 'El contrato OpenAPI se deriva del código; SW1 no lo cita en sus requerimientos']]) +
+          '<p><strong>RD: 6 FI, 4 LI → 100 %, satisfecha con debilidades.</strong></p>' },
+      { titulo: 'TS: la decisión DA-03 y el código', nodo: 'TS', color: 'var(--error)', txt: 'TS', corte: 'TS',
+        ins: { NEC: ['✓', 'ok'], RD: ['!', 'aviso'], TS: ['✗', 'error'] },
+        html: '<p>El ' + enlace('documento de arquitectura', SW1 + '07-arquitectura/documento-arquitectura.md') + ' decide <strong>DA-03</strong>: registrar la venta en una sola transacción con el descuento de stock. En el código, ' + enlace('<code>VentaServiceImpl.crear</code>', COD + 'ventas/venta/service/VentaServiceImpl.java') + ' tiene <code>@Transactional</code>, pero ' + enlace('<code>descontarStock</code>', COD + 'catalogo/producto/service/ProductoServiceImpl.java') + ' lee el stock, compara y resta <strong>sin bloquear el producto</strong>.</p>' +
+          '<div class="estado error"><span class="icono">✂</span><div><strong>Primer corte.</strong> Dos ventas simultáneas leen el mismo stock y las dos descuentan: el stock puede quedar negativo (IN-01-D1, inspección de la semana 2).</div></div>' +
+          tablaArea([['SP 3.1 Implementar el diseño', 'LI', '74 clases y 124 pruebas en verde, pero DA-03 no se cumple bajo concurrencia'], ['SP 2.3 Diseñar las interfaces con criterios', 'PI', 'Sin criterios para la API: el formato de los errores se corrigió tres veces'], ['SP 2.2 Paquete de datos técnicos', 'LI', 'Diagramas no actualizados con el código final']]) +
+          '<p><strong>TS: 4 FI, 3 LI, 1 PI → 88 %, no satisfecha.</strong></p>' },
+      { titulo: 'PI: frontend y backend se juntan por la API', nodo: 'PI', color: 'var(--error)', txt: 'PI', corte: 'PI',
+        ins: { NEC: ['✓', 'ok'], RD: ['!', 'aviso'], TS: ['✗', 'error'], PI: ['✗', 'error'] },
+        html: '<p>El ensamblaje funciona (ramas con frontend y backend, compose, CP-06 y 20 pruebas de integración en verde). Lo que falla es la <strong>gestión de las interfaces</strong>: el backend publica un contrato OpenAPI generado con springdoc, pero nadie lo revisó contra el frontend.</p>' +
+          '<div class="estado error"><span class="icono">✂</span><div><strong>Segundo corte.</strong> Las correcciones de los errores 415 y 500 de la semana 14 cambiaron los dos lados a la vez, sin registro del cambio de interfaz.</div></div>' +
+          tablaArea([['SP 1.3 Procedimientos y criterios', 'PI', 'El criterio (pull request aprobado) existe en la Definición de Terminado, pero no se aplicó'], ['SP 2.1 Revisar las descripciones de interfaz', 'PI', 'El contrato existe; la revisión, no'], ['SP 2.2 Gestionar las interfaces', 'PI', 'Los cambios de interfaz no se registran']]) +
+          '<p><strong>PI: 3 FI, 3 LI, 3 PI → 67 %, no satisfecha.</strong> En el mapeo de la semana 11 su estimación era «alta»: el mapeo dice dónde buscar; la auditoría, qué se encontró.</p>' },
+      { titulo: 'VER, parte 1: las pruebas sí se hicieron', nodo: 'VER', color: 'var(--ok)', txt: 'VER',
+        ins: { NEC: ['✓', 'ok'], RD: ['!', 'aviso'], TS: ['✗', 'error'], PI: ['✗', 'error'], VER: ['✓', 'ok'] },
+        html: '<p>El ' + enlace('plan de pruebas', SW1 + '08-pruebas/plan-pruebas.md') + ' define alcance, ambiente y criterios de entrada, suspensión y salida. El ' + enlace('reporte de ejecución', SW1 + '08-pruebas/reporte-ejecucion.md') + ' registra <strong>19 casos en dos ejecuciones</strong> y el ' + enlace('registro de defectos', SW1 + '08-pruebas/registro-defectos.csv') + ' DF-01 a DF-03 con causa. Además hay 124 pruebas automatizadas.</p>' +
+          tablaArea([['SP 1.1 a 1.3 Preparar la verificación', 'FI', 'plan-pruebas.md §2, §4 y §5'], ['SP 3.1 Realizar la verificación', 'FI', '19 casos, dos ejecuciones, 124 pruebas automatizadas'], ['SP 3.2 Analizar los resultados', 'FI', 'Defectos con causa y corrección']]) +
+          '<p>CP-05 (venta sin stock suficiente) y CP-06 (fallo simulado) <strong>pasaron</strong>. Pero los dos prueban <em>una venta a la vez</em>: ninguno ejecuta el escenario del primer corte.</p>' },
+      { titulo: 'VER, parte 2: la revisión por pares que solo existe en el papel', nodo: 'VER', color: 'var(--error)', txt: '0', corte: 'VER',
+        ins: { NEC: ['✓', 'ok'], RD: ['!', 'aviso'], TS: ['✗', 'error'], PI: ['✗', 'error'], VER: ['✗', 'error'] },
+        html: '<p>La ' + enlace('Definición de Terminado', SW1 + '05-scrum/proceso-scrum.md') + ' (§7) exige que cada cambio entre a <code>main</code> por un <em>pull request</em> aprobado por otro integrante. El Equipo Faro lo comprobó:</p>' +
+          '<pre><code>curl -s "https://api.github.com/repos/upeu271/271-LP2-corp-sales/pulls?state=all" | python3 -c "import sys,json; print(len(json.load(sys.stdin)))"\n# 0</code></pre>' +
+          '<div class="estado error"><span class="icono">✂</span><div><strong>Tercer corte.</strong> Cero pull requests. Una revisión por pares habría sido el lugar natural para preguntar «¿y si dos cajas venden a la vez?». Entrevista: «Subíamos directo; el pull request quedó en la Definición de Terminado, pero no lo usamos».</div></div>' +
+          tablaArea([['SP 2.1 Preparar las revisiones por pares', 'NI', 'Ningún artefacto'], ['SP 2.2 Conducir las revisiones por pares', 'NI', 'Ningún registro de revisión del código'], ['SP 2.3 Analizar los datos de las revisiones', 'NI', 'Sin revisiones no hay datos']]) +
+          '<p><strong>VER: 5 FI, 3 NI → 62 %, no satisfecha.</strong> Hallazgo HP-I1 ✅.</p>' },
+      { titulo: 'VAL: Rosa usa el sistema', nodo: 'VAL', color: 'var(--aviso)', txt: 'VAL',
+        ins: { NEC: ['✓', 'ok'], RD: ['!', 'aviso'], TS: ['✗', 'error'], PI: ['✗', 'error'], VER: ['✗', 'error'], VAL: ['!', 'aviso'] },
+        html: '<p>La validación se hizo con quien usa el sistema: Sprint Reviews, CP-15 y CP-19 (nivel Aceptación, con Rosa y un vendedor), validación en la tableta y ' + enlace('acta de aceptación', SW1 + '10-integrador/acta-aceptacion.md') + '.</p>' +
+          tablaArea([['SP 1.1 a 2.1', 'FI', 'Productos, ambiente, criterios y ejecución de la validación'], ['SP 2.2 Analizar los resultados de la validación', 'LI', 'El indicador OE-1 (venta en ≤ 1 minuto) no se midió: «Rosa lo vio en la Review, pero no lo cronometramos»']]) +
+          '<p><strong>VAL: 4 FI, 1 LI → 100 %, satisfecha con debilidades.</strong> Rosa aceptó el sistema, pero con tres cajas nunca vio dos ventas simultáneas del último producto.</p>' },
+      { titulo: 'Balance: dónde se corta la cadena', nodo: 'VAL', todo: true, color: 'var(--acento)', txt: '82',
+        ins: { NEC: ['✓', 'ok'], RD: ['!', 'aviso'], TS: ['✗', 'error'], PI: ['✗', 'error'], VER: ['✗', 'error'], VAL: ['!', 'aviso'] },
+        html: '<div class="contador"><div class="cifra"><b>82 %</b><span>MC-15: 33 de 40 prácticas FI o LI (meta ≥ 70 %) ✅</span></div><div class="cifra"><b>67 %</b><span>MC-04: 8 de 12 criterios SI (meta ≥ 80 %) ❌</span></div><div class="cifra"><b>2 de 5</b><span>áreas satisfechas con debilidades (RD y VAL)</span></div></div>' +
+          '<p>El Equipo Puente <strong>prueba</strong> bien, pero <strong>no revisa</strong>, y describe sus interfaces <strong>solo desde el código</strong>. La traza de N-02 parece completa (requerimiento, decisión, casos que pasaron, aceptación) y aun así se corta tres veces en el mismo escenario: dos cajas, el mismo producto, al mismo tiempo.</p>' +
+          '<p class="pequeno">Hallazgos preliminares: HP-I1 revisiones por pares ✅ · HP-I2 stock bajo concurrencia ✅ · HP-I3 interfaces sin revisión ✅ · HP-I4 diseño desactualizado 🟡. Fuente: checklist-ingenieria.md §5 (rama semana-13).</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    var ordenIds = NODOS.map(function (n) { return n.id; });
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var pos = ordenIds.indexOf(paso.nodo);
+        NODOS.forEach(function (n, j) {
+          nodosSvg[n.id].classList.toggle('activo', paso.todo ? false : n.id === paso.nodo);
+          nodosSvg[n.id].classList.toggle('visitado', paso.todo ? true : j < pos);
+          var ins = paso.ins[n.id];
+          insignias[n.id].g.setAttribute('class', 'insignia' + (ins ? ' visible ' + ins[1] : ''));
+          insignias[n.id].t.textContent = ins ? ins[0] : '';
+          if (flechas[n.id]) flechas[n.id].classList.toggle('activa', j <= pos);
+        });
+        // Hilo de la traza: verde hasta el primer corte visible, rojo después.
+        var cortesVisibles = PASOS.slice(0, i + 1).map(function (p) { return p.corte; }).filter(Boolean);
+        var roto = false;
+        NODOS.forEach(function (n, j) {
+          if (!hilos[n.id]) return;
+          var visto = j <= pos;
+          if (cortesVisibles.indexOf(NODOS[j - 1].id) >= 0) roto = true;
+          hilos[n.id].setAttribute('class', 'hilo' + (visto ? (roto ? ' roto' : ' ok') : ''));
+        });
+        Object.keys(cortes).forEach(function (k) { cortes[k].classList.toggle('visible', cortesVisibles.indexOf(k) >= 0); });
+        var n = NODOS[pos];
+        paquete.setAttribute('transform', 'translate(' + (n.x - W / 2 + 4) + ',' + (Y - H / 2 - 8) + ')');
+        circulo.style.fill = paso.color;
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // ---------------- Estado compartido de las caracterizaciones ----------------
+    var CLAVE = 'semana-13-caracterizaciones';
+    var guardado = Curso.almacen.leer(CLAVE, null);
+    var estado = { car: {}, decididas: {}, origen: 'faro' };
+    if (guardado && guardado.car) estado = guardado;
+    PRACTICAS.forEach(function (p) { var k = p[0] + ' ' + p[1]; if (!estado.car[k]) estado.car[k] = p[3]; });
+    function guardar() { Curso.almacen.guardar(CLAVE, estado); }
+
+    // ---------------- 2. Verificador ----------------
+    // Declarado: artefactos de SW1 (rama semana-16). Evidenciado y razonamiento: checklist-ingenieria.md §2 a §5 y entrevista-ingenieria.md (rama semana-13).
+    var FICHAS = [
+      { k: 'VER SP 2.2', area: 'VER', titulo: 'Conducir las revisiones por pares',
+        dec: ['Definición de Terminado (§7): «el cambio entró a <code>main</code> por un pull request aprobado por otro integrante».', enlace('proceso-scrum.md', SW1 + '05-scrum/proceso-scrum.md')],
+        evi: ['API de GitHub: <strong>0</strong> pull requests en LP2 (<code>state=all</code>).', 'Entrevista: «Subíamos directo; el pull request quedó en la Definición de Terminado, pero no lo usamos».'],
+        razon: 'La Definición de Terminado prueba que la revisión se <strong>definió</strong>, no que se <strong>hizo</strong>. La práctica deja su propio rastro (comentarios, aprobaciones, actas) y no hay ninguno. Artefacto (la consulta) y afirmación (la entrevista) coinciden: <strong>NI</strong>. Igual SP 2.1 y SP 2.3.' },
+      { k: 'PI SP 1.3', area: 'PI', titulo: 'Establecer procedimientos y criterios de integración',
+        dec: ['La misma Definición de Terminado funciona como criterio para integrar: nada entra a <code>main</code> sin pull request aprobado.', enlace('proceso-scrum.md', SW1 + '05-scrum/proceso-scrum.md')],
+        evi: ['El criterio está escrito.', 'No se aplicó: LP2 no tiene ningún pull request.'],
+        razon: 'Aquí sí hay un artefacto de la práctica: el criterio está <strong>establecido</strong>. Lo que falta es que funcione. Evidencia incompleta, con un aspecto implementado: <strong>PI</strong> (parcialmente implementada). Compárala con VER SP 2.2, donde la práctica es <em>hacer</em> la revisión y no hay nada: NI.' },
+      { k: 'TS SP 3.1', area: 'TS', titulo: 'Implementar el diseño',
+        dec: ['DA-03: registro de la venta en <strong>una sola transacción</strong> con el descuento de stock.', enlace('documento-arquitectura.md', SW1 + '07-arquitectura/documento-arquitectura.md')],
+        evi: ['Código de LP2: 74 clases, 124 pruebas en verde; <code>VentaServiceImpl.crear</code> con <code>@Transactional</code>.', enlace('<code>descontarStock</code>', COD + 'catalogo/producto/service/ProductoServiceImpl.java') + ' compara y resta sin bloquear el producto: dos ventas simultáneas pueden dejar stock negativo (IN-01-D1).'],
+        razon: 'El diseño <strong>se implementó</strong> y la evidencia es suficiente (código, pruebas, transacción). La debilidad es grave pero acotada: el escenario concurrente. Evidencia suficiente con debilidad: <strong>LI</strong>. El hallazgo HP-I2 lo lleva al informe con más fuerza que la letra.' },
+      { k: 'TS SP 2.2', area: 'TS', titulo: 'Establecer un paquete de datos técnicos',
+        dec: ['Definición de Terminado: «la matriz de requerimientos y los diagramas afectados están actualizados».', enlace('diagramas/', 'https://github.com/upeu271/271-SW1-corp-sales/tree/semana-16/proyecto/diagramas')],
+        evi: ['Hay documento de arquitectura, diccionario de datos, manual técnico y diagramas .mmd.', 'Los diagramas no muestran Spring Modulith ni los módulos finales de LP2. Entrevista: «eran para la sustentación; el código cambió después».'],
+        razon: 'El paquete técnico <strong>existe</strong> y es útil; está desactualizado. Evidencia suficiente con debilidad: <strong>LI</strong>. Es el origen de HP-I4, que quedó en 🟡 porque la respuesta muestra que los diagramas se veían como un entregable académico.' },
+      { k: 'RD SP 2.3', area: 'RD', titulo: 'Identificar los requerimientos de interfaz', buscar: true,
+        dec: ['DA-01: frontend y backend separados, comunicados por una API REST.', enlace('documento-arquitectura.md', SW1 + '07-arquitectura/documento-arquitectura.md')],
+        evi: ['Primera búsqueda: el manual técnico y la matriz de requerimientos <strong>no describen la API</strong> (rutas, datos, códigos de error).'],
+        evi2: ['Segunda búsqueda, en el código: <code>springdoc-openapi</code> en el <code>pom.xml</code>; el README del backend publica el contrato en <code>/v3/api-docs</code> y Swagger UI; <code>@Operation</code> y <code>@ApiResponse</code> en 5 controladores.', 'Pero el contrato se genera <strong>del código</strong> y SW1 no lo cita en sus requerimientos.'],
+        razon: 'La <strong>primera versión</strong> del checklist (commit dd06c4b) la marcó <strong>PI</strong>: «no existe una especificación de la API». Al encontrar el contrato OpenAPI, el commit c6828a3 la corrigió a <strong>LI</strong>: los requerimientos de interfaz están identificados, aunque se escribieron después de construir. Lección: antes de escribir «no existe», busca en más de un lugar.' },
+      { k: 'PI SP 2.1', area: 'PI', titulo: 'Revisar la completitud de las descripciones de interfaz', buscar: true,
+        dec: ['Nada lo declara explícitamente: la revisión de interfaces se supone dentro de las pruebas de integración.', enlace('plan-pruebas.md', SW1 + '08-pruebas/plan-pruebas.md')],
+        evi: ['Primera búsqueda: no hay una especificación de la API en los documentos de SW1.'],
+        evi2: ['Segunda búsqueda: existe el contrato OpenAPI generado (Swagger UI).', 'Nadie lo revisó contra el frontend: las correcciones de los errores 415 y 500 de la semana 14 muestran respuestas no descritas. Entrevista: «el frontend se ajustaba viendo las respuestas».'],
+        razon: 'En la versión 1 fue <strong>NI</strong> («sin especificación no hay qué revisar»). Con el contrato encontrado pasó a <strong>PI</strong>: la descripción existe (un aspecto de la práctica), pero la revisión que pide la práctica no. Es la base de HP-I3: «las interfaces solo se describen desde el código y nadie las revisa».' },
+      { k: 'VER SP 1.3', area: 'VER', titulo: 'Establecer procedimientos y criterios de verificación',
+        dec: ['Plan de pruebas §5: criterios de entrada, suspensión y salida.', enlace('plan-pruebas.md', SW1 + '08-pruebas/plan-pruebas.md')],
+        evi: ['Los criterios existen y se usaron: dos ejecuciones, con la segunda tras corregir DF-01 y DF-02.', enlace('reporte-ejecucion.md', SW1 + '08-pruebas/reporte-ejecucion.md')],
+        razon: 'Lo declarado y lo evidenciado <strong>coinciden</strong>: el plan define los criterios y el reporte muestra que se aplicaron. Sin debilidades registradas: <strong>FI</strong>. No todo lo declarado es falso: por eso se verifica cada práctica, no se presume.' },
+      { k: 'VER SP 3.1', area: 'VER', titulo: 'Realizar la verificación',
+        dec: ['Plan de pruebas: casos por requerimiento en los niveles Sistema, Integración y Aceptación.', enlace('casos-prueba.csv', SW1 + '08-pruebas/casos-prueba.csv')],
+        evi: ['Reporte de ejecución: <strong>19 casos en dos ejecuciones</strong>.', '124 pruebas automatizadas en verde (104 unitarias y 20 de integración, medición de la semana 7).'],
+        razon: 'La verificación por pruebas se hizo y dejó registro: <strong>FI</strong>. Ojo: que VER SG 3 esté en FI no compensa VER SG 2 en NI. El área queda «no satisfecha» con 62 %.' },
+      { k: 'VAL SP 2.2', area: 'VAL', titulo: 'Analizar los resultados de la validación',
+        dec: ['Charter de SW1, OE-1: venta de 6 productos en ≤ 1 minuto (antes, 3 min 40 s).', enlace('project-charter.md', SW1 + '04-charter/project-charter.md')],
+        evi: ['Reporte de ejecución §3; DF-03 aceptado por Rosa.', 'OE-1 no se midió: «Rosa lo vio en la Review, pero no lo cronometramos».'],
+        razon: 'Los resultados de la validación se analizaron (DF-03 se discutió y Rosa lo aceptó), pero el objetivo principal del proyecto quedó sin dato. Evidencia suficiente con debilidad: <strong>LI</strong>.' }
+    ];
+
+    var contFichas = document.querySelector('[data-fichas]');
+    var marcador = document.querySelector('[data-marcador]');
+    var vistas = {};
+    function lista(arr) { return arr.map(function (x) { return '<p>' + x + '</p>'; }).join(''); }
+    FICHAS.forEach(function (f) {
+      var buscado = !!(estado.buscadas && estado.buscadas[f.k]);
+      var art = el('article', { class: 'ficha', 'aria-labelledby': 'f-' + f.k.replace(/\W/g, '') });
+      art.appendChild(el('h3', { id: 'f-' + f.k.replace(/\W/g, ''), html: esc(f.k) + ' · ' + esc(f.titulo) + '<small>Área ' + esc(f.area) + ' · ' + ({ RD: 'Desarrollo de Requerimientos', TS: 'Solución Técnica', PI: 'Integración de Producto', VER: 'Verificación', VAL: 'Validación' })[f.area] + '</small>' }));
+      art.appendChild(el('div', { class: 'lado declarado', html: '<b>📜 Declarado en SW1</b><p>' + f.dec[0] + '</p><p class="pequeno">Fuente: ' + f.dec[1] + '</p>' }));
+      var evi = el('div', { class: 'lado evidenciado', 'aria-live': 'polite', html: '<b>🔎 Evidenciado</b>' + lista(f.evi) + (buscado && f.evi2 ? lista(f.evi2) : '') });
+      art.appendChild(evi);
+      if (f.buscar) {
+        var bb = el('button', { type: 'button', class: 'boton chico buscar', texto: buscado ? '✔ Ya buscaste en el código' : '🔎 Buscar en otro lugar antes de decidir' });
+        if (buscado) bb.disabled = true;
+        bb.addEventListener('click', function () {
+          estado.buscadas = estado.buscadas || {};
+          estado.buscadas[f.k] = true; guardar();
+          evi.innerHTML = '<b>🔎 Evidenciado</b>' + lista(f.evi) + lista(f.evi2);
+          bb.textContent = '✔ Ya buscaste en el código'; bb.disabled = true;
+          if (estado.decididas[f.k]) pintarFicha(f);
+        });
+        art.appendChild(bb);
+      }
+      var grupo = el('div', { class: 'escala', role: 'group', 'aria-label': 'Tu caracterización de ' + f.k });
+      var razon = el('div', { class: 'razon', 'aria-live': 'polite' });
+      var botones = ['FI', 'LI', 'PI', 'NI'].map(function (c) {
+        var b = el('button', { type: 'button', 'aria-pressed': 'false', texto: c, title: ({ FI: 'Totalmente implementada', LI: 'Mayormente implementada', PI: 'Parcialmente implementada', NI: 'No implementada' })[c] });
+        b.addEventListener('click', function () { decidir(f, c); });
+        grupo.appendChild(b);
+        return b;
+      });
+      art.appendChild(grupo);
+      art.appendChild(razon);
+      contFichas.appendChild(art);
+      vistas[f.k] = { art: art, botones: botones, razon: razon };
+      if (estado.decididas[f.k]) pintarFicha(f);
+    });
+    function pintarFicha(f) {
+      var v = vistas[f.k], c = estado.decididas[f.k];
+      v.botones.forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === c ? 'true' : 'false'); });
+      if (!c) { v.razon.innerHTML = ''; v.art.classList.remove('coincide', 'difiere'); return; }
+      var faro = FARO[f.k], ok = c === faro;
+      v.art.classList.toggle('coincide', ok); v.art.classList.toggle('difiere', !ok);
+      var previa = f.buscar && !(estado.buscadas && estado.buscadas[f.k]) ? '<p class="pequeno">💡 Decidiste sin la segunda búsqueda. Pulsa «Buscar en otro lugar» y mira si cambia tu juicio.</p>' : '';
+      v.razon.innerHTML = '<div class="estado ' + (ok ? 'ok' : 'aviso') + '"><span class="icono">' + (ok ? '✅' : '🔁') + '</span><div><strong>' + (ok ? 'Coincides con el Equipo Faro: ' : 'Tú: ' + c + ' · Equipo Faro: ') + faro + '.</strong><span class="texto">' + f.razon + '</span>' + previa + '</div></div>';
+    }
+    function decidir(f, c) {
+      estado.decididas[f.k] = c;
+      estado.car[f.k] = c;
+      estado.origen = 'propio';
+      guardar();
+      pintarFicha(f);
+      actualizarMarcador();
+      recalcular();
+    }
+    function actualizarMarcador() {
+      var d = 0, co = 0;
+      FICHAS.forEach(function (f) { if (estado.decididas[f.k]) { d++; if (estado.decididas[f.k] === FARO[f.k]) co++; } });
+      marcador.innerHTML = '<div class="cifra"><b>' + d + ' / ' + FICHAS.length + '</b><span>tarjetas decididas</span></div><div class="cifra"><b>' + co + '</b><span>coinciden con el Equipo Faro</span></div>';
+      if (d === FICHAS.length) marcador.innerHTML += '<div class="cifra"><b>' + (co === d ? '🎉' : '🔁') + '</b><span>' + (co === d ? 'Caracterizaste como el Equipo Faro' : 'Relee el razonamiento de las tarjetas en amarillo') + '</span></div>';
+    }
+    actualizarMarcador();
+
+    // ---------------- 3. Trazabilidad ----------------
+    // Fuentes: matriz-requerimientos.csv, casos-prueba.csv, documento-arquitectura.md (SW1 semana-16);
+    // código: sistema-auditado/ (SW2 semana-13); cortes: checklist-ingenieria.md §2 y §5, acta-inspeccion-01.md (IN-01-D1).
+    var TRAZAS = [
+      { id: 'RF-05', nombre: 'RF-05 · Descontar stock',
+        e: [
+          ['Necesidad', 'N-02', 'Conocer el stock real de cada producto.', 'ok', SW1 + '02-requerimientos/problema.md'],
+          ['Requerimiento', 'RF-05 · HU-05', 'Descontar el stock al vender y rechazar si no alcanza. Criterio: con stock 2 y una venta de 3, se rechaza y sigue en 2.', 'aviso', SW1 + '02-requerimientos/matriz-requerimientos.md', 'RD SP 3.3 LI: el escenario de dos cajas a la vez no se analizó.'],
+          ['Diseño', 'DA-03', 'Venta y descuento de stock en una sola transacción.', 'ok', SW1 + '07-arquitectura/documento-arquitectura.md'],
+          ['Caso de prueba', 'CP-05 · Pasó', 'Vender 3 unidades con stock 2: venta rechazada. Una venta a la vez.', 'aviso', SW1 + '08-pruebas/casos-prueba.csv', 'Ningún caso ejecuta dos ventas simultáneas del mismo producto.'],
+          ['Código', 'descontarStock', 'Lee el producto, compara y resta sin bloquear la fila.', 'corte', COD + 'catalogo/producto/service/ProductoServiceImpl.java', 'Dos ventas simultáneas pueden dejar el stock negativo (IN-01-D1).']
+        ],
+        nota: ['error', '✂', 'La traza se corta en el código.', 'Todos los eslabones existen y los casos pasaron, pero el escenario concurrente no se analizó (RD SP 3.3), no se diseñó el bloqueo (TS SP 3.1) ni se probó. Es HP-I2, validado en la entrevista: «nunca probamos dos cajas a la vez».'] },
+      { id: 'RNF-05', nombre: 'RNF-05 · Venta atómica',
+        e: [
+          ['Necesidad', 'N-02', 'Conocer el stock real.', 'ok', SW1 + '02-requerimientos/problema.md'],
+          ['Requerimiento', 'RNF-05', 'La venta y el descuento de stock se guardan juntos o no se guarda nada.', 'ok', SW1 + '02-requerimientos/matriz-requerimientos.md'],
+          ['Diseño', 'DA-03', 'Una sola transacción.', 'ok', SW1 + '07-arquitectura/documento-arquitectura.md'],
+          ['Caso de prueba', 'CP-06 · Pasó', 'Integración: con una falla simulada en el descuento, la venta no queda registrada.', 'ok', SW1 + '08-pruebas/casos-prueba.csv'],
+          ['Código', 'crear + VentaRollbackIT', '@Transactional en VentaServiceImpl.crear; prueba de integración que verifica el rollback.', 'ok', COD + 'ventas/venta/service/VentaServiceImpl.java']
+        ],
+        nota: ['ok', '✅', 'Traza completa para la atomicidad.', 'Ojo: atomicidad no es aislamiento. RNF-05 garantiza «todo o nada» en una venta; no dice nada de dos ventas a la vez. Por eso esta traza está completa y la de RF-05 no.'] },
+      { id: 'RNF-03', nombre: 'RNF-03 · Respuesta ≤ 2 s',
+        e: [
+          ['Necesidad', 'N-01', 'Registrar ventas rápido y sin errores de cálculo.', 'ok', SW1 + '02-requerimientos/problema.md'],
+          ['Requerimiento', 'RNF-03', 'Registrar una venta en 2 s o menos (percentil 95) con 5 cajas simultáneas.', 'ok', SW1 + '02-requerimientos/matriz-requerimientos.md'],
+          ['Diseño', 'Táctica', 'Transacción corta; índices en producto(nombre) y venta(fecha).', 'ok', SW1 + '07-arquitectura/documento-arquitectura.md'],
+          ['Caso de prueba', 'CP-04 · Pasó', '5 usuarios, 10 ventas cada uno: 48 de 50 en ≤ 2 s (96 %).', 'aviso', SW1 + '08-pruebas/casos-prueba.csv', 'Hubo ventas simultáneas, pero nadie comprobó el stock al final.'],
+          ['Código', 'VentaServiceImpl.crear', 'Una transacción por venta.', 'ok', COD + 'ventas/venta/service/VentaServiceImpl.java']
+        ],
+        nota: ['aviso', '⚠️', 'Traza completa para el tiempo, con una oportunidad perdida.', 'CP-04 fue la única prueba con cajas simultáneas y midió solo el tiempo. Si hubiera comprobado el stock, habría podido detectar IN-01-D1. Una traza completa no garantiza que se probó lo que importa.'] },
+      { id: 'RF-06', nombre: 'RF-06 · Anular venta',
+        e: [
+          ['Necesidad', 'N-02 · N-04', 'Stock real y controlar quién hace qué.', 'ok', SW1 + '02-requerimientos/problema.md'],
+          ['Requerimiento', 'RF-06 · HU-06', 'Anular reponiendo el stock; solo SUPERVISOR o ADMIN.', 'ok', SW1 + '02-requerimientos/matriz-requerimientos.md'],
+          ['Diseño', 'DA-04', 'Token y control de acceso por rol en la API, no solo en la interfaz.', 'ok', SW1 + '07-arquitectura/documento-arquitectura.md'],
+          ['Caso de prueba', 'CP-07 · Pasó', 'El vendedor no ve la opción; la supervisora anula y el stock se devuelve.', 'ok', SW1 + '08-pruebas/casos-prueba.csv'],
+          ['Código', 'anular + SecurityConfig', 'PATCH /ventas/*/anular solo para SUPERVISOR y ADMIN; VentaAnularIT.', 'ok', COD + 'seguridad/config/SecurityConfig.java']
+        ],
+        nota: ['ok', '✅', 'Traza completa.', 'Necesidad, requerimiento, decisión de diseño, caso de prueba y código coinciden, y la regla de rol está en la API (DA-04), no solo en la pantalla. Así se ve una traza sana.'] },
+      { id: 'RF-07', nombre: 'RF-07 · Ventas por rango',
+        e: [
+          ['Necesidad', 'N-03', 'Saber cuánto se vende por día.', 'ok', SW1 + '02-requerimientos/problema.md'],
+          ['Requerimiento', 'RF-07 · HU-07', 'Ventas de un rango de fechas con su total; las anuladas no suman.', 'ok', SW1 + '02-requerimientos/matriz-requerimientos.md'],
+          ['Diseño', 'DA-06', 'Caché solo para reportes, invalidada al registrar o anular.', 'ok', SW1 + '07-arquitectura/documento-arquitectura.md'],
+          ['Caso de prueba', 'CP-08 · Falló → Pasó', 'Falló en la 1.ª ejecución (DF-02: omitía el último día) y pasó en la 2.ª.', 'ok', SW1 + '08-pruebas/registro-defectos.csv'],
+          ['Código', 'VentaRepository', 'Consulta por estado y rango; VentaRepositoryReporteIT.', 'ok', SW2 + 'sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/repository/VentaRepository.java']
+        ],
+        nota: ['ok', '✅', 'Traza completa, con un defecto cerrado.', 'El defecto DF-02 se registró con causa y corrección y el caso se volvió a ejecutar. Es la evidencia de VER SP 3.2 y del criterio SI-09 («los defectos se registran y se corrigen hasta su cierre»).'] },
+      { id: 'API', nombre: 'Interfaz frontend ↔ backend',
+        e: [
+          ['Necesidad', 'N-01', 'Registrar ventas rápido y sin errores: la pantalla depende de lo que responde la API.', 'ok', SW1 + '02-requerimientos/problema.md'],
+          ['Requerimiento', 'Sin RF de interfaz', 'SW1 no escribe requerimientos de interfaz; solo DA-01 (API REST separada).', 'aviso', SW1 + '02-requerimientos/matriz-requerimientos.md', 'RD SP 2.3 LI · SI-03 Parcial.'],
+          ['Diseño', 'DA-01 · DA-04', 'API separada con token y roles; sin criterios para el formato de errores.', 'aviso', SW1 + '07-arquitectura/documento-arquitectura.md', 'TS SP 2.3 PI: el formato de errores se corrigió tres veces.'],
+          ['Revisión', 'OpenAPI sin revisar', 'Contrato generado con springdoc (/v3/api-docs). Nadie lo revisó contra el frontend.', 'corte', SW2 + 'sistema-auditado/sales-backend/README.md', 'PI SP 2.1 y 2.2 en PI.'],
+          ['Código', '5 controladores', '@Operation y @ApiResponse; correcciones de los errores 415 y 500 en ambos lados en la semana 14.', 'aviso', COD + 'ventas/venta/controller/VentaController.java']
+        ],
+        nota: ['error', '✂', 'La traza se corta en la revisión.', 'La descripción existe (por eso no es NI), pero se deriva del código y nadie la revisa: el frontend «se ajustaba viendo las respuestas». Es HP-I3. Y es la lección de la semana: la primera versión del checklist dijo que no existía.'] }
+    ];
+    var selTraza = document.querySelector('[data-traza-sel]');
+    var cadena = document.querySelector('[data-cadena]');
+    var notaTraza = document.querySelector('[data-traza-nota]');
+    var botonesTraza = TRAZAS.map(function (t, i) {
+      var b = el('button', { type: 'button', class: 'boton chico', 'aria-pressed': 'false', texto: t.nombre });
+      b.addEventListener('click', function () { mostrarTraza(i); });
+      selTraza.appendChild(b);
+      return b;
+    });
+    var ETQ = { ok: 'eslabón presente', aviso: 'eslabón con debilidad', corte: 'aquí se corta la traza' };
+    function mostrarTraza(i) {
+      var t = TRAZAS[i];
+      botonesTraza.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      cadena.innerHTML = '';
+      t.e.forEach(function (e) {
+        var d = el('div', { class: 'eslabon ' + e[3], 'aria-label': e[0] + ' ' + e[1] + ': ' + ETQ[e[3]] });
+        d.innerHTML = '<span class="tipo">' + esc(e[0]) + '</span><a class="id" href="' + e[4] + '" target="_blank" rel="noopener">' + esc(e[1]) + '</a>' + esc(e[2]) +
+          (e[5] ? '<p class="pequeno" style="margin:.3rem 0 0"><strong>' + (e[3] === 'corte' ? '✂ ' : '⚠️ ') + '</strong>' + esc(e[5]) + '</p>' : '');
+        cadena.appendChild(d);
+      });
+      var n = t.nota;
+      notaTraza.innerHTML = '<div class="estado ' + n[0] + '"><span class="icono">' + n[1] + '</span><div><strong>' + esc(n[2]) + '</strong> ' + esc(n[3]) + '</div></div>';
+    }
+    mostrarTraza(0);
+
+    // ---------------- 4. Resumen en vivo ----------------
+    var tbRes = document.querySelector('[data-resumen] tbody');
+    var tbPr = document.querySelector('[data-practicas] tbody');
+    var cifras = document.querySelector('[data-cifras]');
+    var barras = document.querySelector('[data-barras]');
+    var mc = document.querySelector('[data-mc]');
+    var origen = document.querySelector('[data-origen]');
+    var ESCALA = ['FI', 'LI', 'PI', 'NI', 'NY'];
+
+    // Misma lógica que herramientas/calidad/caracterizar.py (rama semana-13).
+    function estadoArea(c) {
+      if (c.PI || c.NI) return 'no satisfecha';
+      if (c.LI) return 'satisfecha con debilidades';
+      if (c.FI) return 'satisfecha';
+      return 'aún no';
+    }
+    function pct(c) { var n = c.FI + c.LI + c.PI + c.NI; return n ? 100 * (c.FI + c.LI) / n : 0; }
+    function redondear(x) { // Python round(): mitad al par (62.5 → 62, 82.5 → 82)
+      var f = Math.floor(x), d = x - f;
+      if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1;
+      return Math.round(x);
+    }
+    var selects = {};
+    PRACTICAS.forEach(function (p) {
+      var k = p[0] + ' ' + p[1];
+      var tr = el('tr');
+      var sel = el('select', { 'aria-label': 'Caracterización de ' + k });
+      ESCALA.forEach(function (c) { sel.appendChild(el('option', { value: c, texto: c })); });
+      sel.addEventListener('change', function () {
+        estado.car[k] = sel.value;
+        if (vistas[k]) { estado.decididas[k] = sel.value; FICHAS.forEach(function (f) { if (f.k === k) pintarFicha(f); }); actualizarMarcador(); }
+        estado.origen = 'propio';
+        guardar(); recalcular();
+      });
+      selects[k] = { sel: sel, tr: tr };
+      tr.appendChild(el('td', { texto: p[0] }));
+      tr.appendChild(el('td', { texto: p[1] }));
+      tr.appendChild(el('td', { texto: p[2] }));
+      tr.appendChild(el('td', {}, [sel]));
+      tr.appendChild(el('td', { html: chipC(p[3]) }));
+      tr.appendChild(el('td', { class: 'deb', texto: p[4] || '—' }));
+      tbPr.appendChild(tr);
+    });
+
+    function recalcular() {
+      var por = {}, total = { FI: 0, LI: 0, PI: 0, NI: 0, NY: 0 };
+      AREAS.forEach(function (a) { por[a] = { FI: 0, LI: 0, PI: 0, NI: 0, NY: 0 }; });
+      var difieren = 0;
+      PRACTICAS.forEach(function (p) {
+        var k = p[0] + ' ' + p[1], c = estado.car[k];
+        por[p[0]][c]++; total[c]++;
+        selects[k].sel.value = c;
+        var dif = c !== p[3];
+        if (dif) difieren++;
+        selects[k].tr.classList.toggle('cambiada', dif);
+      });
+      tbRes.innerHTML = '';
+      barras.innerHTML = '';
+      var satisfechas = 0, noSat = [];
+      AREAS.forEach(function (a) {
+        var c = por[a], p = redondear(pct(c)), e = estadoArea(c);
+        if (e !== 'no satisfecha') satisfechas++; else noSat.push(a);
+        var clase = e === 'no satisfecha' ? 'error' : (e === 'satisfecha' ? 'ok' : 'aviso');
+        tbRes.appendChild(el('tr', { html: '<th scope="row">' + a + '</th>' + ESCALA.map(function (x) { return '<td class="centro">' + c[x] + '</td>'; }).join('') + '<td class="centro">' + p + '&nbsp;%</td><td>' + chip(e, clase) + '</td>' }));
+        barras.appendChild(el('div', { class: 'barra-area', html: '<b>' + a + '</b><div class="pista"><span class="' + (p < 70 ? 'bajo' : '') + '" style="width:' + p + '%"></span><i></i></div><span>' + p + ' %</span>' }));
+      });
+      var pt = redondear(pct(total));
+      tbRes.appendChild(el('tr', { html: '<th scope="row">Total</th>' + ESCALA.map(function (x) { return '<td class="centro"><strong>' + total[x] + '</strong></td>'; }).join('') + '<td class="centro"><strong>' + pt + '&nbsp;%</strong></td><td></td>' }));
+      cifras.innerHTML = '<div class="cifra"><b>' + pt + ' %</b><span>MC-15 (meta ≥ 70 %) ' + (pt >= 70 ? '✅' : '❌') + '</span></div>' +
+        '<div class="cifra"><b>' + satisfechas + ' de 5</b><span>áreas satisfechas (con o sin debilidades)</span></div>' +
+        '<div class="cifra"><b>' + difieren + '</b><span>prácticas distintas del Equipo Faro</span></div>';
+      var msg;
+      if (pt >= 70 && satisfechas < 5) msg = ['aviso', '⚠️', 'MC-15 se cumple, pero el promedio esconde el patrón.', 'SCAMPI clase C no asigna niveles, pero el informe dirá que ' + noSat.join(', ') + (noSat.length > 1 ? ' impedirían' : ' impediría') + ' el nivel 3. Recuerda que MC-04 (29110 SI) quedó en 67 % ❌ con los mismos datos.'];
+      else if (pt >= 70) msg = ['ok', '✅', 'MC-15 se cumple y las cinco áreas están satisfechas.', '¿Tienes evidencia para cada cambio que hiciste? En el caso real, VER SG 2 sigue sin un solo pull request.'];
+      else msg = ['error', '❌', 'MC-15 no se cumple.', 'Menos del 70 % de las prácticas está en FI o LI. Revisa si cada NI tiene escrito dónde se buscó.'];
+      mc.innerHTML = '<div class="estado ' + msg[0] + '"><span class="icono">' + msg[1] + '</span><div><strong>' + msg[2] + '</strong> ' + msg[3] + '</div></div>';
+      var o = { faro: 'Origen: checklist corregido del Equipo Faro (commit c6828a3): 22 FI, 11 LI, 4 PI, 3 NI → 82 %.', v1: 'Origen: versión 1 del checklist (commit dd06c4b), antes de encontrar el contrato OpenAPI: 22 FI, 10 LI, 4 PI, 4 NI → 80 %. RD queda «no satisfecha».', propio: 'Origen: tus decisiones sobre la base del Equipo Faro. Las filas en amarillo de la tabla de 40 prácticas son tus cambios.' };
+      origen.textContent = o[estado.origen] || o.propio;
+    }
+    function cargarBase(cual) {
+      PRACTICAS.forEach(function (p) { var k = p[0] + ' ' + p[1]; estado.car[k] = cual === 'v1' && V1[k] ? V1[k] : p[3]; });
+      estado.decididas = {};
+      estado.origen = cual;
+      guardar();
+      FICHAS.forEach(pintarFicha);
+      actualizarMarcador();
+      recalcular();
+    }
+    document.querySelector('[data-accion="faro"]').addEventListener('click', function () { cargarBase('faro'); });
+    document.querySelector('[data-accion="v1"]').addEventListener('click', function () { cargarBase('v1'); });
+    recalcular();
+
+    // ---------------- 5. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué áreas forman la categoría Ingeniería en CMMI-DEV v1.3?',
+          opciones: ['REQM, RD, TS, VER y VAL', 'RD, TS, PI, VER y VAL', 'RD, TS, PI, VV y PR', 'PP, PMC, RD, TS y VER'], correcta: 1,
+          explicacion: 'Son cinco, todas de nivel 3. REQM pertenece a Gestión de Proyectos (nivel 2); VV y PR son nombres de CMMI V3.0.' },
+        { texto: 'La Definición de Terminado de SW1 exige pull requests aprobados y la API de GitHub devuelve 0 en LP2. ¿Cómo se caracteriza VER SP 2.2 (conducir las revisiones por pares)?',
+          opciones: ['LI: la práctica está definida, solo falta aplicarla', 'PI: hay un documento que la menciona', 'NI: no hay ningún artefacto producto de la revisión', 'NY: el proyecto aún no llegó a esa etapa'], correcta: 2,
+          explicacion: 'Un artefacto vale solo si es producto de la práctica. La Definición de Terminado prueba que la revisión se definió, no que se hizo. Sin revisiones, NI; la entrevista lo confirma.' },
+        { texto: 'PI SP 1.3 (procedimientos y criterios de integración) quedó en PI y VER SP 2.1–2.3 en NI, con la misma Definición de Terminado. ¿Por qué la diferencia?',
+          opciones: ['Porque PI es un área más importante que VER', 'Porque en PI SP 1.3 la práctica es establecer el criterio, y el criterio existe aunque no se aplicó', 'Porque el Equipo Faro se equivocó en una de las dos', 'Porque las prácticas de VER no admiten la caracterización PI'], correcta: 1,
+          explicacion: 'Establecer un criterio deja un artefacto (el criterio escrito): un aspecto implementado, con debilidad. Conducir una revisión exige la revisión misma, y no hay ninguna.' },
+        { texto: 'La primera versión del checklist decía «no existe especificación de la API». ¿Qué evidencia la hizo corregir?',
+          opciones: ['Un documento nuevo que el Equipo Puente escribió después de la entrevista', 'El contrato OpenAPI que el backend genera con springdoc (/v3/api-docs), documentado en su README', 'El diagrama de componentes de SW1', 'El manual técnico de SW1'], correcta: 1,
+          explicacion: 'La evidencia estaba en el código y en el README del backend. RD SP 2.3 pasó de PI a LI y PI SP 2.1 de NI a PI (commit c6828a3). Antes de escribir «no existe», busca en más de un lugar.' },
+        { texto: 'CP-05 y CP-06 pasaron y Rosa aceptó el sistema. ¿Por qué igual se valida HP-I2 (stock no garantizado bajo concurrencia)?',
+          opciones: ['Porque los casos de prueba eran falsos', 'Porque ningún eslabón analizó, diseñó ni probó dos ventas simultáneas, y el código descuenta sin bloquear el producto', 'Porque la transacción @Transactional no funciona en Spring Boot 4', 'Porque Rosa no firmó el acta'], correcta: 1,
+          explicacion: 'Los casos prueban una venta a la vez. La traza N-02 → RF-05 → DA-03 → CP-05 → código parece completa, pero se corta en el escenario concurrente (IN-01-D1). La atomicidad no es aislamiento.' },
+        { texto: 'El checklist da MC-15 = 82 % ✅ y MC-04 = 67 % ❌. ¿Qué debe hacer el informe?',
+          opciones: ['Reportar solo MC-15, que es la métrica de madurez', 'Promediar las dos metas', 'Reportar las dos y explicar el patrón: se prueba bien, pero no se revisa y las interfaces no se gestionan', 'Bajar la meta de MC-04 a 65 %'], correcta: 2,
+          explicacion: 'Miden con distinto grano: 40 prácticas CMMI que aceptan LI frente a 12 criterios SI que solo aceptan «Sí». La matriz no se ajusta al resultado y el promedio esconde las áreas no satisfechas (TS, PI, VER).' },
+        { texto: 'Con la regla del plan de auditoría, ¿qué estado tiene un área con 4 FI y 1 LI?',
+          opciones: ['Satisfecha', 'Satisfecha con debilidades', 'No satisfecha', 'Depende del porcentaje'], correcta: 1,
+          explicacion: 'Solo FI y LI → satisfecha con debilidades. Es el caso de VAL (y de RD con 6 FI y 4 LI). Alguna PI o NI la haría no satisfecha, aunque el porcentaje fuera alto, como TS con 88 %.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

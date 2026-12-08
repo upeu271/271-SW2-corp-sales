@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 12 · SCAMPI: auditoría del ciclo de vida · gestión del proyecto · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre las fases de SCAMPI con el calendario del caso guía, caracteriza tú mismo las 48 prácticas de gestión de CMMI nivel 2 con la evidencia real de SW1 y compara con el Equipo Faro, y decide si cada respuesta de la entrevista confirma, refuta o no basta.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    @media (min-width: 821px) { .detalle-fijo { align-self: start; position: sticky; top: 4.5rem; } }
+
+    .diagrama .banda { stroke: var(--borde); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+    .diagrama .banda-t { font-size: 12px; font-weight: 700; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .semana rect { fill: var(--superficie); stroke: var(--borde); stroke-width: 1.5; }
+    .diagrama .semana text { font-size: 11px; fill: var(--texto-suave); font-family: var(--fuente); text-anchor: middle; }
+    .diagrama .semana.activa rect { fill: var(--aviso-suave); stroke: var(--aviso); stroke-width: 2; }
+    .diagrama .semana.activa text { fill: var(--texto); font-weight: 700; }
+    .diagrama .eje-t { stroke: var(--borde); stroke-width: 2; }
+    .diagrama .punta { fill: var(--texto-suave); }
+
+    .practica { border: 1px solid var(--borde); border-radius: 10px; padding: .7rem .8rem; margin: 0 0 .75rem; background: var(--superficie); }
+    .practica.hecha { border-left: 4px solid var(--acento); }
+    .practica h4 { margin: 0 0 .35rem; font-size: .98rem; display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: baseline; }
+    .practica h4 .sp { font-family: var(--mono); font-size: .85rem; color: var(--texto-suave); }
+    .evid { font-size: .86rem; margin: 0 0 .5rem; line-height: 1.4; }
+    .evid b { color: var(--texto-suave); font-weight: 600; }
+    .escala { border: 0; padding: 0; margin: 0 0 .5rem; }
+    .escala label { min-height: 40px; padding: .25rem .7rem; }
+    .escala label small { color: var(--texto-suave); font-size: .75rem; }
+    .deb-etq { display: block; font-size: .85rem; font-weight: 600; margin: .2rem 0 .2rem; }
+    .practica textarea { width: 100%; min-height: 3.2rem; font: inherit; font-size: .9rem; padding: .4rem .5rem; border: 1px solid var(--borde);
+      border-radius: 8px; background: var(--superficie); color: var(--texto); resize: vertical; }
+    .practica .fila-acc { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .45rem; }
+    .comparacion { margin-top: .5rem; }
+    .comparacion .estado { margin-bottom: 0; font-size: .9rem; }
+    .c-FI { border-color: var(--ok) !important; background: var(--ok-suave) !important; }
+    .c-LI { border-color: var(--acento) !important; background: var(--acento-suave) !important; }
+    .c-PI { border-color: var(--aviso) !important; background: var(--aviso-suave) !important; }
+    .c-NI { border-color: var(--error) !important; background: var(--error-suave) !important; }
+    .c-NY { border-style: dashed !important; }
+    table.tabla td.num, table.tabla th.num { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.tabla tr.total td, table.tabla tr.total th { font-weight: 700; border-top: 2px solid var(--borde); }
+    .tabla-resumen { font-size: .85rem; }
+    .tabla-resumen .chip { white-space: nowrap; }
+    @media (max-width: 480px) { .escala label small { display: none; } }
+    .tabla-resumen th, .tabla-resumen td { padding: .35rem .4rem !important; }
+    .heroe { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; margin: .25rem 0 .5rem; }
+    .heroe b { font-size: 2.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .acciones-sim { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+    .barras { display: grid; gap: .3rem; margin: .5rem 0 .75rem; }
+    .barra-area { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) 3rem; gap: .4rem; align-items: center; font-size: .82rem; }
+    .barra-area .pista { height: 14px; border-radius: 7px; background: var(--superficie-2); border: 1px solid var(--borde); overflow: hidden; }
+    .barra-area .relleno { height: 100%; background: var(--acento); transition: width .3s; }
+    .barra-area .relleno.mal { background: var(--error); }
+    .barra-area .relleno.deb { background: var(--aviso); }
+    .barra-area .relleno.bien { background: var(--ok); }
+    .barra-area span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .entrevista { border: 1px solid var(--borde); border-radius: 10px; padding: .7rem .8rem; margin: 0 0 .75rem; }
+    .entrevista .q { font-weight: 700; margin: 0 0 .3rem; }
+    .entrevista .a { margin: 0 0 .3rem; font-style: italic; }
+    .entrevista .meta { font-size: .8rem; color: var(--texto-suave); margin: 0 0 .5rem; }
+    .elegir { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .elegir .boton { min-height: 44px; }
+    .elegir .boton[aria-pressed="true"].bien { background: var(--ok-suave); border-color: var(--ok); }
+    .elegir .boton[aria-pressed="true"].mal { background: var(--error-suave); border-color: var(--error); }
+    .elegir .boton[disabled] { opacity: 1; cursor: default; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 12 · <span data-dato="fecha"></span></span>
+      <h1>SCAMPI: auditar la gestión del proyecto</h1>
+      <p>El Equipo Puente tiene el 79 % de sus prácticas de gestión «totalmente» o «mayormente» implementadas y la meta era 70 %. ¿Aprueba? No tan rápido: cinco de las seis áreas de nivel 2 no quedan satisfechas. Recorre las fases de SCAMPI, caracteriza tú mismo las 48 prácticas con la evidencia real de SW1 y valida los hallazgos en la entrevista.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-12</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Las fases de SCAMPI en el calendario del caso</h2>
+      <p class="bajada">Así organiza el Equipo Faro su auditoría clase C de la semana 12 a la 16. Avanza con los botones o con las flechas ← →; abajo se marca la semana de cada paso.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de las fases de SCAMPI (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 960 330" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Fases de SCAMPI v1.3 aplicadas a la auditoría del Equipo Faro</title>
+            <desc id="svg-desc">Tres bandas de izquierda a derecha. Fase 1, planificar y preparar: analizar requisitos, plan de auditoría e inventario de evidencias. Fase 2, conducir: examinar y documentar, verificar caracterizando, validar hallazgos preliminares y generar resultados. Fase 3, reportar: entregar resultados y archivar. Debajo, una línea de tiempo de las semanas 12 a 16.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="punta" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <rect class="banda" x="12" y="10" width="220" height="250" rx="12"></rect>
+            <text class="banda-t" x="24" y="30">1 Planificar y preparar</text>
+            <rect class="banda" x="244" y="10" width="500" height="250" rx="12"></rect>
+            <text class="banda-t" x="256" y="30">2 Conducir</text>
+            <rect class="banda" x="756" y="10" width="192" height="250" rx="12"></rect>
+            <text class="banda-t" x="768" y="30">3 Reportar resultados</text>
+            <line class="eje-t" x1="40" y1="296" x2="920" y2="296"></line>
+            <g data-semanas></g>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="17" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Caracterización ===================== -->
+    <section id="caracterizacion" aria-labelledby="t-caracterizacion">
+      <h2 id="t-caracterizacion">2. Simulador de caracterización SCAMPI</h2>
+      <p class="bajada">Las 48 prácticas específicas de REQM, PP, PMC, CM, PPQA y MA con la evidencia que encontró el Equipo Faro en SW1 (rama <code>semana-16</code>). Elige FI, LI, PI, NI o NY, escribe la debilidad si no es FI y compara. El resumen (a la derecha, o debajo en el celular) se recalcula en vivo con la misma regla de <code>caracterizar.py</code>. Tus respuestas se guardan en este navegador.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="pestanas" role="tablist" aria-label="Áreas de proceso" data-pestanas></div>
+          <div data-paneles></div>
+        </div>
+
+        <div class="detalle-fijo">
+          <div class="tarjeta">
+            <h3 style="margin-top:0">Tu resumen por área</h3>
+            <div class="heroe">
+              <b data-pct>–</b>
+              <span class="chip" data-meta></span>
+            </div>
+            <p class="pequeno" data-avance aria-live="polite"></p>
+            <div class="barras" data-barras aria-hidden="true"></div>
+            <div class="tabla-marco" tabindex="0" role="region" aria-label="Resumen por área">
+              <table class="tabla tabla-resumen" data-resumen>
+                <thead><tr><th scope="col">Área</th><th scope="col" class="num">FI</th><th scope="col" class="num">LI</th><th scope="col" class="num">PI</th><th scope="col" class="num">NI</th><th scope="col" class="num">NY</th><th scope="col" class="num">%</th><th scope="col">Estado</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div data-idea style="margin-top:.75rem"></div>
+            <div class="acciones-sim">
+              <button class="boton chico" type="button" data-cargar-faro>📋 Cargar la caracterización del Equipo Faro</button>
+              <button class="boton chico" type="button" data-vaciar>🧹 Empezar en blanco</button>
+            </div>
+            <p class="pequeno">Regla de agregación del plan (§5): todas FI → satisfecha; solo FI y LI → satisfecha con debilidades; alguna PI o NI → no satisfecha. El % es FI + LI sobre las prácticas caracterizadas que no son NY.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Entrevista ===================== -->
+    <section id="entrevista" aria-labelledby="t-entrevista">
+      <h2 id="t-entrevista">3. Simulador de entrevista de validación</h2>
+      <p class="bajada">Preguntas y respuestas del acta del 02/06/2027 (<code>entrevista-gestion.md</code>). Para cada una, decide qué efecto tiene la afirmación sobre el hallazgo preliminar o la práctica.</p>
+      <div class="rejilla-2">
+        <div class="tarjeta" data-entrevista></div>
+        <div class="detalle-fijo">
+          <div class="tarjeta">
+            <h3 style="margin-top:0">¿Quién puede afirmar?</h3>
+            <p class="pequeno">Una afirmación vale solo si la da alguien que participó en la práctica (plan de auditoría, §2 y §3).</p>
+            <div data-quien></div>
+            <p class="puntaje" data-ent-puntaje aria-live="polite"></p>
+            <button class="boton chico" type="button" data-ent-reiniciar>Reintentar la entrevista</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Modelo: CMMI-DEV v1.3 y método SCAMPI v1.3 (SEI); ISO/IEC 29110-5-1-2. Los títulos de las prácticas son traducción del curso. La regla de agregación por área es la del plan del equipo auditor, más estricta que la de SCAMPI. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 12;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+    var NS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, txt) { var n = document.createElementNS(NS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); if (txt !== undefined) n.textContent = txt; return n; }
+
+    // ---------------- Datos del caso ----------------
+    // Prácticas: proyecto/09-auditoria/checklist-gestion-cmmi.csv (rama semana-12): area, practica, titulo_curso,
+    // caracterizacion, evidencia, debilidad. Las rutas de evidencia son relativas a proyecto/ del repositorio de SW1 (rama semana-16).
+    var PRACTICAS = [
+      ["REQM", "SP 1.1", "Entender los requerimientos", "FI", "02-requerimientos/matriz-requerimientos.md (criterio de aceptación por requerimiento); entrevista-01.md", ""],
+      ["REQM", "SP 1.2", "Obtener el compromiso con los requerimientos", "FI", "03-configuracion/lineas-base.md (LB-01 aprobada por la patrocinadora y el equipo)", ""],
+      ["REQM", "SP 1.3", "Gestionar los cambios a los requerimientos", "FI", "03-configuracion/registro-cambios.csv SC-001 a SC-003 con decisión del comité", ""],
+      ["REQM", "SP 1.4", "Mantener la trazabilidad bidireccional", "LI", "matriz-requerimientos.csv: necesidad → RF → historia → caso de prueba", "La traza termina en el caso de prueba: ningún requerimiento se enlaza al código o a los commits de LP2"],
+      ["REQM", "SP 1.5", "Asegurar la alineación del trabajo con los requerimientos", "PI", "Acta RV-01 (semana 2)", "Evidencia contradictoria: el Charter v1.3 cita 12 RF cuando la línea base vigente tiene 13, y presupuesta un servidor en la nube que DA-05 descartó"],
+      ["PP", "SP 1.1", "Estimar el alcance del proyecto", "FI", "04-charter/edt.md con diccionario", ""],
+      ["PP", "SP 1.2", "Estimar los atributos de productos y tareas", "FI", "05-scrum/estimacion-planning-poker.md (puntos de historia)", ""],
+      ["PP", "SP 1.3", "Definir las fases del ciclo de vida", "FI", "06-openup/plan-proyecto.md (fases e iteraciones) y 05-scrum/proceso-scrum.md", ""],
+      ["PP", "SP 1.4", "Estimar esfuerzo y costo", "LI", "04-charter/project-charter.md §9 (390 h-persona y presupuesto)", "El costo incluye un servidor en la nube que el proyecto no usará (DA-05)"],
+      ["PP", "SP 2.1", "Establecer presupuesto y cronograma", "FI", "Charter §6 hitos y §16.4 calendario de Sprints (corregido en v1.3)", ""],
+      ["PP", "SP 2.2", "Identificar los riesgos del proyecto", "FI", "04-charter/riesgos.csv R-01 a R-08 con probabilidad, impacto y respuesta", ""],
+      ["PP", "SP 2.3", "Planificar la gestión de datos", "LI", "03-configuracion/plan-gcs.md (elementos de configuración y repositorio)", "No hay un plan de qué datos del proyecto se guardan, dónde y con qué privacidad; solo cubre la configuración"],
+      ["PP", "SP 2.4", "Planificar los recursos del proyecto", "FI", "Charter §7 equipo y §9 recursos", ""],
+      ["PP", "SP 2.5", "Planificar los conocimientos y habilidades", "PI", "00-equipo/acta-equipo.md (competencias de cada integrante)", "Se registran las competencias, pero no cómo se cubrirán las que faltan (capacitación del equipo)"],
+      ["PP", "SP 2.6", "Planificar la participación de los interesados", "FI", "Charter §8 interesados y §15 plan de comunicación", ""],
+      ["PP", "SP 2.7", "Establecer el plan del proyecto", "FI", "Charter v1.3 y 06-openup/plan-proyecto.md", ""],
+      ["PP", "SP 3.1", "Revisar los planes que afectan al proyecto", "LI", "Charter §6 hitos alineados al calendario del curso y de LP2", "No hay registro de una revisión conjunta del plan de SW1 con el de LP2 (por eso el historial de LP2 no sigue el calendario: OBS-01)"],
+      ["PP", "SP 3.2", "Conciliar el trabajo con los recursos", "FI", "05-scrum/sprint-01/metricas.md: el pronóstico del Sprint 2 se ajusta con la velocidad real (13 de 15 puntos)", ""],
+      ["PP", "SP 3.3", "Obtener el compromiso con el plan", "FI", "Firmas del acta del equipo y aprobación del Charter por la patrocinadora", ""],
+      ["PMC", "SP 1.1", "Monitorear los parámetros de planificación", "FI", "burndown.csv y metricas.md de cada Sprint; 10-integrador/horas-por-persona.md (388 h reales frente a 390)", ""],
+      ["PMC", "SP 1.2", "Monitorear los compromisos", "FI", "05-scrum/sprint-01/dailies.md", ""],
+      ["PMC", "SP 1.3", "Monitorear los riesgos", "LI", "riesgos.csv con estado final de los 8 riesgos", "Solo se guarda el estado final; no hay historial de revisiones con fecha"],
+      ["PMC", "SP 1.4", "Monitorear la gestión de datos", "LI", "06-openup/auditoria-configuracion.md", "Se audita la configuración, no los datos del proyecto (no detectó la clave privada versionada en LP2)"],
+      ["PMC", "SP 1.5", "Monitorear la participación de los interesados", "FI", "Sprint Review con la patrocinadora (sprint-01/sprint-review.md); R-01 cerrado: validó todas las Reviews", ""],
+      ["PMC", "SP 1.6", "Realizar revisiones de avance", "FI", "Sprint Reviews y retrospectivas de cada Sprint (05-scrum/sprint-01/sprint-review.md", " retrospectiva.md)"],
+      ["PMC", "SP 1.7", "Realizar revisiones de hito", "FI", "06-openup/evaluacion-iteracion-c2.md y evaluacion-iteracion-t1.md", ""],
+      ["PMC", "SP 2.1", "Analizar los problemas", "FI", "Retrospectivas e impedimentos de las dailies", ""],
+      ["PMC", "SP 2.2", "Tomar acciones correctivas", "LI", "Acciones de mejora de la retrospectiva del Sprint 1", "Las acciones se acuerdan, pero sin responsable ni fecha en un registro"],
+      ["PMC", "SP 2.3", "Gestionar las acciones correctivas hasta su cierre", "PI", "Retrospectiva del Sprint 2 (eventos.md)", "No hay evidencia sistemática de que cada acción se cerró; la afirmación de la entrevista (02/06) no la respaldó un artefacto"],
+      ["CM", "SP 1.1", "Identificar los elementos de configuración", "FI", "03-configuracion/plan-gcs.md §2", ""],
+      ["CM", "SP 1.2", "Establecer un sistema de gestión de configuración", "FI", "Git con ramas semana-NN; plan-gcs.md §4", ""],
+      ["CM", "SP 1.3", "Crear o liberar líneas base", "FI", "03-configuracion/lineas-base.md (LB-01 a LB-01.2)", ""],
+      ["CM", "SP 2.1", "Seguir las solicitudes de cambio", "FI", "registro-cambios.csv y solicitudes/SC-001 a SC-003", ""],
+      ["CM", "SP 2.2", "Controlar los elementos de configuración", "FI", "plan-gcs.md §6 comité de control de cambios y flujo", ""],
+      ["CM", "SP 3.1", "Establecer registros de gestión de configuración", "FI", "registro-cambios.csv con estado; plan-gcs.md §7", ""],
+      ["CM", "SP 3.2", "Realizar auditorías de configuración", "LI", "06-openup/auditoria-configuracion.md AC-01 a AC-16", "La auditoría no revisó el contenido de los elementos: la clave privada dev-private.pem sigue versionada en el repositorio público de LP2"],
+      ["PPQA", "SP 1.1", "Evaluar objetivamente los procesos", "NI", "— (mapa 12207: 7.2.3 sin evidencia)", "Nadie independiente del equipo evaluó si los procesos se siguieron"],
+      ["PPQA", "SP 1.2", "Evaluar objetivamente los productos de trabajo", "PI", "Auditoría de configuración y pruebas de Elena", "Las revisiones las hace el mismo equipo que produjo el trabajo; no hay criterios de evaluación independientes"],
+      ["PPQA", "SP 2.1", "Comunicar y resolver las no conformidades", "NI", "—", "No existe un registro de no conformidades del proceso"],
+      ["PPQA", "SP 2.2", "Establecer registros", "PI", "auditoria-configuracion.md (registro de una sola actividad de aseguramiento)", "Solo hay registros de la auditoría de configuración"],
+      ["MA", "SP 1.1", "Establecer los objetivos de medición", "LI", "Charter §3: indicadores de OE-1 a OE-5", "Los objetivos existen, pero no se derivaron de ellos medidas para el proceso"],
+      ["MA", "SP 1.2", "Especificar las medidas", "PI", "sprint-01/metricas.md (velocidad, burndown)", "Sin fichas: no se define fórmula, fuente ni umbral de cada medida"],
+      ["MA", "SP 1.3", "Especificar la recolección y el almacenamiento de datos", "PI", "burndown.csv", "No hay procedimiento escrito; el historial de LP2 no sirve para medir tiempos (OBS-01)"],
+      ["MA", "SP 1.4", "Especificar los procedimientos de análisis", "PI", "Sección «Lectura» de metricas.md", "El análisis existe, pero no hay un procedimiento definido de antemano"],
+      ["MA", "SP 2.1", "Obtener los datos de medición", "LI", "burndown.csv de los Sprints; horas-por-persona.md", "Los indicadores del Charter (p. ej. venta en ≤ 1 min) no tienen datos recolectados"],
+      ["MA", "SP 2.2", "Analizar los datos de medición", "LI", "metricas.md de cada Sprint", "Solo se analizan velocidad y burndown"],
+      ["MA", "SP 2.3", "Almacenar datos y resultados", "FI", "CSV versionados en el repositorio de SW1", ""],
+      ["MA", "SP 2.4", "Comunicar los resultados", "LI", "Sprint Review", "No hay evidencia de que los resultados se comunicaran a la patrocinadora fuera de las Reviews"]
+    ];
+    var AREAS = ['REQM', 'PP', 'PMC', 'CM', 'PPQA', 'MA'];
+    var NOMBRE_AREA = { REQM: 'Gestión de Requerimientos', PP: 'Planificación del Proyecto', PMC: 'Monitoreo y Control del Proyecto', CM: 'Gestión de Configuración', PPQA: 'Aseguramiento de la Calidad del Proceso y del Producto', MA: 'Medición y Análisis' };
+    var ESCALA = ['FI', 'LI', 'PI', 'NI', 'NY'];
+    var ESCALA_TXT = { FI: 'Totalmente', LI: 'Mayormente', PI: 'Parcialmente', NI: 'No implementada', NY: 'Aún no' };
+    var SW1 = 'https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/';
+    var P = PRACTICAS.map(function (r) { return { area: r[0], sp: r[1], titulo: r[2], faro: r[3], evid: r[4], deb: r[5], id: (r[0] + '-' + r[1].replace('SP ', '').replace('.', '-')) }; });
+
+    // ---------------- Lógica de caracterizar.py ----------------
+    function contar(lista) { var c = { FI: 0, LI: 0, PI: 0, NI: 0, NY: 0 }; lista.forEach(function (x) { c[x]++; }); return c; }
+    function estadoArea(c) {
+      if (c.PI || c.NI) return 'no satisfecha';
+      if (c.LI) return 'satisfecha con debilidades';
+      if (c.FI) return 'satisfecha';
+      return 'aún no';
+    }
+    function pct(c) { var n = c.FI + c.LI + c.PI + c.NI; return n ? 100 * (c.FI + c.LI) / n : null; }
+    // Mismo redondeo que el f"{pct:.0f}" de Python (mitad al par): 62.5 → 62.
+    function redondear(x) { var f = Math.floor(x), d = x - f; if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1; return Math.round(x); }
+    function claseEstado(e) { return e === 'satisfecha' ? 'ok' : e === 'satisfecha con debilidades' ? 'aviso' : e === 'no satisfecha' ? 'error' : ''; }
+
+    // ---------------- Estado del estudiante ----------------
+    var CLAVE = 'semana-12-caracterizacion';
+    var resp = Curso.almacen.leer(CLAVE, {}) || {};
+    function guardar() { Curso.almacen.guardar(CLAVE, resp); }
+
+    // ---------------- Pestañas y tarjetas ----------------
+    var contTabs = document.querySelector('[data-pestanas]');
+    var contPaneles = document.querySelector('[data-paneles]');
+    var tarjetas = {};
+    function enlazarEvidencia(t) {
+      return esc(t).replace(/(\d\d-[a-z0-9-]+\/(?:[a-z0-9-]+\/)*[a-z0-9.-]+\.(?:md|csv))/g, function (m) {
+        return '<a href="' + SW1 + m + '" target="_blank" rel="noopener">' + m + '</a>';
+      });
+    }
+    AREAS.forEach(function (a, i) {
+      var tab = el('button', { type: 'button', role: 'tab', id: 'tab-' + a, 'aria-controls': 'panel-' + a, 'aria-selected': i === 0 ? 'true' : 'false', texto: a });
+      contTabs.appendChild(tab);
+      var panel = el('div', { id: 'panel-' + a, role: 'tabpanel', 'aria-labelledby': 'tab-' + a, tabindex: '0' });
+      var n = P.filter(function (p) { return p.area === a; }).length;
+      panel.appendChild(el('p', { class: 'pequeno', html: '<strong>' + esc(NOMBRE_AREA[a]) + '</strong> · ' + n + ' prácticas específicas' }));
+      P.filter(function (p) { return p.area === a; }).forEach(function (p) {
+        var art = el('article', { class: 'practica', 'aria-labelledby': 'h-' + p.id });
+        art.appendChild(el('h4', { id: 'h-' + p.id, html: '<span class="sp">' + esc(p.area + ' ' + p.sp) + '</span> ' + esc(p.titulo) }));
+        art.appendChild(el('p', { class: 'evid', html: '<b>Evidencia encontrada:</b> ' + enlazarEvidencia(p.evid) }));
+        var fs = el('fieldset', { class: 'opciones escala' });
+        fs.appendChild(el('legend', { class: 'sr', texto: 'Caracterización de ' + p.area + ' ' + p.sp }));
+        var radios = {};
+        ESCALA.forEach(function (e) {
+          var lab = el('label', {});
+          var r = el('input', { type: 'radio', name: 'c-' + p.id, value: e });
+          lab.appendChild(r);
+          lab.appendChild(el('span', { html: '<strong>' + e + '</strong> <small>' + ESCALA_TXT[e] + '</small>' }));
+          fs.appendChild(lab);
+          radios[e] = r;
+          r.addEventListener('change', function () {
+            resp[p.id] = resp[p.id] || { c: '', d: '' };
+            resp[p.id].c = e; guardar(); pintarTarjeta(p); actualizar();
+          });
+        });
+        art.appendChild(fs);
+        var ta = el('textarea', { id: 'd-' + p.id, rows: '2', placeholder: 'La brecha entre lo que hizo el equipo y lo que espera el modelo (sin nombrar personas)' });
+        art.appendChild(el('label', { class: 'deb-etq', for: 'd-' + p.id, texto: 'Debilidad (obligatoria si no es FI)' }));
+        art.appendChild(ta);
+        ta.addEventListener('input', function () { resp[p.id] = resp[p.id] || { c: '', d: '' }; resp[p.id].d = ta.value; guardar(); });
+        var acc = el('div', { class: 'fila-acc' });
+        var bc = el('button', { type: 'button', class: 'boton chico', texto: '⚖️ Comparar con el Equipo Faro' });
+        acc.appendChild(bc);
+        art.appendChild(acc);
+        var cmp = el('div', { class: 'comparacion', 'aria-live': 'polite' });
+        art.appendChild(cmp);
+        bc.addEventListener('click', function () { comparar(p); });
+        panel.appendChild(art);
+        tarjetas[p.id] = { art: art, radios: radios, ta: ta, cmp: cmp };
+      });
+      contPaneles.appendChild(panel);
+    });
+    Curso.pestanas(contTabs);
+
+    function pintarTarjeta(p) {
+      var t = tarjetas[p.id], r = resp[p.id] || { c: '', d: '' };
+      ESCALA.forEach(function (e) { t.radios[e].checked = r.c === e; });
+      if (t.ta.value !== (r.d || '')) t.ta.value = r.d || '';
+      t.art.classList.toggle('hecha', !!r.c);
+    }
+    function comparar(p) {
+      var t = tarjetas[p.id], r = resp[p.id] || { c: '', d: '' };
+      var faro = '<p style="margin:.3rem 0 0"><span class="chip c-' + p.faro + '">Equipo Faro: ' + p.faro + ' · ' + ESCALA_TXT[p.faro] + '</span>' +
+        (p.deb ? ' <span class="pequeno">Debilidad: ' + esc(p.deb) + '</span>' : ' <span class="pequeno">Sin debilidad anotada.</span>') + '</p>';
+      var html;
+      if (!r.c) {
+        html = '<div class="estado aviso"><span class="icono">✋</span><div><strong>Primero caracteriza</strong>Elige una opción de la escala y luego compara.</div></div>';
+      } else {
+        var extra = '';
+        if (r.c !== 'FI' && r.c !== 'NY' && !(r.d || '').trim()) extra += '<div class="estado error" style="margin-top:.4rem"><span class="icono">✍️</span><div><strong>Falta la debilidad</strong>Toda caracterización distinta de FI necesita la brecha escrita: sin ella, nadie puede verificar tu decisión.</div></div>';
+        if (r.c === 'NY') extra += '<div class="estado aviso" style="margin-top:.4rem"><span class="icono">⏳</span><div><strong>NY no aplica aquí</strong>NY es para una etapa a la que el proyecto aún no llegó. SW1 terminó (rama semana-16): si la práctica no se hizo, es NI.</div></div>';
+        if (r.c === p.faro) {
+          html = '<div class="estado ok"><span class="icono">✅</span><div><strong>Coincides con el Equipo Faro</strong>' + faro + '</div></div>' + extra;
+        } else {
+          var por = '';
+          var orden = { FI: 0, LI: 1, PI: 2, NI: 3, NY: 4 };
+          if (r.c === 'FI') por = 'Pusiste FI, pero el Equipo Faro anotó una brecha. Una sola debilidad basta para que no sea FI.';
+          else if (p.faro === 'FI') por = 'El Equipo Faro no encontró debilidad: la evidencia es suficiente y producto de la práctica. Si tú ves una, escríbela y llévala al consenso del equipo.';
+          else if (orden[r.c] < orden[p.faro]) por = 'Fuiste más generoso. Pregúntate si la evidencia alcanza para decir que la práctica se hace (LI) o si falta, es inadecuada o se contradice (PI), o si no hay nada (NI).';
+          else por = 'Fuiste más severo. Revisa si la evidencia sí muestra la práctica, aunque con una brecha: eso es LI, no PI; y PI, no NI, si algún aspecto se implementa.';
+          html = '<div class="estado aviso"><span class="icono">⚖️</span><div><strong>Diferencia: tú ' + r.c + ', Equipo Faro ' + p.faro + '</strong>' + por + faro + '</div></div>' + extra;
+        }
+      }
+      t.cmp.innerHTML = html;
+    }
+
+    // ---------------- Resumen en vivo ----------------
+    var tbody = document.querySelector('[data-resumen] tbody');
+    var pctEl = document.querySelector('[data-pct]');
+    var metaEl = document.querySelector('[data-meta]');
+    var avance = document.querySelector('[data-avance]');
+    var barras = document.querySelector('[data-barras]');
+    var idea = document.querySelector('[data-idea]');
+    function actualizar() {
+      tbody.innerHTML = ''; barras.innerHTML = '';
+      var total = contar([]), hechas = 0, coinc = 0, satisf = 0, completas = 0, deb = 0, noSat = 0;
+      AREAS.forEach(function (a) {
+        var ps = P.filter(function (p) { return p.area === a; });
+        var mias = ps.map(function (p) { return (resp[p.id] || {}).c; }).filter(function (x) { return x; });
+        ps.forEach(function (p) { var c = (resp[p.id] || {}).c; if (c && c === p.faro) coinc++; });
+        var c = contar(mias); ESCALA.forEach(function (e) { total[e] += c[e]; });
+        hechas += mias.length;
+        var pend = ps.length - mias.length;
+        var est = estadoArea(c);
+        var texto;
+        if (c.PI || c.NI) { texto = 'no satisfecha'; noSat++; }
+        else if (!mias.length) texto = 'sin datos';
+        else if (pend) texto = 'pendiente (' + pend + ')';
+        else { texto = est; if (est === 'satisfecha') satisf++; if (est === 'satisfecha con debilidades') deb++; }
+        if (!pend) completas++;
+        var pc = pct(c);
+        var tr = el('tr');
+        tr.appendChild(el('th', { scope: 'row', texto: a }));
+        ESCALA.forEach(function (e) { tr.appendChild(el('td', { class: 'num', texto: String(c[e]) })); });
+        tr.appendChild(el('td', { class: 'num', texto: pc === null ? '–' : redondear(pc) + ' %' }));
+        var cl = claseEstado(texto);
+        tr.appendChild(el('td', { html: cl ? '<span class="chip ' + cl + '">' + esc(texto) + '</span>' : esc(texto) }));
+        tbody.appendChild(tr);
+        var fila = el('div', { class: 'barra-area' });
+        fila.appendChild(el('span', { texto: a }));
+        var pista = el('div', { class: 'pista' });
+        pista.appendChild(el('div', { class: 'relleno ' + (cl === 'error' ? 'mal' : cl === 'aviso' ? 'deb' : cl === 'ok' ? 'bien' : ''), style: 'width:' + (pc === null ? 0 : pc) + '%' }));
+        fila.appendChild(pista);
+        fila.appendChild(el('span', { texto: pc === null ? '–' : redondear(pc) + ' %' }));
+        barras.appendChild(fila);
+      });
+      var pt = pct(total);
+      var tr = el('tr', { class: 'total' });
+      tr.appendChild(el('th', { scope: 'row', texto: 'Total' }));
+      ESCALA.forEach(function (e) { tr.appendChild(el('td', { class: 'num', texto: String(total[e]) })); });
+      tr.appendChild(el('td', { class: 'num', texto: pt === null ? '–' : redondear(pt) + ' %' }));
+      tr.appendChild(el('td', { texto: (satisf + deb) + ' de 6 satisfechas' }));
+      tbody.appendChild(tr);
+      pctEl.textContent = pt === null ? '–' : redondear(pt) + ' %';
+      if (pt === null) { metaEl.textContent = 'MC-13: meta ≥ 70 %'; metaEl.className = 'chip'; }
+      else { var ok = pt >= 70; metaEl.textContent = 'MC-13 (≥ 70 %): ' + (ok ? '✅ se cumple' : '❌ no se cumple'); metaEl.className = 'chip ' + (ok ? 'ok' : 'error'); }
+      avance.textContent = 'Caracterizaste ' + hechas + ' de 48 prácticas' + (hechas ? '; coincides con el Equipo Faro en ' + coinc + ' de ' + hechas + '.' : '.') + ' Equipo Faro: 26 FI, 12 LI, 8 PI, 2 NI → 79 %.';
+      var h = '';
+      if (pt !== null && pt >= 70 && noSat > 0) {
+        h = '<div class="estado aviso"><span class="icono">🕳️</span><div><strong>El porcentaje esconde algo</strong>Tu global es ' + redondear(pt) + ' % y cumple la meta, pero ' + noSat + ' de 6 áreas ya tienen alguna PI o NI y no quedan satisfechas. CMMI no se aprueba por promedio: cada área debe alcanzar sus metas.</div></div>';
+      } else if (pt !== null && noSat > 0) {
+        h = '<div class="estado error"><span class="icono">📉</span><div><strong>' + noSat + ' de 6 áreas no satisfechas</strong>Basta una PI o NI para que el área no alcance sus metas, aunque las demás prácticas sean FI.</div></div>';
+      } else if (completas === 6 && noSat === 0) {
+        h = '<div class="estado ok"><span class="icono">🟢</span><div><strong>Todas las áreas satisfechas</strong>' + satisf + ' sin debilidades y ' + deb + ' con debilidades. ¿Tu evidencia lo respalda práctica por práctica?</div></div>';
+      }
+      idea.innerHTML = h;
+    }
+    document.querySelector('[data-cargar-faro]').addEventListener('click', function () {
+      P.forEach(function (p) { resp[p.id] = { c: p.faro, d: p.deb }; pintarTarjeta(p); tarjetas[p.id].cmp.innerHTML = ''; });
+      guardar(); actualizar();
+    });
+    document.querySelector('[data-vaciar]').addEventListener('click', function () {
+      resp = {}; guardar();
+      P.forEach(function (p) { pintarTarjeta(p); tarjetas[p.id].cmp.innerHTML = ''; });
+      actualizar();
+    });
+    P.forEach(pintarTarjeta);
+    actualizar();
+
+    // ---------------- 3. Entrevista ----------------
+    // Fuente: proyecto/09-auditoria/entrevista-gestion.md (rama semana-12), acta del 02/06/2027.
+    var EFECTOS = ['Confirma', 'Refuta', 'No basta (sin artefacto)'];
+    var ENT = [
+      { q: '¿Alguien distinto del autor revisaba los artefactos antes de entregarlos?', a: '«Cada uno revisaba lo suyo; el docente revisaba en la sustentación.»', pr: 'PPQA SP 1.2', hp: 'HP-G1 sin aseguramiento independiente', ok: 0,
+        ex: 'Confirma HP-G1. Quien coordinó el proyecto participó en la práctica y su respuesta coincide con los artefactos: no hay ningún registro de evaluación independiente.' },
+      { q: '¿Cómo decidían qué medir en los Sprints?', a: '«Medimos velocidad y burndown porque Scrum lo pide; los indicadores del Charter no los medimos.»', pr: 'MA SP 1.1–1.2', hp: 'HP-G2 medición sin objetivos ni fichas', ok: 0,
+        ex: 'Confirma HP-G2: coincide con metricas.md, que solo tiene velocidad y burndown, sin fichas.' },
+      { q: '¿Por qué el Charter cita 12 RF y un servidor en la nube?', a: '«Se aprobó antes de SC-002 y de la decisión del servidor local; no volvimos a actualizarlo en esas secciones.»', pr: 'REQM SP 1.5', hp: 'HP-G3 documentos desalineados', ok: 0,
+        ex: 'Confirma HP-G3: explica la contradicción entre el Charter v1.3, la línea base de 13 RF y DA-05. La práctica sigue PI: la explicación no corrige los documentos.' },
+      { q: '¿Cómo sabían que una acción de la retrospectiva se cumplió?', a: '«Lo comentábamos en la siguiente retrospectiva.» (no hay registro)', pr: 'PMC SP 2.3', hp: 'HP-G4 acciones correctivas sin cierre', ok: 2,
+        ex: 'No basta: es una afirmación sin artefacto que la respalde. No refuta el hallazgo ni sube la práctica: queda PI y HP-G4 queda 🟡 en el checklist.' },
+      { q: '¿La auditoría de configuración revisó qué archivos se versionan?', a: '«Revisamos ramas, etiquetas y líneas base, no el contenido de cada archivo.»', pr: 'CM SP 3.2', hp: 'HP-G5 clave privada versionada', ok: 0,
+        ex: 'Confirma HP-G5: la responsable de configuración participó en la práctica, y su respuesta explica por qué dev-private.pem pasó la auditoría AC-01 a AC-16.' },
+      { q: '¿Los riesgos se revisaban con fecha?', a: '«En la daily cuando aparecía algo; en el CSV solo actualizamos el estado al final.»', pr: 'PMC SP 1.3', hp: 'debilidad de PMC SP 1.3 (LI)', ok: 0,
+        ex: 'Confirma la debilidad: la práctica se hacía (LI), pero sin historial con fecha en riesgos.csv.' }
+    ];
+    var QUIEN = [
+      { t: 'La responsable de configuración del Equipo Puente, sobre la auditoría de configuración (CM SP 3.2)', ok: 0, ex: 'Vale: tuvo a cargo la configuración y participó en la práctica.' },
+      { t: 'Rosa, la patrocinadora, opina que el código está bien diseñado (TS)', ok: 1, ex: 'No vale como afirmación de TS: no participó en el diseño. Es el ejemplo que da el propio plan (§2).' },
+      { t: 'El coordinador del proyecto, sobre cómo se medía el avance (PMC, MA)', ok: 0, ex: 'Vale: el plan le asigna PP, PMC y MA porque coordinó y midió el proyecto.' },
+      { t: 'La analista, sobre cómo se auditó el contenido del repositorio (CM SP 3.2)', ok: 1, ex: 'No vale: según el plan, puede afirmar sobre REQM, RD y VAL, no sobre la auditoría de configuración.' }
+    ];
+    var estEnt = {};
+    var contEnt = document.querySelector('[data-entrevista]');
+    var contQuien = document.querySelector('[data-quien]');
+    var puntajeEnt = document.querySelector('[data-ent-puntaje]');
+    function bloque(cont, id, cab, opciones, item) {
+      var d = el('div', { class: 'entrevista' });
+      d.innerHTML = cab;
+      var g = el('div', { class: 'elegir', role: 'group', 'aria-label': 'Elige el efecto' });
+      var retro = el('div', { class: 'retro', 'aria-live': 'polite' });
+      var bs = opciones.map(function (o, j) {
+        var b = el('button', { type: 'button', class: 'boton chico', 'aria-pressed': 'false', texto: o });
+        b.addEventListener('click', function () {
+          if (estEnt[id] !== undefined) return;
+          estEnt[id] = j === item.ok;
+          bs.forEach(function (x, k) {
+            x.disabled = true;
+            if (k === j) { x.setAttribute('aria-pressed', 'true'); x.classList.add(j === item.ok ? 'bien' : 'mal'); }
+            if (k === item.ok && j !== item.ok) { x.setAttribute('aria-pressed', 'true'); x.classList.add('bien'); }
+          });
+          retro.innerHTML = '<div class="estado ' + (j === item.ok ? 'ok' : 'error') + '"><span class="icono">' + (j === item.ok ? '✅' : '❌') + '</span><div><strong>' + (j === item.ok ? 'Correcto' : 'La respuesta es: ' + esc(opciones[item.ok])) + '</strong>' + esc(item.ex) + '</div></div>';
+          puntuar();
+        });
+        g.appendChild(b); return b;
+      });
+      d.appendChild(g); d.appendChild(retro);
+      cont.appendChild(d);
+    }
+    function puntuar() {
+      var r = Object.keys(estEnt), c = r.filter(function (k) { return estEnt[k]; }).length;
+      var tot = ENT.length + QUIEN.length;
+      puntajeEnt.textContent = r.length ? c + ' de ' + r.length + ' correctas (' + (tot - r.length) + ' por responder).' : 'Responde las ' + tot + ' situaciones.';
+    }
+    function dibujarEnt() {
+      estEnt = {}; contEnt.innerHTML = ''; contQuien.innerHTML = '';
+      contEnt.appendChild(el('h3', { style: 'margin-top:0', texto: 'Seis afirmaciones del acta' }));
+      ENT.forEach(function (it, i) {
+        bloque(contEnt, 'e' + i, '<p class="q">' + (i + 1) + '. ' + esc(it.q) + '</p><p class="a">' + esc(it.a) + '</p><p class="meta">Práctica: ' + esc(it.pr) + ' · Hallazgo: ' + esc(it.hp) + '</p>', EFECTOS, it);
+      });
+      QUIEN.forEach(function (it, i) {
+        bloque(contQuien, 'q' + i, '<p class="q" style="font-weight:600">' + esc(it.t) + '</p>', ['Vale', 'No vale'], it);
+      });
+      puntuar();
+    }
+    document.querySelector('[data-ent-reiniciar]').addEventListener('click', dibujarEnt);
+    dibujarEnt();
+
+    // ---------------- 1. Recorrido ----------------
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]'), gS = document.querySelector('[data-semanas]');
+    var W = 172, H = 54;
+    var NODOS = [
+      { id: 'REQ', x: 122, y: 78, t: 'Analizar requisitos', u: 'clase C y alcance' },
+      { id: 'PLAN', x: 122, y: 152, t: 'Plan de auditoría', u: 'reglas de evidencia' },
+      { id: 'INV', x: 122, y: 226, t: 'Inventario inicial', u: 'evidencias S1 a S11' },
+      { id: 'EXA', x: 352, y: 98, t: 'Examinar y documentar', u: 'checklist, 48 prácticas' },
+      { id: 'VER', x: 352, y: 206, t: 'Verificar', u: 'FI · LI · PI · NI · NY' },
+      { id: 'VAL', x: 616, y: 98, t: 'Validar hallazgos', u: 'entrevistas' },
+      { id: 'GEN', x: 616, y: 206, t: 'Generar resultados', u: 'agregación por área' },
+      { id: 'ENT', x: 852, y: 98, t: 'Entregar resultados', u: 'informe a Rosa' },
+      { id: 'ARC', x: 852, y: 206, t: 'Archivar', u: 'evidencias y actas' }
+    ];
+    var SEMS = [12, 13, 14, 15, 16], semG = {};
+    SEMS.forEach(function (n, i) {
+      var x = 110 + i * 185;
+      var g = s('g', { class: 'semana' });
+      g.appendChild(s('rect', { x: x - 44, y: 282, width: 88, height: 28, rx: 14 }));
+      g.appendChild(s('text', { x: x, y: 300 }, 'Semana ' + n));
+      gS.appendChild(g); semG[n] = g;
+    });
+    var nodos = {}, posN = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' });
+      g.appendChild(s('rect', { x: n.x - W / 2, y: n.y - H / 2, width: W, height: H, rx: 10 }));
+      g.appendChild(s('text', { x: n.x, y: n.y - 4 }, n.t));
+      g.appendChild(s('text', { x: n.x, y: n.y + 14, class: 'sub' }, n.u));
+      gN.appendChild(g); nodos[n.id] = g; posN[n.id] = n;
+    });
+    var F = {};
+    function flecha(id, d, clase) { var p = s('path', { class: 'flecha ' + (clase || 'ida'), d: d, 'marker-end': 'url(#punta)' }); gF.appendChild(p); F[id] = p; }
+    flecha('a1', 'M122 105 V122');
+    flecha('a2', 'M122 179 V196');
+    flecha('a3', 'M208 226 C236 226, 236 98, 262 98');
+    flecha('a4', 'M352 125 V176');
+    flecha('a5', 'M438 206 C480 206, 490 98, 526 98');
+    flecha('a6', 'M616 125 V176');
+    flecha('a7', 'M702 206 C730 206, 740 98, 762 98');
+    flecha('a8', 'M852 125 V176');
+    flecha('v1', 'M530 206 H442', 'vuelta');
+
+    var PASOS = [
+      { titulo: 'Analizar requisitos: ¿qué clase de SCAMPI?', on: ['REQ'], fl: [], sem: [12], txt: 'C', color: 'var(--acento)',
+        html: '<p>Fase 1.1. El Equipo Faro decide la <strong>clase C</strong>: Fernanda se formó en el curso, pero no es líder evaluadora certificada.</p><table class="tabla"><tbody><tr><th scope="row">Clase A</th><td>Artefactos y afirmaciones; califica metas y nivel; líder certificado</td></tr><tr><th scope="row">Clase B</th><td>Artefactos y afirmaciones; sin calificación</td></tr><tr><th scope="row">Clase C</th><td>Artefactos y/o afirmaciones; sin calificación</td></tr></tbody></table><p class="pequeno">Consecuencia: el informe no dirá «es nivel 2»; dirá qué áreas lo impedirían. Alcance: MC-13 (REQM, PP, PMC, CM, PPQA, MA), MC-15 (Ingeniería), 29110 PM y SI, 25010.</p>' },
+      { titulo: 'Desarrollar el plan y las reglas de evidencia', on: ['PLAN'], fl: ['a1'], sem: [12], txt: '§2', color: 'var(--acento)',
+        html: '<p>Fase 1.2–1.3. <code>plan-auditoria.md</code> fija, <strong>antes</strong> de mirar la evidencia:</p><ul><li><strong>Artefacto</strong>: vale si es producto de la práctica (un plan prueba planificación, no seguimiento).</li><li><strong>Afirmación</strong>: vale si la da quien participó en la práctica.</li><li>Toda caracterización distinta de FI lleva su <strong>debilidad</strong>.</li><li>Hallazgos sobre prácticas, nunca sobre personas; ningún auditor revisa lo que produjo.</li></ul><p class="pequeno">También la regla de agregación por área (§5) y quién puede afirmar sobre qué (§3).</p>' },
+      { titulo: 'Inventariar la evidencia inicial', on: ['INV'], fl: ['a1', 'a2'], sem: [12], txt: 'S1–11', color: 'var(--acento)',
+        html: '<p>Fase 1.4. El Equipo Faro no empieza de cero: ya revisó en las semanas 1 a 11 el Charter de SW1 (RV-01), el código (IN-01), las métricas de proceso, la valoración 25010 y el mapeo preliminar a CMMI.</p><p>La evidencia de gestión vive en el repositorio de SW1, rama <code>semana-16</code>: Charter, riesgos, líneas base, registro de cambios, métricas de los Sprints, retrospectivas, auditoría de configuración y acta de aceptación.</p>' },
+      { titulo: 'Examinar y documentar: el checklist de gestión', on: ['EXA'], fl: ['a1', 'a2', 'a3'], sem: [12], txt: '48', color: 'var(--acento)',
+        html: '<p>Fase 2.2–2.3. <code>checklist-gestion-cmmi.csv</code> tiene una fila por práctica específica: REQM 5, PP 14, PMC 10, CM 7, PPQA 4 y MA 8 = <strong>48</strong>.</p><p>Cada fila lleva la evidencia con su ruta en SW1. Ejemplo: PP SP 2.2 → <code>04-charter/riesgos.csv</code>, R-01 a R-08 con probabilidad, impacto y respuesta.</p><p class="pequeno">Aparte, 12 criterios de la ISO/IEC 29110 PM (PM-01 a PM-12) con Sí / Parcial / No.</p>' },
+      { titulo: 'Verificar: caracterizar y agregar', on: ['VER'], fl: ['a1', 'a2', 'a3', 'a4'], sem: [12], txt: '79 %', color: 'var(--aviso)',
+        html: '<p>Fase 2.4. Cada práctica recibe FI, LI, PI, NI o NY. <code>caracterizar.py</code> resume por área:</p><table class="tabla"><tbody><tr><th scope="row">Total</th><td>26 FI · 12 LI · 8 PI · 2 NI → <strong>79 %</strong> (MC-13 ✅)</td></tr><tr><th scope="row">Áreas</th><td>Solo <strong>CM</strong> satisfecha, con debilidades; las otras cinco tienen alguna PI o NI</td></tr><tr><th scope="row">PPQA</th><td><strong>0 %</strong>: 2 PI y 2 NI</td></tr><tr><th scope="row">29110 PM</th><td>9 de 12 = 75 % (MC-03 ❌)</td></tr></tbody></table><div class="estado aviso"><span class="icono">🕳️</span><div><strong>Idea central</strong>El 79 % esconde que cinco de seis áreas no quedan satisfechas. Pruébalo en el simulador.</div></div>' },
+      { titulo: 'Validar los hallazgos preliminares', on: ['VAL'], fl: ['a1', 'a2', 'a3', 'a4', 'a5'], sem: [12, 13], txt: 'HP', color: 'var(--ok)',
+        html: '<p>Fase 2.5. Entrevista del <strong>02/06/2027</strong> con los roles de coordinación, análisis y configuración (la de ingeniería, el 09/06). Seis preguntas sobre HP-G1 a HP-G5:</p><ul><li>Confirman: HP-G1 (sin PPQA independiente), HP-G2 (medición sin fichas), HP-G3 (documentos desalineados), HP-G5 (clave privada versionada).</li><li>HP-G4 (acciones correctivas sin cierre): afirmación sin artefacto → la práctica queda PI.</li></ul><p class="pequeno">El Equipo Puente revisó el acta el 03/06 sin pedir cambios. El informe no nombrará a los entrevistados.</p>' },
+      { titulo: 'Generar resultados: ingeniería, producto y consolidación', on: ['GEN'], fl: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'v1'], sem: [13, 14, 15], txt: 'S15', color: 'var(--acento)',
+        html: '<p>Fase 2.6. La fase 2 sigue: en la <strong>semana 13</strong> el mismo ciclo con Ingeniería (RD, TS, PI, VER, VAL y 29110 SI); en la <strong>14</strong>, el producto con la ISO/IEC 25010; en la <strong>15</strong>, los hallazgos se consolidan con impacto y riesgo.</p><p class="pequeno">La flecha de vuelta recuerda que validar puede cambiar una caracterización: si aparece un artefacto nuevo, la práctica se vuelve a verificar y se decide por consenso.</p>' },
+      { titulo: 'Reportar y archivar', on: ['ENT', 'ARC'], fl: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'v1'], sem: [16], txt: 'S16', color: 'var(--ok)',
+        html: '<p>Fase 3. En la <strong>semana 16</strong>, el informe final en APA 7 y la sustentación ante Rosa; luego se archivan el plan, los checklists, las actas y los scripts.</p><div class="estado ok"><span class="icono">📝</span><div><strong>Cómo leerá Rosa la gestión</strong>«79 % de las prácticas de nivel 2 implementadas, pero solo 1 de 6 áreas satisfecha; sin aseguramiento independiente de la calidad (PPQA 0 %). La gestión 29110 no llega a la meta (75 % frente a 80 %), con las fallas en evaluación y control.»</div></div>' }
+    ];
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var vistos = {};
+        PASOS.slice(0, i).forEach(function (p) { p.on.forEach(function (x) { vistos[x] = true; }); });
+        Object.keys(nodos).forEach(function (k) {
+          var act = paso.on.indexOf(k) >= 0;
+          nodos[k].classList.toggle('activo', act);
+          nodos[k].classList.toggle('visitado', !!vistos[k] && !act);
+        });
+        Object.keys(F).forEach(function (k) { F[k].classList.toggle('activa', paso.fl.indexOf(k) >= 0); });
+        SEMS.forEach(function (n) { semG[n].classList.toggle('activa', paso.sem.indexOf(n) >= 0); });
+        var n = posN[paso.on[0]];
+        paquete.setAttribute('transform', 'translate(' + (n.x + W / 2 - 6) + ',' + (n.y - H / 2 - 2) + ')');
+        circulo.style.fill = paso.color;
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.style.fontSize = paso.txt.length > 3 ? '9px' : '11px';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // ---------------- 4. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Por qué la auditoría del Equipo Faro es de clase C?',
+          opciones: ['Porque solo revisa tres áreas', 'Porque la líder no es líder evaluadora certificada, y la clase C no exige certificación ni da calificaciones', 'Porque la clase C es la más exigente', 'Porque no hay entrevistas'],
+          correcta: 1, explicacion: 'La clase A exige un líder certificado y es la única que califica metas y niveles. La clase C pide una persona formada y con experiencia, admite artefactos y/o afirmaciones y no da calificación.' },
+        { texto: '¿Cuál es el orden de las fases de SCAMPI v1.3?',
+          opciones: ['Conducir → Planificar → Reportar', 'Planificar y preparar → Conducir → Reportar resultados', 'Entrevistar → Caracterizar → Planificar', 'Reportar → Conducir → Archivar'],
+          correcta: 1, explicacion: 'Fase 1 en la semana 12 (plan e inventario), fase 2 de la 12 a la 15 (examinar, verificar, validar, generar resultados) y fase 3 en la 16 (informe y archivo).' },
+        { texto: 'La patrocinadora opina que el código está bien diseñado. ¿Vale como afirmación para TS (Solución Técnica)?',
+          opciones: ['Sí, porque es la cliente', 'Sí, si lo dice por escrito', 'No: una afirmación vale solo si la da alguien que participó en la práctica', 'No, porque las afirmaciones nunca valen en clase C'],
+          correcta: 2, explicacion: 'Es el ejemplo del plan (§2). Rosa no participó en el diseño; su opinión no es evidencia de la práctica.' },
+        { texto: 'PMC SP 1.3: riesgos.csv tiene los 8 riesgos con su estado final, pero no hay revisiones con fecha. ¿Qué caracterización le dio el Equipo Faro?',
+          opciones: ['FI', 'LI', 'PI', 'NY'],
+          correcta: 1, explicacion: 'La evidencia alcanza para decir que los riesgos se siguieron, pero hay una debilidad: no queda el historial. Evidencia suficiente con debilidad = LI.' },
+        { texto: 'REQM SP 1.5: el Charter v1.3 cita 12 RF y un servidor en la nube; la línea base tiene 13 RF y DA-05 descartó la nube. ¿Por qué es PI y no LI?',
+          opciones: ['Porque el Charter es viejo', 'Porque la evidencia se contradice, y la evidencia contradictoria lleva a PI', 'Porque no hay ningún documento', 'Porque la patrocinadora no firmó'],
+          correcta: 1, explicacion: 'Según SCAMPI, PI aplica cuando faltan datos o son inadecuados, y también cuando la evidencia es contradictoria.' },
+        { texto: 'Con la regla del plan, ¿qué estado tiene PP (10 FI, 3 LI, 1 PI) aunque su porcentaje sea 93 %?',
+          opciones: ['Satisfecha', 'Satisfecha con debilidades', 'No satisfecha', 'Aún no'],
+          correcta: 2, explicacion: 'Una sola PI (SP 2.5: competencias sin plan para cubrir las que faltan) basta para que el área no quede satisfecha.' },
+        { texto: 'El global da 79 % de prácticas FI o LI y la meta MC-13 era ≥ 70 %. ¿Qué resumen es fiel?',
+          opciones: ['«La gestión cumple CMMI nivel 2.»', '«79 %: meta cumplida.»', '«79 %, meta cumplida, pero solo 1 de 6 áreas queda satisfecha (CM, con debilidades) y PPQA tiene 0 %.»', '«La gestión no sirve.»'],
+          correcta: 2, explicacion: 'El porcentaje responde la meta, pero compensa entre áreas. CMMI exige que cada área alcance sus metas; el informe da los dos datos.' },
+        { texto: 'En la entrevista, el coordinador dice que las acciones de la retrospectiva se cerraban «comentándolas» en la siguiente, y no hay registro. ¿Qué efecto tiene?',
+          opciones: ['Refuta HP-G4: la práctica sube a FI', 'Confirma HP-G4 con total certeza', 'No basta: afirmación sin artefacto, PMC SP 2.3 queda PI', 'Se descarta la entrevista'],
+          correcta: 2, explicacion: 'Una afirmación sin artefacto no permite subir la caracterización. En el checklist, HP-G4 quedó marcado 🟡.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

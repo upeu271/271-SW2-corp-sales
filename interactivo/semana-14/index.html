@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 14 · SCAMPI: auditoría del software · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el camino de la inspección a la reproducción de un defecto, controla paso a paso un simulador de cajas concurrentes que pierde descuentos de stock, filtra el checklist del producto ISO/IEC 25010 y decide qué candidatos pasan a hallazgo.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .diagrama .rotulo { font-size: 11px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .banda { fill: none; stroke: var(--borde); stroke-dasharray: 5 4; }
+    .diagrama .banda-txt { font-size: 12px; font-weight: 700; fill: var(--texto-suave); font-family: var(--fuente); text-anchor: middle; }
+    .diagrama .punta { fill: var(--texto-suave); }
+    .diagrama .nodo.error rect { stroke: var(--error); }
+    .diagrama .nodo.error.activo rect { fill: var(--error-suave); }
+
+    .config { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: end; margin-bottom: .75rem; }
+    .config label { font-weight: 600; font-size: .9rem; display: grid; gap: .25rem; }
+    .config select, .config input { min-height: 40px; }
+    .modos { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; margin: 0 0 .75rem; }
+    .modos legend { font-weight: 600; font-size: .9rem; margin-bottom: .3rem; }
+    .modos label { display: flex; gap: .4rem; align-items: center; border: 1px solid var(--borde); border-radius: 8px; padding: .35rem .6rem; cursor: pointer; font-size: .9rem; }
+    .modos label:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); }
+    .modos input { accent-color: var(--acento); }
+    .bd { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; padding: .7rem .9rem; border: 2px solid var(--acento); border-radius: 10px; background: var(--acento-suave); margin-bottom: .75rem; }
+    .bd .grande { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+    .bd .etq { font-size: .8rem; color: var(--texto-suave); display: block; }
+    .cajas { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); margin-bottom: .75rem; }
+    .caja { border: 1px solid var(--borde); border-radius: 10px; padding: .55rem .6rem; background: var(--superficie-2); display: grid; gap: .35rem; }
+    .caja h3 { font-size: .95rem; margin: 0; display: flex; justify-content: space-between; gap: .3rem; align-items: center; }
+    .caja ol { margin: 0; padding-left: 1.2rem; font-size: .8rem; }
+    .caja li { padding: .05rem .2rem; border-radius: 4px; }
+    .caja li.actual { background: var(--acento-suave); font-weight: 700; outline: 1px solid var(--acento); }
+    .caja li.hecho { color: var(--texto-suave); text-decoration: line-through; }
+    .caja .local { font-family: var(--mono); font-size: .8rem; }
+    .caja .boton { min-height: 38px; font-size: .85rem; white-space: normal; }
+    .caja.registrada { border-color: var(--ok); }
+    .caja.rechazada, .caja.conflicto { border-color: var(--aviso); }
+    .caja.esperando { border-style: dashed; }
+    .acciones-sim { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+    .resumen-sim { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin-bottom: .75rem; }
+    .cifra { border: 1px solid var(--borde); border-radius: 8px; padding: .45rem .6rem; }
+    .cifra b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+    .cifra span { font-size: .8rem; color: var(--texto-suave); }
+    .cifra.mal { border-color: var(--error); background: var(--error-suave); }
+    .registro { max-height: 260px; overflow-y: auto; }
+    table.tabla td.num, table.tabla th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.tabla tr.real td { background: var(--error-suave); }
+    .filtros { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: .75rem; }
+    .filtros label { font-weight: 600; font-size: .9rem; display: grid; gap: .25rem; }
+    .barras { display: grid; gap: .35rem; margin: .5rem 0 1rem; }
+    .barra-car { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 3.5rem; gap: .5rem; align-items: center; font-size: .85rem; }
+    .barra-car .medidor span { background: var(--ok); }
+    .barra-car .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .tiles { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .tile { border: 1px solid var(--borde); border-radius: 10px; padding: .6rem .75rem; }
+    .tile b { font-size: 1.6rem; display: block; font-variant-numeric: tabular-nums; }
+    .tile small { color: var(--texto-suave); display: block; }
+    .casos { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .caso { border: 1px solid var(--borde); border-radius: 10px; padding: .75rem; display: grid; gap: .4rem; align-content: start; }
+    .caso h3 { margin: 0; font-size: 1rem; }
+    .caso p { margin: 0; font-size: .9rem; }
+    .caso .decidir { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .caso .decidir .boton[aria-pressed="true"] { border-color: var(--acento); background: var(--acento-suave); }
+    .caso.bien { border-color: var(--ok); }
+    .caso.mal { border-color: var(--error); }
+    .retro-caso { font-size: .88rem; }
+    @media (max-width: 760px) { .rejilla-2 { grid-template-columns: minmax(0, 1fr); } .barra-car { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 3rem; } }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 14 · <span data-dato="fecha"></span></span>
+      <h1>SCAMPI: auditar el producto y reproducir un defecto</h1>
+      <p>En la semana 2 el Equipo Faro <strong>leyó</strong> que dos cajas podían vender la misma unidad. Hoy lo <strong>demuestra</strong>: 8 ventas simultáneas de 1 unidad con stock 5 dejan el stock en 4, en 5 de 5 rondas. Controla tú mismo el intercalado de las cajas, filtra el checklist del producto ISO/IEC 25010 y decide qué candidatos pasan a hallazgo.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-14</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. De leer el código a probarlo, paso a paso</h2>
+      <p class="bajada">El camino de IN-01-D1 desde la inspección de la semana 2 hasta el checklist de hoy. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de inspección a reproducción (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 60 960 185" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">De la inspección a la reproducción de IN-01-D1</title>
+            <desc id="svg-desc">Siete pasos en fila agrupados en cuatro bandas. Leer el código, semana 2: inspección IN-01 y defecto IN-01-D1. Valorar, semana 9: candidato CH-04 con MC-10 en cero. Probarlo, semana 14: invariante, prueba de auditoría y CSV de resultados. Decidir: PR-01 no cumple y CH-04 pasa a hallazgo.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="punta" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <g data-bandas></g>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="17" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador ===================== -->
+    <section id="simulador" aria-labelledby="t-sim">
+      <h2 id="t-sim">2. Simulador de concurrencia: ¿quién se lleva la última unidad?</h2>
+      <p class="bajada">Cada caja ejecuta lo mismo que <code>ProductoServiceImpl.descontarStock</code>: <strong>leer</strong> el stock, <strong>comparar</strong> con 1 y <strong>escribir</strong> el nuevo valor al confirmar. Tú decides el orden: pulsa el botón de cada caja para ejecutar su siguiente paso. Luego cambia el modo para ver cómo se evitaría.</p>
+
+      <div class="tarjeta">
+        <div class="config">
+          <label for="sim-cajas">Cajas
+            <select id="sim-cajas" data-sim-cajas>
+              <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </label>
+          <label for="sim-stock">Stock inicial
+            <input type="number" id="sim-stock" min="0" max="10" step="1" value="1" inputmode="numeric" data-sim-stock>
+          </label>
+        </div>
+        <fieldset class="modos" data-sim-modos>
+          <legend>Modo del código</legend>
+          <label><input type="radio" name="modo" value="sin" checked> <span>Sin control (código actual)</span></label>
+          <label><input type="radio" name="modo" value="pesimista"> <span>Con bloqueo pesimista (<code>FOR UPDATE</code>)</span></label>
+          <label><input type="radio" name="modo" value="version"> <span>Con <code>@Version</code> (optimista)</span></label>
+        </fieldset>
+
+        <div class="bd" aria-live="polite" data-sim-bd></div>
+        <div class="cajas" data-sim-lista></div>
+
+        <div class="acciones-sim">
+          <button class="boton" type="button" data-sim-auto>⏭ Un paso del peor intercalado</button>
+          <button class="boton" type="button" data-sim-todo>⏩ Peor intercalado completo</button>
+          <button class="boton" type="button" data-sim-serie>🧍 En serie (una caja tras otra)</button>
+          <button class="boton primario" type="button" data-sim-real>🧪 Ronda real: 8 cajas, stock 5</button>
+          <button class="boton" type="button" data-sim-reiniciar>↺ Reiniciar</button>
+        </div>
+
+        <div class="resumen-sim" data-sim-resumen></div>
+        <div data-sim-veredicto aria-live="polite"></div>
+
+        <h3>Línea de tiempo</h3>
+        <div class="tabla-marco registro" tabindex="0" role="region" aria-label="Línea de tiempo de la simulación">
+          <table class="tabla">
+            <thead><tr><th scope="col" class="num">t</th><th scope="col">Caja</th><th scope="col">Acción</th><th scope="col" class="num">Stock en la base</th></tr></thead>
+            <tbody data-sim-log></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tarjeta" style="margin-top:1rem">
+        <h3 style="margin-top:0">Resultados reales de la prueba de auditoría</h3>
+        <p class="pequeno">De <code>proyecto/10-producto/concurrencia-in01d1.csv</code> (rama <code>semana-14</code>), generado con <code>herramientas/auditoria/concurrencia.sh</code> contra un Oracle desechable. Esperado si la regla se cumpliera: 5 exitosas, 3 rechazadas, stock final 0.</p>
+        <div class="tabla-marco" tabindex="0" role="region" aria-label="Resultados reales por ronda">
+          <table class="tabla">
+            <thead><tr><th scope="col" class="num">Ronda</th><th scope="col" class="num">Stock inicial</th><th scope="col" class="num">Cajas</th><th scope="col" class="num">Exitosas</th><th scope="col" class="num">Rechazadas</th><th scope="col" class="num">Stock final</th><th scope="col" class="num">Unidades sin descontar</th></tr></thead>
+            <tbody data-reales></tbody>
+          </table>
+        </div>
+        <p class="pequeno" data-reales-comparar></p>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Checklist ===================== -->
+    <section id="checklist" aria-labelledby="t-check">
+      <h2 id="t-check">3. Checklist del producto (ISO/IEC 25010)</h2>
+      <p class="bajada">Los 20 criterios de <code>checklist-producto.csv</code>. Filtra por característica, componente o resultado: los contadores se recalculan.</p>
+      <div class="tarjeta">
+        <div class="filtros">
+          <label for="f-car">Característica <select id="f-car" data-f-car></select></label>
+          <label for="f-comp">Componente <select id="f-comp" data-f-comp></select></label>
+          <label for="f-cumple">Resultado
+            <select id="f-cumple" data-f-cumple><option value="">Todos</option><option>Sí</option><option>No</option><option>Parcial</option></select>
+          </label>
+        </div>
+        <p class="puntaje" data-check-total aria-live="polite"></p>
+        <div class="barras" data-check-barras></div>
+        <div class="tabla-marco" tabindex="0" role="region" aria-label="Criterios del checklist del producto">
+          <table class="tabla">
+            <thead><tr><th scope="col">ID</th><th scope="col">Componente</th><th scope="col">Subcaracterística</th><th scope="col">Criterio</th><th scope="col">Cumple</th><th scope="col">Evidencia</th><th scope="col">Origen</th></tr></thead>
+            <tbody data-check-filas></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tarjeta" style="margin-top:1rem">
+        <h3 style="margin-top:0">Evidencia del frontend (<code>frontend.sh</code>)</h3>
+        <div class="tiles">
+          <div class="tile"><b>126</b>pruebas en verde<small>24 archivos de prueba, 0 fallidas (Vitest)</small></div>
+          <div class="tile"><b>353.65 kB</b>bundle inicial<div class="medidor" role="img" aria-label="353.65 de 400 kilobytes, 88 por ciento del límite de aviso"><span style="width:88.4%"></span></div><small>aviso a 400 kB, error a 500 kB · 95.28 kB transferidos</small></div>
+          <div class="tile"><b>0</b>vulnerabilidades (npm audit)<small>consulta del 2026-12-08: cambia con la fecha</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Hallazgo u observación ===================== -->
+    <section id="decidir" aria-labelledby="t-decidir">
+      <h2 id="t-decidir">4. ¿Hallazgo u observación?</h2>
+      <p class="bajada">Regla del curso: es <strong>hallazgo</strong> si incumple un criterio acordado, tiene evidencia que otro puede verificar y tiene impacto en el negocio; es <strong>observación</strong> si el incumplimiento es parcial o su riesgo ya está cubierto por otro hallazgo. Decide cada candidato.</p>
+      <div class="tarjeta">
+        <div class="casos" data-casos></div>
+        <p class="puntaje" data-casos-puntaje aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Producto: ISO/IEC 25010:2023 (nombres en español: traducción del curso) · Método de referencia: SCAMPI v1.3 clase C. La regla de hallazgo u observación y la escala sí/no/parcial son criterios del curso, no de la norma. El simulador es didáctico: resume la transacción en tres pasos. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 14;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // ---------------- Datos del caso ----------------
+    // proyecto/10-producto/concurrencia-in01d1.csv (rama semana-14)
+    var REALES = [
+      { ronda: 1, ini: 5, cajas: 8, ok: 8, rech: 0, fin: 4, sin: 7 },
+      { ronda: 2, ini: 5, cajas: 8, ok: 8, rech: 0, fin: 4, sin: 7 },
+      { ronda: 3, ini: 5, cajas: 8, ok: 8, rech: 0, fin: 4, sin: 7 },
+      { ronda: 4, ini: 5, cajas: 8, ok: 8, rech: 0, fin: 4, sin: 7 },
+      { ronda: 5, ini: 5, cajas: 8, ok: 8, rech: 0, fin: 4, sin: 7 }
+    ];
+    // proyecto/10-producto/checklist-producto.csv (rama semana-14)
+    var CHECK = [
+      ['PR-01', 'Backend', 'Adecuación funcional', 'Corrección funcional', 'Las ventas simultáneas del mismo producto respetan el stock', 'No', 'concurrencia.sh → concurrencia-in01d1.csv: 5 de 5 rondas con 8 ventas de 1 unidad sobre stock 5; 7 unidades sin descontar por ronda', 'MC-10, CH-04'],
+      ['PR-02', 'Proceso de pruebas', 'Adecuación funcional', 'Completitud funcional', 'Cada requerimiento Must tiene un caso de prueba que pasa', 'Sí', 'SW1 reporte-ejecucion.md §2: 12 de 12', '—'],
+      ['PR-03', 'Backend', 'Fiabilidad', 'Ausencia de fallos', 'Las pruebas automatizadas del backend pasan', 'Sí', 'medicion-despues/resumen.csv: 124 pruebas, 0 fallidas', 'MC-09'],
+      ['PR-04', 'Proceso de pruebas', 'Fiabilidad', 'Ausencia de fallos', 'Los escenarios críticos tienen prueba automatizada en la suite del equipo', 'No', 'No hay prueba de ventas concurrentes en la suite de LP2 (IN-01-D2); la del Equipo Faro es de auditoría y no se integra', 'CH-04'],
+      ['PR-05', 'Backend', 'Fiabilidad', 'Tolerancia a fallos', 'Una venta que falla a mitad no deja cambios', 'Sí', 'VentaRollbackIT pasa', '—'],
+      ['PR-06', 'Backend', 'Seguridad', 'Confidencialidad', 'No hay secretos versionados en el repositorio', 'No', 'LP2 semana-16: keys/dev-private.pem (repositorio público) y contraseña 123456 en application-dev.yml', 'MC-11, CH-05'],
+      ['PR-07', 'Backend', 'Seguridad', 'Responsabilidad', 'Las operaciones sensibles registran quién y por qué', 'No', 'PATCH /api/v1/ventas/{id}/anular recibe solo el id; la interfaz tampoco pide motivo (venta-detalle.ts). Contradicción: el acta de aceptación de SW1 marca OE-4 ✅ («2 de 2 anulaciones»)', 'CH-06'],
+      ['PR-08', 'Backend', 'Seguridad', 'Integridad', 'Sin advertencias SpotBugs de prioridad alta', 'Sí', 'medicion-despues: 0 de prioridad alta', 'MC-12'],
+      ['PR-09', 'Backend', 'Seguridad', 'Autenticidad', 'El control de acceso por rol se aplica en la API, no solo en la interfaz', 'Sí', 'SecurityConfig: requestMatchers con hasRole (anular solo SUPERVISOR o ADMIN)', 'DA-04 de SW1'],
+      ['PR-10', 'Backend', 'Mantenibilidad', 'Modificabilidad', 'Ningún método con complejidad ciclomática > 10', 'Sí', 'medicion-despues: 0 métodos', 'MC-05'],
+      ['PR-11', 'Backend', 'Mantenibilidad', 'Modularidad', 'A lo más 2 clases con CBO > 20', 'No', 'medicion-despues: 5 clases (controladores y servicios con Spring)', 'MC-06'],
+      ['PR-12', 'Backend', 'Mantenibilidad', 'Reusabilidad', 'Duplicación < 3 %', 'Sí', 'medicion-despues: 0 %', 'MC-07'],
+      ['PR-13', 'Backend', 'Mantenibilidad', 'Capacidad de prueba', 'Cobertura de líneas ≥ 80 % y de ramas ≥ 70 %', 'Parcial', '85.7 % de líneas; 60.3 % de ramas', 'MC-08, CH-07'],
+      ['PR-14', 'Frontend', 'Fiabilidad', 'Ausencia de fallos', 'Las pruebas unitarias del frontend pasan', 'Sí', 'frontend/resumen-frontend.csv: 24 archivos, 126 pruebas, 0 fallidas', '—'],
+      ['PR-15', 'Frontend', 'Eficiencia de desempeño', 'Utilización de recursos', 'El bundle inicial está dentro del presupuesto de angular.json', 'Sí', '353.65 kB (aviso a 400 kB); 95.28 kB transferidos', '—'],
+      ['PR-16', 'Frontend', 'Seguridad', 'Resistencia', 'Dependencias sin vulnerabilidades altas o críticas', 'Sí', 'npm audit del 08/12/2026: 0 avisos (cambia con la fecha)', '—'],
+      ['PR-17', 'Frontend', 'Seguridad', 'Autenticidad', 'Las rutas protegidas exigen sesión y rol', 'Sí', 'auth-guard.ts, rol-guard.ts con pruebas (guards.spec.ts)', '—'],
+      ['PR-18', 'Frontend', 'Seguridad', 'Confidencialidad', 'El token no persiste en disco', 'Sí', 'auth-service.ts: sessionStorage con la decisión documentada (XSS sigue siendo el riesgo)', '—'],
+      ['PR-19', 'Frontend', 'Mantenibilidad', 'Analizabilidad', 'Los errores HTTP se manejan en un solo lugar', 'Sí', 'core/interceptors/error-interceptor.ts', '—'],
+      ['PR-20', 'Frontend', 'Mantenibilidad', 'Analizabilidad', 'El código sigue un formato uniforme', 'Sí', 'prettier --check sin diferencias', '—']
+    ].map(function (r) { return { id: r[0], comp: r[1], car: r[2], sub: r[3], crit: r[4], cumple: r[5], ev: r[6], ori: r[7] }; });
+    // proyecto/10-producto/checklist-producto.md §4 y proyecto/07-avance/reporte-avance-u2.md §3
+    var CASOS = [
+      { id: 'CH-04', t: 'Venta concurrente (IN-01-D1, IN-01-D2)', ev: 'Reproducido en 5 de 5 rondas: 8 ventas con stock 5, stock final 4. Sin prueba en la suite del equipo.', ok: 'h',
+        porque: 'Incumple MC-10 (0 defectos mayores en reglas de negocio), la evidencia se repite con un comando y el impacto es directo: se venden unidades que no existen y el inventario no cuadra.' },
+      { id: 'CH-05', t: 'Secretos versionados', ev: 'keys/dev-private.pem y la contraseña 123456 en la rama semana-16 de LP2, repositorio público.', ok: 'h',
+        porque: 'Incumple MC-11 (0 secretos), cualquiera puede verificarlo en el repositorio público y con la clave privada se pueden firmar tokens válidos en todo entorno que la use.' },
+      { id: 'CH-06', t: 'Anulación sin usuario ni motivo', ev: 'El endpoint recibe solo el id y la interfaz no pide motivo; el acta de SW1 declara OE-4 cumplido («2 de 2»).', ok: 'h',
+        porque: 'Incumple un objetivo firmado del Charter (OE-4), el código lo demuestra y el impacto es doble: nadie puede rendir cuentas de una anulación y la aceptación se firmó con una evidencia que el sistema no produce.' },
+      { id: 'CH-07', t: 'Cobertura de ramas 60.3 %', ev: 'Confirmado frente a la meta de 70 % (MC-08); las líneas sí llegan a 85.7 %.', ok: 'o',
+        porque: 'El incumplimiento es parcial y su riesgo real (un escenario crítico sin prueba) ya es el hallazgo CH-04: subir la cobertura de ramas sin una prueba de concurrencia no habría detectado IN-01-D1.' }
+    ];
+
+    // ---------------- 1. Recorrido ----------------
+    var NS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, txt) { var n = document.createElementNS(NS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); if (txt) n.textContent = txt; return n; }
+    var gB = document.querySelector('[data-bandas]'), gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var W = 118, H = 62, Y = 150;
+    var NODOS = [
+      { id: 'INS', x: 72, t: 'Inspección IN-01', u: 'leer descontarStock' },
+      { id: 'DEF', x: 208, t: 'IN-01-D1 mayor', u: '+ IN-01-D2 sin prueba' },
+      { id: 'CAN', x: 344, t: 'CH-04 · MC-10', u: 'corrección = 0' },
+      { id: 'INV', x: 480, t: 'Invariante', u: 'vendidas + stock = 5' },
+      { id: 'PRU', x: 616, t: 'Prueba auditoría', u: '8 cajas × 5 rondas' },
+      { id: 'EVI', x: 752, t: 'Resultados CSV', u: '5/5: 7 sin descontar', err: true },
+      { id: 'HAL', x: 888, t: 'PR-01 no cumple', u: 'CH-04 → hallazgo', err: true }
+    ];
+    var BANDAS = [
+      { x1: 10, x2: 270, t: 'Leer el código · S2' },
+      { x1: 280, x2: 408, t: 'Valorar · S9' },
+      { x1: 418, x2: 818, t: 'Probarlo · S14' },
+      { x1: 828, x2: 950, t: 'Decidir · S14' }
+    ];
+    BANDAS.forEach(function (b) {
+      gB.appendChild(s('rect', { class: 'banda', x: b.x1, y: 70, width: b.x2 - b.x1, height: 130, rx: 12 }));
+      gB.appendChild(s('text', { class: 'banda-txt', x: (b.x1 + b.x2) / 2, y: 92 }, b.t));
+    });
+    var nodos = {}, posN = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' + (n.err ? ' error' : '') });
+      g.appendChild(s('rect', { x: n.x - W / 2, y: Y - H / 2 + 10, width: W, height: H, rx: 10 }));
+      g.appendChild(s('text', { x: n.x, y: Y + 8 }, n.t));
+      g.appendChild(s('text', { x: n.x, y: Y + 26, class: 'sub' }, n.u));
+      gN.appendChild(g); nodos[n.id] = g; posN[n.id] = n;
+    });
+    var F = {};
+    for (var i = 0; i < NODOS.length - 1; i++) {
+      var a = NODOS[i], b = NODOS[i + 1];
+      F[b.id] = s('path', { class: 'flecha ida', d: 'M' + (a.x + W / 2) + ' ' + (Y + 10) + ' H' + (b.x - W / 2 - 2), 'marker-end': 'url(#punta)' });
+      gF.appendChild(F[b.id]);
+    }
+    gF.appendChild(s('text', { class: 'rotulo', x: 480, y: 232, 'text-anchor': 'middle' }, 'estático: razonar sobre el código  →  dinámico: provocar el defecto'));
+
+    var PASOS = [
+      { titulo: 'Inspeccionar: leer el código (semana 2)', on: 'INS', txt: 'S2', color: 'var(--acento)',
+        html: '<p>La inspección IN-01 revisó <code>ProductoServiceImpl.descontarStock</code> con una lista de verificación. El método lee el stock, lo compara con la cantidad y escribe el nuevo valor, <strong>sin bloqueo</strong> (<code>@Lock</code>) ni control de versión (<code>@Version</code> no existe en ninguna entidad).</p><p class="pequeno">Leer obliga a preguntar «¿y si…?»: ¿y si dos cajas ejecutan esto a la vez?</p>' },
+      { titulo: 'Registrar el defecto: IN-01-D1 e IN-01-D2', on: 'DEF', txt: 'D1', color: 'var(--error)',
+        html: '<div class="estado error"><span class="icono">🐞</span><div><strong>IN-01-D1 · mayor · actualización perdida</strong>Si dos cajas venden la última unidad a la vez, ambas leen 1, ambas pasan la validación y ambas escriben 0: dos ventas con una sola unidad.</div></div><p><strong>IN-01-D2 · mayor:</strong> ninguna prueba ejecuta ventas concurrentes. Por eso las 124 pruebas pasan y el defecto no se ve.</p>' },
+      { titulo: 'Candidato a hallazgo y valoración (semana 9)', on: 'CAN', txt: '0', color: 'var(--aviso)',
+        html: '<p>El defecto queda como candidato <strong>CH-04</strong>. En la valoración 25010, la métrica «defectos mayores abiertos» vale 1 → corrección funcional <strong>0</strong>, y la meta <strong>MC-10</strong> de la matriz no se cumple.</p><p class="pequeno">Hasta aquí todo es lectura: alguien podría decir «es teórico». Falta demostrarlo.</p>' },
+      { titulo: 'Escribir la invariante del negocio', on: 'INV', txt: '=', color: 'var(--acento)',
+        html: '<p>Antes de programar la prueba, el Equipo Faro escribe qué debe cumplirse <strong>siempre</strong> (DA-03 de SW1: la venta y el descuento de stock son una sola operación):</p><ul><li>unidades vendidas + stock final = stock inicial;</li><li>nunca se venden más unidades que las que hay.</li></ul><p class="pequeno">Con stock 5 y 8 ventas de 1 unidad, lo correcto es 5 exitosas, 3 rechazadas y stock 0.</p>' },
+      { titulo: 'Programar la prueba de auditoría', on: 'PRU', txt: '8×5', color: 'var(--acento)',
+        html: '<p><code>VentaConcurrenciaAuditoria</code>: pone el stock en 5, crea 8 hilos que esperan en una <code>CyclicBarrier</code> (salen a la vez) y cada uno llama a <code>ventaService.crear</code> con 1 unidad. Repite 5 rondas y al final borra sus ventas y devuelve el stock original.</p><div class="estado aviso"><span class="icono">🏷️</span><div><strong>¿Por qué no se llama …Test ni …IT?</strong>Para que Surefire y Failsafe no la ejecuten por defecto: <code>medir.sh</code> sigue midiendo la misma suite del Equipo Puente. <code>concurrencia.sh</code> la ejecuta a propósito con <code>-Dit.test=VentaConcurrenciaAuditoria</code> contra un Oracle desechable (puerto 1522).</div></div>' },
+      { titulo: 'Ejecutar y guardar la evidencia', on: 'EVI', txt: '7', color: 'var(--error)',
+        html: '<p><code>herramientas/auditoria/concurrencia.sh proyecto/10-producto/concurrencia-in01d1.csv</code> (requisitos: JDK 21 y Docker).</p><div class="estado error"><span class="icono">📄</span><div><strong>5 de 5 rondas iguales</strong>8 ventas registradas, 0 rechazadas, stock final 4: <strong>7 unidades sin descontar</strong> por ronda. Las 8 transacciones leyeron 5 y escribieron 4.</div></div><p class="pequeno">La prueba FALLA mientras el defecto exista: el fallo es la evidencia. Pruébalo en el simulador con «Ronda real».</p>' },
+      { titulo: 'Decidir: del criterio al hallazgo', on: 'HAL', txt: '✔', color: 'var(--ok)',
+        html: '<p>En el checklist del producto, <strong>PR-01</strong> (las ventas simultáneas respetan el stock) queda en ❌ y <strong>PR-04</strong> (escenario crítico con prueba en la suite) también. CH-04 <strong>pasa a hallazgo</strong> para la consolidación de la semana 15.</p><div class="estado ok"><span class="icono">🧭</span><div><strong>Mensaje central</strong>La inspección dijo <em>qué</em> probar; la reproducción demostró el <em>efecto</em> en el negocio. Juntas, cierran la discusión.</div></div>' }
+    ];
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        PASOS.forEach(function (p, j) {
+          nodos[p.on].classList.toggle('activo', j === i);
+          nodos[p.on].classList.toggle('visitado', j < i);
+          if (F[p.on]) F[p.on].classList.toggle('activa', j <= i);
+        });
+        var n = posN[paso.on];
+        paquete.setAttribute('transform', 'translate(' + (n.x + W / 2 - 6) + ',' + (Y - H / 2 + 8) + ')');
+        circulo.style.fill = paso.color;
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // ---------------- 2. Simulador ----------------
+    var selCajas = document.querySelector('[data-sim-cajas]');
+    var inpStock = document.querySelector('[data-sim-stock]');
+    var contBD = document.querySelector('[data-sim-bd]');
+    var contLista = document.querySelector('[data-sim-lista]');
+    var contRes = document.querySelector('[data-sim-resumen]');
+    var contVer = document.querySelector('[data-sim-veredicto]');
+    var contLog = document.querySelector('[data-sim-log]');
+    var PROG = ['Leer el stock', 'Comparar con 1', 'Escribir stock − 1 y confirmar'];
+    var sim;
+
+    function modo() { return document.querySelector('[data-sim-modos] input:checked').value; }
+    function reiniciar() {
+      var n = parseInt(selCajas.value, 10);
+      var st = Math.max(0, Math.min(10, parseInt(inpStock.value, 10) || 0));
+      inpStock.value = st;
+      sim = { ini: st, db: { stock: st, version: 0 }, lock: null, t: 0, log: [], rr: 0, cajas: [] };
+      for (var k = 0; k < n; k++) sim.cajas.push({ n: k + 1, pc: 0, local: null, ver: null, estado: 'lista' });
+      dibujarSim();
+    }
+    function registrar(c, accion) { sim.t++; sim.log.push({ t: sim.t, c: c ? 'Caja ' + c.n : '—', a: accion, st: sim.db.stock }); }
+    function liberar(c) {
+      if (sim.lock === c.n) {
+        sim.lock = null;
+        sim.cajas.forEach(function (o) { if (o.estado === 'esperando') o.estado = 'lista'; });
+      }
+    }
+    // Ejecuta el siguiente paso de una caja. Devuelve true si avanzó.
+    function paso(c) {
+      if (c.pc > 2 || c.estado === 'esperando') return false;
+      var m = modo();
+      if (c.pc === 0) {
+        if (m === 'pesimista' && sim.lock !== null && sim.lock !== c.n) {
+          c.estado = 'esperando';
+          registrar(c, 'Intenta leer: la fila está bloqueada por la caja ' + sim.lock + '. Espera.');
+          return false;
+        }
+        c.local = sim.db.stock; c.ver = sim.db.version; c.pc = 1; c.estado = 'lista';
+        if (m === 'pesimista') { sim.lock = c.n; registrar(c, 'SELECT … FOR UPDATE: lee ' + c.local + ' y bloquea la fila'); }
+        else if (m === 'version') registrar(c, 'Lee stock ' + c.local + ' (versión ' + c.ver + ')');
+        else registrar(c, 'Lee stock ' + c.local);
+        return true;
+      }
+      if (c.pc === 1) {
+        if (c.local >= 1) { c.pc = 2; registrar(c, c.local + ' ≥ 1: pasa la validación'); }
+        else { c.pc = 3; c.estado = 'rechazada'; registrar(c, c.local + ' < 1: venta rechazada (stock insuficiente)'); liberar(c); }
+        return true;
+      }
+      if (m === 'version' && sim.db.version !== c.ver) {
+        c.pc = 3; c.estado = 'conflicto';
+        registrar(c, 'UPDATE … WHERE version = ' + c.ver + ': 0 filas (la versión ya es ' + sim.db.version + '). Conflicto: la venta se deshace');
+        return true;
+      }
+      sim.db.stock = c.local - 1;
+      if (m === 'version') sim.db.version++;
+      c.pc = 3; c.estado = 'registrada';
+      registrar(c, 'Escribe ' + (c.local - 1) + ' y confirma: venta registrada' + (m === 'version' ? ' (versión → ' + sim.db.version + ')' : ''));
+      liberar(c);
+      return true;
+    }
+    function pendientes() { return sim.cajas.filter(function (c) { return c.pc <= 2; }); }
+    // Peor intercalado: turno rotativo entre cajas (todas leen antes de que alguna escriba).
+    function pasoAuto() {
+      var n = sim.cajas.length;
+      for (var k = 0; k < n; k++) {
+        var c = sim.cajas[(sim.rr + k) % n];
+        if (c.pc > 2) continue;
+        if (c.estado === 'esperando') continue;
+        var avanzo = paso(c);
+        sim.rr = (sim.cajas.indexOf(c) + 1) % n;
+        if (avanzo || c.estado === 'esperando') return true;
+      }
+      return false;
+    }
+    function todoAuto() { var guarda = 0; while (pendientes().length && guarda++ < 500) { if (!pasoAuto()) break; } }
+    function serie() { sim.cajas.forEach(function (c) { var g = 0; while (c.pc <= 2 && g++ < 5) { if (!paso(c)) break; } }); }
+
+    var ESTADOS = { lista: ['', 'en curso'], esperando: ['aviso', 'esperando'], registrada: ['ok', 'registrada'], rechazada: ['aviso', 'rechazada'], conflicto: ['aviso', 'conflicto'] };
+    function dibujarSim() {
+      var m = modo();
+      contBD.innerHTML = '<div><span class="etq">Base de datos · PRODUCTOS (id 1)</span><span class="grande">' + sim.db.stock + '</span> <span class="pequeno">unidades en stock</span></div>' +
+        (m === 'version' ? '<div><span class="etq">Columna VERSION</span><span class="grande">' + sim.db.version + '</span></div>' : '') +
+        (m === 'pesimista' ? '<div><span class="etq">Bloqueo de la fila</span><strong>' + (sim.lock ? '🔒 Caja ' + sim.lock : '🔓 libre') + '</strong></div>' : '');
+      contLista.innerHTML = '';
+      sim.cajas.forEach(function (c) {
+        var e = ESTADOS[c.estado] || ESTADOS.lista;
+        var fin = c.pc > 2;
+        var card = el('div', { class: 'caja ' + c.estado });
+        card.appendChild(el('h3', { html: 'Caja ' + c.n + (fin || c.estado === 'esperando' ? ' <span class="chip ' + e[0] + '">' + e[1] + '</span>' : '') }));
+        var ol = el('ol');
+        PROG.forEach(function (p, j) { ol.appendChild(el('li', { class: j === c.pc ? 'actual' : (j < c.pc ? 'hecho' : ''), texto: p })); });
+        card.appendChild(ol);
+        card.appendChild(el('div', { class: 'local', texto: 'valor leído: ' + (c.local === null ? '—' : c.local) + (m === 'version' && c.ver !== null ? ' · v' + c.ver : '') }));
+        if (!fin) {
+          var b = el('button', { type: 'button', class: 'boton chico', 'aria-label': 'Caja ' + c.n + ': ' + PROG[c.pc], texto: '▶ ' + PROG[c.pc] });
+          if (c.estado === 'esperando') { b.disabled = true; b.textContent = '⏳ Espera el bloqueo'; }
+          b.addEventListener('click', function () { paso(c); dibujarSim(); enfocar(c.n); });
+          card.appendChild(b);
+        } else if (c.estado === 'conflicto') {
+          var r = el('button', { type: 'button', class: 'boton chico', 'aria-label': 'Caja ' + c.n + ': reintentar la venta', texto: '↻ Reintentar la venta' });
+          r.addEventListener('click', function () { c.pc = 0; c.local = null; c.ver = null; c.estado = 'lista'; registrar(c, 'Reintenta la venta desde el principio'); dibujarSim(); enfocar(c.n); });
+          card.appendChild(r);
+        }
+        card.setAttribute('data-caja', c.n);
+        contLista.appendChild(card);
+      });
+      var reg = sim.cajas.filter(function (c) { return c.estado === 'registrada'; }).length;
+      var rec = sim.cajas.filter(function (c) { return c.estado === 'rechazada' || c.estado === 'conflicto'; }).length;
+      var sinDesc = reg + sim.db.stock - sim.ini;
+      var mal = sinDesc !== 0 || reg > sim.ini;
+      contRes.innerHTML = '';
+      [['Ventas registradas', reg, reg > sim.ini], ['Rechazadas', rec, false], ['Stock final', sim.db.stock, false], ['Unidades sin descontar', sinDesc, sinDesc !== 0]].forEach(function (x) {
+        contRes.appendChild(el('div', { class: 'cifra' + (x[2] ? ' mal' : ''), html: '<b>' + x[1] + '</b><span>' + x[0] + '</span>' }));
+      });
+      var terminado = pendientes().length === 0;
+      if (mal) {
+        contVer.innerHTML = '<div class="estado error"><span class="icono">⚠️</span><div><strong>Actualización perdida</strong>' + reg + ' ventas registradas con stock inicial ' + sim.ini + ', y el stock solo bajó ' + (sim.ini - sim.db.stock) + '. La invariante «vendidas + stock final = stock inicial» no se cumple: ' + reg + ' + ' + sim.db.stock + ' ≠ ' + sim.ini + '.</div></div>';
+      } else if (terminado) {
+        contVer.innerHTML = '<div class="estado ok"><span class="icono">✅</span><div><strong>El stock cuadra</strong>' + reg + ' + ' + sim.db.stock + ' = ' + sim.ini + '.' + (rec && m === 'version' && sim.cajas.some(function (c) { return c.estado === 'conflicto'; }) ? ' Hubo conflictos de versión: el inventario es correcto, pero esas ventas deben reintentarse o el negocio las pierde.' : '') + (m === 'sin' ? ' Con este orden no se perdió nada… pero el código no lo garantiza: prueba el peor intercalado.' : '') + '</div></div>';
+      } else {
+        contVer.innerHTML = '<p class="pequeno">La simulación sigue en curso: quedan ' + pendientes().length + ' cajas por terminar.</p>';
+      }
+      contLog.innerHTML = '';
+      if (!sim.log.length) contLog.appendChild(el('tr', {}, [el('td', { colspan: '4', texto: 'Aún no hay pasos. Pulsa el botón de una caja.' })]));
+      sim.log.forEach(function (l) {
+        contLog.appendChild(el('tr', {}, [el('td', { class: 'num', texto: 't' + l.t }), el('td', { texto: l.c }), el('td', { texto: l.a }), el('td', { class: 'num', texto: String(l.st) })]));
+      });
+      var reg2 = document.querySelector('.registro'); if (reg2) reg2.scrollTop = reg2.scrollHeight;
+    }
+    function enfocar(n) {
+      var b = contLista.querySelector('[data-caja="' + n + '"] button');
+      if (b && !b.disabled) b.focus();
+    }
+    selCajas.addEventListener('change', reiniciar);
+    inpStock.addEventListener('change', reiniciar);
+    document.querySelectorAll('[data-sim-modos] input').forEach(function (r) { r.addEventListener('change', reiniciar); });
+    document.querySelector('[data-sim-reiniciar]').addEventListener('click', reiniciar);
+    document.querySelector('[data-sim-auto]').addEventListener('click', function () { pasoAuto(); dibujarSim(); });
+    document.querySelector('[data-sim-todo]').addEventListener('click', function () { todoAuto(); dibujarSim(); });
+    document.querySelector('[data-sim-serie]').addEventListener('click', function () { serie(); dibujarSim(); });
+    document.querySelector('[data-sim-real]').addEventListener('click', function () {
+      selCajas.value = '8'; inpStock.value = '5';
+      document.querySelector('[data-sim-modos] input[value="sin"]').checked = true;
+      reiniciar(); todoAuto(); dibujarSim();
+    });
+    reiniciar();
+
+    // Resultados reales
+    var tbR = document.querySelector('[data-reales]');
+    REALES.forEach(function (r) {
+      tbR.appendChild(el('tr', { class: 'real' }, [r.ronda, r.ini, r.cajas, r.ok, r.rech, r.fin, r.sin].map(function (v) { return el('td', { class: 'num', texto: String(v) }); })));
+    });
+    document.querySelector('[data-reales-comparar]').innerHTML = 'Pulsa <strong>«Ronda real»</strong> en el simulador: con el peor intercalado (las 8 cajas leen antes de que ninguna confirme) obtienes exactamente la misma fila: 8 exitosas, 0 rechazadas, stock final 4 y 7 unidades sin descontar. Cambia luego a «bloqueo pesimista» o «@Version» y repite el peor intercalado.';
+
+    // ---------------- 3. Checklist ----------------
+    var fCar = document.querySelector('[data-f-car]'), fComp = document.querySelector('[data-f-comp]'), fCum = document.querySelector('[data-f-cumple]');
+    function opciones(sel, valores, todos) {
+      sel.appendChild(el('option', { value: '', texto: todos }));
+      valores.forEach(function (v) { sel.appendChild(el('option', { value: v, texto: v })); });
+    }
+    function unicos(campo) { var u = []; CHECK.forEach(function (r) { if (u.indexOf(r[campo]) < 0) u.push(r[campo]); }); return u; }
+    var CARS = unicos('car');
+    opciones(fCar, CARS, 'Todas');
+    opciones(fComp, unicos('comp'), 'Todos');
+    var ICONO = { 'Sí': ['ok', '✅ Sí'], 'No': ['error', '❌ No'], 'Parcial': ['aviso', '🟡 Parcial'] };
+    function dibujarCheck() {
+      var filas = CHECK.filter(function (r) {
+        return (!fCar.value || r.car === fCar.value) && (!fComp.value || r.comp === fComp.value) && (!fCum.value || r.cumple === fCum.value);
+      });
+      var si = filas.filter(function (r) { return r.cumple === 'Sí'; }).length;
+      document.querySelector('[data-check-total]').textContent = filas.length
+        ? si + ' de ' + filas.length + ' criterios se cumplen (' + Math.round(100 * si / filas.length) + ' %)' + (fCar.value || fComp.value || fCum.value ? ' con este filtro.' : ' en total. El parcial no suma.')
+        : 'Ningún criterio coincide con el filtro.';
+      var barras = document.querySelector('[data-check-barras]');
+      barras.innerHTML = '';
+      CARS.forEach(function (car) {
+        var g = filas.filter(function (r) { return r.car === car; });
+        if (!g.length) return;
+        var ok = g.filter(function (r) { return r.cumple === 'Sí'; }).length;
+        barras.appendChild(el('div', { class: 'barra-car' }, [
+          el('span', { texto: car }),
+          el('div', { class: 'medidor', role: 'img', 'aria-label': car + ': ' + ok + ' de ' + g.length }, [el('span', { style: 'width:' + (100 * ok / g.length) + '%' })]),
+          el('span', { class: 'n', texto: ok + '/' + g.length })
+        ]));
+      });
+      var tb = document.querySelector('[data-check-filas]');
+      tb.innerHTML = '';
+      filas.forEach(function (r) {
+        var ic = ICONO[r.cumple];
+        tb.appendChild(el('tr', {}, [
+          el('th', { scope: 'row', texto: r.id }), el('td', { texto: r.comp }),
+          el('td', { html: esc(r.car) + ': <em>' + esc(r.sub.toLowerCase()) + '</em>' }), el('td', { texto: r.crit }),
+          el('td', { html: '<span class="chip ' + ic[0] + '">' + ic[1] + '</span>' }), el('td', { class: 'pequeno', texto: r.ev }), el('td', { texto: r.ori })
+        ]));
+      });
+    }
+    [fCar, fComp, fCum].forEach(function (f) { f.addEventListener('change', dibujarCheck); });
+    dibujarCheck();
+
+    // ---------------- 4. Hallazgo u observación ----------------
+    var contC = document.querySelector('[data-casos]');
+    var respC = {};
+    function puntajeCasos() {
+      var r = Object.keys(respC).length, c = Object.keys(respC).filter(function (k) { return respC[k]; }).length;
+      document.querySelector('[data-casos-puntaje]').textContent = 'Decidiste ' + r + ' de ' + CASOS.length + ' · Coinciden con el Equipo Faro: ' + c + (r === CASOS.length ? (c === CASOS.length ? ' · ¡Bien argumentado! 🎉' : ' · Lee las razones y vuelve a decidir.') : '');
+    }
+    CASOS.forEach(function (k) {
+      var retro = el('div', { class: 'retro-caso', 'aria-live': 'polite' });
+      var caja = el('div', { class: 'caso' });
+      var bH = el('button', { type: 'button', class: 'boton chico', 'aria-pressed': 'false', texto: '🔴 Hallazgo' });
+      var bO = el('button', { type: 'button', class: 'boton chico', 'aria-pressed': 'false', texto: '🟡 Observación' });
+      function elegir(v, boton) {
+        var bien = v === k.ok;
+        respC[k.id] = bien;
+        [bH, bO].forEach(function (x) { x.setAttribute('aria-pressed', x === boton ? 'true' : 'false'); });
+        caja.classList.toggle('bien', bien); caja.classList.toggle('mal', !bien);
+        retro.innerHTML = (bien ? '✅ <strong>Coincide con el Equipo Faro (' + (k.ok === 'h' ? 'hallazgo' : 'observación') + ').</strong> ' : '❌ <strong>El Equipo Faro decidió ' + (k.ok === 'h' ? 'hallazgo' : 'observación') + '.</strong> ') + esc(k.porque);
+        puntajeCasos();
+      }
+      bH.addEventListener('click', function () { elegir('h', bH); });
+      bO.addEventListener('click', function () { elegir('o', bO); });
+      caja.appendChild(el('h3', { html: '<span class="chip acento">' + k.id + '</span> ' + esc(k.t) }));
+      caja.appendChild(el('p', { texto: k.ev }));
+      caja.appendChild(el('div', { class: 'decidir', role: 'group', 'aria-label': 'Decisión para ' + k.id }, [bH, bO]));
+      caja.appendChild(retro);
+      contC.appendChild(caja);
+    });
+    puntajeCasos();
+
+    // ---------------- 5. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué diferencia principal hay entre el checklist del producto y los checklists de gestión e ingeniería de las semanas 12 y 13?',
+          opciones: ['Ninguna: todos usan FI, LI, PI, NI y NY', 'El del producto evalúa criterios del software con sí, no o parcial; los otros evalúan prácticas con la escala de SCAMPI', 'El del producto no necesita evidencia', 'El del producto lo llena el equipo auditado'],
+          correcta: 1, explicacion: 'FI/LI/PI/NI/NY caracteriza prácticas. Un criterio de producto se cumple o no; en ambos casos, toda conclusión negativa lleva evidencia y brecha.' },
+        { texto: '¿Por qué la prueba se llama <code>VentaConcurrenciaAuditoria</code> y no <code>VentaConcurrenciaIT</code>?',
+          opciones: ['Por estilo', 'Para que Surefire y Failsafe no la ejecuten por defecto y medir.sh siga midiendo la misma suite del Equipo Puente', 'Porque Java no permite nombres que terminen en IT', 'Para que se ejecute más rápido'],
+          correcta: 1, explicacion: 'Es evidencia del auditor. Con …IT entraría a la suite, aparecería una prueba fallida nueva y las mediciones de las semanas 7 y 8 dejarían de ser comparables. concurrencia.sh la ejecuta a propósito con -Dit.test.' },
+        { texto: 'En cada ronda real, 8 cajas venden 1 unidad con stock 5. ¿Qué dejó la prueba?',
+          opciones: ['5 exitosas, 3 rechazadas, stock 0', '8 exitosas, 0 rechazadas, stock 4', '8 exitosas, stock −3', '1 exitosa, 7 rechazadas, stock 4'],
+          correcta: 1, explicacion: 'Las 8 leyeron 5 y escribieron 4. Unidades sin descontar: 8 + 4 − 5 = 7, en las 5 rondas (concurrencia-in01d1.csv).' },
+        { texto: 'Dos transacciones leen stock 1, ambas comparan 1 ≥ 1 y ambas escriben 0. ¿Cómo se llama el problema?',
+          opciones: ['Lectura sucia', 'Actualización perdida', 'Interbloqueo', 'Fuga de memoria'],
+          correcta: 1, explicacion: 'La segunda escritura pisa a la primera sin enterarse: se pierde un descuento. El nivel read committed de Oracle no lo evita.' },
+        { texto: 'Con <code>@Version</code> y el peor intercalado (8 cajas, stock 5, todas leen primero), sin reintentos, ¿qué pasa?',
+          opciones: ['Igual que sin control: stock 4 y 8 ventas', '1 venta registrada y 7 con conflicto de versión; el stock (4) cuadra', 'Las 8 cajas esperan para siempre', '5 ventas y stock 0'],
+          correcta: 1, explicacion: 'Solo la primera escritura encuentra la versión que leyó; las demás fallan y se deshacen. El inventario cuadra, pero hay que reintentar esas ventas. Pruébalo en el simulador.' },
+        { texto: '¿Qué cifra de la evidencia del frontend puede cambiar sin que nadie toque el código?',
+          opciones: ['Las 126 pruebas', 'El bundle de 353.65 kB', 'El resultado de npm audit (0 avisos el 2026-12-08)', 'El formato de Prettier'],
+          correcta: 2, explicacion: 'La base de vulnerabilidades se actualiza cada día. Por eso el resumen guarda la fecha y el checklist dice «cambia con la fecha».' },
+        { texto: '¿Qué contradicción registra PR-07?',
+          opciones: ['El frontend tiene 126 pruebas y el backend 124', 'El acta de aceptación de SW1 marca OE-4 cumplido («2 de 2 anulaciones» con usuario y motivo), pero la anulación solo recibe el id y no guarda ni usuario ni motivo', 'El bundle supera el presupuesto', 'La matriz de calidad no tiene MC-10'],
+          correcta: 1, explicacion: 'Cuando un documento firmado contradice al código, gana la evidencia que se puede reproducir y la contradicción pasa al informe (CH-06 → hallazgo).' },
+        { texto: '¿Por qué CH-07 (ramas 60.3 %) queda como observación?',
+          opciones: ['Porque la cobertura no importa', 'Porque el incumplimiento es parcial y su riesgo real, un escenario crítico sin prueba, ya es el hallazgo CH-04', 'Porque el Equipo Puente lo pidió', 'Porque 60.3 % supera la meta'],
+          correcta: 1, explicacion: 'Las líneas sí llegan a 85.7 %. Subir las ramas sin una prueba de concurrencia no habría detectado IN-01-D1; el riesgo ya está en CH-04.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

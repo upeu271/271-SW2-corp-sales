@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 15 · Evaluación de la Unidad III · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Recorre cómo una evidencia se convierte en hallazgo y en acción, construye hallazgos con sus seis elementos, reclasifica los nueve hallazgos reales en una matriz de riesgo 5 × 5, resuelve el caso práctico con la solución modelo y ensaya la sustentación.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Constructor de hallazgos ---- */
+    .constructor textarea { min-height: 64px; }
+    .constructor .fila-pi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .etq-obl { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 0 .45rem; margin-left: .35rem; vertical-align: middle;
+      border: 1px solid var(--error); background: var(--error-suave); }
+    .etq-apoyo { font-size: .72rem; font-weight: 600; border-radius: 999px; padding: 0 .45rem; margin-left: .35rem; vertical-align: middle;
+      border: 1px solid var(--borde); background: var(--superficie-2); color: var(--texto-suave); }
+    .ayuda { font-size: .82rem; color: var(--texto-suave); margin: 0; }
+    .checks { list-style: none; padding: 0; margin: .4rem 0 .8rem; display: grid; gap: .3rem; font-size: .9rem; }
+    .checks li { display: flex; gap: .45rem; align-items: flex-start; }
+    .checks li .ic { flex-shrink: 0; width: 1.3rem; text-align: center; }
+    .ficha { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .ficha th, .ficha td { border: 1px solid var(--borde); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+    .ficha th { background: var(--superficie-2); width: 7.5rem; }
+    .ficha td.vacio { color: var(--texto-suave); font-style: italic; }
+    .csv-salida { font-family: var(--mono); font-size: .75rem; background: var(--codigo-fondo); color: var(--codigo-texto); padding: .6rem; border-radius: 8px;
+      white-space: pre-wrap; word-break: break-word; margin: .5rem 0; }
+    .nivel { display: inline-block; font-weight: 700; border-radius: 999px; padding: .05rem .6rem; border: 1px solid var(--borde); }
+    .nivel.critico { background: var(--error-suave); border-color: var(--error); }
+    .nivel.alto { background: var(--aviso-suave); border-color: var(--aviso); }
+    .nivel.medio { background: var(--acento-suave); border-color: var(--acento); }
+    .nivel.bajo { background: var(--ok-suave); border-color: var(--ok); }
+    /* ---- Matriz de riesgo 5x5 ---- */
+    .matriz-riesgo { display: grid; grid-template-columns: 1.6rem repeat(5, minmax(0, 1fr)); gap: 3px; }
+    .matriz-riesgo .eje { font-size: .75rem; font-weight: 700; color: var(--texto-suave); display: flex; align-items: center; justify-content: center; }
+    .matriz-riesgo .celda { min-height: 88px; border-radius: 6px; border: 2px solid transparent; padding: .2rem .2rem 1rem; display: flex; flex-wrap: wrap;
+      align-content: flex-start; gap: 3px; position: relative; cursor: pointer; }
+    .matriz-riesgo .celda .exp { position: absolute; right: 4px; bottom: 2px; font-size: .68rem; font-family: var(--mono); color: var(--texto-suave); pointer-events: none; }
+    .matriz-riesgo .celda.critico { background: var(--error-suave); }
+    .matriz-riesgo .celda.alto { background: var(--aviso-suave); }
+    .matriz-riesgo .celda.medio { background: var(--acento-suave); }
+    .matriz-riesgo .celda.bajo { background: var(--ok-suave); }
+    .matriz-riesgo .celda.destino { border-color: var(--acento); border-style: dashed; }
+    .matriz-riesgo .celda:focus-visible { outline: 3px solid var(--acento); outline-offset: 1px; }
+    .ficha-h { font: inherit; font-family: var(--mono); font-size: .72rem; font-weight: 700; padding: .15rem .3rem; border-radius: 6px; min-height: 28px;
+      border: 1px solid var(--texto-suave); background: var(--superficie); color: var(--texto); cursor: grab; touch-action: manipulation; }
+    .ficha-h.producto { border-style: solid; }
+    .ficha-h.proceso { border-style: dashed; }
+    .ficha-h.movido { box-shadow: 0 0 0 2px var(--aviso); }
+    .ficha-h[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); }
+    .ficha-h:focus-visible { outline: 3px solid var(--acento); outline-offset: 1px; }
+    .eje-x { display: grid; grid-template-columns: 1.6rem repeat(5, minmax(0, 1fr)); gap: 3px; margin-top: 3px; }
+    .eje-x span { text-align: center; font-size: .75rem; font-weight: 700; color: var(--texto-suave); }
+    .leyenda-niveles { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; font-size: .8rem; }
+    .plan-orden { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; counter-reset: orden; }
+    .plan-orden li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto; gap: .4rem; align-items: center; border: 1px solid var(--borde);
+      border-radius: 8px; padding: .35rem .5rem; font-size: .86rem; background: var(--superficie); }
+    .plan-orden li .n { font-weight: 700; font-family: var(--mono); }
+    .plan-orden li .delta { font-family: var(--mono); font-size: .78rem; font-weight: 700; }
+    .plan-orden li .delta.sube { color: var(--ok); }
+    .plan-orden li .delta.baja { color: var(--error); }
+    .cambios { font-size: .88rem; }
+    /* ---- Caso práctico ---- */
+    .situacion { border: 1px solid var(--borde); border-left: 5px solid var(--borde); border-radius: 10px; padding: .8rem; margin-bottom: 1rem; background: var(--superficie); }
+    .situacion.acierto { border-left-color: var(--ok); }
+    .situacion.defendible { border-left-color: var(--aviso); }
+    .situacion.fallo { border-left-color: var(--error); }
+    .situacion h3 { font-size: 1.02rem; margin: 0 0 .4rem; }
+    .situacion ul.hechos { margin: .3rem 0 .6rem; padding-left: 1.2rem; font-size: .92rem; }
+    .botones-decision { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+    .botones-decision button[aria-pressed="true"] { border-color: var(--acento); background: var(--acento-suave); font-weight: 700; }
+    .fila-calc { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin: .4rem 0; }
+    .fila-calc label { font-weight: 600; font-size: .9rem; }
+    .solucion { border-top: 1px dashed var(--borde); margin-top: .6rem; padding-top: .6rem; }
+    /* ---- Sustentación (cronómetro, jurado, rúbrica) ---- */
+    .reloj { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin-bottom: .5rem; }
+    .reloj .grande { font-family: var(--mono); font-size: clamp(2rem, 8vw, 3rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .reloj .fase { font-weight: 600; }
+    .linea-tiempo { position: relative; display: flex; height: 22px; border-radius: 6px; overflow: hidden; border: 1px solid var(--borde); margin: .5rem 0 1.4rem; }
+    .linea-tiempo .seg { height: 100%; background: var(--superficie-2); border-right: 1px solid var(--borde); }
+    .linea-tiempo .seg.hecho { background: var(--acento-suave); }
+    .linea-tiempo .seg.actual { background: var(--acento); }
+    .linea-tiempo .seg.preg { background: var(--aviso-suave); }
+    .linea-tiempo .seg.preg.actual { background: var(--aviso); }
+    .linea-tiempo .aguja { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--texto); border-radius: 2px; transition: left .25s linear; }
+    .marcas-tiempo { position: relative; height: 1rem; margin-top: -1.3rem; margin-bottom: .6rem; font-size: .72rem; color: var(--texto-suave); }
+    .marcas-tiempo span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .bloque-actual { border-left: 5px solid var(--acento); }
+    .bloque-actual.preg { border-left-color: var(--aviso); }
+    .bloque-actual dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem .75rem; margin: .5rem 0 0; }
+    .bloque-actual dt { font-weight: 700; color: var(--texto-suave); font-size: .88rem; }
+    .bloque-actual dd { margin: 0; }
+    .lista-bloques { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+    .lista-bloques button { width: 100%; text-align: left; font: inherit; font-size: .88rem; padding: .4rem .6rem; border-radius: 8px;
+      border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; display: flex; gap: .5rem; }
+    .lista-bloques button:hover { border-color: var(--acento); }
+    .lista-bloques button.hecho { color: var(--texto-suave); }
+    .lista-bloques button[aria-current="true"] { border-color: var(--acento); background: var(--acento-suave); font-weight: 600; }
+    .lista-bloques .min { font-family: var(--mono); min-width: 4.2rem; flex-shrink: 0; }
+    .controles { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 1rem; }
+    .controles label { font-size: .9rem; font-weight: 600; }
+    .pregunta-jurado { font-size: 1.1rem; font-weight: 600; margin: .3rem 0 .6rem; }
+    .respuesta-modelo { border-left: 4px solid var(--ok); background: var(--ok-suave); padding: .6rem .8rem; border-radius: 0 8px 8px 0; }
+    .criterio { border: 1px solid var(--borde); border-radius: 10px; padding: .6rem .8rem; margin: 0 0 .75rem; }
+    .criterio legend { font-weight: 700; padding: 0 .3rem; }
+    .niveles { display: grid; gap: .35rem; }
+    .niveles label { display: flex; gap: .5rem; align-items: flex-start; border: 1px solid var(--borde); border-radius: 8px; padding: .4rem .6rem; cursor: pointer; font-size: .9rem; }
+    .niveles label:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); }
+    .niveles input { margin-top: .3rem; accent-color: var(--acento); flex-shrink: 0; }
+    .niveles .pts { font-weight: 700; min-width: 3.2rem; flex-shrink: 0; }
+    .total-rubrica { position: sticky; top: 4.2rem; }
+    .total-rubrica .cifra-total { font-size: 2.4rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .diagrama .rotulo { font-size: 12px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .flecha.vuelta { stroke-dasharray: 6 5; }
+    @media (max-width: 820px) { .total-rubrica { position: static; } }
+    @media (max-width: 480px) {
+      .matriz-riesgo .celda { min-height: 112px; }
+      .ficha-h { font-size: .66rem; padding: .1rem .2rem; }
+      .constructor .fila-pi { grid-template-columns: minmax(0, 1fr); }
+      .ficha th { width: 5.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 15 · Evaluación · <span data-dato="fecha"></span></span>
+      <h1>Evaluación de la Unidad III: hallazgos, impacto y riesgo</h1>
+      <p>Sigue a H-01 desde la evidencia hasta su criterio de cierre. Luego construye tus propios hallazgos con los seis elementos, mueve los nueve hallazgos reales del Equipo Faro en una matriz de riesgo 5 × 5 para ver cómo cambia el plan de acción, resuelve el caso práctico de siete situaciones con su solución modelo y ensaya la sustentación con cronómetro, preguntas del jurado y rúbrica.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de la evaluación</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-15</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. De la evidencia al hallazgo y a la acción</h2>
+      <p class="bajada">Nueve pasos con un solo ejemplo real: H-01, ventas simultáneas que venden más unidades de las que hay. Datos de la rama <code>semana-15</code>. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de la evidencia a la acción (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 270" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">De la evidencia al hallazgo y a la acción</title>
+            <desc id="svg-desc">Fila superior, de izquierda a derecha: evidencia, condición, criterio, impacto y causa. Fila inferior, de derecha a izquierda: riesgo probabilidad por impacto, decisión del comité, registro del hallazgo, acción y criterio de cierre. Una flecha punteada vuelve de la acción a la evidencia: la reauditoría repite la misma comprobación.</desc>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete transform="translate(182,30)">
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>EV</text>
+            </g>
+          </svg>
+        </div>
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador ===================== -->
+    <section id="simulador" aria-labelledby="t-simulador">
+      <h2 id="t-simulador">2. Taller de hallazgos y simulador de sustentación</h2>
+      <p class="bajada">Seis herramientas: construir un hallazgo, priorizarlo por riesgo, resolver el caso práctico y ensayar la sustentación. Lo que hagas se guarda en este navegador.</p>
+
+      <div class="pestanas" role="tablist" aria-label="Partes del simulador">
+        <button role="tab" aria-selected="true" aria-controls="panel-constructor" id="tab-constructor" type="button">🧱 Constructor de hallazgos</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-matriz" id="tab-matriz" type="button">🎯 Matriz de riesgo</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-caso" id="tab-caso" type="button">🧪 Caso práctico</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-reloj" id="tab-reloj" type="button">⏱️ Cronómetro</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-jurado" id="tab-jurado" type="button">🎲 Preguntas del jurado</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-rubrica" id="tab-rubrica" type="button">📊 Rúbrica</button>
+      </div>
+
+      <!-- 2a. Constructor -->
+      <div id="panel-constructor" role="tabpanel" aria-labelledby="tab-constructor">
+        <div class="rejilla-2">
+          <form class="tarjeta constructor" data-constructor aria-label="Constructor de hallazgos" novalidate>
+            <div class="campo">
+              <label for="c-base">Partir de</label>
+              <select id="c-base" data-c-base>
+                <option value="">Hallazgo en blanco</option>
+                <option value="mal">Un borrador con errores (para practicar)</option>
+              </select>
+              <p class="ayuda">Carga un hallazgo real del registro del Equipo Faro o un borrador con errores típicos, y corrígelo.</p>
+            </div>
+            <div class="campo">
+              <label for="c-condicion">Condición <span class="etq-obl">obligatorio</span></label>
+              <p class="ayuda" id="a-condicion">¿Qué encontraste? Hechos y cifras, sin adjetivos.</p>
+              <textarea id="c-condicion" data-c="condicion" aria-describedby="a-condicion"></textarea>
+            </div>
+            <div class="campo">
+              <label for="c-criterio">Criterio <span class="etq-obl">obligatorio</span></label>
+              <p class="ayuda" id="a-criterio">¿Contra qué lo comparas? Práctica CMMI, proceso, subcaracterística 25010, objetivo o meta MC-xx.</p>
+              <textarea id="c-criterio" data-c="criterio" aria-describedby="a-criterio"></textarea>
+            </div>
+            <div class="campo">
+              <label for="c-evidencia">Evidencia <span class="etq-obl">obligatorio</span></label>
+              <p class="ayuda" id="a-evidencia">¿Cómo lo comprueba otra persona? Archivo, línea, comando o pregunta de la entrevista.</p>
+              <textarea id="c-evidencia" data-c="evidencia" aria-describedby="a-evidencia"></textarea>
+            </div>
+            <div class="campo">
+              <label for="c-impacto">Impacto <span class="etq-obl">obligatorio</span></label>
+              <p class="ayuda" id="a-impacto">¿Qué le pasa al cliente si no se corrige?</p>
+              <textarea id="c-impacto" data-c="impacto" aria-describedby="a-impacto"></textarea>
+            </div>
+            <div class="campo">
+              <label for="c-causa">Causa <span class="etq-apoyo">de apoyo</span></label>
+              <p class="ayuda" id="a-causa">¿Por qué ocurre? No repitas la condición.</p>
+              <textarea id="c-causa" data-c="causa" aria-describedby="a-causa"></textarea>
+            </div>
+            <fieldset class="campo">
+              <legend>Riesgo <span class="etq-apoyo">de apoyo</span></legend>
+              <div class="fila-pi">
+                <div class="campo">
+                  <label for="c-p">Probabilidad (1–5)</label>
+                  <select id="c-p" data-c="p"></select>
+                </div>
+                <div class="campo">
+                  <label for="c-i">Impacto (1–5)</label>
+                  <select id="c-i" data-c="i"></select>
+                </div>
+              </div>
+              <p class="ayuda">Escala del registro del Equipo Faro: crítico ≥ 15 · alto 10–14 · medio 5–9 · bajo ≤ 4.</p>
+            </fieldset>
+            <button class="boton chico" type="button" data-accion="borrar-constructor">↺ Vaciar el formulario</button>
+          </form>
+          <div class="tarjeta" aria-live="polite">
+            <h3>Revisión automática</h3>
+            <div data-c-veredicto></div>
+            <ul class="checks" data-c-checks></ul>
+            <h3>Así queda en el registro</h3>
+            <div class="tabla-marco"><table class="ficha" data-c-ficha></table></div>
+            <p class="pequeno">Fila para <code>hallazgos.csv</code> (columnas de la plantilla, con <code>H-NN</code> por completar):</p>
+            <div class="csv-salida" data-c-csv></div>
+            <button class="boton chico" type="button" data-accion="copiar-csv">📋 Copiar la fila CSV</button>
+            <p class="pequeno" data-c-copiado aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2b. Matriz de riesgo -->
+      <div id="panel-matriz" role="tabpanel" aria-labelledby="tab-matriz" class="oculto">
+        <div class="rejilla-2">
+          <div class="tarjeta">
+            <p>Los nueve hallazgos del comité del 21/06/2027 en su celda de <strong>probabilidad × impacto</strong>. <strong>Arrástralos</strong> a otra celda, o toca uno y luego la celda de destino. Con el teclado: enfoca un hallazgo y usa las flechas (← → probabilidad, ↑ ↓ impacto).</p>
+            <div class="leyenda-niveles" aria-label="Leyenda de niveles">
+              <span class="nivel critico">Crítico ≥ 15</span><span class="nivel alto">Alto 10–14</span><span class="nivel medio">Medio 5–9</span><span class="nivel bajo">Bajo ≤ 4</span>
+              <span class="pequeno">Borde continuo: producto · discontinuo: proceso</span>
+            </div>
+            <div class="matriz-riesgo" data-matriz role="group" aria-label="Matriz de riesgo: filas impacto de 5 a 1, columnas probabilidad de 1 a 5"></div>
+            <div class="eje-x" aria-hidden="true"><span></span><span>P 1</span><span>P 2</span><span>P 3</span><span>P 4</span><span>P 5</span></div>
+            <p class="pequeno">Eje vertical: impacto (I 5 arriba). Eje horizontal: probabilidad. En cada celda, abajo a la derecha, su exposición.</p>
+            <div class="controles">
+              <button class="boton chico" type="button" data-accion="restaurar-matriz">↺ Volver a la decisión del comité</button>
+            </div>
+            <p class="oculto" data-m-anuncio aria-live="assertive"></p>
+          </div>
+          <div class="tarjeta" aria-live="polite">
+            <h3>Orden del plan de acción</h3>
+            <p class="pequeno">Regla del simulador: mayor exposición primero; si empatan, la acción más barata primero (como AC-05 y AC-08, de 1 h). Es una simplificación del criterio del Equipo Faro, que además atiende primero los riesgos del producto.</p>
+            <ol class="plan-orden" data-plan></ol>
+            <h3 style="margin-top:1rem">Cambios respecto del comité</h3>
+            <div class="cambios" data-cambios></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2c. Caso práctico -->
+      <div id="panel-caso" role="tabpanel" aria-labelledby="tab-caso" class="oculto">
+        <div class="tarjeta">
+          <p>Siete situaciones con evidencia <strong>real</strong>: cinco que el Equipo Faro no convirtió en hallazgo o que se prestan a discusión, y dos errores de los artefactos que el equipo <strong>no detectó</strong> (6 y 7). Para cada una: redacta los elementos, calcula P × I, decide y, si corresponde, propone una acción con criterio de cierre. Luego abre la solución modelo.</p>
+          <p class="pequeno">Regla del comité: es <strong>hallazgo</strong> si incumple un criterio con evidencia y tiene impacto en el objetivo del cliente; es <strong>observación</strong> si la brecha es menor, no tiene impacto demostrado o la meta es discutible; <strong>sin acción</strong> si no se incumple ningún criterio o el riesgo fue aceptado de forma informada.</p>
+          <div data-situaciones></div>
+          <p class="puntaje" data-caso-puntaje aria-live="polite"></p>
+          <button class="boton chico" type="button" data-accion="borrar-caso">↺ Borrar mis respuestas</button>
+        </div>
+      </div>
+
+      <!-- 2d. Cronómetro -->
+      <div id="panel-reloj" role="tabpanel" aria-labelledby="tab-reloj" class="oculto">
+        <div class="tarjeta">
+          <div class="reloj">
+            <span class="grande" data-reloj aria-label="Tiempo transcurrido">00:00</span>
+            <span class="fase" data-fase>Exposición · 15:00 por delante</span>
+          </div>
+          <div class="linea-tiempo" data-linea aria-hidden="true"></div>
+          <div class="marcas-tiempo" aria-hidden="true">
+            <span style="left:0%;transform:none">0</span>
+            <span style="left:52%">13</span>
+            <span style="left:60%">15</span>
+            <span style="left:100%;transform:translateX(-100%)">25 min</span>
+          </div>
+          <p class="pequeno">Minuto 13: tarjeta del docente · minuto 15: se corta la exposición y empiezan las preguntas (franja amarilla).</p>
+          <div class="controles">
+            <button class="boton primario" type="button" data-reloj-accion="iniciar">▶ Iniciar</button>
+            <button class="boton" type="button" data-reloj-accion="siguiente">⏭ Siguiente bloque</button>
+            <button class="boton" type="button" data-reloj-accion="reiniciar">↺ Reiniciar</button>
+            <label for="velocidad">Velocidad</label>
+            <select id="velocidad" data-velocidad>
+              <option value="1">×1 (tiempo real)</option>
+              <option value="10">×10 (ensayo rápido)</option>
+              <option value="60">×60 (1 s = 1 min)</option>
+            </select>
+          </div>
+          <div class="estado aviso oculto" data-aviso-reloj role="status"></div>
+          <p class="oculto" data-anuncio aria-live="polite"></p>
+          <div class="rejilla-2">
+            <div class="tarjeta bloque-actual" data-bloque-actual></div>
+            <div>
+              <h3>Guion propuesto para el Equipo Faro</h3>
+              <ol class="lista-bloques" data-lista-bloques aria-label="Bloques del guion; elige uno para saltar a su inicio"></ol>
+              <p class="pequeno">Propuesta de la guía de la semana 15: reparte los bloques según quién auditó cada parte (gestión: Fernanda y Helena; ingeniería: Helena y Gabriel; producto: Iván y Gabriel). Los cinco exponen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2e. Preguntas del jurado -->
+      <div id="panel-jurado" role="tabpanel" aria-labelledby="tab-jurado" class="oculto">
+        <div class="tarjeta">
+          <div class="controles">
+            <label for="filtro-tema">Tema</label>
+            <select id="filtro-tema" data-filtro-tema>
+              <option value="">Todos los temas</option>
+            </select>
+            <button class="boton primario" type="button" data-jurado="otra">🎲 Pregunta al azar</button>
+            <button class="boton" type="button" data-jurado="reiniciar">↺ Reiniciar banco</button>
+          </div>
+          <p class="pequeno" data-jurado-contador aria-live="polite"></p>
+          <div data-jurado-area aria-live="polite">
+            <p class="bajada">Pulsa «Pregunta al azar». Responde en voz alta en menos de un minuto, citando un archivo y una cifra; luego compara con la respuesta modelo.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2f. Rúbrica -->
+      <div id="panel-rubrica" role="tabpanel" aria-labelledby="tab-rubrica" class="oculto">
+        <div class="rejilla-2">
+          <form class="tarjeta" data-rubrica aria-label="Autoevaluación con la rúbrica de la Unidad III"></form>
+          <div class="tarjeta total-rubrica" aria-live="polite">
+            <h3>Tu puntaje</h3>
+            <p class="cifra-total" data-total>— / 20</p>
+            <div class="medidor" aria-hidden="true"><span data-medidor style="width:0%"></span></div>
+            <div data-veredicto style="margin-top:.75rem"></div>
+            <button class="boton chico" type="button" data-accion="borrar-rubrica">↺ Borrar mi autoevaluación</button>
+            <p class="pequeno">Rúbrica de la guía de la semana 15 (20 puntos; distribución propuesta por el curso). La nota mínima del curso es 13.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz de repaso</h2>
+      <p class="bajada">Ocho preguntas de la Unidad III. La retroalimentación es inmediata y tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Modelos y normas: CMMI-DEV v1.3, SCAMPI v1.3 (clase C), ISO/IEC 25010:2023 e ISO/IEC 29110-5-1-2:2025. Explicaciones propias; nombres en español traducidos por el curso.
+      Datos del caso guía: ramas <code>semana-11</code> a <code>semana-15</code>, en especial <code>proyecto/09-auditoria/</code>, <code>10-producto/</code> y <code>11-hallazgos/</code> (organización y equipos ficticios; sistema auditado real).
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 15;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // Escala de riesgo del registro de hallazgos (proyecto/11-hallazgos/hallazgos.md §1, rama semana-15).
+    function nivel(exp) {
+      if (exp >= 15) return { id: 'critico', nombre: 'Crítico', icono: '🔴' };
+      if (exp >= 10) return { id: 'alto', nombre: 'Alto', icono: '🟠' };
+      if (exp >= 5) return { id: 'medio', nombre: 'Medio', icono: '🟡' };
+      return { id: 'bajo', nombre: 'Bajo', icono: '🟢' };
+    }
+    function chipNivel(exp) { var n = nivel(exp); return '<span class="nivel ' + n.id + '">' + n.icono + ' ' + n.nombre + ' (' + exp + ')</span>'; }
+
+    // Hallazgos reales: proyecto/11-hallazgos/hallazgos.csv y plan-accion.csv (rama semana-15).
+    var HALLAZGOS = [
+      { id: 'H-01', tipo: 'Producto', titulo: 'Ventas simultáneas venden más unidades de las que hay', p: 4, i: 5, ac: 'AC-01', h: 6,
+        condicion: 'Con stock 5 y 8 ventas simultáneas de 1 unidad, se registran las 8 y el stock queda en 4 (5 de 5 rondas)',
+        criterio: 'ISO/IEC 25010:2023 Adecuación funcional, corrección funcional; decisión DA-03 de SW1; CMMI TS SP 3.1; MC-10',
+        evidencia: 'proyecto/10-producto/concurrencia-in01d1.csv; acta-inspeccion-01.md (IN-01-D1); entrevista de ingeniería, pregunta 2',
+        causa: 'descontarStock lee, compara y escribe el stock sin bloqueo ni control de versión; el escenario de dos cajas no se analizó ni se probó',
+        impacto: 'Ventas de productos inexistentes, inventario que no cuadra con la caja y decisiones de compra con datos falsos (necesidad N-03 de Rosa)' },
+      { id: 'H-02', tipo: 'Producto', titulo: 'Secretos versionados en un repositorio público', p: 4, i: 5, ac: 'AC-02', h: 3,
+        condicion: 'La rama semana-16 de LP2 contiene la clave privada keys/dev-private.pem y la contraseña 123456 en application-dev.yml',
+        criterio: 'ISO/IEC 25010:2023 Seguridad, confidencialidad; CMMI CM SP 3.2; MC-11',
+        evidencia: 'Repositorio público upeu271/271-LP2-corp-sales (API de GitHub); evidencias-manuales.csv; entrevista de gestión, pregunta 5',
+        causa: 'La auditoría de configuración revisa ramas y líneas base, no el contenido de los archivos',
+        impacto: 'Cualquiera puede firmar tokens válidos si esa clave llega a producción y conocer la contraseña de desarrollo' },
+      { id: 'H-03', tipo: 'Producto', titulo: 'Las anulaciones no registran quién ni por qué, y el acta las declara conformes', p: 3, i: 4, ac: 'AC-03', h: 5,
+        condicion: 'PATCH /api/v1/ventas/{id}/anular recibe solo el id; la interfaz no pide motivo; el acta de aceptación marca OE-4 ✅',
+        criterio: 'ISO/IEC 25010:2023 Seguridad, responsabilidad; objetivo OE-4 del Charter de SW1; CMMI VAL SP 2.2',
+        evidencia: 'VentaController.anular; venta-detalle.ts; SW1 10-integrador/acta-aceptacion.md',
+        causa: 'El requerimiento se validó con el resultado de 2 anulaciones y no con lo que el sistema guarda',
+        impacto: 'Una anulación indebida (por ejemplo, para cubrir un faltante de caja) no se puede rastrear' },
+      { id: 'H-04', tipo: 'Proceso', titulo: 'No hay aseguramiento de la calidad independiente', p: 4, i: 4, ac: 'AC-04', h: 2,
+        condicion: 'Ningún proceso ni producto fue evaluado por alguien distinto de su autor; no hay registro de no conformidades',
+        criterio: 'CMMI PPQA SP 1.1, 1.2, 2.1, 2.2; NTP-ISO/IEC 12207 7.2.3; MC-13',
+        evidencia: 'checklist-gestion.md (PPQA: 2 NI, 2 PI); mapa de procesos 12207; entrevista de gestión, pregunta 1',
+        causa: 'El equipo asumió que la sustentación del docente era el control de calidad',
+        impacto: 'Los defectos H-01 a H-03 llegaron a la aceptación sin que nadie los detectara' },
+      { id: 'H-05', tipo: 'Proceso', titulo: 'La revisión por pares declarada no se practica', p: 4, i: 4, ac: 'AC-05', h: 1,
+        condicion: 'La Definición de Terminado exige un pull request aprobado por otro integrante; LP2 tiene 0 pull requests',
+        criterio: 'CMMI VER SP 2.1, 2.2, 2.3; ISO/IEC 29110 SI.4; MC-15',
+        evidencia: 'checklist-ingenieria.md §4 (consulta a la API de GitHub); proceso-scrum.md §7 de SW1; entrevista de ingeniería, pregunta 1',
+        causa: 'La regla se escribió para la sustentación, sin una herramienta que la obligue (protección de la rama main)',
+        impacto: 'IN-01-D1 se habría podido detectar en una revisión, como lo detectó la inspección IN-01' },
+      { id: 'H-06', tipo: 'Proceso', titulo: 'La medición no tiene objetivos ni fichas, y sus datos no sirven para el ritmo', p: 3, i: 3, ac: 'AC-06', h: 4,
+        condicion: 'Solo se miden velocidad y burndown; los indicadores del Charter no tienen datos; los 57 commits de LP2 ocurren en 8.6 horas',
+        criterio: 'CMMI MA SP 1.1–1.4, 2.1; NTP-ISO/IEC 12207 6.3.7',
+        evidencia: 'reporte-metricas-proceso.md (OBS-01); checklist-gestion.md (MA: 3 PI); entrevista de gestión, pregunta 2',
+        causa: 'Se midió lo que Scrum pide, sin derivar medidas de los objetivos',
+        impacto: 'El equipo no puede demostrar con datos si cumplió OE-1 (venta en ≤ 1 minuto)' },
+      { id: 'H-07', tipo: 'Proceso', titulo: 'Los documentos de gestión no se mantienen alineados', p: 3, i: 2, ac: 'AC-07', h: 2,
+        condicion: 'El Charter v1.3 cita 12 RF (la línea base tiene 13) y presupuesta un servidor en la nube descartado por DA-05',
+        criterio: 'CMMI REQM SP 1.5; ISO/IEC 29110 PM.3',
+        evidencia: 'acta-revision-01.md (RV-01-O1, RV-01-O2); entrevista de gestión, pregunta 3',
+        causa: 'Los cambios aprobados (SC-002, DA-05) no tenían una lista de documentos afectados',
+        impacto: 'Un lector externo (financiador, nuevo integrante) planifica con datos que ya no valen' },
+      { id: 'H-08', tipo: 'Proceso', titulo: 'Las acciones correctivas no se siguen hasta su cierre', p: 3, i: 2, ac: 'AC-08', h: 1,
+        condicion: 'Las acciones de las retrospectivas no tienen responsable ni fecha; no hay registro de su cierre',
+        criterio: 'CMMI PMC SP 2.2, 2.3; ISO/IEC 29110 PM.3',
+        evidencia: 'checklist-gestion.md (PMC SP 2.3 PI); entrevista de gestión, pregunta 4',
+        causa: 'Se confía en la memoria de la siguiente retrospectiva',
+        impacto: 'Los mismos problemas pueden repetirse sin que nadie lo note' },
+      { id: 'H-09', tipo: 'Proceso', titulo: 'Las interfaces se describen solo desde el código y nadie las revisa', p: 3, i: 2, ac: 'AC-09', h: 4,
+        condicion: 'El contrato OpenAPI se genera del código; el formato de errores se corrigió tres veces',
+        criterio: 'CMMI TS SP 2.3, PI SP 2.1, 2.2; ISO/IEC 29110 SI.2',
+        evidencia: 'checklist-ingenieria.md; reporte-metricas-proceso.md §3; entrevista de ingeniería, pregunta 3',
+        causa: 'No hay criterios de diseño de la API ni revisión del contrato contra el frontend',
+        impacto: 'Errores que el usuario ve como mensajes genéricos o pantallas vacías' }
+    ];
+    function porId(id) { return HALLAZGOS.filter(function (h) { return h.id === id; })[0]; }
+
+    // =====================================================================
+    // 1. Recorrido: de la evidencia a la acción, con H-01
+    // Fuentes (rama semana-15): 10-producto/checklist-producto.md y concurrencia-in01d1.csv;
+    // 01-procesos/aseguramiento/acta-inspeccion-01.md; 09-auditoria/entrevista-ingenieria.md y checklist-ingenieria.md;
+    // 11-hallazgos/hallazgos.md, hallazgos.csv, observaciones.csv, plan-accion.md y plan-accion.csv.
+    // =====================================================================
+    var NODOS = [
+      { id: 'ev', x: 110, y: 60, t: 'Evidencia', s: 'S12 a S14' },
+      { id: 'co', x: 330, y: 60, t: 'Condición', s: 'qué hay' },
+      { id: 'cr', x: 550, y: 60, t: 'Criterio', s: 'qué debería haber' },
+      { id: 'im', x: 780, y: 60, t: 'Impacto y causa', s: 'qué le pasa a Rosa' },
+      { id: 'ri', x: 780, y: 205, t: 'Riesgo P × I', s: 'escala de 4 niveles' },
+      { id: 'de', x: 550, y: 205, t: 'Comité', s: '¿hallazgo u observación?' },
+      { id: 'ha', x: 330, y: 205, t: 'Registro', s: 'H-01 a H-09' },
+      { id: 'ac', x: 110, y: 205, t: 'Acción y cierre', s: 'AC-01 a AC-09' }
+    ];
+    var FLECHAS = [
+      { id: 'co', d: 'M195 60 H245' }, { id: 'cr', d: 'M415 60 H465' }, { id: 'im', d: 'M635 60 H695' },
+      { id: 'ri', d: 'M780 86 V179' }, { id: 'de', d: 'M695 205 H635' }, { id: 'ha', d: 'M465 205 H415' }, { id: 'ac', d: 'M245 205 H195' }
+    ];
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    FLECHAS.forEach(function (f) { gF.appendChild(s('path', { class: 'flecha ida', 'data-f': f.id, d: f.d })); });
+    var vuelta = s('path', { class: 'flecha vuelta', 'data-f': 'vuelta', d: 'M110 179 V86' });
+    gF.appendChild(vuelta);
+    var rotV = s('text', { x: 122, y: 137, class: 'rotulo' }); rotV.textContent = 'reauditoría: misma evidencia'; gF.appendChild(rotV);
+    var rot1 = s('text', { x: 330, y: 137, class: 'rotulo' }); rot1.textContent = 'cuatro elementos obligatorios + causa'; gF.appendChild(rot1);
+    var rot2 = s('text', { x: 20, y: 262, class: 'rotulo' }); rot2.textContent = 'Comité de hallazgos del 21/06/2027 · registro y plan de acción del 23/06/2027'; gF.appendChild(rot2);
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - 85, y: n.y - 26, width: 170, height: 52, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+    function chip(clase, texto) { return '<span class="chip ' + clase + '">' + texto + '</span>'; }
+
+    var PASOS = [
+      { titulo: 'La evidencia: tres fuentes que otro puede repetir', nodo: 'ev', txt: 'EV', color: 'var(--acento)',
+        html: '<p>H-01 se apoya en tres evidencias de tipos distintos: una <strong>prueba reproducible</strong> (<code>concurrencia.sh</code> → <code>concurrencia-in01d1.csv</code>, semana 14), un <strong>artefacto</strong> (el acta de inspección IN-01, defecto IN-01-D1, semana 2) y una <strong>afirmación</strong> de quien participó («nunca probamos dos cajas a la vez», entrevista de ingeniería, pregunta 2).</p><p>' + chip('acento', 'Clase C') + ' puede bastar un tipo de evidencia, pero el Equipo Faro busca ambos (artefacto y afirmación) cuando la práctica es candidata a hallazgo.</p>' },
+      { titulo: 'La condición: hechos y cifras', nodo: 'co', txt: 'CO', color: 'var(--acento)',
+        html: '<p>«Con stock 5 y 8 ventas simultáneas de 1 unidad, se registran las 8 y el stock queda en 4 (5 de 5 rondas).»</p><p>No dice «el sistema es inestable» ni «Carla programó mal»: dice <strong>qué pasó</strong> y <strong>cuántas veces</strong>. Cada ronda deja 7 unidades sin descontar: las 8 transacciones leyeron el mismo stock (actualización perdida).</p>' },
+      { titulo: 'El criterio: contra qué se compara', nodo: 'cr', txt: 'CR', color: 'var(--acento)',
+        html: '<p>ISO/IEC 25010:2023, adecuación funcional · <strong>corrección funcional</strong>; la decisión DA-03 de SW1; CMMI <strong>TS SP 3.1</strong> (implementar el diseño) y la meta <strong>MC-10</strong> de la matriz (0 defectos mayores).</p><p>' + chip('aviso', 'Sin criterio no hay hallazgo') + ' un criterio es algo que otra persona puede consultar: una práctica, una subcaracterística, un objetivo del Charter o una meta aprobada por Rosa.</p>' },
+      { titulo: 'Impacto y causa: «¿y qué?» y «¿por qué?»', nodo: 'im', txt: 'IM', color: 'var(--aviso)',
+        html: '<p><strong>Impacto:</strong> ventas de productos inexistentes, inventario que no cuadra con la caja y decisiones de compra con datos falsos (necesidad N-03 de Rosa).</p><p><strong>Causa:</strong> <code>descontarStock</code> lee, compara y escribe el stock sin bloqueo ni control de versión; el escenario de dos cajas no se analizó (RD SP 3.3, LI) ni se probó. La causa orienta la acción; el impacto, la prioridad.</p>' },
+      { titulo: 'El riesgo: probabilidad × impacto', nodo: 'ri', txt: '20', color: 'var(--error)',
+        html: '<p>Probabilidad <strong>4</strong> × impacto <strong>5</strong> = <strong>20</strong> → ' + chipNivel(20) + '.</p><p>Escala escrita <strong>antes</strong> de calificar: crítico ≥ 15 · alto 10–14 · medio 5–9 · bajo ≤ 4. Resultado del comité: 4 críticos (H-01, H-02, H-04, H-05), 1 alto (H-03) y 4 medios (H-06 a H-09). Muévelos tú en la pestaña «Matriz de riesgo».</p>' },
+      { titulo: 'El comité decide: hallazgo u observación', nodo: 'de', txt: '?', color: 'var(--aviso)',
+        html: '<p><strong>Hallazgo</strong> si incumple un criterio con evidencia y tiene impacto en el objetivo del cliente; <strong>observación</strong> si la brecha es menor, no tiene impacto demostrado o la meta es discutible. H-01 cumple las tres condiciones de hallazgo.</p><p>' + chip('aviso', 'Contraste') + ' la cobertura de ramas (60.3 % frente a 70 %) incumple MC-08, pero su riesgo real es el escenario sin prueba, que ya es H-01: quedó como observación <strong>O-01</strong>.</p>' },
+      { titulo: 'El registro: 9 hallazgos y 4 observaciones', nodo: 'ha', txt: 'H', color: 'var(--error)',
+        html: '<p><code>hallazgos.csv</code> tiene 13 columnas: id, tipo, título, condición, criterio, evidencia, causa, impacto, probabilidad, impacto, exposición, nivel y origen. Los nueve hallazgos tienen los cuatro elementos obligatorios: meta MC-14 al 100 % en el registro (🟡 hasta verificarla en el informe).</p><p>La matriz de calidad queda en <strong>7 de 15 metas</strong>. Ojo: MC-13 (79 %) y MC-15 (82 %) se cumplen y aun así H-04 y H-05 son críticos.</p>' },
+      { titulo: 'La acción ataca la causa', nodo: 'ac', txt: 'AC', color: 'var(--ok)',
+        html: '<p><strong>AC-01:</strong> bloquear el producto al descontar stock (bloqueo pesimista o <code>@Version</code> con reintento) y agregar la prueba de concurrencia a la suite. Responsable: el rol de desarrollador backend del Equipo Puente, que Rosa confirma; 2027-07-09; 6 h.</p><p>El plan suma <strong>9 acciones y 28 horas-persona</strong>. El auditor recomienda; no corrige.</p>' },
+      { titulo: 'El criterio de cierre repite la evidencia', nodo: 'ac', txt: '✔', color: 'var(--ok)', vuelta: true,
+        html: '<p>«<code>concurrencia.sh</code> pasa en 5 de 5 rondas: stock final 0 y 3 ventas rechazadas.» Es la <strong>misma</strong> prueba que demostró H-01, con el resultado que exige la regla de negocio.</p><p>' + chip('ok', 'Reauditoría') + ' propuesta para el 30/07/2027, fuera del calendario del proyecto: repetir los scripts y los checklists de las semanas 12 y 13. Así se cierra el ciclo de la flecha punteada.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    var ORDEN_NODOS = NODOS.map(function (n) { return n.id; });
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) {
+          var dest = f.getAttribute('data-f');
+          if (dest === 'vuelta') { f.classList.toggle('activa', !!paso.vuelta); return; }
+          f.classList.toggle('activa', ORDEN_NODOS.indexOf(dest) <= ORDEN_NODOS.indexOf(paso.nodo));
+        });
+        var x = paso.vuelta ? n.x : n.x + 72, y = paso.vuelta ? 132 : n.y - 30;
+        paquete.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        circulo.style.fill = paso.color;
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2a. Constructor de hallazgos
+    // Elementos y escala: proyecto/11-hallazgos/hallazgos.md §1; columnas: docs/plantillas/csv/hallazgos.csv.
+    // =====================================================================
+    var $cForm = document.querySelector('[data-constructor]');
+    var $cBase = document.querySelector('[data-c-base]');
+    var $cChecks = document.querySelector('[data-c-checks]');
+    var $cVer = document.querySelector('[data-c-veredicto]');
+    var $cFicha = document.querySelector('[data-c-ficha]');
+    var $cCsv = document.querySelector('[data-c-csv]');
+    var CAMPOS = ['condicion', 'criterio', 'evidencia', 'impacto', 'causa'];
+    var OBLIG = ['condicion', 'criterio', 'evidencia', 'impacto'];
+    var ETQ = { condicion: 'Condición', criterio: 'Criterio', evidencia: 'Evidencia', impacto: 'Impacto', causa: 'Causa' };
+    var BORRADOR_MALO = { condicion: 'El sistema de ventas es muy inseguro y Carla no revisó bien las anulaciones',
+      criterio: 'Buenas prácticas de programación', evidencia: '', impacto: 'Es grave', causa: 'Las anulaciones no registran motivo', p: 5, i: 5 };
+    ['p', 'i'].forEach(function (k) {
+      var sel = $cForm.querySelector('[data-c="' + k + '"]');
+      sel.appendChild(el('option', { value: '', texto: 'Elige…' }));
+      [1, 2, 3, 4, 5].forEach(function (v) { sel.appendChild(el('option', { value: String(v), texto: String(v) })); });
+    });
+    HALLAZGOS.forEach(function (h) { $cBase.appendChild(el('option', { value: h.id, texto: 'Hallazgo real ' + h.id + ' · ' + h.titulo })); });
+    function campo(k) { return $cForm.querySelector('[data-c="' + k + '"]'); }
+    function leerForm() {
+      var d = {};
+      CAMPOS.concat(['p', 'i']).forEach(function (k) { d[k] = campo(k).value.trim(); });
+      return d;
+    }
+    function escribirForm(d) {
+      CAMPOS.concat(['p', 'i']).forEach(function (k) { campo(k).value = d[k] != null ? String(d[k]) : ''; });
+    }
+    var PERSONAS = /\b(Ana|Bruno|Carla|Diego|Elena)\b/;
+    var CRITERIO_OK = /(CMMI|ISO|NTP|25010|29110|12207|MC-\d|OE-\d|DA-\d|RF-\d|RNF|SP \d|PM\.\d|SI\.\d|SCAMPI|CA-\d)/i;
+    var EVIDENCIA_OK = /(\.(md|csv|sh|ts|java|yml|xml|json|log|pem)\b|\/|entrevista|acta|checklist|API|commit|l[ií]nea)/i;
+    function revisar(d) {
+      var r = [];
+      OBLIG.forEach(function (k) {
+        var ok = d[k].length >= 12;
+        var art = { condicion: 'La condición', criterio: 'El criterio', evidencia: 'La evidencia', impacto: 'El impacto' }[k];
+        r.push({ tipo: ok ? 'ok' : 'falta', txt: ok ? ETQ[k] + ': presente.' : (d[k] ? art + ' es demasiado breve: escribe una oración completa.' : 'Falta ' + art.toLowerCase() + ': es obligatorio.') });
+      });
+      if (d.condicion && !/\d/.test(d.condicion)) r.push({ tipo: 'aviso', txt: 'La condición no tiene cifras. ¿Cuántas veces, cuántas unidades, qué porcentaje?' });
+      if (d.criterio && !CRITERIO_OK.test(d.criterio)) r.push({ tipo: 'aviso', txt: 'El criterio no parece consultable: nombra una práctica CMMI, una norma, un objetivo OE-x o una meta MC-xx.' });
+      if (d.evidencia && !EVIDENCIA_OK.test(d.evidencia)) r.push({ tipo: 'aviso', txt: 'La evidencia no indica dónde comprobarla: agrega un archivo, una línea, un comando o la pregunta de la entrevista.' });
+      ['condicion', 'causa', 'impacto'].forEach(function (k) {
+        if (PERSONAS.test(d[k])) r.push({ tipo: 'aviso', txt: ETQ[k] + ' nombra a un integrante del Equipo Puente. Escribe sobre prácticas y artefactos, no sobre personas.' });
+      });
+      if (d.impacto.length >= 12 && d.impacto.length < 25) r.push({ tipo: 'aviso', txt: 'El impacto es muy breve. Responde «¿y qué?» desde el cliente: su dinero, sus datos o su operación.' });
+      if (d.causa && d.condicion && d.causa.toLowerCase() === d.condicion.toLowerCase()) r.push({ tipo: 'aviso', txt: 'La causa repite la condición: explica por qué ocurre.' });
+      if (!d.causa) r.push({ tipo: 'info', txt: 'Sin causa: es de apoyo, pero sin ella la acción ataca el síntoma.' });
+      if (!d.p || !d.i) r.push({ tipo: 'info', txt: 'Sin probabilidad o impacto: no se puede ubicar en la matriz ni ordenar el plan.' });
+      return r;
+    }
+    function csvCampo(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    function dibujarConstructor() {
+      var d = leerForm();
+      Curso.almacen.guardar('s15-constructor', d);
+      var r = revisar(d);
+      var faltan = r.filter(function (x) { return x.tipo === 'falta'; }).length;
+      var avisos = r.filter(function (x) { return x.tipo === 'aviso'; }).length;
+      var icon = { ok: '✅', falta: '❌', aviso: '⚠️', info: 'ℹ️' };
+      $cChecks.innerHTML = r.map(function (x) { return '<li><span class="ic" aria-hidden="true">' + icon[x.tipo] + '</span><span>' + esc(x.txt) + '</span></li>'; }).join('');
+      var exp = d.p && d.i ? Number(d.p) * Number(d.i) : null;
+      var html;
+      if (faltan) html = '<div class="estado error"><span class="icono">❌</span><div><strong>Incompleto: faltan ' + faltan + ' de los 4 elementos obligatorios.</strong> Así no pasa el comité (meta MC-14).</div></div>';
+      else if (avisos) html = '<div class="estado aviso"><span class="icono">⚠️</span><div><strong>Completo, con ' + avisos + ' advertencia' + (avisos > 1 ? 's' : '') + '.</strong> El jurado preguntará justo por ahí.</div></div>';
+      else html = '<div class="estado ok"><span class="icono">✅</span><div><strong>Listo para el comité de hallazgos.</strong> Los cuatro elementos obligatorios están y se pueden verificar.</div></div>';
+      if (exp) html += '<p style="margin:.6rem 0 0">Riesgo: ' + d.p + ' × ' + d.i + ' = ' + chipNivel(exp) + '</p>';
+      $cVer.innerHTML = html;
+      var filas = CAMPOS.map(function (k) {
+        return '<tr><th scope="row">' + ETQ[k] + '</th>' + (d[k] ? '<td>' + esc(d[k]) + '</td>' : '<td class="vacio">por completar</td>') + '</tr>';
+      });
+      filas.push('<tr><th scope="row">Riesgo</th>' + (exp ? '<td>Probabilidad ' + d.p + ' × impacto ' + d.i + ' = <strong>' + exp + ' (' + nivel(exp).nombre.toLowerCase() + ')</strong></td>' : '<td class="vacio">por completar</td>') + '</tr>');
+      $cFicha.innerHTML = '<tbody>' + filas.join('') + '</tbody>';
+      $cCsv.textContent = ['H-NN', '<tipo>', '<título>', d.condicion, d.criterio, d.evidencia, d.causa, d.impacto, d.p, d.i, exp || '', exp ? nivel(exp).nombre : '', '<origen>'].map(csvCampo).join(',');
+    }
+    $cForm.addEventListener('input', dibujarConstructor);
+    $cForm.addEventListener('change', function (e) { if (e.target !== $cBase) dibujarConstructor(); });
+    $cForm.addEventListener('submit', function (e) { e.preventDefault(); });
+    $cBase.addEventListener('change', function () {
+      var v = $cBase.value;
+      if (v === 'mal') escribirForm(BORRADOR_MALO);
+      else if (v) escribirForm(porId(v));
+      else escribirForm({});
+      dibujarConstructor();
+    });
+    document.querySelector('[data-accion="borrar-constructor"]').addEventListener('click', function () {
+      escribirForm({}); $cBase.value = ''; dibujarConstructor();
+    });
+    document.querySelector('[data-accion="copiar-csv"]').addEventListener('click', function () {
+      var $msg = document.querySelector('[data-c-copiado]');
+      var texto = $cCsv.textContent;
+      function seleccionar() {
+        try { var rango = document.createRange(); rango.selectNodeContents($cCsv); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rango); } catch (e) { /* sin selección */ }
+        $msg.textContent = 'Texto seleccionado: cópialo con Ctrl+C (o Cmd+C).';
+      }
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(texto).then(function () { $msg.textContent = 'Fila copiada al portapapeles.'; }, seleccionar);
+        } else seleccionar();
+      } catch (e) { seleccionar(); }
+    });
+    escribirForm(Curso.almacen.leer('s15-constructor', {}));
+    dibujarConstructor();
+
+    // =====================================================================
+    // 2b. Matriz de riesgo interactiva
+    // Posiciones iniciales: probabilidad e impacto de hallazgos.csv; esfuerzo: plan-accion.csv (rama semana-15).
+    // =====================================================================
+    var $matriz = document.querySelector('[data-matriz]');
+    var $plan = document.querySelector('[data-plan]');
+    var $cambios = document.querySelector('[data-cambios]');
+    var $mAnuncio = document.querySelector('[data-m-anuncio]');
+    function posIniciales() { var o = {}; HALLAZGOS.forEach(function (h) { o[h.id] = { p: h.p, i: h.i }; }); return o; }
+    var pos = Curso.almacen.leer('s15-matriz', null) || posIniciales();
+    HALLAZGOS.forEach(function (h) { if (!pos[h.id]) pos[h.id] = { p: h.p, i: h.i }; });
+    var seleccionado = null, arrastrado = null;
+    var celdas = {};
+    for (var fi = 5; fi >= 1; fi--) {
+      $matriz.appendChild(el('div', { class: 'eje', texto: 'I' + fi, 'aria-hidden': 'true' }));
+      for (var pj = 1; pj <= 5; pj++) {
+        (function (p, i) {
+          var exp = p * i;
+          var c = el('div', { class: 'celda ' + nivel(exp).id, role: 'group', tabindex: '-1', 'data-p': String(p), 'data-i': String(i),
+            'aria-label': 'Probabilidad ' + p + ', impacto ' + i + ', exposición ' + exp + ', ' + nivel(exp).nombre });
+          c.appendChild(el('span', { class: 'exp', texto: String(exp), 'aria-hidden': 'true' }));
+          c.addEventListener('click', function (e) {
+            if (e.target.closest('.ficha-h')) return;
+            if (seleccionado) mover(seleccionado, p, i, true);
+          });
+          c.addEventListener('keydown', function (e) {
+            if ((e.key === 'Enter' || e.key === ' ') && seleccionado) { e.preventDefault(); mover(seleccionado, p, i, true); }
+          });
+          c.addEventListener('dragover', function (e) { e.preventDefault(); c.classList.add('destino'); });
+          c.addEventListener('dragleave', function () { c.classList.remove('destino'); });
+          c.addEventListener('drop', function (e) {
+            e.preventDefault(); c.classList.remove('destino');
+            var id = arrastrado; try { id = e.dataTransfer.getData('text/plain') || arrastrado; } catch (err) { /* usa arrastrado */ }
+            if (id) mover(id, p, i, true);
+          });
+          celdas[p + '-' + i] = c;
+          $matriz.appendChild(c);
+        })(pj, fi);
+      }
+    }
+    function ordenPlan(posiciones) {
+      return HALLAZGOS.slice().sort(function (a, b) {
+        var ea = posiciones[a.id].p * posiciones[a.id].i, eb = posiciones[b.id].p * posiciones[b.id].i;
+        if (eb !== ea) return eb - ea;
+        if (a.h !== b.h) return a.h - b.h;
+        return a.id < b.id ? -1 : 1;
+      });
+    }
+    var ORDEN_COMITE = ordenPlan(posIniciales()).map(function (h) { return h.id; });
+    function mover(id, p, i, anunciar) {
+      p = Math.max(1, Math.min(5, p)); i = Math.max(1, Math.min(5, i));
+      var antes = pos[id];
+      pos[id] = { p: p, i: i };
+      Curso.almacen.guardar('s15-matriz', pos);
+      seleccionado = null;
+      dibujarMatriz();
+      var f = $matriz.querySelector('[data-h="' + id + '"]');
+      if (f) f.focus();
+      if (anunciar && (antes.p !== p || antes.i !== i)) {
+        var exp = p * i;
+        $mAnuncio.textContent = id + ' movido a probabilidad ' + p + ', impacto ' + i + ': exposición ' + exp + ', ' + nivel(exp).nombre + '. Ahora es el número ' + (ordenPlan(pos).map(function (h) { return h.id; }).indexOf(id) + 1) + ' del plan.';
+      }
+    }
+    function dibujarMatriz() {
+      Object.keys(celdas).forEach(function (k) { Array.prototype.slice.call(celdas[k].querySelectorAll('.ficha-h')).forEach(function (n) { n.remove(); }); });
+      HALLAZGOS.forEach(function (h) {
+        var q = pos[h.id];
+        var movido = q.p !== h.p || q.i !== h.i;
+        var b = el('button', { type: 'button', class: 'ficha-h ' + h.tipo.toLowerCase() + (movido ? ' movido' : ''), draggable: 'true', 'data-h': h.id,
+          'aria-pressed': seleccionado === h.id ? 'true' : 'false',
+          'aria-label': h.id + ', ' + h.tipo.toLowerCase() + ': ' + h.titulo + '. Probabilidad ' + q.p + ', impacto ' + q.i + '. Flechas para mover; Enter para seleccionar.',
+          title: h.id + ' · ' + h.titulo, texto: h.id });
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          seleccionado = seleccionado === h.id ? null : h.id;
+          dibujarMatriz();
+          var f = $matriz.querySelector('[data-h="' + h.id + '"]'); if (f) f.focus();
+          $mAnuncio.textContent = seleccionado ? h.id + ' seleccionado: toca la celda de destino.' : '';
+        });
+        b.addEventListener('keydown', function (e) {
+          var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+          if (!d) return;
+          e.preventDefault();
+          mover(h.id, pos[h.id].p + d[0], pos[h.id].i + d[1], true);
+        });
+        b.addEventListener('dragstart', function (e) { arrastrado = h.id; try { e.dataTransfer.setData('text/plain', h.id); e.dataTransfer.effectAllowed = 'move'; } catch (err) { /* sin datos */ } });
+        b.addEventListener('dragend', function () { arrastrado = null; });
+        var c = celdas[q.p + '-' + q.i];
+        c.insertBefore(b, c.querySelector('.exp'));
+      });
+      Object.keys(celdas).forEach(function (k) { celdas[k].setAttribute('tabindex', seleccionado ? '0' : '-1'); });
+      // Plan de acción ordenado
+      var orden = ordenPlan(pos);
+      $plan.innerHTML = '';
+      orden.forEach(function (h, k) {
+        var q = pos[h.id], exp = q.p * q.i;
+        var antes = ORDEN_COMITE.indexOf(h.id), delta = antes - k;
+        var dTxt = delta > 0 ? '▲' + delta : (delta < 0 ? '▼' + (-delta) : '=');
+        $plan.appendChild(el('li', {}, [
+          el('span', { class: 'n', texto: String(k + 1) }),
+          el('span', { html: '<strong>' + h.ac + '</strong> (' + h.id + ', ' + h.h + ' h) ' + chipNivel(exp) }),
+          el('span', { class: 'delta' + (delta > 0 ? ' sube' : (delta < 0 ? ' baja' : '')), texto: dTxt, title: 'Cambio de posición respecto del orden con la decisión del comité',
+            'aria-label': delta > 0 ? 'sube ' + delta : (delta < 0 ? 'baja ' + (-delta) : 'sin cambio') })
+        ]));
+      });
+      // Cambios
+      var cambios = HALLAZGOS.filter(function (h) { return pos[h.id].p !== h.p || pos[h.id].i !== h.i; });
+      var criticos = HALLAZGOS.filter(function (h) { return pos[h.id].p * pos[h.id].i >= 15; }).length;
+      if (!cambios.length) {
+        $cambios.innerHTML = '<p>Ninguno: es la decisión del comité del 21/06/2027 (4 críticos, 1 alto, 4 medios). Prueba a subir H-03 a probabilidad 4: ¿qué evidencia nueva lo justificaría?</p>';
+      } else {
+        $cambios.innerHTML = '<ul>' + cambios.map(function (h) {
+          var q = pos[h.id], e0 = h.p * h.i, e1 = q.p * q.i;
+          var cambioNivel = nivel(e0).id !== nivel(e1).id;
+          return '<li><strong>' + h.id + '</strong>: ' + h.p + ' × ' + h.i + ' = ' + e0 + ' (' + nivel(e0).nombre.toLowerCase() + ') → ' + q.p + ' × ' + q.i + ' = ' + e1 + ' (' + nivel(e1).nombre.toLowerCase() + ')' + (cambioNivel ? ' · <em>cambia de nivel</em>' : '') + '</li>';
+        }).join('') + '</ul><p>Críticos ahora: <strong>' + criticos + '</strong> (comité: 4).</p>' +
+          '<div class="estado aviso"><span class="icono">⚖️</span><div><strong>Justifica cada cambio con evidencia.</strong> Mover un hallazgo porque «suena grave» o para suavizar el informe es sesgo del auditor (riesgo RA-03 del plan). Si cambias un número, escribe la razón en el registro.</div></div>';
+      }
+    }
+    document.querySelector('[data-accion="restaurar-matriz"]').addEventListener('click', function () {
+      pos = posIniciales(); seleccionado = null; Curso.almacen.borrar('s15-matriz'); dibujarMatriz();
+      $mAnuncio.textContent = 'Matriz restaurada a la decisión del comité.';
+    });
+    dibujarMatriz();
+
+    // =====================================================================
+    // 2c. Caso práctico de hallazgos
+    // Evidencias (ramas semana-15 de SW2 y semana-16 de SW1):
+    //  S1: sistema-auditado/sales-frontend/src/app/core/auth/auth-service.ts; 10-producto/checklist-producto.md PR-18; frontend/resumen-frontend.csv.
+    //  S2: sistema-auditado/.../VentaServiceImpl.java líneas 124 y 147; logback-spring.xml; 01-procesos/aseguramiento/acta-inspeccion-01.md (IN-01-D5).
+    //  S3: 05-codigo/medicion-despues/clases.csv; 05-codigo/deuda-tecnica.md (DT-03, DT-04); 11-hallazgos/observaciones.csv (O-02).
+    //  S4: SW1 proyecto/04-charter/riesgos.csv; 09-auditoria/checklist-gestion.md (PMC SP 1.3, PM-09); observaciones.csv (O-03).
+    //  S5: SW1 proyecto/08-pruebas/registro-defectos.csv, reporte-ejecucion.md, 09-entrega/manual-usuario.md; checklist-ingenieria.md (VAL SP 2.2, SI-09).
+    //  S6 (no detectado): SW1 02-requerimientos/matriz-requerimientos.csv (RF-11 a RF-13), 08-pruebas/casos-prueba.csv (CP-15, CP-17, CP-18);
+    //      sistema-auditado/ sin entidad de cliente; ProductoController.stockBajo y application.yml (umbral global 10); checklist-ingenieria.md VAL SP 1.1 y 2.1.
+    //  S7 (no detectado): SW1 05-scrum/sprint-01/retrospectiva.md, sprint-02/eventos.md, reporte-avance-u2.md, 06-openup/lista-elementos-trabajo.csv;
+    //      checklist-gestion.md (PMC SP 2.2 y 2.3, PM-08, HP-G4) y resumen-gestion-cmmi.csv. Los checklists del caso NO se corrigen: es un ejercicio.
+    // Solución modelo: la de la guía de la semana 15 (razonamiento con la regla del comité de hallazgos.md §1).
+    // =====================================================================
+    var SITUACIONES = [
+      { id: 'S1', titulo: 'El token en sessionStorage',
+        hechos: ['El frontend guarda el accessToken y el refreshToken (8 h) en <code>sessionStorage</code> (<code>auth-service.ts</code>).',
+          'El comentario del código documenta la decisión: cualquier JavaScript de la página puede leerlo, igual que <code>localStorage</code>, pero se borra al cerrar la pestaña; lo más seguro sería una cookie HttpOnly, que exige cambios en el backend.',
+          'Checklist del producto: <strong>PR-18 ✅</strong> «el token no persiste en disco», con la nota «XSS sigue siendo el riesgo». <code>npm audit</code>: 0 avisos.'],
+        modelo: { decision: 'sin', alt: ['observacion'], p: 1, i: 4,
+          condicion: 'Los tokens de sesión se guardan en sessionStorage, legible por cualquier script de la página',
+          criterio: 'ISO/IEC 25010:2023 seguridad, confidencialidad; criterio PR-18 del checklist del producto (se cumple)',
+          evidencia: 'auth-service.ts (constante ALMACEN y comentario de la decisión); checklist-producto.md PR-18; npm audit con 0 avisos',
+          impacto: 'Si existiera un XSS, se podría robar la sesión de un cajero por hasta 8 horas',
+          causa: 'Decisión de diseño: la cookie HttpOnly exigiría cambios en el backend',
+          accion: 'Ninguna en el plan. Se declara como riesgo residual en las limitaciones del informe.',
+          porque: 'No se incumple ningún criterio y la decisión está documentada con sus alternativas. El impacto sería alto, pero con la evidencia disponible la probabilidad es baja: no se encontró ninguna vía de XSS. Afirmar más sería opinión, no auditoría.',
+          defensa: 'Observación es defendible si encuentras una vía concreta de XSS o la ausencia verificada de una política de seguridad de contenido: P sube a 2 o 3 y la exposición a 8–12. Hallazgo no lo es: no hay criterio incumplido.' } },
+      { id: 'S2', titulo: 'El log INFO con el vendedor (IN-01-D5)',
+        hechos: ['<code>VentaServiceImpl.crear</code>, línea 124, escribe en el log INFO el id de la venta, el <strong>vendedor</strong>, las líneas y el total.',
+          'La inspección IN-01 lo registró como <strong>IN-01-D5</strong> (ítem CA-12, datos personales en logs), severidad trivial: «útil para auditoría; se acepta si los logs están protegidos».',
+          'En desarrollo el log va a <code>logs/sales.log</code> con rotación diaria; en producción, a la consola en JSON. <code>anular</code>, línea 147, escribe id, líneas y total, pero <strong>no</strong> quién anuló.'],
+        modelo: { decision: 'sin', alt: ['observacion'], p: 2, i: 1,
+          condicion: 'El log INFO de cada venta incluye el usuario vendedor; el de cada anulación no incluye a nadie',
+          criterio: 'Ítem CA-12 del checklist de aseguramiento; ISO/IEC 25010:2023 seguridad, confidencialidad y responsabilidad',
+          evidencia: 'VentaServiceImpl.java líneas 124 y 147; logback-spring.xml; acta-inspeccion-01.md (IN-01-D5)',
+          impacto: 'Mínimo: el vendedor es un usuario interno y registrar quién hizo qué es lo que pide la responsabilidad',
+          causa: 'Los logs se escribieron para depurar, sin una política de qué se registra en cada operación',
+          accion: 'Ninguna propia. La línea 147 se agrega como evidencia de H-03: crear registra al vendedor y anular no registra a nadie.',
+          porque: 'No hay un dato sensible del cliente en el log y la severidad ya se decidió con criterio en la inspección. Lo valioso es la asimetría entre crear y anular, que refuerza H-03 en lugar de abrir un hallazgo nuevo.',
+          defensa: 'Observación es defendible: «la condición de aceptación de IN-01-D5 (logs protegidos) nunca se verificó», si propones cómo verificarla. Un hallazgo de confidencialidad por registrar a un usuario interno no es defendible.' } },
+      { id: 'S3', titulo: 'Cinco clases con CBO > 20',
+        hechos: ['Meta <strong>MC-06</strong> de la matriz aprobada por Rosa: a lo más 2 clases con CBO > 20.',
+          'Medición «después» (semana 8): <strong>5</strong> clases: VentaServiceImpl 27, VentaController 26, ProductoController 25, AuthServiceImpl 24, ProductoServiceImpl 21.',
+          'Deuda técnica: DT-03 (VentaServiceImpl, prioridad alta, abierta) y DT-04 (los dos controladores: parte del CBO son anotaciones de Spring; aceptada). Ninguna prueba falla.'],
+        modelo: { decision: 'observacion', alt: ['hallazgo'], p: 3, i: 2,
+          condicion: '5 clases con CBO > 20 (máximo 27, VentaServiceImpl) frente a la meta de 2',
+          criterio: 'Meta MC-06 de la matriz de calidad; ISO/IEC 25010:2023 mantenibilidad, modularidad',
+          evidencia: 'medicion-despues/clases.csv (medir.sh, semana 8); deuda-tecnica.csv DT-03 y DT-04',
+          impacto: 'Cada cambio en la venta toca una clase con 27 dependencias: más costo y riesgo de cambio; sin fallos observados',
+          causa: 'Controladores y servicios que dependen de Spring y orquestan varios repositorios',
+          accion: 'Opcional: pagar DT-03 (ya registrada). Cierre: medir.sh muestra a lo más 2 clases con CBO > 20.',
+          porque: 'Es O-02. La meta no se cumple y se informa (MC-06 ❌), pero dos clases son falsos positivos parciales aceptados, no hay impacto demostrado para Rosa y la meta es discutible para controladores de Spring.',
+          defensa: 'Hallazgo menor (medio, 6) es defendible: la meta la aprobó Rosa y la regla de la Unidad I es informar, no mover la meta; la guía de la semana 10 razonó así con CH-07. Lo que no vale es omitirlo del informe.' } },
+      { id: 'S4', titulo: 'El registro de riesgos sin historial',
+        hechos: ['El registro de riesgos de SW1 tiene 8 riesgos (R-01 a R-08), todos <strong>Cerrado</strong>, con una sola columna de estado final.',
+          'No hay revisiones con fecha. Checklist de gestión: PMC SP 1.3 <strong>LI</strong>; criterio PM-09 de la 29110 <strong>Parcial</strong>.',
+          'Ningún riesgo ocurrió sin respuesta.'],
+        modelo: { decision: 'observacion', alt: ['hallazgo'], p: 3, i: 2,
+          condicion: 'Los 8 riesgos solo tienen su estado final; no hay revisiones con fecha durante el proyecto',
+          criterio: 'CMMI PMC SP 1.3 (monitorear los riesgos); ISO/IEC 29110 PM.3 (criterio PM-09)',
+          evidencia: 'SW1 04-charter/riesgos.csv; checklist-gestion.md (PMC SP 1.3 LI); checklist-gestion-29110.csv PM-09',
+          impacto: 'No se puede demostrar que los riesgos se vigilaron mientras el proyecto avanzaba',
+          causa: 'El registro se usa como formulario de inicio y de cierre; el seguimiento se confía a la memoria',
+          accion: 'Sugerida: una fila por revisión con fecha en cada Sprint Review. Cierre: al menos una revisión fechada por Sprint.',
+          porque: 'Es O-03. La práctica existe (riesgos identificados, con respuesta y cierre razonado: LI); la brecha es de registro y ningún riesgo ocurrió sin respuesta.',
+          defensa: 'Fusionarla como evidencia de H-08 es defendible y hasta mejor: comparte la causa («se confía en la memoria»). Un hallazgo crítico no lo es.' } },
+      { id: 'S5', titulo: 'DF-03, aceptado por Rosa',
+        hechos: ['Prueba exploratoria del 21/06/2027: la lista de alertas de stock mínimo (RF-13, <em>Should</em>) no se actualiza hasta recargar la página.',
+          'Severidad <strong>Baja</strong>, causa registrada. Rosa lo <strong>aceptó el 24/06</strong> y quedó en el manual de usuario («recárgala con F5»).',
+          'Checklist de ingeniería: DF-03 es evidencia de VAL SP 2.2 y del criterio SI-09 de la 29110 («los defectos se registran y se corrigen hasta su cierre»: Sí).'],
+        modelo: { decision: 'sin', alt: ['observacion'], p: 4, i: 1,
+          condicion: 'La lista de alertas de stock mínimo no se actualiza hasta recargar la pantalla (DF-03)',
+          criterio: 'RF-13 de SW1; ISO/IEC 29110 SI.5 (criterio SI-09, se cumple); CMMI VAL SP 2.2',
+          evidencia: 'SW1 08-pruebas/registro-defectos.csv; reporte-ejecucion.md; 09-entrega/manual-usuario.md',
+          impacto: 'Una alerta puede verse tarde si la pantalla queda abierta; aparece al recargar y no se pierde ningún dato',
+          causa: 'La lista se lee solo al abrir la pantalla',
+          accion: 'Ninguna. Riesgo aceptado de forma informada por la patrocinadora.',
+          porque: 'Ocurre siempre que la pantalla queda abierta (P 4), pero el daño es mínimo (I 1). El defecto está registrado con causa y severidad, y lo aceptó quien tiene autoridad, por escrito. Aceptar es una respuesta legítima al riesgo; el auditor verifica que la aceptación sea informada, no la revoca.',
+          defensa: 'Observación solo si demuestras que la aceptación no fue informada (por ejemplo, que el manual no lo menciona). Aquí sí lo menciona.' } },
+      { id: 'S6', titulo: 'No detectado: requerimientos aprobados y probados que el sistema no tiene',
+        hechos: ['Matriz de requerimientos de SW1 (semana-16): RF-11 (clientes), RF-12 (ventas por cliente) y RF-13 (stock mínimo <strong>por producto</strong>) en estado <strong>Aprobado</strong>.',
+          'Casos de prueba: CP-15 (RF-11), CP-17 (RF-12) y CP-18 (RF-13) en <strong>Pasó</strong>.',
+          'En <code>sistema-auditado/</code> no hay entidad, repositorio ni controlador de clientes; <code>Producto</code> no tiene stock mínimo. Solo existe <code>GET /api/v1/productos/stock-bajo?umbral=</code> con un umbral global (10).',
+          'El checklist de ingeniería da VAL SP 1.1 y SP 2.1 como <strong>FI</strong> citando CP-15 (y CP-19).'],
+        modelo: { decision: 'hallazgo', alt: [], p: 5, i: 4,
+          condicion: '3 requerimientos aprobados (RF-11, RF-12, RF-13) tienen su caso en «Pasó» (CP-15, CP-17, CP-18), pero el sistema no tiene clientes y el stock mínimo no es por producto: solo un umbral global de 10',
+          criterio: 'CMMI VAL SP 1.1 y SP 2.1; CMMI REQM SP 1.4 (trazabilidad bidireccional); ISO/IEC 25010:2023 adecuación funcional, completitud funcional',
+          evidencia: 'SW1 matriz-requerimientos.md y casos-prueba.csv (semana-16); búsqueda de «cliente» en sales-backend; ProductoController.stockBajo y application.yml',
+          impacto: 'Rosa aceptó funciones que no tiene (clientes y alertas por producto) y los registros de prueba dejan de ser confiables',
+          causa: 'La traza termina en el caso de prueba y no llega al código; los resultados se registraron sin evidencia de ejecución',
+          accion: 'Implementar RF-11 a RF-13 o retirarlos de la línea base con una solicitud de cambio, y volver a ejecutar CP-15, CP-17 y CP-18 con evidencia. Cierre: cada RF aprobado se traza a una clase o endpoint y su caso tiene evidencia de ejecución.',
+          porque: 'Hay criterio, evidencia que cualquiera repite con un grep e impacto para Rosa: es un hallazgo crítico (H-10 propuesto) que el Equipo Faro no detectó. Además, VAL SP 1.1 y SP 2.1 no pueden quedar FI con CP-15 como evidencia: el auditor no contrastó con el producto la evidencia que citó.',
+          defensa: 'P 5 × I 3 = 15 también es defendible (sigue crítico). Llamarlo observación o sin acción no es defendible.' } },
+      { id: 'S7', titulo: 'No detectado: acciones correctivas que sí tienen responsable y cierre',
+        hechos: ['Checklist de gestión: PMC SP 2.2 <strong>LI</strong>, PMC SP 2.3 <strong>PI</strong>, PM-08 <strong>Parcial</strong>, HP-G4 «sin responsable ni fecha». De ahí sale H-08 (3 × 2 = 6).',
+          'Retrospectiva del Sprint 1 de SW1: AM-01 a AM-03, <strong>cada una con responsable</strong> y «cómo se verificará».',
+          'Eventos del Sprint 2: las tres cerradas con ✅ y su evidencia; AM-04 abierta con responsable y cerrada después con WI-14 (Terminado).',
+          'Entrevista de gestión, pregunta 4: «lo comentábamos en la siguiente retrospectiva»; el auditor anotó «no hay registro».'],
+        modelo: { decision: 'observacion', alt: ['sin'], p: 2, i: 2,
+          condicion: 'Las acciones de mejora tienen responsable y cierre registrado (AM-01 a AM-04), pero sin fecha de compromiso ni un registro único',
+          criterio: 'CMMI PMC SP 2.2 y SP 2.3; ISO/IEC 29110 PM.3 (criterio PM-08)',
+          evidencia: 'SW1 05-scrum/sprint-01/retrospectiva.md, sprint-02/eventos.md, reporte-avance-u2.md y 06-openup/lista-elementos-trabajo.csv',
+          impacto: 'Bajo: el seguimiento existe, pero repartido en tres documentos cuesta comprobarlo',
+          causa: 'Las acciones se registran en cada evento de Scrum y no en una lista propia',
+          accion: 'Opcional: un registro único de acciones con fecha de compromiso (lo que pedía AC-08, ahora como mejora).',
+          porque: 'PMC SP 2.3 pasa de PI a LI: PMC queda en 6 FI · 4 LI · 0 PI (100 %, satisfecha con debilidades) y el total de gestión en 39 de 48 (81 %); MC-13 sigue ✅. Si además PM-08 pasa a Sí, la 29110 PM sube a 10 de 12 (83 %) y MC-03 se cumpliría (8 de 15 metas). H-08 queda como observación: su condición, tal como está escrita, es falsa.',
+          defensa: 'Sin acción es defendible si consideras que la falta de fecha no es una debilidad para equipos Scrum que revisan en cada retrospectiva. Mantener H-08 como hallazgo no lo es: la evidencia lo contradice.' } }
+    ];
+    var NOMBRE_DEC = { hallazgo: 'hallazgo', observacion: 'observación', sin: 'sin acción' };
+    var $sits = document.querySelector('[data-situaciones]');
+    var $casoP = document.querySelector('[data-caso-puntaje]');
+    function misCaso() { return Curso.almacen.leer('s15-caso', {}); }
+    function guardarCaso(id, cambio) { var r = misCaso(); r[id] = r[id] || {}; Object.keys(cambio).forEach(function (k) { r[id][k] = cambio[k]; }); Curso.almacen.guardar('s15-caso', r); }
+    function resultadoCaso(sit, r) { if (!r || !r.dec) return ''; return r.dec === sit.modelo.decision ? 'acierto' : (sit.modelo.alt.indexOf(r.dec) >= 0 ? 'defendible' : 'fallo'); }
+
+    function dibujarSituaciones(enfocar) {
+      var todas = misCaso();
+      $sits.innerHTML = '';
+      SITUACIONES.forEach(function (sit, k) {
+        var r = todas[sit.id] || {};
+        var res = r.ver ? resultadoCaso(sit, r) : '';
+        var caja = el('article', { class: 'situacion' + (res ? ' ' + res : ''), 'aria-labelledby': 'sit-' + k });
+        caja.appendChild(el('h3', { id: 'sit-' + k, texto: 'Situación ' + (k + 1) + ' · ' + sit.titulo }));
+        caja.appendChild(el('ul', { class: 'hechos', html: sit.hechos.map(function (x) { return '<li>' + x + '</li>'; }).join('') }));
+        var idTa = 'ta-' + sit.id;
+        caja.appendChild(el('label', { for: idTa, class: 'pequeno', texto: 'Tu redacción: condición, criterio, evidencia, impacto, causa y, si aplica, acción con criterio de cierre' }));
+        var ta = el('textarea', { id: idTa, rows: '4' });
+        ta.value = r.texto || '';
+        ta.addEventListener('input', function () { guardarCaso(sit.id, { texto: ta.value }); });
+        caja.appendChild(ta);
+        var fila = el('div', { class: 'fila-calc' });
+        var exp = r.p && r.i ? r.p * r.i : null;
+        ['p', 'i'].forEach(function (eje) {
+          var idS = 'sel-' + sit.id + '-' + eje;
+          var sel = el('select', { id: idS });
+          sel.appendChild(el('option', { value: '', texto: '—' }));
+          [1, 2, 3, 4, 5].forEach(function (v) { var o = el('option', { value: String(v), texto: String(v) }); if (r[eje] === v) o.selected = true; sel.appendChild(o); });
+          sel.addEventListener('change', function () { var c = {}; c[eje] = sel.value ? Number(sel.value) : null; guardarCaso(sit.id, c); dibujarSituaciones(idS); });
+          fila.appendChild(el('label', { for: idS, texto: eje === 'p' ? 'Probabilidad' : 'Impacto' }));
+          fila.appendChild(sel);
+        });
+        fila.appendChild(el('span', { html: exp ? '= ' + chipNivel(exp) : '<span class="pequeno">elige P e I para calcular</span>' }));
+        caja.appendChild(fila);
+        var grupo = el('div', { class: 'botones-decision', role: 'group', 'aria-label': 'Decisión para la situación ' + (k + 1) });
+        [['hallazgo', '🔴 Hallazgo'], ['observacion', '🟡 Observación'], ['sin', '⚪ Sin acción']].forEach(function (op) {
+          var idB = 'dec-' + sit.id + '-' + op[0];
+          var b = el('button', { type: 'button', id: idB, class: 'boton chico', 'aria-pressed': r.dec === op[0] ? 'true' : 'false', texto: op[1] });
+          b.addEventListener('click', function () { guardarCaso(sit.id, { dec: op[0] }); dibujarSituaciones(idB); });
+          grupo.appendChild(b);
+        });
+        caja.appendChild(grupo);
+        var idVer = 'ver-' + sit.id, idSol = 'sol-' + sit.id;
+        var bVer = el('button', { type: 'button', id: idVer, class: 'boton chico', 'aria-expanded': r.ver ? 'true' : 'false', 'aria-controls': idSol,
+          texto: r.ver ? '🙈 Ocultar la solución modelo' : '👁 Ver la solución modelo del Equipo Faro' });
+        bVer.addEventListener('click', function () { guardarCaso(sit.id, { ver: !r.ver }); dibujarSituaciones(idVer); });
+        caja.appendChild(bVer);
+        if (r.ver) {
+          var m = sit.modelo, mexp = m.p * m.i;
+          var sol = el('div', { class: 'solucion', id: idSol });
+          if (r.dec) {
+            var clase = res === 'acierto' ? 'ok' : (res === 'defendible' ? 'aviso' : 'error');
+            var icono = res === 'acierto' ? '✅' : (res === 'defendible' ? '🤔' : '❌');
+            var cab = res === 'acierto' ? 'Coincides con la solución modelo: ' + NOMBRE_DEC[m.decision] + '.'
+              : (res === 'defendible' ? 'Defendible, aunque el modelo decide ' + NOMBRE_DEC[m.decision] + '.' : 'El modelo decide ' + NOMBRE_DEC[m.decision] + '.');
+            var riesgoTxt = exp ? ' Tu riesgo: ' + r.p + ' × ' + r.i + ' = ' + exp + ' (' + nivel(exp).nombre.toLowerCase() + '); modelo: ' + m.p + ' × ' + m.i + ' = ' + mexp + ' (' + nivel(mexp).nombre.toLowerCase() + ')' +
+              (nivel(exp).id === nivel(mexp).id ? ', mismo nivel.' : '. Revisa la razón de tu probabilidad y tu impacto.') : ' Te faltó calcular P × I.';
+            sol.appendChild(el('div', { class: 'estado ' + clase, html: '<span class="icono">' + icono + '</span><div><strong>' + esc(cab) + '</strong>' + esc(riesgoTxt) + '</div>' }));
+          } else {
+            sol.appendChild(el('p', { class: 'pequeno', texto: 'Todavía no decidiste. Elige hallazgo, observación o sin acción para comparar.' }));
+          }
+          var tabla = '<tbody>' + ['condicion', 'criterio', 'evidencia', 'impacto', 'causa'].map(function (kk) {
+            return '<tr><th scope="row">' + ETQ[kk] + '</th><td>' + esc(m[kk]) + '</td></tr>';
+          }).join('') + '<tr><th scope="row">Riesgo</th><td>' + m.p + ' × ' + m.i + ' = ' + chipNivel(mexp) + '</td></tr>' +
+            '<tr><th scope="row">Decisión</th><td><strong>' + NOMBRE_DEC[m.decision] + '</strong></td></tr>' +
+            '<tr><th scope="row">Acción</th><td>' + esc(m.accion) + '</td></tr></tbody>';
+          sol.appendChild(el('div', { class: 'tabla-marco' }, [el('table', { class: 'ficha', html: tabla })]));
+          sol.appendChild(el('p', { html: '<strong>Por qué:</strong> ' + esc(m.porque) }));
+          sol.appendChild(el('p', { html: '<strong>Cuándo otra respuesta es defendible:</strong> ' + esc(m.defensa) }));
+          caja.appendChild(sol);
+        }
+        $sits.appendChild(caja);
+      });
+      var resp = SITUACIONES.filter(function (sit) { return todas[sit.id] && todas[sit.id].dec; });
+      var ac = resp.filter(function (sit) { return todas[sit.id].dec === sit.modelo.decision; }).length;
+      var df = resp.filter(function (sit) { return sit.modelo.alt.indexOf(todas[sit.id].dec) >= 0; }).length;
+      $casoP.textContent = 'Decidiste ' + resp.length + ' de ' + SITUACIONES.length + ' · Coincidencias con el modelo: ' + ac + (df ? ' · Defendibles: ' + df : '') +
+        (resp.length === SITUACIONES.length ? (ac + df === SITUACIONES.length ? ' · Criterio de auditor calibrado. 🎉' : ' · Recuerda: lo decide el criterio incumplido y el impacto, no lo grave que suene.') : '');
+      if (enfocar) { var f = document.getElementById(enfocar); if (f) f.focus(); }
+    }
+    document.querySelector('[data-accion="borrar-caso"]').addEventListener('click', function () { Curso.almacen.borrar('s15-caso'); dibujarSituaciones(); });
+    dibujarSituaciones();
+
+    // =====================================================================
+    // 2d. Cronómetro por bloques
+    // Guion: propuesta de docs/curso/sesiones/semana-15-evaluacion-unidad-3.md (el caso guía no tiene guion de esta semana).
+    // Cifras: 02-gestion-29110/registro-seguimiento.csv (T-01 a T-15: 375 h plan, 405 h real), checklists de S12 a S14, 11-hallazgos/.
+    // =====================================================================
+    var BLOQUES = [
+      { ini: 0, fin: 2, quien: 'Fernanda', dice: 'Método y estado: SCAMPI clase C; alcance MC-13, MC-15, 29110 y 25010; 15 de 16 tareas, 375 h planificadas y 405 reales (+8.0 %).', muestra: 'Plan de auditoría §1 y registro de seguimiento' },
+      { ini: 2, fin: 4, quien: 'Helena', dice: 'Gestión: 48 prácticas, 79 % FI o LI, pero PPQA en 0 %: de ahí sale H-04.', muestra: 'Checklist de gestión §1' },
+      { ini: 4, fin: 6, quien: 'Gabriel', dice: 'Ingeniería: 40 prácticas, 82 %, pero VER SG 2 sin implementar y 0 pull requests: H-05.', muestra: 'Checklist de ingeniería §1' },
+      { ini: 6, fin: 8, quien: 'Iván', dice: 'Producto: 14 de 20 criterios; IN-01-D1 reproducido en 5 de 5 rondas: H-01.', muestra: 'Checklist del producto §3' },
+      { ini: 8, fin: 11, quien: 'Julia', dice: 'Registro: 9 hallazgos ordenados por P × I (4 críticos, 1 alto, 4 medios) y por qué las 4 observaciones no son hallazgos.', muestra: 'Hallazgos §2 y §3' },
+      { ini: 11, fin: 13, quien: 'Fernanda', dice: 'Plan de acción: 9 acciones, 28 horas-persona, criterios de cierre y reauditoría propuesta.', muestra: 'Plan de acción §1 y §2' },
+      { ini: 13, fin: 15, quien: 'Helena', dice: 'Estado de la matriz (7 de 15) y qué le decimos a Rosa.', muestra: 'Hallazgos §4' },
+      { ini: 15, fin: 25, quien: 'Todos', dice: 'Preguntas del jurado. Responde quien expuso esa parte; el relator anota cada observación literal, sin discutirla.', muestra: 'Borrador de observaciones', preg: true }
+    ];
+    var TOTAL = 25 * 60, TARJETA = 13 * 60, CORTE = 15 * 60;
+    var reloj = { t: 0, corriendo: false, vel: 1, ultimo: 0, id: null, bloque: -1, hitos: {} };
+    var $reloj = document.querySelector('[data-reloj]');
+    var $fase = document.querySelector('[data-fase]');
+    var $linea = document.querySelector('[data-linea]');
+    var $actual = document.querySelector('[data-bloque-actual]');
+    var $lista = document.querySelector('[data-lista-bloques]');
+    var $aviso = document.querySelector('[data-aviso-reloj]');
+    var $anuncio = document.querySelector('[data-anuncio]');
+    var $btnIni = document.querySelector('[data-reloj-accion="iniciar"]');
+    var $vel = document.querySelector('[data-velocidad]');
+    function mmss(seg) { seg = Math.max(0, Math.floor(seg)); return String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0'); }
+    function minTxt(b) { return b.ini + '–' + b.fin + ' min'; }
+    var segs = BLOQUES.map(function (b) {
+      var d = el('div', { class: 'seg' + (b.preg ? ' preg' : '') });
+      d.style.width = ((b.fin - b.ini) / 25 * 100) + '%';
+      $linea.appendChild(d);
+      return d;
+    });
+    var aguja = el('div', { class: 'aguja' });
+    $linea.appendChild(aguja);
+    var itemsLista = BLOQUES.map(function (b) {
+      var btn = el('button', { type: 'button', 'aria-label': 'Saltar al bloque ' + minTxt(b) + ', ' + b.quien },
+        [el('span', { class: 'min', texto: minTxt(b) }), el('span', { texto: b.quien + ' · ' + b.dice.split(':')[0].split('.')[0] })]);
+      btn.addEventListener('click', function () { reloj.t = b.ini * 60; reloj.hitos = {}; marcarHitosPasados(); dibujarReloj(); });
+      $lista.appendChild(el('li', {}, [btn]));
+      return btn;
+    });
+    function indiceBloque(t) { for (var i = 0; i < BLOQUES.length; i++) if (t < BLOQUES[i].fin * 60) return i; return BLOQUES.length - 1; }
+    function marcarHitosPasados() { if (reloj.t >= TARJETA) reloj.hitos.tarjeta = true; if (reloj.t >= CORTE) reloj.hitos.corte = true; $aviso.classList.add('oculto'); }
+    function avisar(texto, clase) { $aviso.className = 'estado ' + clase; $aviso.innerHTML = texto; }
+    function dibujarReloj() {
+      var t = reloj.t, i = indiceBloque(t), b = BLOQUES[i];
+      $reloj.textContent = mmss(t);
+      if (t < CORTE) $fase.textContent = 'Exposición · quedan ' + mmss(CORTE - t);
+      else if (t < TOTAL) $fase.textContent = 'Preguntas · quedan ' + mmss(TOTAL - t);
+      else $fase.textContent = 'Sustentación terminada';
+      segs.forEach(function (sg, j) { sg.classList.toggle('hecho', j < i || t >= TOTAL); sg.classList.toggle('actual', j === i && t < TOTAL); });
+      aguja.style.left = 'calc(' + (t / TOTAL * 100) + '% - 1px)';
+      itemsLista.forEach(function (btn, j) { if (j === i) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current'); btn.classList.toggle('hecho', j < i); });
+      $actual.classList.toggle('preg', !!b.preg);
+      $actual.innerHTML = '<h3>Bloque ' + (i + 1) + ' de ' + BLOQUES.length + ' · ' + esc(minTxt(b)) + '</h3>' +
+        '<p class="pequeno">Quedan <strong>' + mmss(b.fin * 60 - t) + '</strong> en este bloque.</p>' +
+        '<dl><dt>Quién habla</dt><dd><strong>' + esc(b.quien) + '</strong></dd><dt>Qué dice</dt><dd>' + esc(b.dice) + '</dd><dt>Qué muestra</dt><dd>' + esc(b.muestra) + '</dd></dl>';
+      if (i !== reloj.bloque) { reloj.bloque = i; $anuncio.textContent = 'Bloque ' + (i + 1) + ', ' + minTxt(b) + ': habla ' + b.quien + '.'; }
+      if (t >= TARJETA && !reloj.hitos.tarjeta) {
+        reloj.hitos.tarjeta = true;
+        avisar('<span class="icono">🟨</span><div><strong>Minuto 13: tarjeta del docente.</strong> Quedan 2 minutos: cierra con el estado de la matriz y el mensaje para Rosa.</div>', 'aviso');
+      }
+      if (t >= CORTE && !reloj.hitos.corte) {
+        reloj.hitos.corte = true;
+        avisar('<span class="icono">⛔</span><div><strong>Minuto 15: se corta la exposición.</strong> Empiezan los 10 minutos de preguntas. Practícalas en «Preguntas del jurado».</div>', 'error');
+      }
+      if (t >= TOTAL) avisar('<span class="icono">🏁</span><div><strong>Fin de la sustentación (25 min).</strong> El relator ordena las observaciones; corregirlas es parte de tu actividad autónoma.</div>', 'ok');
+    }
+    function detener() { reloj.corriendo = false; if (reloj.id) { clearInterval(reloj.id); reloj.id = null; } $btnIni.textContent = reloj.t > 0 && reloj.t < TOTAL ? '▶ Continuar' : '▶ Iniciar'; }
+    function tic() { var ahora = Date.now(); reloj.t = Math.min(TOTAL, reloj.t + (ahora - reloj.ultimo) / 1000 * reloj.vel); reloj.ultimo = ahora; dibujarReloj(); if (reloj.t >= TOTAL) detener(); }
+    $btnIni.addEventListener('click', function () {
+      if (reloj.corriendo) { detener(); return; }
+      if (reloj.t >= TOTAL) { reloj.t = 0; reloj.hitos = {}; $aviso.classList.add('oculto'); }
+      reloj.corriendo = true; reloj.ultimo = Date.now(); reloj.id = setInterval(tic, 250); $btnIni.textContent = '⏸ Pausar';
+    });
+    document.querySelector('[data-reloj-accion="siguiente"]').addEventListener('click', function () {
+      var i = indiceBloque(reloj.t); reloj.t = Math.min(TOTAL, BLOQUES[i].fin * 60); reloj.ultimo = Date.now(); dibujarReloj(); if (reloj.t >= TOTAL) detener();
+    });
+    document.querySelector('[data-reloj-accion="reiniciar"]').addEventListener('click', function () {
+      detener(); reloj.t = 0; reloj.hitos = {}; $aviso.classList.add('oculto'); dibujarReloj(); $btnIni.textContent = '▶ Iniciar';
+    });
+    $vel.addEventListener('change', function () { reloj.vel = Number($vel.value) || 1; });
+    dibujarReloj();
+
+    // =====================================================================
+    // 2e. Banco de preguntas del jurado
+    // Fuentes: 08-madurez-cmmi/mapeo-cmmi.md; 09-auditoria/plan-auditoria.md, checklist-gestion.md, checklist-ingenieria.md;
+    // 10-producto/checklist-producto.md; 11-hallazgos/hallazgos.md, plan-accion.md (rama semana-15).
+    // =====================================================================
+    var BANCO = [
+      { tema: 'CMMI y SCAMPI', quien: 'Fernanda', p: '¿Qué nivel de madurez tiene el Equipo Puente?',
+        r: 'No lo decimos: la auditoría es SCAMPI clase C y la clase C no admite ratings (la líder no es certificada). Decimos qué áreas impedirían el nivel 2: solo CM queda satisfecha (con debilidades); REQM, PP, PMC, PPQA y MA no.' },
+      { tema: 'CMMI y SCAMPI', quien: 'Helena', p: '¿Por qué REQM está en su checklist de gestión y no en el de ingeniería?',
+        r: 'Porque en CMMI-DEV v1.3 REQM pertenece a Gestión de Proyectos (nivel 2). Ingeniería tiene solo RD, TS, PI, VER y VAL, de nivel 3. En la V3.0, REQM y RD se unen en RDM.' },
+      { tema: 'CMMI y SCAMPI', quien: 'Helena', p: 'Si MC-13 se cumple con 79 %, ¿por qué H-04 es crítico?',
+        r: 'Porque el 79 % es global y PPQA tiene 0 %: 2 prácticas NI y 2 PI. Con la regla de agregación, PPQA queda no satisfecha. El impacto es concreto: H-01 a H-03 llegaron a la aceptación sin que nadie los detectara.' },
+      { tema: 'CMMI y SCAMPI', quien: 'Gabriel', p: '¿Una afirmación de Rosa sirve como evidencia de Solución Técnica?',
+        r: 'No. Una afirmación vale solo si la hace quien participó en la práctica. Para TS entrevistamos a quienes construyeron el sistema (09/06/2027); Rosa sirve para la validación, no para el diseño.' },
+      { tema: 'Hallazgos', quien: 'Julia', p: '¿Qué diferencia hay entre una observación y un hallazgo?',
+        r: 'Hallazgo: incumple un criterio con evidencia y tiene impacto en el objetivo del cliente. Observación: brecha menor, sin impacto demostrado o con una meta discutible. Ejemplo: cobertura de ramas 60.3 % es O-01, porque el escenario sin prueba que sí causa daño ya es H-01.' },
+      { tema: 'Hallazgos', quien: 'Julia', p: '¿Cómo garantizan que todos los hallazgos están completos?',
+        r: 'Cada uno tiene condición, criterio, evidencia e impacto (meta MC-14) más causa y riesgo. En el registro son 9 de 9; MC-14 queda en 🟡 porque se verificará otra vez en el informe final.' },
+      { tema: 'Hallazgos', quien: 'Iván', p: 'H-03 contradice un acta firmada. ¿No es acusar al Equipo Puente?',
+        r: 'Describe la práctica de validación, no a personas: el endpoint de anular recibe solo el id, la interfaz no pide motivo y el acta marca OE-4 ✅. La causa también es de proceso: se validó con el resultado de 2 anulaciones, no con lo que el sistema guarda.' },
+      { tema: 'Hallazgos', quien: 'Iván', p: '¿Por qué el token en sessionStorage no es un hallazgo?',
+        r: 'No se incumple ningún criterio (PR-18 se cumple y la decisión está documentada) y no encontramos una vía de XSS. El riesgo es 1 × 4 = 4 (bajo) y va como riesgo residual en las limitaciones.' },
+      { tema: 'Riesgo', quien: 'Julia', p: '¿Por qué H-01 tiene probabilidad 4 y no 5?',
+        r: 'Requiere dos ventas simultáneas del mismo producto con poco stock: con dos cajas es probable, no seguro. Cuando ocurre, falla siempre (5 de 5 rondas), pero eso mide la reproducibilidad, no la frecuencia en la tienda.' },
+      { tema: 'Riesgo', quien: 'Fernanda', p: 'La escala de riesgo la inventaron ustedes. ¿No es arbitraria?',
+        r: 'Es explícita, se escribió antes de calificar y es la misma para los nueve hallazgos: crítico ≥ 15, alto 10–14, medio 5–9, bajo ≤ 4. Se puede discutir un número, pero no que la escala cambie según el hallazgo.' },
+      { tema: 'Plan de acción', quien: 'Fernanda', p: '¿Quién corrige los hallazgos?',
+        r: 'El Equipo Puente. El auditor recomienda; no corrige. Los responsables son roles propuestos por nosotros que Rosa confirma. Si corrigiéramos, perderíamos la independencia que exigimos en H-04.' },
+      { tema: 'Plan de acción', quien: 'Fernanda', p: '¿Cómo sabrán que H-01 se corrigió?',
+        r: 'Repitiendo concurrencia.sh: en 5 de 5 rondas, 5 ventas registradas, 3 rechazadas y stock final 0. Es el criterio de cierre de AC-01, y la prueba debe quedar en la suite del Equipo Puente.' },
+      { tema: 'Plan de acción', quien: 'Fernanda', p: '¿Por qué AC-05 y AC-08 van primero si no son los de mayor riesgo?',
+        r: 'Los críticos del producto (H-01, H-02) son la prioridad; AC-05 y AC-08 van en paralelo porque cuestan 1 hora cada una y evitan que vuelvan defectos como H-01 (proteger la rama obliga a revisar).' },
+      { tema: 'Plan de acción', quien: 'Fernanda', p: '¿De dónde salen las 28 horas?',
+        r: 'De estimar cada acción (de 1 a 6 h) con la experiencia de la refactorización de la semana 8; se suman desde plan-accion.csv. Es una estimación del auditor que el Equipo Puente puede ajustar.' },
+      { tema: 'Producto', quien: 'Iván', p: 'Las 124 pruebas pasan. ¿Cómo puede haber un defecto crítico?',
+        r: 'Porque ninguna prueba ejecuta ventas simultáneas (IN-01-D2). La prueba de auditoría lanzó 8 ventas con stock 5 y se registraron las 8 en 5 de 5 rondas. Que las pruebas pasen dice que lo probado funciona, no que todo esté probado.' },
+      { tema: 'Producto', quien: 'Iván', p: '¿Por qué no midieron el código del frontend?',
+        r: 'El enunciado de trabajo §3 excluye las métricas de código del frontend. Reunimos evidencia de funcionamiento: 126 pruebas sin fallos, compilación, presupuesto del bundle (353.65 kB), npm audit con 0 avisos, guardas y formato.' }
+    ];
+    var $tema = document.querySelector('[data-filtro-tema]');
+    var $area = document.querySelector('[data-jurado-area]');
+    var $contador = document.querySelector('[data-jurado-contador]');
+    var TEMAS = ['CMMI y SCAMPI', 'Hallazgos', 'Riesgo', 'Plan de acción', 'Producto'];
+    TEMAS.forEach(function (t) { $tema.appendChild(el('option', { value: t, texto: t })); });
+    var hechas = Curso.almacen.leer('s15-jurado', []);
+    function contar() {
+      var pool = BANCO.filter(function (q) { return !$tema.value || q.tema === $tema.value; });
+      var vistas = pool.filter(function (q) { return hechas.indexOf(BANCO.indexOf(q)) >= 0; }).length;
+      $contador.textContent = 'Practicaste ' + vistas + ' de ' + pool.length + ' preguntas' + ($tema.value ? ' del tema ' + $tema.value : '') + '.';
+    }
+    function mostrarPregunta() {
+      var pool = BANCO.map(function (q, i) { return i; }).filter(function (i) { return !$tema.value || BANCO[i].tema === $tema.value; });
+      var nuevas = pool.filter(function (i) { return hechas.indexOf(i) < 0; });
+      var origen = nuevas.length ? nuevas : pool;
+      var i = origen[Math.floor(Math.random() * origen.length)];
+      var q = BANCO[i];
+      if (hechas.indexOf(i) < 0) { hechas.push(i); Curso.almacen.guardar('s15-jurado', hechas); }
+      var resp = el('div', { class: 'respuesta-modelo oculto', id: 'resp-jurado' }, [el('p', { html: '<strong>Respuesta modelo</strong> (responde ' + esc(q.quien) + '): ' + esc(q.r) })]);
+      var btn = el('button', { type: 'button', class: 'boton', 'aria-expanded': 'false', 'aria-controls': 'resp-jurado', texto: '👁 Mostrar respuesta modelo' });
+      btn.addEventListener('click', function () {
+        var abierta = resp.classList.toggle('oculto') === false;
+        btn.setAttribute('aria-expanded', abierta ? 'true' : 'false');
+        btn.textContent = abierta ? '🙈 Ocultar respuesta modelo' : '👁 Mostrar respuesta modelo';
+      });
+      $area.innerHTML = '';
+      $area.appendChild(el('p', {}, [el('span', { class: 'chip acento', texto: q.tema })]));
+      $area.appendChild(el('p', { class: 'pregunta-jurado', texto: '«' + q.p + '»' }));
+      $area.appendChild(el('p', { class: 'pequeno', texto: (nuevas.length ? '' : 'Ya practicaste todas las de este tema; se repite una. ') + 'Responde en voz alta en menos de un minuto y cita un archivo del repositorio.' }));
+      $area.appendChild(el('div', { class: 'controles' }, [btn]));
+      $area.appendChild(resp);
+      contar();
+    }
+    document.querySelector('[data-jurado="otra"]').addEventListener('click', mostrarPregunta);
+    document.querySelector('[data-jurado="reiniciar"]').addEventListener('click', function () {
+      hechas = []; Curso.almacen.borrar('s15-jurado'); contar();
+      $area.innerHTML = '<p class="bajada">Banco reiniciado. Pulsa «Pregunta al azar».</p>';
+    });
+    $tema.addEventListener('change', contar);
+    contar();
+
+    // =====================================================================
+    // 2f. Rúbrica (docs/curso/sesiones/semana-15-evaluacion-unidad-3.md; 20 puntos, propuesta del curso)
+    // =====================================================================
+    var RUBRICA = [
+      { id: 'c1', nombre: '1. Redacción de hallazgos', max: 5, niveles: [
+        [5, 'Excelente', 'Los cuatro elementos obligatorios más causa en todos; condición con cifras; criterio consultable; evidencia repetible; sin personas.'],
+        [4, 'Bueno', 'Falta la causa en alguno o un criterio es vago.'],
+        [2, 'En proceso', 'Algún hallazgo sin evidencia o sin impacto (2–3).'],
+        [1, 'Inicial', 'Opiniones sin criterio (0–1).']] },
+      { id: 'c2', nombre: '2. Impacto y riesgo', max: 4, niveles: [
+        [4, 'Excelente', 'Escala escrita antes; P e I con razones; orden por exposición; impacto en términos del cliente.'],
+        [3, 'Bueno', 'Calificaciones sin razón en algunos hallazgos.'],
+        [2, 'En proceso', 'Riesgo sin escala o con escalas distintas.'],
+        [1, 'Inicial', 'Sin análisis de riesgo (0–1).']] },
+      { id: 'c3', nombre: '3. Clasificación y trazabilidad (incluye el caso práctico)', max: 4, niveles: [
+        [4, 'Excelente', 'Hallazgo, observación o sin acción decididos con la regla; candidatos y metas incumplidas trazados; decisiones del caso práctico defendibles.'],
+        [3, 'Bueno', 'Una decisión sin justificar o una meta sin traza.'],
+        [2, 'En proceso', 'Todo es hallazgo o todo es observación.'],
+        [1, 'Inicial', 'Sin clasificación (0–1).']] },
+      { id: 'c4', nombre: '4. Plan de acción', max: 4, niveles: [
+        [4, 'Excelente', 'Acción a la causa por hallazgo; responsable de rol; fecha y esfuerzo; criterio de cierre verificable; orden justificado.'],
+        [3, 'Bueno', 'Algún criterio de cierre no verificable.'],
+        [2, 'En proceso', 'Acciones genéricas («capacitar», «mejorar»).'],
+        [1, 'Inicial', 'Sin plan (0–1).']] },
+      { id: 'c5', nombre: '5. Exposición y respuestas', max: 3, niveles: [
+        [3, 'Excelente', 'En tiempo; todos exponen mostrando el repositorio; responden «¿cómo lo saben?» con evidencia.'],
+        [2, 'Bueno', 'Se pasan del tiempo o un integrante no expone.'],
+        [1, 'En proceso', 'Leen diapositivas o dan una cifra sin fuente.'],
+        [0, 'Inicial', 'No exponen.']] }
+    ];
+    var $form = document.querySelector('[data-rubrica]');
+    var $total = document.querySelector('[data-total]');
+    var $medidor = document.querySelector('[data-medidor]');
+    var $veredicto = document.querySelector('[data-veredicto]');
+    RUBRICA.forEach(function (c) {
+      var fs = el('fieldset', { class: 'criterio' });
+      fs.appendChild(el('legend', { texto: c.nombre + ' · ' + c.max + ' pts' }));
+      var cont = el('div', { class: 'niveles' });
+      c.niveles.forEach(function (n, j) {
+        var idr = c.id + '-' + j;
+        var input = el('input', { type: 'radio', name: c.id, id: idr, value: String(n[0]) });
+        cont.appendChild(el('label', { for: idr }, [input, el('span', { class: 'pts', texto: n[0] + ' pts' }), el('span', { html: '<strong>' + esc(n[1]) + '.</strong> ' + esc(n[2]) })]));
+      });
+      fs.appendChild(cont);
+      $form.appendChild(fs);
+    });
+    (function restaurar() {
+      var r = Curso.almacen.leer('s15-rubrica', {});
+      Object.keys(r).forEach(function (k) { var inp = document.getElementById(k + '-' + r[k]); if (inp) inp.checked = true; });
+    })();
+    function calcular() {
+      var suma = 0, faltan = [], bajos = [], guardar = {};
+      RUBRICA.forEach(function (c) {
+        var sel = $form.querySelector('input[name="' + c.id + '"]:checked');
+        if (!sel) { faltan.push(c.nombre); return; }
+        guardar[c.id] = sel.id.split('-')[1];
+        var v = Number(sel.value); suma += v;
+        if (v < c.max) bajos.push({ c: c, v: v });
+      });
+      Curso.almacen.guardar('s15-rubrica', guardar);
+      $total.textContent = (faltan.length === RUBRICA.length ? '—' : suma) + ' / 20';
+      $medidor.style.width = (suma / 20 * 100) + '%';
+      $medidor.parentNode.classList.toggle('excede', suma < 13 && faltan.length === 0);
+      if (faltan.length) {
+        $veredicto.innerHTML = '<p class="pequeno">Te falta valorar ' + faltan.length + ' criterio' + (faltan.length > 1 ? 's' : '') + '. Valora con la evidencia que hay hoy en tu repositorio.</p>';
+        return;
+      }
+      var ok = suma >= 13;
+      var html = '<div class="estado ' + (ok ? 'ok' : 'error') + '"><span class="icono">' + (ok ? '✅' : '⚠️') + '</span><div><strong>' +
+        (ok ? 'Por encima de la nota mínima (13).' : 'Por debajo de la nota mínima (13).') + '</strong> ' + suma + ' / 20 en la evaluación de la semana 15.</div></div>';
+      if (bajos.length) {
+        bajos.sort(function (a, b) { return (b.c.max - b.v) - (a.c.max - a.v); });
+        html += '<p><strong>Dónde ganar puntos antes de la semana 16:</strong></p><ul>' + bajos.map(function (x) {
+          return '<li>' + esc(x.c.nombre) + ': ' + x.v + ' de ' + x.c.max + ' (pierdes ' + (x.c.max - x.v) + ')</li>';
+        }).join('') + '</ul>';
+      } else html += '<p>Nivel excelente en los cinco criterios. Revisa la lista de verificación de la guía antes de confiarte.</p>';
+      $veredicto.innerHTML = html;
+    }
+    $form.addEventListener('change', calcular);
+    $form.addEventListener('submit', function (e) { e.preventDefault(); });
+    document.querySelector('[data-accion="borrar-rubrica"]').addEventListener('click', function () { Curso.almacen.borrar('s15-rubrica'); $form.reset(); calcular(); });
+    calcular();
+
+    Curso.pestanas(document.querySelector('.pestanas'));
+
+    // =====================================================================
+    // 3. Quiz (cifras de las ramas semana-11 a semana-15)
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Cuáles son los cuatro elementos obligatorios de un hallazgo en el registro del Equipo Faro?',
+          opciones: ['Condición, criterio, evidencia e impacto', 'Condición, causa, riesgo y acción', 'Criterio, evidencia, responsable y fecha', 'Título, probabilidad, impacto y nivel'],
+          correcta: 0, explicacion: 'Son los que exige la meta MC-14. La causa y el riesgo son de apoyo: orientan la acción y la prioridad.' },
+        { texto: 'Un hallazgo tiene probabilidad 3 e impacto 4. Con la escala del registro, ¿qué nivel tiene?',
+          opciones: ['Medio (7)', 'Alto (12)', 'Crítico (12)', 'Bajo (4)'],
+          correcta: 1, explicacion: '3 × 4 = 12, en el rango alto (10–14). Es exactamente H-03, las anulaciones sin usuario ni motivo.' },
+        { texto: 'MC-13 se cumple (79 % de prácticas de gestión FI o LI). ¿Por qué H-04 es crítico de todos modos?',
+          opciones: ['Porque el comité se equivocó', 'Porque PPQA tiene 0 % de prácticas FI o LI y, con la regla de agregación, el área no se satisface; además los defectos llegaron a la aceptación sin detectarse', 'Porque la meta MC-13 debía ser 90 %', 'Porque SCAMPI clase C exige 100 %'],
+          correcta: 1, explicacion: 'Un promedio global puede tapar un área vacía. PPQA tiene 2 prácticas NI y 2 PI: 4 × 4 = 16, crítico.' },
+        { texto: 'La cobertura de ramas es 60.3 % frente a la meta de 70 %. ¿Cómo la registró el comité?',
+          opciones: ['Como hallazgo crítico', 'Como observación O-01: la meta no se cumple, pero el escenario sin prueba que sí causa daño ya es H-01', 'No la registró', 'Como acción AC-10'],
+          correcta: 1, explicacion: 'La regla del comité exige impacto en el objetivo del cliente. Se informa en la matriz (MC-08 ❌) y queda como observación.' },
+        { texto: '¿Cuál es un buen criterio de cierre para AC-01 (corregir H-01)?',
+          opciones: ['«Mejorar la concurrencia del sistema»', '«Carla revisa el código»', '«concurrencia.sh pasa en 5 de 5 rondas: stock final 0 y 3 ventas rechazadas»', '«Las 124 pruebas siguen pasando»'],
+          correcta: 2, explicacion: 'Repite la misma evidencia que demostró el hallazgo, con el resultado que exige la regla de negocio. Las 124 pruebas ya pasaban con el defecto.' },
+        { texto: 'El token se guarda en sessionStorage, PR-18 se cumple y no se encontró ninguna vía de XSS. ¿Qué corresponde?',
+          opciones: ['Hallazgo crítico de confidencialidad', 'Sin acción: riesgo residual (1 × 4 = 4, bajo) declarado en las limitaciones', 'Observación obligatoria', 'Cambiar la meta de la matriz'],
+          correcta: 1, explicacion: 'No hay criterio incumplido y la probabilidad, con la evidencia que hay, es baja. Afirmar más sería opinión.' },
+        { texto: '¿Por qué el Equipo Faro no asigna un nivel de madurez al Equipo Puente?',
+          opciones: ['Porque el Equipo Puente no lo pidió', 'Porque es una auditoría SCAMPI clase C, que no admite ratings', 'Porque CMMI V3.0 eliminó los niveles', 'Porque solo se evaluaron 6 áreas'],
+          correcta: 1, explicacion: 'Solo SCAMPI A, con un líder certificado, produce ratings. El informe dirá qué áreas impedirían el nivel 2.' },
+        { texto: 'Según el plan de acción del Equipo Faro, ¿cuántas acciones hay y cuánto esfuerzo suman?',
+          opciones: ['7 acciones y 19 h', '9 acciones y 28 horas-persona', '9 acciones y 405 h', '4 acciones, una por hallazgo crítico'],
+          correcta: 1, explicacion: 'AC-01 a AC-09, una por hallazgo, de 1 a 6 h cada una: 28 horas-persona en total (suma de plan-accion.csv).' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

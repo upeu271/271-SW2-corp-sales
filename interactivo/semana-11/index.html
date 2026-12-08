@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 11 · CMMI: niveles de madurez y áreas de proceso de Ingeniería · SW2 Sistema de Ventas</title>
+  <meta name="description" content="Explora los cinco niveles de madurez de CMMI-DEV v1.3 con sus 22 áreas de proceso, simula qué nivel se alcanzaría según las áreas satisfechas, clasifica evidencias reales del Equipo Puente y recorre el camino de la evidencia al nivel estimado.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .diagrama .rotulo { font-size: 11px; fill: var(--texto-suave); font-family: var(--fuente); }
+    .diagrama .punta { fill: var(--texto-suave); }
+    .diagrama .flecha.aux { stroke-dasharray: 5 4; }
+    .diagrama .flecha.aux.activa { stroke: var(--acento); }
+    .diagrama .nodo.aux rect { fill: var(--superficie); stroke-dasharray: 5 3; }
+    .diagrama .nodo.aux.activo rect { fill: var(--acento-suave); stroke-dasharray: none; }
+    .diagrama .nodo.limite rect { stroke: var(--error); }
+    .diagrama .nodo.limite.activo rect { fill: var(--error-suave); stroke: var(--error); }
+
+    /* Explorador */
+    .niveles { display: grid; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+    .nivel-fila { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .5rem; align-items: start;
+      border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .6rem; background: var(--superficie); }
+    .nivel-fila .nom { font-weight: 700; line-height: 1.25; }
+    .nivel-fila .nom small { display: block; font-weight: 400; color: var(--texto-suave); font-size: .78rem; }
+    .areas-btn { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .area-btn { font: inherit; font-size: .85rem; font-weight: 700; min-height: 40px; min-width: 3.4rem; padding: .25rem .55rem;
+      border-radius: 8px; border: 1px solid var(--borde); background: var(--superficie-2); color: var(--texto); cursor: pointer; }
+    .area-btn:hover { border-color: var(--acento); }
+    .area-btn[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); }
+    .area-btn.ing { border-left: 4px solid var(--aviso); }
+    .area-btn .est { margin-left: .25rem; }
+    @media (max-width: 520px) { .nivel-fila { grid-template-columns: minmax(0, 1fr); } }
+    .ficha h3 { margin-top: 0; }
+    .ficha .meta-sg { margin: .6rem 0 .2rem; font-weight: 700; }
+    .ficha ul.sps { margin: .2rem 0 .4rem; padding-left: 1.2rem; }
+    .ficha ul.sps li { margin: .15rem 0; font-size: .92rem; }
+    .ficha .en { color: var(--texto-suave); font-style: italic; }
+    .leyenda-est { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .82rem; color: var(--texto-suave); margin: .25rem 0 .75rem; }
+
+    /* Simulador */
+    .sim-grupo { border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .75rem .6rem; margin: 0 0 .75rem; }
+    .sim-grupo legend { font-weight: 700; padding: 0 .3rem; }
+    .sim-areas { display: grid; gap: .35rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .sim-areas label { display: flex; align-items: center; gap: .45rem; border: 1px solid var(--borde); border-radius: 8px;
+      padding: .35rem .55rem; cursor: pointer; font-size: .9rem; min-height: 40px; }
+    .sim-areas label:has(input:checked) { border-color: var(--ok); background: var(--ok-suave); }
+    .sim-areas label.na { border-style: dashed; color: var(--texto-suave); background: var(--superficie-2); }
+    .sim-areas input { width: 1.1rem; height: 1.1rem; accent-color: var(--ok); flex: none; }
+    .sim-areas .sig { font-weight: 700; }
+    .na-ctrl { display: flex; align-items: center; gap: .45rem; font-size: .88rem; margin: .5rem 0 0; cursor: pointer; }
+    .na-ctrl input { accent-color: var(--acento); width: 1.05rem; height: 1.05rem; }
+    .presets { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .75rem; }
+    .presets .boton { white-space: normal; text-align: left; }
+    .escalera { display: grid; gap: .3rem; margin: .5rem 0 .75rem; padding: 0; list-style: none; }
+    .escalera li { display: flex; gap: .6rem; align-items: center; padding: .45rem .7rem; border-radius: 8px;
+      border: 1px solid var(--borde); background: var(--superficie-2); font-size: .92rem; }
+    .escalera li .marca { font-weight: 700; min-width: 1.5rem; text-align: center; }
+    .escalera li.logrado { background: var(--ok-suave); border-color: var(--ok); }
+    .escalera li.actual { box-shadow: 0 0 0 2px var(--ok); font-weight: 700; }
+    .escalera li.bloqueado { background: var(--error-suave); border-color: var(--error); }
+    .heroe { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; }
+    .heroe b { font-size: 2.4rem; line-height: 1; }
+
+    /* Clasificación */
+    .bandeja { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 60px; padding: .5rem; border: 2px dashed var(--borde);
+      border-radius: var(--radio); background: var(--superficie-2); margin-bottom: .75rem; }
+    .zonas { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .zona { border: 1px solid var(--borde); border-radius: 10px; padding: .45rem; min-height: 86px; background: var(--superficie); }
+    .zona h4 { margin: 0 0 .3rem; font-size: .88rem; display: flex; justify-content: space-between; gap: .4rem; }
+    .zona h4 small { font-weight: 400; color: var(--texto-suave); }
+    .zona.sobre, .bandeja.sobre { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento-suave); }
+    .zona.ing { border-left: 4px solid var(--aviso); }
+    .ev { background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: .4rem .5rem; font-size: .84rem;
+      cursor: grab; margin-top: .3rem; max-width: 100%; }
+    .bandeja .ev { flex: 1 1 220px; margin-top: 0; }
+    .ev:focus-within { outline: 2px solid var(--acento); outline-offset: 1px; }
+    .ev.arrastrando { opacity: .5; }
+    .ev .ev-t { display: block; line-height: 1.3; }
+    .ev .ev-f { display: block; font-family: var(--mono); font-size: .72rem; color: var(--texto-suave); margin-top: .15rem; overflow-wrap: anywhere; }
+    .ev select { margin-top: .3rem; width: 100%; min-height: 36px; font-size: .82rem; }
+    .ev.bien { border-color: var(--ok); background: var(--ok-suave); }
+    .ev.mal { border-color: var(--error); background: var(--error-suave); }
+    .ev .ev-r { display: block; font-size: .78rem; margin-top: .25rem; }
+    .acciones-sim { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW2 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 11 · <span data-dato="fecha"></span></span>
+      <h1>CMMI: niveles de madurez y áreas de proceso de Ingeniería</h1>
+      <p>El Equipo Puente tiene requerimientos trazados, un plan aprobado y líneas base controladas. ¿Basta para el nivel 2 de CMMI? Explora los cinco niveles y sus 22 áreas de proceso, marca qué áreas están satisfechas y mira qué nivel se alcanzaría, clasifica evidencias reales del proyecto y recorre el camino de la evidencia al nivel estimado.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-11</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. De la evidencia al nivel estimado, paso a paso</h2>
+      <p class="bajada">Así llegó el Equipo Faro a su estimación preliminar en <code>mapeo-cmmi.md</code>. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de la estimación (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 960 300" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">De la evidencia al nivel de madurez estimado con CMMI-DEV v1.3</title>
+            <desc id="svg-desc">De izquierda a derecha: la evidencia del Equipo Puente se mapea a un área de proceso, se contrasta con sus metas y prácticas específicas (cuyos títulos vienen de fuentes verificadas), se estima cada área como fuerte, media o débil, se aplica la regla por etapas y se obtiene el nivel que se alcanzaría. Abajo, la auditoría SCAMPI clase C de las semanas 12 a 14 verificará la estimación práctica por práctica.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="punta" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="17" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Explorador ===================== -->
+    <section id="explorador" aria-labelledby="t-explorador">
+      <h2 id="t-explorador">2. Explorador CMMI-DEV v1.3</h2>
+      <p class="bajada">Los cinco niveles de madurez con sus 22 áreas de proceso (Tabla 3.2 del informe técnico). Elige un área: verás qué busca (con palabras del curso), sus metas y prácticas específicas (títulos de <a href="../../curso/fuentes.md">fuentes §4(d)</a>, traducidos) y, si está en el alcance del caso guía, la evidencia y la estimación del mapeo.</p>
+
+      <div class="rejilla-2">
+        <div>
+          <ul class="niveles" data-niveles></ul>
+          <div class="leyenda-est" aria-hidden="true">
+            <span>🟢 fuerte</span><span>🟡 media</span><span>🔴 débil</span><span>➖ no aplica</span><span>borde ámbar: Ingeniería</span>
+          </div>
+        </div>
+        <div class="tarjeta ficha" data-ficha aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador ===================== -->
+    <section id="simulador" aria-labelledby="t-simulador">
+      <h2 id="t-simulador">3. Simulador de nivel de madurez (representación por etapas)</h2>
+      <p class="bajada">Marca las áreas que consideras <strong>satisfechas</strong> (todas sus metas alcanzadas). La regla: el nivel 2 exige todas las áreas de nivel 2; el 3, además, todas las de nivel 3; y así sucesivamente. Un área marcada «no aplica» se excluye con su razón.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="presets" role="group" aria-label="Escenarios precargados">
+            <button class="boton chico" type="button" data-preset="fuertes">🟢 Solo las fuertes del caso</button>
+            <button class="boton chico" type="button" data-preset="medias">🟢🟡 Fuertes y medias del caso</button>
+            <button class="boton chico" type="button" data-preset="ppqa">🛠️ …y PPQA corregida</button>
+            <button class="boton chico" type="button" data-preset="todo">✅ Todo</button>
+            <button class="boton chico" type="button" data-preset="nada">↺ Limpiar</button>
+          </div>
+          <div data-sim-grupos></div>
+        </div>
+
+        <div class="detalle-fijo">
+          <div class="tarjeta">
+            <h3 style="margin-top:0">Nivel que se alcanzaría</h3>
+            <div class="heroe"><b data-sim-nivel>1</b><span class="chip" data-sim-nombre>Inicial</span></div>
+            <ol class="escalera" data-sim-escalera reversed></ol>
+            <div data-sim-porque aria-live="polite"></div>
+            <p class="pequeno">Estimación didáctica. Un nivel oficial solo lo produce un <em>appraisal</em> SCAMPI clase A con evaluador líder certificado; el Equipo Faro trabaja con un método inspirado en la clase C, que no admite <em>ratings</em>. En la v1.3, para el nivel 3 las áreas también deben institucionalizarse como proceso definido (GG 3); aquí «satisfecha» resume metas específicas y genéricas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Clasificación ===================== -->
+    <section id="clasificacion" aria-labelledby="t-clasificacion">
+      <h2 id="t-clasificacion">4. Ejercicio: ¿a qué área va cada evidencia?</h2>
+      <p class="bajada">Evidencias reales del Equipo Puente (repositorio de SW1, rama <code>semana-16</code>, y sistema auditado). Arrástralas a su área o, con teclado o en el celular, elige el área en la lista de cada tarjeta. Luego pulsa «Revisar». Algunas evidencias sirven a dos áreas.</p>
+
+      <div class="tarjeta">
+        <div class="bandeja" data-bandeja aria-label="Evidencias sin clasificar"></div>
+        <div class="zonas" data-zonas></div>
+        <div class="acciones-sim">
+          <button class="boton primario" type="button" data-clasif="revisar">Revisar</button>
+          <button class="boton" type="button" data-clasif="reiniciar">↺ Reiniciar</button>
+        </div>
+        <div data-clasif-resultado aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">Retroalimentación inmediata. Tu mejor puntaje se guarda en este navegador.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software II · UPeU · Modelo: CMMI for Development v1.3 (CMU/SEI-2010-TR-033). Solo se usan nombres y títulos de metas y prácticas, traducidos por el curso; los propósitos están escritos con palabras del curso. Caso guía ficticio; sistema auditado real.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 11;
+    var el = Curso.el, esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // ---------------- Datos ----------------
+    // Áreas, categorías y niveles: docs/curso/fuentes.md §4(a) (Tabla 3.2 de CMU/SEI-2010-TR-033).
+    // Metas y prácticas específicas: fuentes §4(d) (títulos); traducción de las SP igual a los checklists del caso (semanas 12 y 13).
+    // Evidencia y estimación del caso: proyecto/08-madurez-cmmi/mapeo-cmmi.md (rama semana-11).
+    var NIVELES = [
+      { n: 5, nombre: 'En optimización', en: 'Optimizing' },
+      { n: 4, nombre: 'Gestionado cuantitativamente', en: 'Quantitatively Managed' },
+      { n: 3, nombre: 'Definido', en: 'Defined' },
+      { n: 2, nombre: 'Gestionado', en: 'Managed' },
+      { n: 1, nombre: 'Inicial', en: 'Initial' }
+    ];
+    var CAT = { GP: 'Gestión de Proyectos', SO: 'Soporte', IN: 'Ingeniería', PR: 'Gestión de Procesos' };
+    var EST = { A: { i: '🟢', t: 'Fuerte (alta)' }, M: { i: '🟡', t: 'Media' }, B: { i: '🔴', t: 'Débil (baja)' }, NA: { i: '➖', t: 'No aplica' } };
+    var SW1 = 'https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/';
+
+    var AREAS = [
+      // ---- Nivel 2 ----
+      { id: 'REQM', nv: 2, cat: 'GP', nom: 'Gestión de Requerimientos', en: 'Requirements Management',
+        prop: 'Que los requerimientos estén entendidos y aprobados, que sus cambios se controlen y que el trabajo del proyecto siga alineado con ellos, con trazabilidad en las dos direcciones.',
+        sg: [['SG 1 Gestionar los requerimientos', ['SP 1.1 Entender los requerimientos', 'SP 1.2 Obtener el compromiso con los requerimientos', 'SP 1.3 Gestionar los cambios a los requerimientos', 'SP 1.4 Mantener la trazabilidad bidireccional', 'SP 1.5 Asegurar la alineación del trabajo con los requerimientos']]],
+        est: 'A', ev: 'Matriz de requerimientos con trazabilidad necesidad → requerimiento → historia → caso de prueba; registro de cambios SC-001 a SC-003.',
+        links: [['Matriz de requerimientos', '02-requerimientos/matriz-requerimientos.md'], ['Registro de cambios', '03-configuracion/registro-cambios.csv']] },
+      { id: 'PP', nv: 2, cat: 'GP', nom: 'Planificación del Proyecto', en: 'Project Planning',
+        prop: 'Estimar el trabajo, armar un plan con presupuesto, cronograma, riesgos y recursos, y conseguir que los involucrados se comprometan con él.',
+        sg: [['SG 1 Establecer las estimaciones', ['SP 1.1 Estimar el alcance del proyecto', 'SP 1.2 Estimar los atributos de productos y tareas', 'SP 1.3 Definir las fases del ciclo de vida', 'SP 1.4 Estimar esfuerzo y costo']],
+             ['SG 2 Desarrollar el plan del proyecto', ['SP 2.1 Establecer presupuesto y cronograma', 'SP 2.2 Identificar los riesgos del proyecto', 'SP 2.3 Planificar la gestión de datos', 'SP 2.4 Planificar los recursos del proyecto', 'SP 2.5 Planificar los conocimientos y habilidades', 'SP 2.6 Planificar la participación de los interesados', 'SP 2.7 Establecer el plan del proyecto']],
+             ['SG 3 Obtener el compromiso con el plan', ['SP 3.1 Revisar los planes que afectan al proyecto', 'SP 3.2 Conciliar el trabajo con los recursos', 'SP 3.3 Obtener el compromiso con el plan']]],
+        est: 'A', nota: 'con la inconsistencia RV-01-O2: el presupuesto incluye un servidor en la nube que DA-05 descartó',
+        ev: 'Charter con EDT, hitos, presupuesto y riesgos; plan OpenUP; estimación con planning poker.',
+        links: [['Charter', '04-charter/project-charter.md'], ['Plan OpenUP', '06-openup/plan-proyecto.md']] },
+      { id: 'PMC', nv: 2, cat: 'GP', nom: 'Monitoreo y Control del Proyecto', en: 'Project Monitoring and Control',
+        prop: 'Comparar el avance real con el plan, detectar desviaciones a tiempo y llevar cada acción correctiva hasta su cierre.',
+        sg: [['SG 1 Monitorear el proyecto contra el plan', ['SP 1.1 Monitorear los parámetros de planificación', 'SP 1.2 Monitorear los compromisos', 'SP 1.3 Monitorear los riesgos', 'SP 1.4 Monitorear la gestión de datos', 'SP 1.5 Monitorear la participación de los interesados', 'SP 1.6 Realizar revisiones de avance', 'SP 1.7 Realizar revisiones de hito']],
+             ['SG 2 Gestionar la acción correctiva hasta su cierre', ['SP 2.1 Analizar los problemas', 'SP 2.2 Tomar acciones correctivas', 'SP 2.3 Gestionar las acciones correctivas hasta su cierre']]],
+        est: 'M', nota: 'los riesgos se cerraron, pero el registro no guarda el historial de revisiones con fecha',
+        ev: 'Métricas de Sprint con burndown y velocidad; retrospectivas; riesgos con estado.',
+        links: [['Métricas del Sprint 1', '05-scrum/sprint-01/metricas.md'], ['Riesgos', '04-charter/riesgos.csv']] },
+      { id: 'SAM', nv: 2, cat: 'GP', nom: 'Gestión de Acuerdos con Proveedores', en: 'Supplier Agreement Management',
+        prop: 'Elegir proveedores, acordar con ellos lo que entregarán y controlar que lo cumplan.',
+        sg: null, est: 'NA', nota: 'el proyecto no tiene proveedores', ev: 'Ninguna: no hay proveedores.', links: [] },
+      { id: 'CM', nv: 2, cat: 'SO', nom: 'Gestión de Configuración', en: 'Configuration Management',
+        prop: 'Identificar los elementos de configuración, fijar líneas base, controlar sus cambios y asegurar su integridad con registros y auditorías.',
+        sg: [['SG 1 Establecer líneas base', ['SP 1.1 Identificar los elementos de configuración', 'SP 1.2 Establecer un sistema de gestión de configuración', 'SP 1.3 Crear o liberar líneas base']],
+             ['SG 2 Seguir y controlar los cambios', ['SP 2.1 Seguir las solicitudes de cambio', 'SP 2.2 Controlar los elementos de configuración']],
+             ['SG 3 Establecer la integridad', ['SP 3.1 Establecer registros de gestión de configuración', 'SP 3.2 Realizar auditorías de configuración']]],
+        est: 'A', ev: 'Líneas base, plan de GCS y auditoría de configuración AC-01 a AC-16; Git en LP2.',
+        links: [['Líneas base', '03-configuracion/lineas-base.md'], ['Plan de GCS', '03-configuracion/plan-gcs.md'], ['Auditoría de configuración', '06-openup/auditoria-configuracion.md']] },
+      { id: 'PPQA', nv: 2, cat: 'SO', nom: 'Aseguramiento de la Calidad del Proceso y del Producto', en: 'Process and Product Quality Assurance',
+        prop: 'Que alguien independiente evalúe de forma objetiva si los procesos y productos cumplen lo acordado, y que las no conformidades se comuniquen y se resuelvan.',
+        sg: [['SG 1 Evaluar objetivamente procesos y productos de trabajo', ['SP 1.1 Evaluar objetivamente los procesos', 'SP 1.2 Evaluar objetivamente los productos de trabajo']],
+             ['SG 2 Proporcionar visibilidad objetiva', ['SP 2.1 Comunicar y resolver las no conformidades', 'SP 2.2 Establecer registros']]],
+        est: 'B', nota: 'ninguna revisión independiente (mapa 12207: 7.2.3 sin evidencia)', ev: 'Ninguna evaluación objetiva de procesos ni de productos.', links: [] },
+      { id: 'MA', nv: 2, cat: 'SO', nom: 'Medición y Análisis', en: 'Measurement and Analysis',
+        prop: 'Definir para qué se mide, qué medidas se usan y cómo se recolectan y analizan, y entregar resultados que sirvan para decidir.',
+        sg: [['SG 1 Alinear las actividades de medición y análisis', ['SP 1.1 Establecer los objetivos de medición', 'SP 1.2 Especificar las medidas', 'SP 1.3 Especificar la recolección y el almacenamiento de datos', 'SP 1.4 Especificar los procedimientos de análisis']],
+             ['SG 2 Proporcionar los resultados de la medición', ['SP 2.1 Obtener los datos de medición', 'SP 2.2 Analizar los datos de medición', 'SP 2.3 Almacenar datos y resultados', 'SP 2.4 Comunicar los resultados']]],
+        est: 'M', nota: 'media-baja: ninguna ficha de métrica, y el historial de LP2 no sirve para medir tiempos (OBS-01)',
+        ev: 'Velocidad y burndown en SW1; ninguna ficha de métrica.', links: [['Métricas del Sprint 1', '05-scrum/sprint-01/metricas.md']] },
+      // ---- Nivel 3 ----
+      { id: 'RD', nv: 3, cat: 'IN', nom: 'Desarrollo de Requerimientos', en: 'Requirements Development',
+        prop: 'Obtener las necesidades de los interesados, convertirlas en requerimientos del cliente y del producto, analizarlos y validarlos.',
+        sg: [['SG 1 Desarrollar los requerimientos del cliente', ['SP 1.1 Obtener las necesidades', 'SP 1.2 Transformar las necesidades en requerimientos del cliente']],
+             ['SG 2 Desarrollar los requerimientos del producto', ['SP 2.1 Establecer los requerimientos del producto y sus componentes', 'SP 2.2 Asignar los requerimientos a los componentes', 'SP 2.3 Identificar los requerimientos de interfaz']],
+             ['SG 3 Analizar y validar los requerimientos', ['SP 3.1 Establecer conceptos operacionales y escenarios', 'SP 3.2 Definir la funcionalidad y los atributos de calidad requeridos', 'SP 3.3 Analizar los requerimientos', 'SP 3.4 Analizar los requerimientos para lograr el equilibrio', 'SP 3.5 Validar los requerimientos']]],
+        est: 'A', ev: 'Entrevista, documento del problema y matriz con criterios de aceptación.',
+        links: [['Entrevista', '02-requerimientos/entrevista-01.md'], ['Problema', '02-requerimientos/problema.md'], ['Matriz', '02-requerimientos/matriz-requerimientos.md']] },
+      { id: 'TS', nv: 3, cat: 'IN', nom: 'Solución Técnica', en: 'Technical Solution',
+        prop: 'Comparar soluciones alternativas con criterios, elegir una, diseñarla (incluidas sus interfaces) e implementarla con su documentación de soporte.',
+        sg: [['SG 1 Seleccionar las soluciones de los componentes', ['SP 1.1 Desarrollar soluciones alternativas y criterios de selección', 'SP 1.2 Seleccionar las soluciones de los componentes']],
+             ['SG 2 Desarrollar el diseño', ['SP 2.1 Diseñar el producto o sus componentes', 'SP 2.2 Establecer un paquete de datos técnicos', 'SP 2.3 Diseñar las interfaces con criterios', 'SP 2.4 Analizar si hacer, comprar o reutilizar']],
+             ['SG 3 Implementar el diseño del producto', ['SP 3.1 Implementar el diseño', 'SP 3.2 Desarrollar la documentación de soporte']]],
+        est: 'M', nota: 'el diseño detallado se documentó después de construir (mapa 12207, 7.1.4)',
+        ev: 'Documento de arquitectura con decisiones DA-01 a DA-06 y alternativas; código de LP2.',
+        links: [['Documento de arquitectura', '07-arquitectura/documento-arquitectura.md']] },
+      { id: 'PI', nv: 3, cat: 'IN', nom: 'Integración de Producto', en: 'Product Integration',
+        prop: 'Planificar en qué orden y en qué ambiente se integran los componentes, cuidar que sus interfaces encajen, ensamblarlos, evaluarlos y entregar el producto.',
+        sg: [['SG 1 Prepararse para la integración del producto', ['SP 1.1 Establecer una estrategia de integración', 'SP 1.2 Establecer el ambiente de integración', 'SP 1.3 Establecer procedimientos y criterios de integración']],
+             ['SG 2 Asegurar la compatibilidad de las interfaces', ['SP 2.1 Revisar la completitud de las descripciones de interfaz', 'SP 2.2 Gestionar las interfaces']],
+             ['SG 3 Ensamblar los componentes y entregar el producto', ['SP 3.1 Confirmar que los componentes están listos para integrarse', 'SP 3.2 Ensamblar los componentes', 'SP 3.3 Evaluar los componentes ensamblados', 'SP 3.4 Empaquetar y entregar el producto']]],
+        est: 'A', ev: 'Docker Compose, CI de LP2 y 20 pruebas de integración.', links: [] },
+      { id: 'VER', nv: 3, cat: 'IN', nom: 'Verificación', en: 'Verification',
+        prop: 'Comprobar que cada producto de trabajo cumple lo especificado, preparando la verificación, haciendo revisiones por pares y pruebas, y analizando sus resultados.',
+        sg: [['SG 1 Prepararse para la verificación', ['SP 1.1 Seleccionar los productos de trabajo a verificar', 'SP 1.2 Establecer el ambiente de verificación', 'SP 1.3 Establecer procedimientos y criterios de verificación']],
+             ['SG 2 Realizar revisiones por pares', ['SP 2.1 Preparar las revisiones por pares', 'SP 2.2 Conducir las revisiones por pares', 'SP 2.3 Analizar los datos de las revisiones']],
+             ['SG 3 Verificar los productos de trabajo seleccionados', ['SP 3.1 Realizar la verificación', 'SP 3.2 Analizar los resultados de la verificación']]],
+        est: 'M', nota: 'sin registros de revisión del código de LP2',
+        ev: '104 pruebas unitarias y 20 de integración; reporte de ejecución de SW1.', links: [['Reporte de ejecución', '08-pruebas/reporte-ejecucion.md']] },
+      { id: 'VAL', nv: 3, cat: 'IN', nom: 'Validación', en: 'Validation',
+        prop: 'Demostrar con el usuario que el producto sirve para su uso real, en un ambiente como el de operación.',
+        sg: [['SG 1 Prepararse para la validación', ['SP 1.1 Seleccionar los productos a validar', 'SP 1.2 Establecer el ambiente de validación', 'SP 1.3 Establecer procedimientos y criterios de validación']],
+             ['SG 2 Validar el producto o sus componentes', ['SP 2.1 Realizar la validación', 'SP 2.2 Analizar los resultados de la validación']]],
+        est: 'A', ev: 'Sprint Review con la patrocinadora; reporte de pruebas en tableta; acta de aceptación.',
+        links: [['Reporte de ejecución', '08-pruebas/reporte-ejecucion.md'], ['Acta de aceptación', '10-integrador/acta-aceptacion.md']] },
+      { id: 'IPM', nv: 3, cat: 'GP', nom: 'Gestión Integrada del Proyecto', en: 'Integrated Project Management',
+        prop: 'Gestionar el proyecto con un proceso adaptado desde los procesos estándar de la organización, coordinando a todos los involucrados.' },
+      { id: 'RSKM', nv: 3, cat: 'GP', nom: 'Gestión de Riesgos', en: 'Risk Management',
+        prop: 'Anticipar los riesgos con una estrategia, analizarlos y preparar su mitigación antes de que se conviertan en problemas.' },
+      { id: 'DAR', nv: 3, cat: 'SO', nom: 'Análisis y Resolución de Decisiones', en: 'Decision Analysis and Resolution',
+        prop: 'Tomar las decisiones importantes con un proceso formal: alternativas, criterios y evaluación registrada.' },
+      { id: 'OPD', nv: 3, cat: 'PR', nom: 'Definición de Procesos de la Organización', en: 'Organizational Process Definition',
+        prop: 'Mantener un conjunto de procesos estándar de la organización que los proyectos puedan adaptar y reutilizar.' },
+      { id: 'OPF', nv: 3, cat: 'PR', nom: 'Enfoque en los Procesos de la Organización', en: 'Organizational Process Focus',
+        prop: 'Planificar y llevar adelante la mejora de los procesos de la organización a partir de sus fortalezas y debilidades.' },
+      { id: 'OT', nv: 3, cat: 'PR', nom: 'Formación en la Organización', en: 'Organizational Training',
+        prop: 'Desarrollar las habilidades que la organización necesita para que las personas ejecuten bien sus procesos.' },
+      // ---- Nivel 4 ----
+      { id: 'OPP', nv: 4, cat: 'PR', nom: 'Desempeño de Procesos de la Organización', en: 'Organizational Process Performance',
+        prop: 'Conocer numéricamente cómo rinden los procesos de la organización (líneas base y modelos de desempeño).' },
+      { id: 'QPM', nv: 4, cat: 'GP', nom: 'Gestión Cuantitativa del Proyecto', en: 'Quantitative Project Management',
+        prop: 'Gestionar el proyecto con objetivos numéricos de calidad y desempeño, controlando la variación del proceso.' },
+      // ---- Nivel 5 ----
+      { id: 'OPM', nv: 5, cat: 'PR', nom: 'Gestión del Desempeño de la Organización', en: 'Organizational Performance Management',
+        prop: 'Elegir y desplegar mejoras de forma continua para alcanzar los objetivos de negocio de la organización.' },
+      { id: 'CAR', nv: 5, cat: 'SO', nom: 'Análisis Causal y Resolución', en: 'Causal Analysis and Resolution',
+        prop: 'Encontrar las causas de los defectos y problemas, y actuar para que no se repitan.' }
+    ];
+    var POR_ID = {}; AREAS.forEach(function (a) { POR_ID[a.id] = a; });
+    function areasDe(nv) { return AREAS.filter(function (a) { return a.nv === nv; }); }
+    function nSp(a) { return a.sg ? a.sg.reduce(function (s, g) { return s + g[1].length; }, 0) : 0; }
+
+    // ---------------- 1. Recorrido ----------------
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function s(tag, attrs, texto) {
+      var n = document.createElementNS(SVGNS, tag);
+      Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+      if (texto) n.textContent = texto;
+      return n;
+    }
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var W = 128, H = 58;
+    var NODOS = [
+      { id: 'EV', x: 80, y: 140, t: 'Evidencia', u: 'SW1 semana-16 + LP2' },
+      { id: 'AR', x: 240, y: 140, t: 'Área de proceso', u: 'mapear' },
+      { id: 'FU', x: 400, y: 38, t: 'fuentes §4(d)', u: 'títulos verificados', aux: true, h: 42 },
+      { id: 'SP', x: 400, y: 140, t: 'Metas y prácticas', u: 'SG · SP' },
+      { id: 'ES', x: 560, y: 140, t: 'Estimación', u: 'fuerte · media · débil' },
+      { id: 'RE', x: 720, y: 140, t: 'Regla por etapas', u: 'todas las del nivel' },
+      { id: 'NV', x: 880, y: 140, t: 'Nivel estimado', u: 'se alcanzaría…', lim: true },
+      { id: 'SC', x: 640, y: 262, t: 'SCAMPI clase C', u: 'semanas 12 a 14', aux: true, h: 42 }
+    ];
+    var nodos = {}, posN = {}, F = {};
+    NODOS.forEach(function (n) {
+      var h = n.h || H;
+      var g = s('g', { class: 'nodo' + (n.aux ? ' aux' : '') + (n.lim ? ' limite' : '') });
+      g.appendChild(s('rect', { x: n.x - W / 2, y: n.y - h / 2, width: W, height: h, rx: 10 }));
+      g.appendChild(s('text', { x: n.x, y: n.y - (h > 44 ? 4 : 2) }, n.t));
+      g.appendChild(s('text', { x: n.x, y: n.y + (h > 44 ? 14 : 13), class: 'sub' }, n.u));
+      gN.appendChild(g); nodos[n.id] = g; posN[n.id] = { x: n.x, y: n.y, h: h };
+    });
+    function flecha(id, d, clase) { var p = s('path', { class: 'flecha ' + (clase || 'ida'), d: d, 'marker-end': 'url(#punta)' }); gF.appendChild(p); F[id] = p; }
+    flecha('AR', 'M144 140 H174');
+    flecha('SP', 'M304 140 H334');
+    flecha('FU', 'M400 59 V109', 'ida aux');
+    flecha('ES', 'M464 140 H494');
+    flecha('RE', 'M624 140 H654');
+    flecha('NV', 'M784 140 H814');
+    flecha('SC', 'M880 169 C880 240, 780 262, 706 262', 'ida aux');
+    flecha('SCV', 'M574 262 C470 262, 400 230, 400 171', 'ida aux');
+    gF.appendChild(s('text', { x: 792, y: 252, class: 'rotulo' }, 'lo verificaremos'));
+    gF.appendChild(s('text', { x: 430, y: 252, class: 'rotulo' }, 'práctica por práctica'));
+
+    var PASOS = [
+      { titulo: 'Reunir la evidencia que ya conocemos', on: ['EV'], fl: [], txt: 'SW1', color: 'var(--acento)',
+        html: '<p>La gestión del Equipo Puente está en el repositorio de SW1 (rama <code>semana-16</code>): Charter, matriz de requerimientos, registro de cambios, líneas base, métricas de Sprint, plan y reporte de pruebas. La construcción, en LP2: código, <code>compose.yml</code> y 124 pruebas automatizadas (104 unitarias y 20 de integración).</p><p class="pequeno">SCAMPI distingue dos clases de evidencia: <strong>artefactos</strong> (lo que la práctica dejó) y <strong>afirmaciones</strong> (lo que dice alguien que participó). Hoy solo tenemos artefactos; las entrevistas llegan en las semanas 12 y 13.</p>' },
+      { titulo: 'Mapear cada evidencia a un área de proceso', on: ['AR'], fl: ['AR'], txt: '11', color: 'var(--acento)',
+        html: '<p>El alcance viene de la matriz de calidad: <strong>MC-13</strong> (REQM, PP, PMC, CM, PPQA, MA) y <strong>MC-15</strong> (RD, TS, PI, VER, VAL). Son 11 áreas; SAM queda fuera porque no hay proveedores.</p><ul><li>Registro de cambios SC-001 a SC-003 → REQM (y también CM).</li><li>Documento de arquitectura con DA-01 a DA-06 → TS.</li><li>Acta de aceptación firmada por Rosa → VAL.</li></ul><div class="estado error"><span class="icono">🕳️</span><div><strong>Un hueco a la vista</strong>Para PPQA no hay ninguna evidencia: el mapa 12207 de la semana 1 ya marcaba 7.2.3 sin registros.</div></div>' },
+      { titulo: 'Contrastar con las metas y prácticas específicas', on: ['SP', 'FU'], fl: ['AR', 'SP', 'FU'], txt: '88', color: 'var(--acento)',
+        html: '<p>Cada área tiene metas específicas (SG) y prácticas específicas (SP). En el alcance hay <strong>48 prácticas</strong> de nivel 2 y <strong>40</strong> de Ingeniería. Sus títulos salen de <a href="../../curso/fuentes.md">fuentes §4(d)</a>, traducidos por el curso.</p><p>La pregunta deja de ser «¿hay algo de VER?» y pasa a ser «¿qué meta de VER respalda esto?»: las 124 pruebas respaldan la SG 3 (verificar los productos seleccionados), pero nada respalda todavía la SG 2 (revisiones por pares).</p>' },
+      { titulo: 'Estimar cada área con un argumento', on: ['ES'], fl: ['AR', 'SP', 'FU', 'ES'], txt: '6·4·1', color: 'var(--aviso)',
+        html: '<table class="tabla"><tbody><tr><th scope="row">🟢 Fuertes (6)</th><td>REQM, PP, CM · RD, PI, VAL</td></tr><tr><th scope="row">🟡 Medias (4)</th><td>PMC, MA (media-baja) · TS, VER</td></tr><tr><th scope="row">🔴 Débil (1)</th><td>PPQA</td></tr><tr><th scope="row">➖ No aplica</th><td>SAM</td></tr></tbody></table><p class="pequeno">Toda estimación que no es fuerte lleva su razón: PMC sin historial de revisiones de riesgos, MA sin fichas de métrica (y OBS-01), TS con el diseño documentado después de construir, VER sin registros de revisión del código.</p>' },
+      { titulo: 'Aplicar la regla por etapas', on: ['RE'], fl: ['AR', 'SP', 'FU', 'ES', 'RE'], txt: '2?', color: 'var(--aviso)',
+        html: '<p>En la representación por etapas, el nivel 2 exige que <strong>todas</strong> las áreas de nivel 2 estén satisfechas (SAM se excluye porque no aplica). El nivel 3 exige, además, las once de nivel 3, incluidas OPD, OPF y OT, que son de la <strong>organización</strong>.</p><div class="estado aviso"><span class="icono">⚖️</span><div><strong>No es un promedio</strong>Seis áreas fuertes no compensan una débil. Pruébalo en el simulador de la sección 3.</div></div>' },
+      { titulo: 'El nivel que se alcanzaría', on: ['NV'], fl: ['AR', 'SP', 'FU', 'ES', 'RE', 'NV'], txt: 'N1', color: 'var(--error)',
+        html: '<p>Con PPQA débil, el nivel 2 <strong>no se alcanzaría</strong>. La conclusión del mapeo: prácticas fuertes en requerimientos, planificación y configuración; débiles en aseguramiento de la calidad (PPQA) y medición (MA).</p><p class="pequeno">El nivel 3 tampoco es objetivo: un solo equipo con un solo proyecto no tiene procesos de la organización. Ingeniería se evalúa porque describe cómo se construyó el producto que Rosa quiere llevar a la segunda tienda.</p>' },
+      { titulo: 'Lo que la estimación todavía no dice', on: ['SC'], fl: ['AR', 'SP', 'FU', 'ES', 'RE', 'NV', 'SC', 'SCV'], txt: 'C', color: 'var(--ok)',
+        html: '<p>El mapeo no caracteriza ninguna práctica con FI, LI, PI, NI o NY ni calcula porcentajes. Eso lo haremos en las semanas 12 a 14 con un método inspirado en <strong>SCAMPI clase C</strong>: evidencia completa, entrevistas y caracterización práctica por práctica.</p><div class="estado ok"><span class="icono">🔎</span><div><strong>Lo verificaremos</strong>¿Las fuertes resisten la revisión práctica por práctica? ¿Las medias bajan o suben? La estimación es una hipótesis de trabajo, no un resultado. Y SCAMPI C no produce un nivel oficial.</div></div>' }
+    ];
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var vistos = {};
+        PASOS.slice(0, i).forEach(function (p) { p.on.forEach(function (x) { vistos[x] = true; }); });
+        Object.keys(nodos).forEach(function (k) {
+          var act = paso.on.indexOf(k) >= 0;
+          nodos[k].classList.toggle('activo', act);
+          nodos[k].classList.toggle('visitado', !!vistos[k] && !act);
+        });
+        Object.keys(F).forEach(function (k) { F[k].classList.toggle('activa', paso.fl.indexOf(k) >= 0); });
+        var n = posN[paso.on[0]];
+        paquete.setAttribute('transform', 'translate(' + (n.x + W / 2 - 6) + ',' + (n.y - n.h / 2 - 2) + ')');
+        circulo.style.fill = paso.color;
+        textoP.style.fill = 'var(--acento-texto)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // ---------------- 2. Explorador ----------------
+    var listaNiveles = document.querySelector('[data-niveles]');
+    var ficha = document.querySelector('[data-ficha]');
+    var botonesArea = {};
+    NIVELES.forEach(function (nv) {
+      var cont = el('div', { class: 'areas-btn', role: 'group', 'aria-label': 'Áreas del nivel ' + nv.n });
+      var lista = areasDe(nv.n);
+      if (!lista.length) cont.appendChild(el('span', { class: 'pequeno', texto: 'Sin áreas de proceso: el resultado depende del esfuerzo de las personas.' }));
+      lista.forEach(function (a) {
+        var b = el('button', { type: 'button', class: 'area-btn' + (a.cat === 'IN' ? ' ing' : ''), 'aria-pressed': 'false',
+          'aria-label': a.id + ' ' + a.nom + (a.est ? ', estimación del caso: ' + EST[a.est].t : '') });
+        b.textContent = a.id;
+        if (a.est) b.appendChild(el('span', { class: 'est', 'aria-hidden': 'true', texto: EST[a.est].i }));
+        b.addEventListener('click', function () { mostrarArea(a.id); });
+        cont.appendChild(b); botonesArea[a.id] = b;
+      });
+      listaNiveles.appendChild(el('li', { class: 'nivel-fila' }, [
+        el('div', { class: 'nom', html: nv.n + ' ' + esc(nv.nombre) + '<small>' + esc(nv.en) + ' · ' + lista.length + (lista.length === 1 ? ' área' : ' áreas') + '</small>' }), cont
+      ]));
+    });
+
+    function mostrarArea(id) {
+      var a = POR_ID[id];
+      Object.keys(botonesArea).forEach(function (k) { botonesArea[k].setAttribute('aria-pressed', k === id ? 'true' : 'false'); });
+      var h = '<h3>' + esc(a.id) + ' · ' + esc(a.nom) + '</h3>';
+      h += '<p class="pequeno"><span class="en">' + esc(a.en) + '</span> · Nivel ' + a.nv + ' · Categoría ' + esc(CAT[a.cat]) + '</p>';
+      h += '<p><strong>Qué busca:</strong> ' + esc(a.prop) + '</p>';
+      if (a.id === 'REQM') h += '<div class="estado aviso"><span class="icono">⚠️</span><div><strong>Ojo con la categoría</strong>En la v1.3, REQM es de Gestión de Proyectos (nivel 2), no de Ingeniería.</div></div>';
+      if (a.sg) {
+        h += '<p class="pequeno">' + a.sg.length + ' metas específicas · ' + nSp(a) + ' prácticas específicas</p>';
+        a.sg.forEach(function (g) {
+          h += '<p class="meta-sg">' + esc(g[0]) + '</p><ul class="sps">' + g[1].map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+        });
+      } else {
+        h += '<p class="pequeno">Metas y prácticas específicas: fuera del alcance del curso (fuentes §4(d) verifica solo las 11 áreas que se auditan).</p>';
+      }
+      if (a.est) {
+        var e = EST[a.est];
+        var cls = a.est === 'A' ? 'ok' : a.est === 'M' ? 'aviso' : a.est === 'B' ? 'error' : '';
+        h += '<div class="estado ' + cls + '"><span class="icono">' + e.i + '</span><div><strong>Caso guía: ' + e.t + (a.nota ? ' (' + esc(a.nota) + ')' : '') + '</strong>' + esc(a.ev);
+        if (a.links && a.links.length) h += '<br>' + a.links.map(function (l) { return '<a href="' + SW1 + l[1] + '">' + esc(l[0]) + '</a>'; }).join(' · ');
+        h += '</div></div><p class="pequeno">Fuente: <code>proyecto/08-madurez-cmmi/mapeo-cmmi.md</code> (rama <code>semana-11</code>). Estimación preliminar: lo verificaremos en las semanas 12 a 14.</p>';
+      } else {
+        h += '<p class="pequeno">Fuera del alcance del caso guía (MC-13 y MC-15).</p>';
+      }
+      ficha.innerHTML = h;
+    }
+    mostrarArea('VER');
+
+    // ---------------- 3. Simulador ----------------
+    var contGrupos = document.querySelector('[data-sim-grupos]');
+    var cajas = {};
+    var samNA = null;
+    [2, 3, 4, 5].forEach(function (nv) {
+      var nombre = NIVELES.filter(function (x) { return x.n === nv; })[0].nombre;
+      var grid = el('div', { class: 'sim-areas' });
+      areasDe(nv).forEach(function (a) {
+        var ck = el('input', { type: 'checkbox', 'data-area': a.id });
+        ck.addEventListener('change', recalcular);
+        cajas[a.id] = ck;
+        grid.appendChild(el('label', { 'data-lbl': a.id, title: a.nom }, [ck, el('span', { class: 'sig', texto: a.id }), el('span', { class: 'pequeno', texto: (a.est ? EST[a.est].i : '') })]));
+      });
+      var fs = el('fieldset', { class: 'sim-grupo' }, [el('legend', { texto: 'Nivel ' + nv + ' · ' + nombre }), grid]);
+      if (nv === 2) {
+        samNA = el('input', { type: 'checkbox', checked: 'checked' });
+        samNA.addEventListener('change', recalcular);
+        fs.appendChild(el('label', { class: 'na-ctrl' }, [samNA, el('span', { texto: 'SAM no aplica (el proyecto no tiene proveedores)' })]));
+      }
+      contGrupos.appendChild(fs);
+    });
+    var escalera = document.querySelector('[data-sim-escalera]');
+    var outNivel = document.querySelector('[data-sim-nivel]');
+    var outNombre = document.querySelector('[data-sim-nombre]');
+    var outPorque = document.querySelector('[data-sim-porque]');
+
+    function faltantes(nv) {
+      return areasDe(nv).filter(function (a) {
+        if (a.id === 'SAM' && samNA.checked) return false;
+        return !cajas[a.id].checked;
+      }).map(function (a) { return a.id; });
+    }
+    function recalcular() {
+      var samLbl = document.querySelector('[data-lbl="SAM"]');
+      cajas.SAM.disabled = samNA.checked;
+      if (samNA.checked) cajas.SAM.checked = false;
+      samLbl.classList.toggle('na', samNA.checked);
+      var nivel = 1, bloqueo = null;
+      for (var nv = 2; nv <= 5; nv++) {
+        var f = faltantes(nv);
+        if (f.length) { bloqueo = { nv: nv, f: f }; break; }
+        nivel = nv;
+      }
+      outNivel.textContent = nivel;
+      var nomN = NIVELES.filter(function (x) { return x.n === nivel; })[0].nombre;
+      outNombre.textContent = nomN;
+      outNombre.className = 'chip ' + (nivel >= 2 ? 'ok' : 'error');
+      escalera.innerHTML = '';
+      NIVELES.forEach(function (x) {
+        var clase = x.n <= nivel ? 'logrado' : (bloqueo && x.n === bloqueo.nv ? 'bloqueado' : '');
+        if (x.n === nivel) clase += ' actual';
+        var marca = x.n <= nivel ? '✓' : (bloqueo && x.n === bloqueo.nv ? '✗' : '·');
+        escalera.appendChild(el('li', { class: clase }, [el('span', { class: 'marca', 'aria-hidden': 'true', texto: marca }),
+          el('span', { texto: x.n + ' ' + x.nombre + (x.n <= nivel ? ' (alcanzado)' : (bloqueo && x.n === bloqueo.nv ? ' (bloqueado)' : '')) })]));
+      });
+      var h;
+      if (!bloqueo) {
+        h = '<div class="estado ok"><span class="icono">🏆</span><div><strong>Las 22 áreas satisfechas (o excluidas con razón)</strong>Se alcanzaría el nivel 5. En la práctica, ningún equipo de un solo proyecto llega aquí: los niveles 3 a 5 exigen procesos de toda la organización.</div></div>';
+      } else {
+        var nombres = bloqueo.f.map(function (id) { return '<b>' + id + '</b> (' + esc(POR_ID[id].nom) + ')'; }).join(', ');
+        h = '<div class="estado ' + (bloqueo.nv === 2 ? 'error' : 'aviso') + '"><span class="icono">🚧</span><div><strong>¿Por qué no el nivel ' + bloqueo.nv + '?</strong>Falta' + (bloqueo.f.length > 1 ? 'n ' + bloqueo.f.length + ' áreas' : ' 1 área') + ' de nivel ' + bloqueo.nv + ': ' + nombres + '.';
+        var marcadasArriba = [];
+        for (var k = bloqueo.nv + 1; k <= 5; k++) areasDe(k).forEach(function (a) { if (cajas[a.id].checked) marcadasArriba.push(a.id); });
+        if (marcadasArriba.length) h += ' Tienes ' + marcadasArriba.length + ' área' + (marcadasArriba.length > 1 ? 's' : '') + ' de niveles superiores satisfecha' + (marcadasArriba.length > 1 ? 's' : '') + ' (' + marcadasArriba.join(', ') + '): por etapas no cuentan mientras falte un nivel inferior.';
+        if (bloqueo.nv === 2 && bloqueo.f.indexOf('PPQA') >= 0 && bloqueo.f.length === 1) h += ' Es exactamente la situación del Equipo Puente.';
+        h += '</div></div>';
+      }
+      outPorque.innerHTML = h;
+    }
+    var PRESETS = {
+      fuertes: function (a) { return a.est === 'A'; },
+      medias: function (a) { return a.est === 'A' || a.est === 'M'; },
+      ppqa: function (a) { return a.est === 'A' || a.est === 'M' || a.est === 'B'; },
+      todo: function () { return true; },
+      nada: function () { return false; }
+    };
+    document.querySelectorAll('[data-preset]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = PRESETS[b.getAttribute('data-preset')];
+        samNA.checked = b.getAttribute('data-preset') !== 'todo' ? true : samNA.checked;
+        AREAS.forEach(function (a) { cajas[a.id].checked = !!f(a) && !(a.id === 'SAM' && samNA.checked); });
+        recalcular();
+      });
+    });
+    AREAS.forEach(function (a) { cajas[a.id].checked = a.est === 'A' || a.est === 'M'; });
+    recalcular();
+
+    // ---------------- 4. Clasificación ----------------
+    // Evidencias: repositorio de SW1 (rama semana-16) y sistema-auditado; áreas según mapeo-cmmi.md (semana-11).
+    var EVID = [
+      { id: 'e1', t: 'Matriz con trazabilidad necesidad → requerimiento → historia → caso de prueba', f: '02-requerimientos/matriz-requerimientos.md', ok: ['REQM'],
+        r: 'REQM SP 1.4 Mantener la trazabilidad bidireccional.' },
+      { id: 'e2', t: 'Solicitudes de cambio SC-001 a SC-003 con la decisión de Rosa', f: '03-configuracion/registro-cambios.csv', ok: ['REQM', 'CM'],
+        r: 'Sirve a dos áreas: REQM SP 1.3 (cambios a los requerimientos) y CM SP 2.1 (seguir las solicitudes de cambio).' },
+      { id: 'e3', t: 'Entrevista con la patrocinadora y documento del problema', f: '02-requerimientos/entrevista-01.md', ok: ['RD'],
+        r: 'RD SP 1.1 Obtener las necesidades.' },
+      { id: 'e4', t: 'Charter con EDT, hitos y 390 horas-persona estimadas', f: '04-charter/project-charter.md', ok: ['PP'],
+        r: 'PP SG 1 y SG 2: estimaciones y plan del proyecto.' },
+      { id: 'e5', t: 'Estimación de historias con planning poker', f: '05-scrum/estimacion-planning-poker.md', ok: ['PP'],
+        r: 'PP SP 1.2 Estimar los atributos de productos y tareas.' },
+      { id: 'e6', t: 'Velocidad del Sprint 1: 13 de 15 puntos, con burndown', f: '05-scrum/sprint-01/metricas.md', ok: ['PMC', 'MA'],
+        r: 'PMC SP 1.1 (avance real frente al plan); también es un dato medido (MA SP 2.1), aunque sin objetivos de medición escritos.' },
+      { id: 'e7', t: 'Riesgos R-01 a R-08 con su estado final', f: '04-charter/riesgos.csv', ok: ['PMC', 'PP'],
+        r: 'PP SP 2.2 los identifica; PMC SP 1.3 los monitorea (el mapeo nota que falta el historial con fecha).' },
+      { id: 'e8', t: 'Líneas base y auditoría de configuración AC-01 a AC-16', f: '03-configuracion/lineas-base.md', ok: ['CM'],
+        r: 'CM SG 1 (líneas base) y SP 3.2 (auditorías de configuración).' },
+      { id: 'e9', t: 'Decisiones DA-01 a DA-06 con alternativas descartadas', f: '07-arquitectura/documento-arquitectura.md', ok: ['TS'],
+        r: 'TS SP 1.1 Desarrollar soluciones alternativas y criterios de selección.' },
+      { id: 'e10', t: 'compose.yml y 20 pruebas de integración del backend', f: 'sistema-auditado/deploy/compose.yml', ok: ['PI'], local: true,
+        r: 'PI SG 3: ensamblar los componentes y evaluarlos ya ensamblados.' },
+      { id: 'e11', t: 'Reporte de ejecución: 19 casos en dos ejecuciones, defectos DF-01 a DF-03', f: '08-pruebas/reporte-ejecucion.md', ok: ['VER'],
+        r: 'VER SG 3: realizar la verificación y analizar sus resultados.' },
+      { id: 'e12', t: 'Acta de aceptación firmada por Rosa', f: '10-integrador/acta-aceptacion.md', ok: ['VAL'],
+        r: 'VAL SP 2.1 Realizar la validación con la usuaria real.' },
+      { id: 'e13', t: 'Manual de usuario y manual técnico', f: '09-entrega/manual-usuario.md', ok: ['TS', 'PI'],
+        r: 'TS SP 3.2 Desarrollar la documentación de soporte; también acompaña la entrega (PI SP 3.4).' }
+    ];
+    var ZONAS = ['REQM', 'PP', 'PMC', 'CM', 'PPQA', 'MA', 'RD', 'TS', 'PI', 'VER', 'VAL'];
+    var bandeja = document.querySelector('[data-bandeja]');
+    var contZonas = document.querySelector('[data-zonas]');
+    var zonas = {}, tarjetas = {}, selects = {};
+    ZONAS.forEach(function (id) {
+      var a = POR_ID[id];
+      var cuerpo = el('div', { 'data-cuerpo': id });
+      var z = el('div', { class: 'zona' + (a.cat === 'IN' ? ' ing' : ''), 'data-zona': id, role: 'group', 'aria-label': 'Área ' + id + ' ' + a.nom },
+        [el('h4', { html: esc(id) + ' <small>' + esc(a.nom) + '</small>' }), cuerpo]);
+      prepararDestino(z, id);
+      contZonas.appendChild(z); zonas[id] = cuerpo;
+    });
+    prepararDestino(bandeja, '');
+
+    function prepararDestino(nodo, id) {
+      nodo.addEventListener('dragover', function (e) { e.preventDefault(); nodo.classList.add('sobre'); });
+      nodo.addEventListener('dragleave', function () { nodo.classList.remove('sobre'); });
+      nodo.addEventListener('drop', function (e) {
+        e.preventDefault(); nodo.classList.remove('sobre');
+        var eid = ''; try { eid = e.dataTransfer.getData('text/plain'); } catch (x) { /* nada */ }
+        if (tarjetas[eid]) mover(eid, id);
+      });
+    }
+    function mover(eid, zona) {
+      var t = tarjetas[eid];
+      t.classList.remove('bien', 'mal');
+      var r = t.querySelector('.ev-r'); if (r) r.remove();
+      (zona ? zonas[zona] : bandeja).appendChild(t);
+      selects[eid].value = zona;
+      document.querySelector('[data-clasif-resultado]').innerHTML = '';
+    }
+    function crearTarjetas() {
+      bandeja.innerHTML = '';
+      Object.keys(zonas).forEach(function (k) { zonas[k].innerHTML = ''; });
+      EVID.forEach(function (ev) {
+        var sel = el('select', { 'aria-label': 'Área para: ' + ev.t });
+        sel.appendChild(el('option', { value: '', texto: '— Elige el área —' }));
+        ZONAS.forEach(function (z) { sel.appendChild(el('option', { value: z, texto: z + ' · ' + POR_ID[z].nom })); });
+        sel.addEventListener('change', function () { mover(ev.id, sel.value); sel.focus(); });
+        var t = el('div', { class: 'ev', draggable: 'true', 'data-ev': ev.id }, [
+          el('span', { class: 'ev-t', texto: ev.t }),
+          el('span', { class: 'ev-f', texto: ev.local ? ev.f : 'SW1 · ' + ev.f }),
+          sel
+        ]);
+        t.addEventListener('dragstart', function (e) {
+          t.classList.add('arrastrando');
+          try { e.dataTransfer.setData('text/plain', ev.id); e.dataTransfer.effectAllowed = 'move'; } catch (x) { /* nada */ }
+        });
+        t.addEventListener('dragend', function () { t.classList.remove('arrastrando'); });
+        tarjetas[ev.id] = t; selects[ev.id] = sel;
+        bandeja.appendChild(t);
+      });
+    }
+    function revisar() {
+      var bien = 0, pendientes = 0;
+      EVID.forEach(function (ev) {
+        var t = tarjetas[ev.id], v = selects[ev.id].value;
+        var r = t.querySelector('.ev-r'); if (r) r.remove();
+        t.classList.remove('bien', 'mal');
+        if (!v) { pendientes++; return; }
+        var ok = ev.ok.indexOf(v) >= 0;
+        if (ok) bien++;
+        t.classList.add(ok ? 'bien' : 'mal');
+        t.appendChild(el('span', { class: 'ev-r', html: (ok ? '✅ ' : '❌ Mejor en ' + ev.ok.join(' o ') + '. ') + esc(ev.r) }));
+      });
+      var vacias = ZONAS.filter(function (z) { return !zonas[z].children.length; });
+      var h = '<div class="estado ' + (bien === EVID.length ? 'ok' : 'aviso') + '"><span class="icono">' + (bien === EVID.length ? '🎉' : '🧭') + '</span><div><strong>' + bien + ' de ' + EVID.length + ' bien ubicadas' + (pendientes ? ' · ' + pendientes + ' sin ubicar' : '') + '</strong>';
+      if (vacias.indexOf('PPQA') >= 0 && !pendientes) h += 'PPQA quedó vacía, y está bien: ninguna evidencia del Equipo Puente muestra una evaluación objetiva e independiente. Ese hueco es el que impediría el nivel 2.';
+      else if (zonas.PPQA.children.length) h += 'Pusiste algo en PPQA: ¿alguna de esas evidencias la produjo alguien independiente que evaluó el proceso o el producto? En el caso guía, ninguna.';
+      else h += 'Ubica todas las tarjetas y vuelve a revisar.';
+      h += '</div></div>';
+      document.querySelector('[data-clasif-resultado]').innerHTML = h;
+    }
+    document.querySelector('[data-clasif="revisar"]').addEventListener('click', revisar);
+    document.querySelector('[data-clasif="reiniciar"]').addEventListener('click', function () { crearTarjetas(); document.querySelector('[data-clasif-resultado]').innerHTML = ''; });
+    crearTarjetas();
+
+    // ---------------- 5. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: 'En CMMI-DEV v1.3, ¿a qué categoría y nivel pertenece REQM (Gestión de Requerimientos)?',
+          opciones: ['Ingeniería, nivel 3', 'Gestión de Proyectos, nivel 2', 'Soporte, nivel 2', 'Ingeniería, nivel 2'],
+          correcta: 1, explicacion: 'Tabla 3.2 del informe técnico: REQM es de Gestión de Proyectos y de nivel 2. Ingeniería tiene exactamente cinco áreas, todas de nivel 3: RD, TS, PI, VER y VAL.' },
+        { texto: '¿Qué diferencia a la representación por etapas de la continua?',
+          opciones: ['La por etapas usa otras áreas de proceso', 'La por etapas da un nivel de madurez a la organización con un conjunto fijo de áreas; la continua da un nivel de capacidad a cada área elegida', 'La continua solo sirve para Ingeniería', 'No hay diferencia: son dos nombres de lo mismo'],
+          correcta: 1, explicacion: 'Las dos usan las mismas 22 áreas. Cambia lo que se califica: la organización (madurez 1 a 5) o cada área por separado (capacidad).' },
+        { texto: 'Un equipo tiene satisfechas REQM, PP, PMC, CM y MA, y además RD, TS, PI, VER y VAL. PPQA no tiene evidencia y SAM no aplica. ¿Qué nivel se alcanzaría?',
+          opciones: ['3, porque Ingeniería está completa', '2, porque casi todo está satisfecho', '1, porque falta un área de nivel 2', 'No se puede saber sin un promedio'],
+          correcta: 2, explicacion: 'Por etapas, el nivel 2 exige todas sus áreas. Sin PPQA no hay nivel 2, y las áreas de nivel 3 no cuentan mientras falte un nivel inferior. Pruébalo en el simulador.' },
+        { texto: '¿Qué meta específica de VER queda sin evidencia en el mapeo del Equipo Puente, a pesar de sus 124 pruebas automatizadas?',
+          opciones: ['SG 1 Prepararse para la verificación', 'SG 2 Realizar revisiones por pares', 'SG 3 Verificar los productos de trabajo seleccionados', 'Ninguna: las pruebas cubren todo VER'],
+          correcta: 1, explicacion: 'Las pruebas respaldan la SG 3, pero el mapeo anota que no hay registros de revisión del código de LP2. La revisión por pares es una meta entera de VER; lo verificaremos en la semana 13.' },
+        { texto: 'El registro de cambios SC-001 a SC-003 respalda prácticas de dos áreas. ¿Cuáles?',
+          opciones: ['RD y VAL', 'REQM y CM', 'PP y MA', 'PPQA y VER'],
+          correcta: 1, explicacion: 'REQM SP 1.3 Gestionar los cambios a los requerimientos y CM SP 2.1 Seguir las solicitudes de cambio. Una evidencia puede servir a varias prácticas si de verdad las produce.' },
+        { texto: '¿Qué diferencia hay entre una práctica específica y una genérica?',
+          opciones: ['La específica es obligatoria y la genérica opcional', 'La específica pertenece a un área y lleva a una de sus metas; la genérica se aplica a todas las áreas para institucionalizar el proceso', 'La genérica solo existe en el nivel 5', 'La específica la evalúa SCAMPI y la genérica no'],
+          correcta: 1, explicacion: 'Ejemplo: REQM SP 1.4 (trazabilidad) es específica. Las GP 2.1 a 2.10 (meta genérica GG 2) y las GP 3.1 y 3.2 (GG 3) se aplican a todas las áreas: buscan que el proceso no dependa de quién lo ejecute.' },
+        { texto: '¿Por qué el Equipo Faro escribe que el nivel 2 «no se alcanzaría» y no que «el Equipo Puente es nivel 1»?',
+          opciones: ['Por cortesía con el equipo auditado', 'Porque es una estimación preliminar y su método se inspira en SCAMPI clase C, que no admite ratings', 'Porque CMMI no tiene nivel 1', 'Porque todavía no corrió medir.sh'],
+          correcta: 1, explicacion: 'Solo un appraisal SCAMPI clase A, dirigido por un evaluador líder certificado, produce ratings. Además, el mapeo es preliminar: las semanas 12 a 14 lo verifican práctica por práctica.' },
+        { texto: 'En CMMI V3.0, ¿a qué corresponden VER y VAL de la v1.3?',
+          opciones: ['A una sola área, VV Verificación y Validación, con las revisiones por pares separadas en PR', 'A RDM', 'Desaparecen en la V3.0', 'A TS y PI'],
+          correcta: 0, explicacion: 'VV agrupa VER y VAL, y las revisiones entre pares pasan a su propia área, PR. REQM y RD se unen en RDM. Fuente: fuentes §4(b), nivel de confianza parcial.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

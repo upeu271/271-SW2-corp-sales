@@ -1,0 +1,4326 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · Calidad y madurez del software: NTP ISO/IEC 12207, ISO/IEC 29110, ISO/IEC 25010, CMMI y SCAMPI">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW2-corp-sales/curso/sesiones/semana-14-scampi-auditoria-software.html">
+      
+      
+        <link rel="prev" href="semana-13-scampi-auditoria-ingenieria.html">
+      
+      
+        <link rel="next" href="semana-15-evaluacion-unidad-3.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software II · Sistema de Ventas - S14 · SCAMPI: auditoría del software</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-14-scampi-auditoria-del-software" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software II · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S14 · SCAMPI: auditoría del software
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software II · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software II · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software II · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW2-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW2-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sistema-auditado.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema auditado y mediciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-entrevista.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de entrevista de validación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de conformación del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-inspeccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de inspección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-revision.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de revisión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/checklist-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/checklist-gestion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de auditoría de gestión (CMMI nivel 2 e ISO/IEC 29110 PM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/checklist-ingenieria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de auditoría de ingeniería
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/checklist-producto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de auditoría del producto (ISO/IEC 25010)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/comparacion-pares.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación por pares de características de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/criterios-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criterios de valoración de métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/deuda-tecnica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de deuda técnica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de trabajo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-metrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de métrica de proceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/ficha-refactorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/guion-sustentacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guion de sustentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/informe/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informe de auditoría de calidad y madurez (APA 7)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/inventario-code-smells.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventario de code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-procesos-12207.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de procesos del ciclo de vida (NTP-ISO/IEC 12207:2016)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapeo-cmmi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapeo del proyecto a CMMI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-calidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/modelo-calidad-25010.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de calidad del producto (ISO/IEC 25010:2023)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/niveles-medicion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Niveles de medición de las métricas de código
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/observaciones-levantamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observaciones y su levantamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-accion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de acción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-auditoria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de auditoría (inspirado en SCAMPI clase C)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-proyecto-29110.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan del proyecto (ISO/IEC 29110)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-auditoria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema que resuelve la auditoría (o el desarrollo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-implementacion-si.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de Implementación de Software (SI) aplicado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/prueba-auditoria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prueba de auditoría (reproducir un defecto)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-hallazgos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de hallazgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-seguimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de seguimiento (estado de avance)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/reporte-avance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporte integrado de avance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/resultados-valoracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resultados de la valoración de calidad (ISO/IEC 25010)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Calidad en los procesos de desarrollo de software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-iso12207-modelamiento-procesos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · NTP ISO/IEC 12207: modelamiento de procesos del ciclo de vida del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-iso12207-metricas-aseguramiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · NTP ISO/IEC 12207: métricas de proceso e instrumentos de aseguramiento de la calidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-iso29110-gestion-proyecto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · ISO/IEC 29110: Gestión del Proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-iso29110-implementacion-software.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · ISO/IEC 29110: Implementación de Software (ingeniería)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Calidad del software con ISO/IEC 25010
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-06-iso25010-modelo-calidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · ISO/IEC 25010: modelo de calidad, características internas y externas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-07-iso25010-metricas-code-smells.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · ISO/IEC 25010: métricas de código fuente y code smells
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-08-iso25010-valoracion-refactorizacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · ISO/IEC 25010: criterios de valoración y refactorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-09-iso25010-evaluacion-resultados.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · ISO/IEC 25010: evaluación del software y documentación de resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-10-evaluacion-unidad-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U3. Modelo de madurez y desarrollo de la auditoría
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U3. Modelo de madurez y desarrollo de la auditoría
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-11-cmmi-niveles-ingenieria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 · CMMI: niveles de madurez y áreas de proceso de Ingeniería
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-12-scampi-auditoria-gestion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · SCAMPI: auditoría del ciclo de vida · gestión del proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-13-scampi-auditoria-ingenieria.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · SCAMPI: auditoría del ciclo de vida · ingeniería
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S14 · SCAMPI: auditoría del software
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-14-scampi-auditoria-software.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S14 · SCAMPI: auditoría del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-pesas-justas-inventario-que-cuadra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Pesas justas, inventario que cuadra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#auditar-el-producto-dentro-de-scampi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auditar el producto dentro de SCAMPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#del-criterio-de-la-matriz-a-la-evidencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Del criterio de la matriz a la evidencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leer-no-es-probar-de-la-inspeccion-a-la-reproduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leer no es probar: de la inspección a la reproducción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-actualizacion-perdida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La actualización perdida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#una-prueba-de-auditoria-no-es-una-prueba-mas-del-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una prueba de auditoría no es una prueba más del equipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hallazgo-u-observacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Hallazgo u observación?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-del-criterio-de-la-matriz-al-checklist-del-producto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Del criterio de la matriz al checklist del producto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-reproducir-in-01-d1-con-una-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Reproducir IN-01-D1 con una prueba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-evidencia-reproducible-del-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Evidencia reproducible del frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-decidir-que-candidatos-pasan-a-hallazgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · Decidir qué candidatos pasan a hallazgo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-demuestralo-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «Demuéstralo» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-calcula-lo-que-debio-pasar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Calcula lo que debió pasar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-predice-el-resultado-con-cada-correccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Predice el resultado con cada corrección
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-disena-la-prueba-de-un-segundo-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Diseña la prueba de un segundo defecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-15-evaluacion-unidad-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 · Evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · De corazón, aunque nadie revise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Balanzas justas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Calcular antes de construir
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Sobre la roca, antes de la lluvia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · El oído que escucha la corrección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Lo primero, primero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Examinar nuestros caminos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Renovar por dentro y comprobarlo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Hablar verdad con el prójimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · A mitad del camino
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 · Avanzar hacia la madurez, un nivel a la vez
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · Juzgar sin mirar a quién
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · Oír antes de responder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-14.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S14 · Pesas justas, inventario que cuadra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-15.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 · Las heridas del amigo fiel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-pesas-justas-inventario-que-cuadra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Pesas justas, inventario que cuadra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#auditar-el-producto-dentro-de-scampi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auditar el producto dentro de SCAMPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#del-criterio-de-la-matriz-a-la-evidencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Del criterio de la matriz a la evidencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leer-no-es-probar-de-la-inspeccion-a-la-reproduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leer no es probar: de la inspección a la reproducción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-actualizacion-perdida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La actualización perdida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#una-prueba-de-auditoria-no-es-una-prueba-mas-del-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una prueba de auditoría no es una prueba más del equipo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hallazgo-u-observacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Hallazgo u observación?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-del-criterio-de-la-matriz-al-checklist-del-producto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Del criterio de la matriz al checklist del producto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-reproducir-in-01-d1-con-una-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Reproducir IN-01-D1 con una prueba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-evidencia-reproducible-del-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Evidencia reproducible del frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-decidir-que-candidatos-pasan-a-hallazgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · Decidir qué candidatos pasan a hallazgo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-demuestralo-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: «Demuéstralo» (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏅 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏅 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-calcula-lo-que-debio-pasar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Calcula lo que debió pasar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-predice-el-resultado-con-cada-correccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Predice el resultado con cada corrección
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-disena-la-prueba-de-un-segundo-defecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Diseña la prueba de un segundo defecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-1-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (1 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW2-corp-sales/raw/main/docs/curso/sesiones/semana-14-scampi-auditoria-software.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-14-scampi-auditoria-del-software">Semana 14 · SCAMPI: auditoría del software<a class="headerlink" href="#semana-14-scampi-auditoria-del-software" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3. Modelo de madurez y desarrollo de la auditoría</td>
+<td style="text-align: center;">14 de 16</td>
+<td>14/06–20/06/2027</td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-13"><code>semana-13</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW2-corp-sales/tree/semana-14"><code>semana-14</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 1 h autónoma</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-pesas-justas-inventario-que-cuadra">🙏 Meditación (3–5 min) · Pesas justas, inventario que cuadra<a class="headerlink" href="#meditacion-35-min-pesas-justas-inventario-que-cuadra" title="Permanent link">&para;</a></h2>
+<p><strong>Dimensión del carácter:</strong> Ejecución</p>
+<p><strong>Lectura:</strong> Proverbios 11:1</p>
+<p><strong>Idea central del pasaje:</strong> El proverbio contrapone la balanza tramposa, que Dios rechaza, con la pesa exacta, que le agrada. La honradez no se queda en la intención: se ve en el instrumento con que se mide lo que se vende.</p>
+<p>En el mercado antiguo, la trampa estaba en la pesa: el cliente pagaba un kilo y se llevaba menos. En el Sistema de Ventas la trampa no la puso nadie a propósito, pero el efecto se parece: ocho cajas venden ocho unidades de un producto que solo tenía cinco, y el inventario dice que queda cuatro. La balanza del minimarket está descalibrada, aunque cada venta parezca correcta por separado. Esta semana el Equipo Faro no se conformó con decir «el código se ve mal»: escribió una prueba, la ejecutó cinco veces y guardó cada resultado. Ejecutar con justicia es eso: medir con un instrumento que otro puede revisar y repetir. Lo mismo vale para tu propio trabajo. Cuando dices «ya lo terminé» o «ya lo entendí», ¿con qué pesa lo mides? Un aprendizaje autónomo honesto se comprueba con una prueba, no con una sensación.</p>
+<p><strong>Para dialogar:</strong> ¿Qué «pesa» usas para decir que tu parte del proyecto está terminada? ¿La aceptaría alguien que no confía en ti?</p>
+<p><strong>Aplicación práctica:</strong> Elige un criterio de tu checklist que hoy marcarías como cumplido «porque sí» y déjale una evidencia que otra persona pueda repetir: un comando, una prueba o un archivo con su ruta.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>En las semanas 12 y 13 auditaste el <strong>proceso</strong>: cómo gestionó y cómo construyó el equipo auditado. Hoy auditas el <strong>producto</strong>: el
+software que se entregó, backend y frontend, contra los criterios de calidad que tu equipo fijó en la matriz de calidad.</p>
+<p>Al terminar la sesión, tu equipo tendrá en su repositorio:</p>
+<ol>
+<li>Un <strong>checklist de auditoría del producto</strong> basado en la ISO/IEC 25010:2023: cada criterio con su componente, su subcaracterística,
+   el resultado (sí, no o parcial), la <strong>evidencia</strong> que otro puede repetir y la fila de la matriz o el candidato a hallazgo de donde salió.</li>
+<li>Una <strong>prueba de auditoría</strong> que <strong>reproduce</strong> un defecto que antes solo se había leído en el código, con su script y su CSV de resultados.</li>
+<li>La <strong>evidencia del frontend</strong> generada por un script: pruebas, tamaño del bundle, formato y vulnerabilidades de dependencias, con fecha.</li>
+<li>La <strong>decisión</strong> de qué candidatos a hallazgo pasan a la consolidación de la semana 15 y cuáles quedan como observación.</li>
+</ol>
+<p>¿Para qué sirve? El producto de la Unidad 3 es el <strong>informe de auditoría</strong> con hallazgos, impacto y riesgo. Un hallazgo de producto sin
+evidencia reproducible es fácil de discutir; uno con una prueba que falla cinco de cinco veces, no.</p>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>En la semana 2, el acta de la inspección IN-01 dijo esto del método que descuenta el stock: <em>«Si dos cajas venden la última unidad a la vez,
+ambas leen stock = 1, ambas pasan la validación y ambas escriben stock = 0: se registran dos ventas con una sola unidad.»</em> Severidad: <strong>mayor</strong>.</p>
+<p>Doce semanas después, imagina que alguien del Equipo Puente responde así (la frase es un ejercicio; no está en el acta de la entrevista):</p>
+<blockquote>
+<p>«Eso es teórico. Tenemos 124 pruebas en verde, el sistema pasó la aceptación y en el minimarket nunca nos pasó.»</p>
+</blockquote>
+<p>En grupos de tres, durante <strong>7 minutos</strong>:</p>
+<ol>
+<li>¿Qué tiene razón en la respuesta del Equipo Puente y qué no?</li>
+<li>¿Qué evidencia haría falta para que la discusión <strong>termine</strong>, sin depender de quién habla más fuerte?</li>
+<li>Si tuvieras que demostrarlo con una prueba automatizada, ¿qué harías que «pase a la vez»? ¿Cuántas veces la repetirías?</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>«Nunca nos pasó» no es lo mismo que «no puede pasar»: con tres cajas en hora punta, puede que haya pasado sin que nadie lo notara. Hoy
+el Equipo Faro convierte el defecto <strong>leído</strong> en un defecto <strong>demostrado</strong>: 8 ventas simultáneas de 1 unidad sobre un stock de 5, en 5 rondas.
+El resultado no deja lugar a dudas, y lo verás en el bloque B.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<h3 id="auditar-el-producto-dentro-de-scampi">Auditar el producto dentro de SCAMPI<a class="headerlink" href="#auditar-el-producto-dentro-de-scampi" title="Permanent link">&para;</a></h3>
+<p>El plan de auditoría del caso usa SCAMPI v1.3 <strong>clase C</strong> como referencia (<a href="../fuentes.html">fuentes §4(c)</a>). La auditoría del producto
+pertenece a la fase <strong>2 Conducir</strong> (<em>Conduct Appraisal</em>): examinar, documentar y verificar evidencia objetiva. Lo que cambia es el <strong>objeto</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Auditoría del proceso (S12, S13)</th>
+<th>Auditoría del producto (hoy)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pregunta</td>
+<td>¿El equipo <strong>hizo</strong> la práctica?</td>
+<td>¿El producto <strong>cumple</strong> el criterio?</td>
+</tr>
+<tr>
+<td>Referencia</td>
+<td>Prácticas CMMI e ISO/IEC 29110</td>
+<td>ISO/IEC 25010:2023 y la matriz de calidad (MC-05 a MC-12)</td>
+</tr>
+<tr>
+<td>Evidencia típica</td>
+<td>Artefactos (planes, actas) y afirmaciones (entrevistas)</td>
+<td>Código, resultados de herramientas y <strong>pruebas que se ejecutan</strong></td>
+</tr>
+<tr>
+<td>Resultado por ítem</td>
+<td>FI, LI, PI, NI, NY</td>
+<td>Sí, no o parcial (regla del curso)</td>
+</tr>
+<tr>
+<td>Cómo se discute</td>
+<td>«Muéstrame el acta»</td>
+<td>«Ejecútalo otra vez»</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>La escala FI/LI/PI/NI/NY de SCAMPI sirve para <strong>prácticas</strong>. Un criterio de producto («ninguna venta deja el stock descuadrado») se
+cumple o no se cumple; por eso el curso usa sí, no y parcial en el checklist del producto. Lo que sí se mantiene de SCAMPI es la
+regla de oro: <strong>toda conclusión distinta de «cumple» lleva su evidencia y su brecha escritas</strong>.</p>
+</div>
+<h3 id="del-criterio-de-la-matriz-a-la-evidencia">Del criterio de la matriz a la evidencia<a class="headerlink" href="#del-criterio-de-la-matriz-a-la-evidencia" title="Permanent link">&para;</a></h3>
+<p>La ISO/IEC 25010 te da las características y subcaracterísticas; <strong>no</strong> te da los criterios. Cada criterio del checklist sale de una meta que
+tu equipo ya escribió (matriz de calidad), de un candidato a hallazgo pendiente o de un compromiso del equipo auditado (Charter, decisiones de
+arquitectura). Un buen criterio se puede contestar con sí o no mirando una evidencia concreta:</p>
+<table>
+<thead>
+<tr>
+<th>Criterio débil</th>
+<th>Criterio auditable</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«El sistema es seguro»</td>
+<td>No hay secretos versionados en el repositorio</td>
+<td>Ruta del archivo en el repositorio público</td>
+</tr>
+<tr>
+<td>«El inventario funciona bien»</td>
+<td>Las ventas simultáneas del mismo producto respetan el stock</td>
+<td>CSV de una prueba que lanza ventas a la vez</td>
+</tr>
+<tr>
+<td>«El frontend es liviano»</td>
+<td>El bundle inicial está dentro del presupuesto de <code>angular.json</code></td>
+<td>Salida de <code>ng build</code> con el tamaño</td>
+</tr>
+</tbody>
+</table>
+<p>Hay <strong>tres tipos de evidencia</strong> del producto, de menor a mayor fuerza frente a una discusión:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ejemplo del caso</th>
+<th>Fuerza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Revisión</strong> (leer código o configuración)</td>
+<td><code>PATCH /api/v1/ventas/{id}/anular</code> recibe solo el id</td>
+<td>Buena si cita archivo y línea; se discute la interpretación</td>
+</tr>
+<tr>
+<td><strong>Herramienta</strong> (medición automática)</td>
+<td><code>medir.sh</code>: 0 métodos con complejidad &gt; 10; 124 pruebas, 0 fallidas</td>
+<td>Repetible; solo mide lo que la herramienta sabe medir</td>
+</tr>
+<tr>
+<td><strong>Reproducción</strong> (una prueba que provoca el defecto)</td>
+<td><code>concurrencia.sh</code>: 5 de 5 rondas con 7 unidades sin descontar</td>
+<td>La más fuerte: muestra el <strong>efecto</strong> en el negocio</td>
+</tr>
+</tbody>
+</table>
+<h3 id="leer-no-es-probar-de-la-inspeccion-a-la-reproduccion">Leer no es probar: de la inspección a la reproducción<a class="headerlink" href="#leer-no-es-probar-de-la-inspeccion-a-la-reproduccion" title="Permanent link">&para;</a></h3>
+<p>La inspección (estática) encuentra el defecto <strong>razonando</strong>; la reproducción (dinámica) lo <strong>provoca</strong>. Necesitas las dos: sin la inspección
+no sabrías qué escenario probar (las 124 pruebas nunca lo probaron); sin la reproducción, el defecto queda como una opinión de auditor.</p>
+<pre class="mermaid"><code>flowchart LR
+    I["S2 · Inspección IN-01: leer descontarStock"] --&gt; D["IN-01-D1 mayor y IN-01-D2 sin prueba"]
+    D --&gt; C["Candidato CH-04 y MC-10 en 0 en la valoración S9"]
+    C --&gt; H["Hipótesis e invariante: vendidas + stock final = stock inicial"]
+    H --&gt; P["Prueba de auditoría: 8 cajas a la vez, 5 rondas"]
+    P --&gt; E["concurrencia-in01d1.csv: 5 de 5 rondas con 7 unidades sin descontar"]
+    E --&gt; K{"¿Se reprodujo?"}
+    K -- "sí" --&gt; F["PR-01 no cumple: CH-04 pasa a hallazgo"]
+    K -- "no" --&gt; O["Registrar las condiciones probadas y revisar la hipótesis"]</code></pre>
+<h3 id="la-actualizacion-perdida">La actualización perdida<a class="headerlink" href="#la-actualizacion-perdida" title="Permanent link">&para;</a></h3>
+<p><code>ProductoServiceImpl.descontarStock</code> hace tres cosas dentro de la transacción de la venta: <strong>leer</strong> el stock, <strong>comparar</strong> con la cantidad
+pedida y <strong>escribir</strong> el nuevo valor. Ninguna de las tres bloquea el registro. Con dos cajas y la última unidad:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Tiempo</th>
+<th>Caja 1 (transacción T1)</th>
+<th>Caja 2 (transacción T2)</th>
+<th style="text-align: center;">Stock en la base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">t1</td>
+<td>Lee el stock: <strong>1</strong></td>
+<td></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">t2</td>
+<td></td>
+<td>Lee el stock: <strong>1</strong></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">t3</td>
+<td>Compara 1 ≥ 1: pasa</td>
+<td></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">t4</td>
+<td></td>
+<td>Compara 1 ≥ 1: pasa</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">t5</td>
+<td>Escribe 1 − 1 = 0 y confirma</td>
+<td></td>
+<td style="text-align: center;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">t6</td>
+<td></td>
+<td>Escribe 1 − 1 = 0 y confirma</td>
+<td style="text-align: center;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Resultado: <strong>dos ventas registradas con una sola unidad</strong>. La escritura de T2 pisa la de T1 sin enterarse de que existió: eso es una
+<em>actualización perdida</em> (<em>lost update</em>). Oracle trabaja por defecto con el nivel de aislamiento <em>read committed</em>, que evita leer datos sin
+confirmar, pero <strong>no</strong> evita este patrón de leer, decidir y escribir.</p>
+<p>Tres formas conocidas de evitarlo (corregirlo le toca al Equipo Puente, no al auditor):</p>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Cómo funciona</th>
+<th>Qué ve la segunda caja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bloqueo pesimista</strong> (<code>@Lock(PESSIMISTIC_WRITE)</code> en JPA, <code>SELECT … FOR UPDATE</code> en SQL)</td>
+<td>La primera transacción que lee bloquea la fila hasta confirmar</td>
+<td>Espera; luego lee 0 y la venta se rechaza por stock insuficiente</td>
+</tr>
+<tr>
+<td><strong>Bloqueo optimista</strong> (<code>@Version</code> en la entidad)</td>
+<td>Cada escritura exige que la versión no haya cambiado desde la lectura</td>
+<td>Su escritura falla por conflicto; la venta se deshace y se puede reintentar</td>
+</tr>
+<tr>
+<td><strong>Actualización condicional</strong> (<code>UPDATE … SET STOCK = STOCK - ? WHERE ID = ? AND STOCK &gt;= ?</code>)</td>
+<td>La comparación y la escritura ocurren en una sola sentencia atómica</td>
+<td>Afecta 0 filas: la venta se rechaza</td>
+</tr>
+</tbody>
+</table>
+<h3 id="una-prueba-de-auditoria-no-es-una-prueba-mas-del-equipo">Una prueba de auditoría no es una prueba más del equipo<a class="headerlink" href="#una-prueba-de-auditoria-no-es-una-prueba-mas-del-equipo" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Rasgo</th>
+<th>Por qué</th>
+<th>En el caso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comprueba una <strong>invariante</strong> del negocio, no un detalle</td>
+<td>Lo que importa es el efecto: el stock debe cuadrar</td>
+<td>Vendidas + stock final = stock inicial, y nunca más ventas que unidades</td>
+</tr>
+<tr>
+<td>Provoca el escenario <strong>a propósito</strong></td>
+<td>El intercalado al azar casi nunca aparece en una prueba secuencial</td>
+<td><code>CyclicBarrier</code>: las 8 cajas salen al mismo tiempo</td>
+</tr>
+<tr>
+<td>Se <strong>repite</strong></td>
+<td>Una ronda puede ser casualidad; cinco iguales, no</td>
+<td>5 rondas, una fila del CSV por ronda</td>
+</tr>
+<tr>
+<td><strong>Falla</strong> mientras el defecto exista</td>
+<td>El fallo es la evidencia</td>
+<td>El script informa «la prueba FALLA: el defecto se reprodujo»</td>
+</tr>
+<tr>
+<td><strong>No altera</strong> la medición del equipo auditado</td>
+<td>El auditor no cambia lo que mide</td>
+<td>Su nombre no termina en <code>Test</code> ni en <code>IT</code>: ni Surefire ni Failsafe la ejecutan por defecto</td>
+</tr>
+<tr>
+<td>Corre en un entorno <strong>desechable</strong> y limpia sus datos</td>
+<td>No contamina nada</td>
+<td>Oracle en el puerto 1522, sin volumen; borra sus ventas y devuelve el stock original</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hallazgo-u-observacion">¿Hallazgo u observación?<a class="headerlink" href="#hallazgo-u-observacion" title="Permanent link">&para;</a></h3>
+<p>Regla del curso para decidir (no es texto de la norma; queda escrita en el plan de auditoría de tu equipo):</p>
+<table>
+<thead>
+<tr>
+<th>Pasa a <strong>hallazgo</strong> si…</th>
+<th>Queda como <strong>observación</strong> si…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incumple un criterio acordado (matriz, Charter, regla de negocio)</td>
+<td>El incumplimiento es parcial o el criterio es del auditor y no del acuerdo</td>
+</tr>
+<tr>
+<td>Tiene evidencia objetiva que otro puede verificar o reproducir</td>
+<td>La evidencia es indirecta o solo de segunda mano</td>
+</tr>
+<tr>
+<td>Tiene impacto en el negocio o en un compromiso firmado</td>
+<td>Su riesgo ya queda cubierto por otro hallazgo, o es una oportunidad de mejora</td>
+</tr>
+</tbody>
+</table>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 14:</strong> <a href="https://upeu271.github.io/271-SW2-corp-sales/interactivo/semana-14/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-14/index.html"><code>docs/interactivo/semana-14/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>El <em>Equipo Faro</em> dedicó la semana 14 a la tarea <strong>T-14 Auditar el producto (25010)</strong>. Iván y Gabriel auditaron; Helena revisó. Todo está en
+la rama <code>semana-14</code>:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>diff<span class="w"> </span>semana-13<span class="w"> </span>semana-14<span class="w"> </span>--stat
+<span class="c1">#  herramientas/auditoria/concurrencia.sh                     (nuevo)</span>
+<span class="c1">#  herramientas/auditoria/frontend.sh                         (nuevo)</span>
+<span class="c1">#  proyecto/10-producto/checklist-producto.md y .csv          (nuevos: PR-01 a PR-20)</span>
+<span class="c1">#  proyecto/10-producto/concurrencia-in01d1.csv               (nuevo)</span>
+<span class="c1">#  proyecto/10-producto/frontend/                             (resumen-frontend.csv, pruebas.log, npm-audit.json)</span>
+<span class="c1">#  sistema-auditado/sales-backend/src/test/java/pe/edu/upeu/sales/auditoria/VentaConcurrenciaAuditoria.java</span>
+<span class="c1">#  proyecto/02-gestion-29110/registro-seguimiento.csv         (+1 fila: T-14)</span>
+</code></pre></div>
+<h3 id="bloque-a-del-criterio-de-la-matriz-al-checklist-del-producto">Bloque A · Del criterio de la matriz al checklist del producto<a class="headerlink" href="#bloque-a-del-criterio-de-la-matriz-al-checklist-del-producto" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-14/proyecto/10-producto/checklist-producto.md"><code>checklist-producto.md</code></a>
+y su <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-14/proyecto/10-producto/checklist-producto.csv">CSV</a>. Tiene <strong>20 criterios</strong>
+(PR-01 a PR-20) con ocho columnas: <code>id, componente, caracteristica, subcaracteristica, criterio, cumple, evidencia, matriz_o_candidato</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Rastrea el origen de cada criterio. Ocho responden a las metas MC-05 a MC-12 de la matriz de calidad; cinco filas citan un candidato
+  CH-04 a CH-07 (tres de ellas, también una meta); PR-09 sale de la decisión DA-04 de SW1, y las otras nueve son criterios nuevos (frontend,
+  tolerancia a fallos, completitud funcional):</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-14:proyecto/03-charter/matriz-calidad.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^MC-(0[5-9]|1[0-2])"</span>
+git<span class="w"> </span>show<span class="w"> </span>semana-14:proyecto/07-avance/reporte-avance-u2.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"CH-0[4-7]"</span>
+git<span class="w"> </span>show<span class="w"> </span>semana-14:proyecto/10-producto/checklist-producto.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import csv,sys; [print(r['id'], r['componente'], r['cumple'], r['matriz_o_candidato']) for r in csv.DictReader(sys.stdin)]"</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Completa la tabla de rastreo (está en la sección 2 del checklist):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Origen</th>
+<th>Criterios del checklist</th>
+<th>¿Cumple?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MC-05 complejidad · MC-07 duplicación · MC-09 pruebas · MC-12 SpotBugs</td>
+<td>PR-10, PR-12, PR-03, PR-08</td>
+<td>✅ los cuatro</td>
+</tr>
+<tr>
+<td>MC-06 modularidad (CBO)</td>
+<td>PR-11: 5 clases con CBO &gt; 20 (meta ≤ 2)</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>MC-08 cobertura · CH-07</td>
+<td>PR-13: 85.7 % de líneas, 60.3 % de ramas (meta 70 %)</td>
+<td>🟡 parcial</td>
+</tr>
+<tr>
+<td>MC-10 corrección · CH-04</td>
+<td>PR-01 (ventas simultáneas) y PR-04 (sin prueba en la suite)</td>
+<td>❌ ❌</td>
+</tr>
+<tr>
+<td>MC-11 confidencialidad · CH-05</td>
+<td>PR-06: <code>keys/dev-private.pem</code> y la contraseña <code>123456</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td>CH-06 responsabilidad</td>
+<td>PR-07: la anulación no registra quién ni por qué</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cuenta por característica y compara con la tabla de la §1 del checklist: adecuación funcional <strong>1 de 2</strong>, fiabilidad <strong>3 de 4</strong>,
+  seguridad <strong>5 de 7</strong>, mantenibilidad <strong>4 de 6</strong>, eficiencia de desempeño <strong>1 de 1</strong>. En total, <strong>14 de 20 (70 %)</strong>. El parcial (PR-13) no suma.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en la columna <code>componente</code>: hay criterios del <strong>backend</strong>, del <strong>frontend</strong> y del <strong>proceso de pruebas</strong> (PR-02 y PR-04). Un
+  checklist de producto que solo mira el backend deja fuera lo que usa la cajera.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee PR-07 completo. Es la <strong>contradicción</strong> de esta semana: el acta de aceptación de SW1 marca el objetivo <strong>OE-4</strong> como cumplido
+  («2 de 2 anulaciones» con usuario y motivo), pero el endpoint recibe solo el id y la interfaz no pide motivo. Compruébalo tú:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-14:sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/controller/VentaController.java<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"PatchMapping"</span>
+<span class="c1">#  113:    @PatchMapping("/{id}/anular")</span>
+<span class="c1">#  114-    public ResponseEntity&lt;VentaResponse&gt; anular(@PathVariable Long id) {</span>
+git<span class="w"> </span>show<span class="w"> </span>semana-14:sistema-auditado/sales-frontend/src/app/features/ventas/venta-service.ts<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span>-A1<span class="w"> </span><span class="s2">"anular("</span>
+</code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Elige dos criterios: uno que se cumple y uno que no. Para cada uno, escribe en una línea la evidencia que
+permitiría a otra persona verificarlo <strong>sin preguntarte nada</strong>. Luego responde: ¿por qué PR-11 no cumple y, aun así, no es un candidato a hallazgo?
+(No hay una sola respuesta correcta: discútelo con la regla de hallazgo u observación de la teoría.)</p>
+</div>
+<h3 id="bloque-b-reproducir-in-01-d1-con-una-prueba">Bloque B · Reproducir IN-01-D1 con una prueba<a class="headerlink" href="#bloque-b-reproducir-in-01-d1-con-una-prueba" title="Permanent link">&para;</a></h3>
+<p>Abre la prueba
+<a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-14/sistema-auditado/sales-backend/src/test/java/pe/edu/upeu/sales/auditoria/VentaConcurrenciaAuditoria.java"><code>VentaConcurrenciaAuditoria.java</code></a>
+y el script <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-14/herramientas/auditoria/concurrencia.sh"><code>concurrencia.sh</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las constantes y la invariante. <code>STOCK_INICIAL = 5</code>, <code>CAJAS = 8</code>, <code>RONDAS = 5</code>. En cada ronda pone el stock en 5, crea 8 hilos que
+  esperan en una <code>CyclicBarrier</code> (salen todos a la vez) y cada uno llama a <code>ventaService.crear(...)</code> con 1 unidad. Cuenta las ventas exitosas y
+  las rechazadas por <code>StockInsuficienteException</code>, y comprueba: <code>exitosas + stockFinal == STOCK_INICIAL</code> y <code>exitosas &lt;= STOCK_INICIAL</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Responde la pregunta del encargo: <strong>¿por qué su nombre no termina en <code>Test</code> ni en <code>IT</code>?</strong> Por convención, Surefire ejecuta las clases
+  <code>*Test</code> y Failsafe las <code>*IT</code>. Con otro nombre, <code>medir.sh</code> no la ve y las cifras de las semanas 7 y 8 (124 pruebas, 0 fallidas) siguen
+  midiendo <strong>lo mismo</strong>. Si se llamara <code>VentaConcurrenciaIT</code>, la suite del Equipo Puente fallaría de pronto y la medición dejaría de ser
+  comparable. El script la ejecuta <strong>a propósito</strong> con <code>-Dit.test=VentaConcurrenciaAuditoria</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa los requisitos: <strong>JDK 21</strong> (el script lo busca con <code>JAVA21</code> o <code>/usr/libexec/java_home -v 21</code>) y <strong>Docker</strong> (levanta el Oracle
+  desechable de <code>herramientas/medicion/oracle-medicion.yml</code> en el puerto 1522 y lo apaga al final).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> En tu clon del caso guía, ejecútalo (la primera vez tarda varios minutos: descarga la imagen de Oracle y las dependencias de Maven):</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-14
+herramientas/auditoria/concurrencia.sh<span class="w"> </span>proyecto/10-producto/concurrencia-in01d1.csv
+<span class="c1"># La prueba FALLA: el defecto se reprodujo (ver .../proyecto/10-producto/concurrencia-in01d1.csv).</span>
+cat<span class="w"> </span>proyecto/10-producto/concurrencia-in01d1.csv
+<span class="c1"># ronda,stock_inicial,cajas,exitosas,rechazadas,stock_final,unidades_sin_descontar</span>
+<span class="c1"># 1,5,8,8,0,4,7</span>
+<span class="c1"># ...</span>
+<span class="c1"># 5,5,8,8,0,4,7</span>
+git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>proyecto/10-producto<span class="w">   </span><span class="c1"># sin salida: obtuviste lo mismo que el Equipo Faro</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Interpreta una fila: <strong>8 ventas registradas, 0 rechazadas, stock final 4</strong>. Si la regla se cumpliera, habrían pasado 5 ventas, se
+  habrían rechazado 3 y el stock quedaría en 0. Las unidades sin descontar son <code>exitosas + stock_final − stock_inicial = 8 + 4 − 5 = 7</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explica el número con una línea de tiempo de dos de las ocho transacciones (cópiala en tu cuaderno y complétala):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Tiempo</th>
+<th>T1 (caja 1)</th>
+<th>T2 (caja 2)</th>
+<th style="text-align: center;">Stock en la base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">t1</td>
+<td>Lee <strong>5</strong></td>
+<td></td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr>
+<td style="text-align: center;">t2</td>
+<td></td>
+<td>Lee <strong>5</strong></td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr>
+<td style="text-align: center;">t3</td>
+<td>5 ≥ 1: pasa</td>
+<td>5 ≥ 1: pasa</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr>
+<td style="text-align: center;">t4</td>
+<td>Escribe 4 y confirma</td>
+<td></td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;">t5</td>
+<td></td>
+<td>Escribe 4 y confirma</td>
+<td style="text-align: center;"><strong>4</strong> (debió ser 3)</td>
+</tr>
+</tbody>
+</table>
+<p>Con ocho cajas pasa lo mismo ocho veces: todas leen 5 antes de que ninguna confirme, todas escriben 4. Siete descuentos se pierden.
+- [ ] Ensaya los intercalados en el <strong>simulador de concurrencia</strong> de la página interactiva: ejecuta paso a paso dos cajas, provoca la
+  actualización perdida, y luego activa «con bloqueo» y «con @Version» para ver cómo cada técnica la evita.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Explica a tu compañero, sin mirar la guía, por qué el stock final es <strong>4</strong> y no 0, ni −3. Después responde: ¿por qué
+el Equipo Faro repitió la prueba <strong>5</strong> veces y guardó <strong>una fila por ronda</strong>, en lugar de informar «falló una vez»?</p>
+</div>
+<h3 id="bloque-c-evidencia-reproducible-del-frontend">Bloque C · Evidencia reproducible del frontend<a class="headerlink" href="#bloque-c-evidencia-reproducible-del-frontend" title="Permanent link">&para;</a></h3>
+<p>El checklist tiene <strong>7 criterios del frontend</strong> (PR-14 a PR-20) y los 7 se cumplen. Los de herramienta salen de
+<a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-14/herramientas/auditoria/frontend.sh"><code>frontend.sh</code></a>, que instala las dependencias
+exactas (<code>npm ci</code>), ejecuta las pruebas, compila para producción, revisa el formato con Prettier y consulta <code>npm audit</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Requisito: <strong>Node 22</strong> con npm. Ejecuta el script en tu clon:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>--version<span class="w">   </span><span class="c1"># v22.x</span>
+herramientas/auditoria/frontend.sh<span class="w"> </span>proyecto/10-producto/frontend
+<span class="c1">#    archivos_de_prueba                   24 archivos</span>
+<span class="c1">#    pruebas_unitarias_frontend           126 pruebas</span>
+<span class="c1">#    pruebas_fallidas_frontend            0 pruebas</span>
+<span class="c1">#    compilacion_produccion               correcta</span>
+<span class="c1">#    bundle_inicial                       353.65 kB</span>
+<span class="c1">#    bundle_inicial_transferido           95.28 kB</span>
+<span class="c1">#    formato_prettier                     correcto</span>
+<span class="c1">#    vulnerabilidades_altas_o_criticas    0 avisos</span>
+<span class="c1">#    vulnerabilidades_total               0 avisos</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara con <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-14/proyecto/10-producto/frontend/resumen-frontend.csv"><code>resumen-frontend.csv</code></a>
+  y con <a href="https://github.com/upeu271/271-SW2-corp-sales/blob/semana-14/proyecto/10-producto/frontend/pruebas.log"><code>pruebas.log</code></a>
+  («Test Files 24 passed (24)», «Tests 126 passed (126)»).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica el presupuesto del bundle: <code>angular.json</code> avisa a <strong>400 kB</strong> y da error a <strong>500 kB</strong>. Con 353.65 kB, el bundle usa el 88 % del
+  límite de aviso: cumple PR-15, pero con poco margen para crecer.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ahora mira qué cambió en Git:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>proyecto/10-producto/frontend
+git<span class="w"> </span>diff<span class="w"> </span>proyecto/10-producto/frontend/resumen-frontend.csv
+</code></pre></div>
+<p>La fuente de <code>npm audit</code> lleva la <strong>fecha</strong> del día (el Equipo Faro lo ejecutó el <strong>2026-12-08</strong>). La base de vulnerabilidades cambia cada día:
+  hoy puede aparecer un aviso que esa fecha no existía, sin que nadie toque el código. Por eso el checklist escribe «0 avisos (cambia con la
+  fecha)». También verás registros que el Equipo Faro no versionó (<code>npm-ci.log</code>, <code>build.log</code>, <code>prettier.log</code>): decide si tu equipo los guarda.
+- [ ] Revisa los criterios del frontend que <strong>no</strong> salen del script, sino de una revisión del código: PR-17 (guards de sesión y rol con su
+  prueba <code>guards.spec.ts</code>), PR-18 (token en <code>sessionStorage</code>, con el riesgo XSS declarado) y PR-19 (un solo interceptor de errores HTTP).</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> Si dentro de un mes ejecutas <code>frontend.sh</code> y <code>npm audit</code> muestra 1 vulnerabilidad alta, ¿el Equipo Faro se equivocó
+el 2026-12-08? ¿Qué harías con PR-16 en tu checklist? (No se equivocó: la evidencia vale para su fecha. Registra el nuevo resultado con su
+fecha; no reescribas el anterior.)</p>
+</div>
+<h3 id="bloque-d-decidir-que-candidatos-pasan-a-hallazgo">Bloque D · Decidir qué candidatos pasan a hallazgo<a class="headerlink" href="#bloque-d-decidir-que-candidatos-pasan-a-hallazgo" title="Permanent link">&para;</a></h3>
+<p>La §4 del checklist cierra los cuatro candidatos que la auditoría del producto tenía pendientes. Aplica la regla de hallazgo u observación
+<strong>antes</strong> de leer la decisión del Equipo Faro:</p>
+<table>
+<thead>
+<tr>
+<th>Candidato</th>
+<th>Lo que muestra la auditoría del producto</th>
+<th style="text-align: center;">Tu decisión</th>
+<th style="text-align: center;">Equipo Faro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH-04 Venta concurrente (IN-01-D1, IN-01-D2)</td>
+<td>Reproducido en 5 de 5 rondas; sin prueba en la suite del equipo</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✅ Hallazgo</td>
+</tr>
+<tr>
+<td>CH-05 Secretos versionados</td>
+<td>Clave privada y contraseña en la rama <code>semana-16</code> de LP2, repositorio público</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✅ Hallazgo</td>
+</tr>
+<tr>
+<td>CH-06 Anulación sin usuario ni motivo</td>
+<td>Backend (solo el id) e interfaz (sin campo de motivo); el acta de SW1 declara OE-4 cumplido</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✅ Hallazgo</td>
+</tr>
+<tr>
+<td>CH-07 Cobertura de ramas 60.3 %</td>
+<td>Confirmado frente a la meta de 70 %</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">🟡 Observación</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Discute CH-07 en pareja. La cobertura sí incumple la meta MC-08, pero su <strong>riesgo real</strong> es el escenario que ninguna prueba cubre, y ese
+  escenario ya es el hallazgo CH-04. Subir la cobertura de ramas sin una prueba de concurrencia no habría detectado IN-01-D1.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Discute CH-06: ¿el hallazgo es del <strong>producto</strong> (el sistema no registra quién ni por qué), del <strong>proceso</strong> (se aceptó un objetivo con una
+  evidencia que el sistema no puede producir) o de los dos? Anota qué le preguntarías al Equipo Puente sobre cómo midió «2 de 2 anulaciones».</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa el costo en el registro de seguimiento: T-14, <strong>25 h planificadas y 29 reales</strong> (+4 h por la prueba contra Oracle y la evidencia
+  del frontend). Acumulado T-01 a T-14: <strong>350 h planificadas y 379 reales</strong> (+29 h, +8.3 %), todavía bajo el 10 % del criterio de control.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>show<span class="w"> </span>semana-14:proyecto/02-gestion-29110/registro-seguimiento.csv<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1
+</code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control D.</strong> Redacta el hallazgo CH-04 en tres líneas con esta forma: <strong>criterio</strong> (qué debía cumplirse), <strong>evidencia</strong> (qué se
+observó, con su archivo o comando) e <strong>impacto</strong> (qué le pasa al minimarket). Guárdalo: en la semana 15 le agregarás el riesgo y la acción.</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con <strong>tu proyecto</strong>. Usa la <a href="../../plantillas/checklist-producto.html">plantilla del checklist del producto</a> con su
+<a href="../../plantillas/csv/checklist-producto.csv">CSV sin evaluar</a> y la <a href="../../plantillas/prueba-auditoria.html">plantilla de prueba de auditoría</a>.</p>
+<p><strong>🔎 Ruta de auditoría.</strong> Auditas el producto del equipo auditado.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Arma el checklist: una fila por meta de producto de tu matriz de calidad y una por cada candidato a hallazgo de producto. Agrega
+  criterios del <strong>frontend</strong> (o de la interfaz que tenga el sistema), aunque tu matriz no los tuviera.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Para cada criterio, consigue la evidencia <strong>más fuerte posible</strong>: revisión con archivo y línea, herramienta con su comando o
+  reproducción con una prueba.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Elige <strong>un</strong> defecto de tu inspección o de tu valoración y reprodúcelo con una prueba de auditoría que no se mezcle con la suite
+  del equipo auditado (nombre fuera de la convención, etiqueta, carpeta propia). Repite varias rondas y guarda un CSV por ronda.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Decide qué candidatos pasan a hallazgo y cuáles quedan como observación, con la razón escrita.</li>
+</ul>
+<p><strong>🛠️ Ruta de desarrollo.</strong> Auditas <strong>tu propio producto</strong> con un checklist y reproduces un defecto.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1.</strong> Arma el checklist con las metas de producto que <strong>prometiste</strong> en tu matriz. Marca «no» cuando no se cumple: el checklist es para
+  ti, no para la nota.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2.</strong> Busca un defecto que tus pruebas no cubren (concurrencia, entradas límite, permisos, errores a mitad de una operación) y escribe
+  una prueba que lo <strong>provoque</strong>. Primero que falle; después corrígelo y comprueba que la misma prueba pasa.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3.</strong> Decide si esa prueba entra a tu suite (ruta de desarrollo: normalmente sí, cuando el defecto está corregido) y deja escrita la decisión.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4.</strong> Genera la evidencia del frontend con un script como <code>frontend.sh</code>, con la fecha de <code>npm audit</code>.</li>
+</ul>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+<th style="text-align: center;">Ruta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/10-producto/checklist-producto.md</code> y <code>.csv</code></td>
+<td>Al menos 12 criterios (backend, frontend y pruebas), cada uno con evidencia y origen</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td>Prueba de auditoría (o de regresión)</td>
+<td>Invariante, repetición, limpieza de datos; comentario que diga qué defecto reproduce</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td>Script de ejecución y CSV de resultados</td>
+<td>Un comando que otro puede repetir; una fila por ronda</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td><code>proyecto/10-producto/frontend/</code></td>
+<td>Resumen con pruebas, build, formato y <code>npm audit</code> con fecha</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+<tr>
+<td>Decisión de candidatos</td>
+<td>Tabla candidato → hallazgo u observación, con la razón</td>
+<td style="text-align: center;">Auditoría</td>
+</tr>
+<tr>
+<td>Prueba en verde después de la corrección</td>
+<td>El mismo comando, antes (falla) y después (pasa)</td>
+<td style="text-align: center;">Desarrollo</td>
+</tr>
+<tr>
+<td><code>proyecto/02-gestion-29110/registro-seguimiento.csv</code></td>
+<td>Fila de la semana 14 con horas plan y reales</td>
+<td style="text-align: center;">Ambas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-demuestralo-25-min">🤝 Dinámica de equipo: «Demuéstralo» (25 min)<a class="headerlink" href="#dinamica-de-equipo-demuestralo-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> comprobar que cada «no cumple» del checklist resiste a alguien que quiere defender el producto.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auditor(a)</td>
+<td>Quien armó el checklist</td>
+<td>Presenta tres criterios que no se cumplen con su evidencia</td>
+</tr>
+<tr>
+<td>Defensor(a) del producto</td>
+<td>1 integrante</td>
+<td>Usa los argumentos del equipo auditado: «es teórico», «nunca pasó», «las pruebas están en verde»</td>
+</tr>
+<tr>
+<td>Reproductor(a)</td>
+<td>1 integrante</td>
+<td>Ejecuta el comando o la prueba de un criterio elegido por el defensor, delante de todos</td>
+</tr>
+<tr>
+<td>Juez(a)</td>
+<td>1 integrante</td>
+<td>Decide por cada criterio: hallazgo, observación o retirar, con la regla de la teoría</td>
+</tr>
+<tr>
+<td>Secretario(a)</td>
+<td>1 integrante</td>
+<td>Anota la decisión y la razón en la tabla de candidatos</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(8 min)</strong> El auditor presenta. El defensor objeta cada criterio con un argumento concreto.</li>
+<li><strong>(10 min)</strong> El reproductor ejecuta la evidencia del criterio más discutido. Si no se puede repetir en el aula, el juez lo baja a observación
+   hasta que la evidencia sea reproducible.</li>
+<li><strong>(7 min)</strong> El juez decide y el secretario actualiza la tabla. Cierren con una frase: «el criterio más fuerte de nuestro checklist es… porque…».</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Un «no cumple» bien documentado no necesita que el auditor lo defienda: la evidencia habla sola. Si tuviste que argumentar mucho, falta evidencia.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b><code>concurrencia.sh</code> dice «Define JAVA21 con la carpeta de un JDK 21»</b></summary>
+<p>El script necesita un JDK 21 exactamente. En macOS lo busca con <code>/usr/libexec/java_home -v 21</code>; en Linux o Windows (Git Bash, WSL) define la
+variable antes de ejecutarlo: <code>JAVA21=/ruta/al/jdk-21 herramientas/auditoria/concurrencia.sh proyecto/10-producto/concurrencia-in01d1.csv</code>.</p>
+</details>
+<details>
+<summary><b>El script termina mostrando 40 líneas de log y no escribe filas en el CSV</b></summary>
+<p>No llegó a ejecutar la prueba: casi siempre es Docker. Comprueba que Docker esté corriendo (<code>docker info</code>), que el puerto <strong>1522</strong> esté libre y
+que la imagen de Oracle haya terminado de iniciar (la primera vez tarda). El script usa <code>--wait</code> para esperar el <em>healthcheck</em>; si tu versión
+de Docker Compose no lo soporta, actualízala.</p>
+</details>
+<details>
+<summary><b>Mi CSV tiene una ronda distinta (por ejemplo, stock final 3)</b></summary>
+<p>Es posible: el intercalado depende de la máquina. La barrera hace que las cajas salgan juntas, pero no garantiza el orden exacto de cada
+lectura. Lo que importa es la invariante: si <code>exitosas + stock_final ≠ stock_inicial</code> en cualquier ronda, el defecto se reprodujo. Registra
+tu CSV como evidencia propia, con la fecha y la máquina; no lo «corrijas» para que coincida.</p>
+</details>
+<details>
+<summary><b>¿Puedo renombrar la prueba a <code>VentaConcurrenciaIT</code> para que sea más fácil de ejecutar?</b></summary>
+<p>En la ruta de auditoría, no: entraría a la suite del equipo auditado, <code>medir.sh</code> contaría una prueba fallida más y las mediciones de las
+semanas 7 y 8 dejarían de ser comparables. En la ruta de desarrollo, sí puedes integrarla a tu suite <strong>cuando</strong> corrijas el defecto: desde ese
+momento es una prueba de regresión.</p>
+</details>
+<details>
+<summary><b><code>frontend.sh</code> falla en <code>npm ci</code></b></summary>
+<p><code>npm ci</code> exige que <code>package-lock.json</code> coincida con <code>package.json</code> y usa la versión de Node del entorno. Verifica <code>node --version</code> (22) y
+<code>npm --version</code> (el <code>packageManager</code> declara npm 10.9.8). No uses <code>npm install</code> para «arreglarlo»: cambiaría el lockfile y ya no medirías las
+dependencias exactas del sistema auditado.</p>
+</details>
+<details>
+<summary><b>No sé si un criterio es de «Proceso de pruebas» o de «Backend»</b></summary>
+<p>Pregúntate qué falla si el criterio no se cumple. Si falla el software en manos del usuario (el stock no cuadra), es del componente. Si falla
+la capacidad del equipo para darse cuenta (no hay prueba que lo detecte), es del proceso de pruebas. Por eso CH-04 tiene dos filas: PR-01 y PR-04.</p>
+</details>
+<h2 id="retos-por-niveles">🏅 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-calcula-lo-que-debio-pasar">🥉 Básico · Calcula lo que debió pasar<a class="headerlink" href="#basico-calcula-lo-que-debio-pasar" title="Permanent link">&para;</a></h3>
+<p>Con stock inicial 5 y 8 ventas simultáneas de 1 unidad, completa la fila «esperada» del CSV si el sistema fuera correcto, y compárala con la
+fila real (<code>5,8,8,0,4,7</code>). ¿Cuántas ventas sobran y cuántas unidades se «perdieron» del inventario?</p>
+<details>
+<summary>Pista</summary>
+<p>Esperada: 5 exitosas, 3 rechazadas, stock final 0, 0 unidades sin descontar. Real: 8 exitosas (3 ventas de unidades que no existían) y el
+stock solo bajó de 5 a 4, es decir, se descontó 1 unidad por 8 vendidas: 7 descuentos perdidos (la fórmula del CSV: 8 + 4 − 5 = 7). El
+inventario dice que quedan 4 cuando en el estante no queda ninguna.</p>
+</details>
+<h3 id="intermedio-predice-el-resultado-con-cada-correccion">🥈 Intermedio · Predice el resultado con cada corrección<a class="headerlink" href="#intermedio-predice-el-resultado-con-cada-correccion" title="Permanent link">&para;</a></h3>
+<p>Para la misma ronda (8 cajas, stock 5, todas leen antes de que ninguna escriba), predice exitosas, rechazadas y stock final con: a) bloqueo
+pesimista, b) <code>@Version</code> sin reintento, c) <code>@Version</code> con reintento. Comprueba tus predicciones en el simulador de la página interactiva.</p>
+<details>
+<summary>Pista</summary>
+<p>a) Las cajas esperan en fila: 5 exitosas, 3 rechazadas por stock, stock 0. b) Solo la primera que escribe gana; las otras 7 fallan por conflicto
+de versión: 1 exitosa, 7 rechazadas, stock 4 (el stock cuadra, pero el negocio pierde ventas). c) Con reintentos, cada caja vuelve a leer:
+termina igual que a). Ninguna de las tres pierde descuentos.</p>
+</details>
+<h3 id="avanzado-disena-la-prueba-de-un-segundo-defecto">🥇 Avanzado · Diseña la prueba de un segundo defecto<a class="headerlink" href="#avanzado-disena-la-prueba-de-un-segundo-defecto" title="Permanent link">&para;</a></h3>
+<p>Elige CH-06 (anulación sin usuario ni motivo) y diseña una prueba de auditoría que lo demuestre: qué invariante comprueba, qué datos prepara,
+cómo la ejecutas sin tocar la suite del equipo y qué escribirías en el CSV de resultados. Usa la plantilla de prueba de auditoría.</p>
+<details>
+<summary>Pista</summary>
+<p>Invariante posible: «después de anular una venta, existe un registro con el usuario que anuló, la fecha y un motivo no vacío». La prueba anula
+una venta como SUPERVISOR y busca ese registro en la base. Fallará porque el endpoint solo recibe el id y ninguna tabla guarda el motivo. Fíjate
+que aquí no hace falta repetir rondas: el defecto es determinista, no depende del intercalado.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿En qué se diferencia el checklist del producto de los checklists de gestión e ingeniería?</b></summary>
+<p>Los de las semanas 12 y 13 evalúan <strong>prácticas</strong> del equipo con la escala de SCAMPI (FI, LI, PI, NI, NY). El del producto evalúa <strong>criterios</strong>
+del software (ISO/IEC 25010 y la matriz de calidad) con sí, no o parcial. En los dos casos, toda conclusión negativa lleva evidencia y brecha.</p>
+</details>
+<details>
+<summary><b>2. ¿Por qué la prueba <code>VentaConcurrenciaAuditoria</code> no termina en Test ni en IT?</b></summary>
+<p>Para que Surefire y Failsafe no la ejecuten por defecto: así <code>medir.sh</code> sigue midiendo la misma suite del Equipo Puente (124 pruebas) y las
+mediciones son comparables. Es evidencia del auditor y se ejecuta a propósito con <code>concurrencia.sh</code> (<code>-Dit.test=VentaConcurrenciaAuditoria</code>).</p>
+</details>
+<details>
+<summary><b>3. ¿Qué es una actualización perdida y por qué el stock final quedó en 4?</b></summary>
+<p>Dos o más transacciones leen el mismo valor, deciden con él y escriben su resultado: la última escritura pisa a las demás. Las 8 cajas leyeron
+5, todas pasaron la validación y todas escribieron 4. Se registraron 8 ventas y el stock bajó una sola unidad: 7 descuentos se perdieron.</p>
+</details>
+<details>
+<summary><b>4. ¿Qué cifras del frontend se auditaron y cuál cambia aunque nadie toque el código?</b></summary>
+<p>24 archivos de prueba con 126 pruebas en verde, bundle inicial de 353.65 kB (aviso a 400 kB), formato Prettier correcto y 0 vulnerabilidades en
+<code>npm audit</code>. Esta última depende de la fecha (2026-12-08 en el caso): la base de vulnerabilidades cambia cada día.</p>
+</details>
+<details>
+<summary><b>5. ¿Por qué CH-07 queda como observación y CH-04, CH-05 y CH-06 pasan a hallazgo?</b></summary>
+<p>Los tres hallazgos incumplen un criterio acordado, tienen evidencia verificable (una prueba que falla 5 de 5 veces, un archivo en un repositorio
+público, un endpoint que solo recibe el id) y tienen impacto en el negocio. CH-07 incumple parcialmente la meta de cobertura, pero su riesgo
+real (un escenario sin prueba) ya está en CH-04.</p>
+</details>
+<h2 id="actividad-autonoma-1-h">🏠 Actividad autónoma (1 h)<a class="headerlink" href="#actividad-autonoma-1-h" title="Permanent link">&para;</a></h2>
+<p><strong>Desarrollo del proyecto del semestre: auditoría del producto con un checklist ISO/IEC 25010.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/10-producto/checklist-producto.md</code> y <code>.csv</code> con al menos <strong>12 criterios</strong> (incluye frontend o interfaz), cada uno con evidencia
+  verificable y el origen (fila de la matriz o candidato).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Una prueba que <strong>reproduce</strong> un defecto, su script de ejecución y el CSV de resultados (varias rondas si el defecto depende del intercalado).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La evidencia del frontend (o de la interfaz) generada por un script, con la fecha de <code>npm audit</code> o de la herramienta equivalente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La tabla de candidatos con la decisión hallazgo u observación y su razón; el hallazgo principal redactado con criterio, evidencia e impacto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La fila de la semana 14 en <code>registro-seguimiento.csv</code>.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Convertir las metas de producto de la matriz y los candidatos a hallazgo en criterios auditables de un checklist ISO/IEC 25010.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir evidencia de revisión, de herramienta y de reproducción, y buscar la más fuerte para cada criterio.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Escribir y ejecutar una prueba de auditoría que reproduce un defecto sin alterar la medición del equipo auditado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar una actualización perdida con una línea de tiempo de dos transacciones y nombrar tres formas de evitarla.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Generar evidencia del frontend con fecha y decidir qué candidatos pasan a hallazgo y cuáles quedan como observación.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-14-auditoria-producto
+git<span class="w"> </span>add<span class="w"> </span>proyecto/10-producto<span class="w"> </span>herramientas/auditoria<span class="w"> </span>proyecto/02-gestion-29110/registro-seguimiento.csv
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Agrega el checklist del producto 25010, la reproducción del defecto y la evidencia del frontend"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-14-auditoria-producto<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p><strong>La próxima semana:</strong> es la <strong>evaluación de la Unidad 3</strong>, con un caso práctico para identificar hallazgos y analizar su impacto y su riesgo.
+El Equipo Faro consolidará en un registro de hallazgos lo que encontró en la gestión (S12), la ingeniería (S13) y el producto (hoy). Llega con
+tu checklist del producto, tu prueba de auditoría y la redacción del hallazgo principal.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
