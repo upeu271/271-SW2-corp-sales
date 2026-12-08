@@ -1,0 +1,11 @@
+metrica,valor,unidad,nota
+commits,57,commits,"semana-01 a semana-16, sin merges"
+semanas_con_commits,16,semanas,de 16
+duracion_total_historial_h,8.6,horas,primer a último commit
+cycle_time_promedio_min,19.1,minutos,semanas con commits
+cycle_time_maximo_min,244.9,minutos,
+lead_time_promedio_min,18.1,minutos,semanas 2 a 16
+lead_time_maximo_min,80.5,minutos,
+correcciones,5,commits,clasificacion-commits.json
+kloc_producto,5.88,KLOC,"backend .java + frontend .ts/.html sin pruebas, líneas no vacías"
+densidad_defectos_kloc,0.85,correcciones/KLOC,

@@ -1,0 +1,13 @@
+id,dimension,criterio,pregunta_de_verificacion,evidencia_esperada,aplica_a
+CA-01,Identificación,El artefacto tiene versión y fecha,¿El encabezado indica versión y fecha de la última modificación?,Tabla de control con versión y fecha,Documento
+CA-02,Identificación,El artefacto tiene responsable y revisor,¿Se sabe quién lo elaboró y quién lo revisó?,Campos elaborado/revisado llenos,Documento
+CA-03,Completitud,Están todas las secciones de la plantilla,¿Falta alguna sección obligatoria o hay secciones vacías?,Secciones completas según la plantilla,Documento
+CA-04,Consistencia,Las cifras coinciden con su fuente,¿Cada cifra coincide con el artefacto o reporte del que proviene?,Cifra igual a la fuente enlazada,Documento y código
+CA-05,Consistencia,No contradice otro artefacto vigente,¿Hay decisiones posteriores que el artefacto no refleja?,Ninguna contradicción con artefactos de la misma línea base,Documento
+CA-06,Trazabilidad,Cada elemento se traza a su origen,¿Los objetivos/requerimientos/tareas se enlazan a su necesidad o requerimiento?,Columnas de trazabilidad completas,Documento
+CA-07,Verificabilidad,Los criterios son medibles,¿Cada objetivo o criterio de aceptación tiene un valor medible?,Indicador con valor y unidad,Documento
+CA-08,Corrección,La lógica hace lo que dice el requerimiento,¿El código cumple la regla de negocio en todos los casos incluidos los concurrentes?,Prueba o razonamiento que lo demuestre,Código
+CA-09,Robustez,Los errores se manejan y se informan,¿Qué pasa con entradas inválidas o fallos externos?,Validaciones y respuestas de error uniformes,Código
+CA-10,Mantenibilidad,El elemento es fácil de entender y cambiar,¿Hay métodos largos o duplicación o nombres confusos?,Métodos cortos y sin duplicación,Código
+CA-11,Pruebas,El cambio tiene pruebas automatizadas,¿Hay pruebas que fallarían si el comportamiento se rompe?,Pruebas unitarias o de integración del caso,Código
+CA-12,Seguridad,No expone secretos ni datos sensibles,¿Hay claves o contraseñas o datos personales en el repositorio o los logs?,Ningún secreto versionado,Documento y código
