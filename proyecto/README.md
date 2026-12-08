@@ -21,3 +21,4 @@ Cada rama `semana-NN` deja esta carpeta tal como queda al final de esa sesión. 
 | 4 | [`03-charter/`](03-charter/project-charter.md) | Project Charter de la auditoría con [matriz de calidad](03-charter/matriz-calidad.csv) |
 | 5 | [`03-charter/observaciones-u1.md`](03-charter/observaciones-u1.md) | Observaciones de la Unidad I, Charter v1.1 y [guion de sustentación](03-charter/guion-sustentacion-u1.md) |
 | 6 | [`04-calidad-25010/`](04-calidad-25010/modelo-calidad.md) | Modelo de calidad 25010 con [priorización por pares](04-calidad-25010/comparacion-pares.csv) (script `herramientas/calidad/priorizar.py`) |
+| 7 | [`05-codigo/`](05-codigo/niveles-medicion.md) | Niveles de medición, [medición «antes»](05-codigo/reporte-medicion-antes.md) e [inventario de code smells](05-codigo/inventario-code-smells.md) |
