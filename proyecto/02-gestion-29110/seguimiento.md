@@ -40,3 +40,13 @@ matriz de calidad con la patrocinadora. **Acción:** se mantiene el plan, pero s
 **Evaluación (PM.3):** la sustentación tomó 3 h menos de lo previsto y la desviación bajó a +4.8 %. Se mantiene el plan; el plan pasa a la
 versión 1.1 por la observación OU1-04 (T-09 la valora Gabriel y se agrega el riesgo RA-06).
 
+## Estado al 19/05/2027 (semana 10, cierre de la Unidad II)
+
+| Indicador | Valor |
+|---|---|
+| Tareas terminadas | 10 de 16 (T-01 a T-10) |
+| Horas planificadas / reales a la fecha | 250 / 267 |
+| Desviación del esfuerzo | +17 h (+6.8 %) |
+
+**Evaluación (PM.3):** las tareas técnicas (T-07 y T-08) concentraron la desviación. Detalle en el [reporte integrado de avance](../07-avance/reporte-avance-u2.md).
+
