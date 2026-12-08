@@ -16,3 +16,4 @@ Cada rama `semana-NN` deja esta carpeta tal como queda al final de esa sesión. 
 | 2 | [`01-procesos/metricas-proceso/`](01-procesos/metricas-proceso/fichas-metricas.md) | Fichas de métricas de proceso, datos del historial de LP2 y [reporte](01-procesos/metricas-proceso/reporte-metricas-proceso.md) |
 | 2 | [`01-procesos/aseguramiento/`](01-procesos/aseguramiento/checklist-aseguramiento.md) | Checklist de aseguramiento, [acta de revisión RV-01](01-procesos/aseguramiento/acta-revision-01.md) y [acta de inspección IN-01](01-procesos/aseguramiento/acta-inspeccion-01.md) |
 | 2 | [`00-equipo/problema-auditoria.md`](00-equipo/problema-auditoria.md) | Problema que resuelve la auditoría |
+| 3 | [`02-gestion-29110/`](02-gestion-29110/enunciado-trabajo.md) | Enunciado de trabajo, [plan del proyecto](02-gestion-29110/plan-proyecto.md) (PM.1) y [registro de seguimiento](02-gestion-29110/seguimiento.md) (PM.2–PM.3) |
