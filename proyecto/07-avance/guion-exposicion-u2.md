@@ -12,7 +12,10 @@
 | 4–7 | Gabriel | Medición «antes»: complejidad baja, acoplamiento alto; los umbrales y su origen | Reporte de medición, niveles |
 | 7–10 | Iván | Refactorización: RF-01 a RF-03, pruebas en verde, y el smell nuevo que reveló la medición «después» | Fichas RF, comparación |
 | 10–13 | Gabriel | Valoración: 6.05 global; seguridad 3.33; la refactorización solo movió 0.01 puntos | Resultados de valoración §1–§3 |
-| 13–15 | Fernanda | Candidatos a hallazgo y lo que viene en la Unidad III | Reporte §3 y §5 |
+| 13–14 | Julia | Candidatos a hallazgo CH-01 a CH-07: de qué evidencia sale cada uno | Reporte §3 |
+| 14–15 | Fernanda | Lo que viene en la Unidad III y cierre | Reporte §5 |
+
+> Los cinco integrantes exponen (regla acordada tras la sustentación de la Unidad I). Si alguien falta, Helena toma su bloque.
 
 ## Preguntas que preparamos
 
