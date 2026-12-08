@@ -1,0 +1,2736 @@
+08:11:43.495 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.controller.VentaConsultaControllerTest]: VentaConsultaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:11:43.611 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.controller.VentaConsultaControllerTest
+08:11:43.612 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.controller.VentaConsultaControllerTest]: VentaConsultaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:11:43.617 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.controller.VentaConsultaControllerTest
+08:11:43.682 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08 08:11:44.075 [] INFO  p.e.u.s.v.v.c.VentaConsultaControllerTest - Starting VentaConsultaControllerTest using Java 21.0.7 with PID 38702 (started by usuario in sistema-auditado/sales-backend)
+2026-12-08 08:11:44.075 [] DEBUG p.e.u.s.v.v.c.VentaConsultaControllerTest - Running with Spring Boot v4.0.7, Spring v7.0.8
+2026-12-08 08:11:44.075 [] INFO  p.e.u.s.v.v.c.VentaConsultaControllerTest - The following 2 profiles are active: "dev", "test"
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (~/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-08 08:11:45.292 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: claves leídas de class path resource [keys/dev-private.pem] y class path resource [keys/dev-public.pem]. Si son las de desarrollo del repositorio, NO las uses en producción.
+2026-12-08 08:11:46.235 [] DEBUG p.e.u.s.filter.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-08 08:11:46.239 [] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-08 08:11:46.239 [] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-08 08:11:46.240 [] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-08 08:11:46.271 [] INFO  p.e.u.s.v.v.c.VentaConsultaControllerTest - Started VentaConsultaControllerTest in 2.597 seconds (process running for 3.506)
+2026-12-08 08:11:46.569 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.controller.VentaControllerTest]: VentaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:46.573 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.controller.VentaControllerTest
+2026-12-08 08:11:46.573 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.controller.VentaControllerTest]: VentaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:46.576 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.controller.VentaControllerTest
+2026-12-08 08:11:47.079 [] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Venta anulada id=7 lineas=2 total=23.70
+2026-12-08 08:11:47.088 [] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Venta registrada id=null vendedor=vendedor lineas=2 total=23.70
+2026-12-08 08:11:47.111 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.seguridad.auth.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:47.128 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.seguridad.auth.controller.AuthControllerTest
+2026-12-08 08:11:47.129 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.seguridad.auth.controller.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:47.132 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.seguridad.auth.controller.AuthControllerTest
+2026-12-08 08:11:47.136 [] INFO  o.s.b.d.r.RestartApplicationListener - Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08 08:11:47.165 [] INFO  p.e.u.s.s.a.c.AuthControllerTest - Starting AuthControllerTest using Java 21.0.7 with PID 38702 (started by usuario in sistema-auditado/sales-backend)
+2026-12-08 08:11:47.165 [] DEBUG p.e.u.s.s.a.c.AuthControllerTest - Running with Spring Boot v4.0.7, Spring v7.0.8
+2026-12-08 08:11:47.165 [] INFO  p.e.u.s.s.a.c.AuthControllerTest - The following 2 profiles are active: "dev", "test"
+2026-12-08 08:11:47.305 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: claves leídas de class path resource [keys/dev-private.pem] y class path resource [keys/dev-public.pem]. Si son las de desarrollo del repositorio, NO las uses en producción.
+2026-12-08 08:11:47.385 [] DEBUG p.e.u.s.filter.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-08 08:11:47.385 [] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-08 08:11:47.385 [] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-08 08:11:47.386 [] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-08 08:11:47.398 [] INFO  p.e.u.s.s.a.c.AuthControllerTest - Started AuthControllerTest in 0.262 seconds (process running for 4.632)
+2026-12-08 08:11:47.810 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: no se configuró sales.jwt.clave-privada; se generó un par RSA en memoria. Todos los tokens dejan de servir al reiniciar la aplicación.
+2026-12-08 08:11:48.305 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: no se configuró sales.jwt.clave-privada; se generó un par RSA en memoria. Todos los tokens dejan de servir al reiniciar la aplicación.
+2026-12-08 08:11:48.535 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: no se configuró sales.jwt.clave-privada; se generó un par RSA en memoria. Todos los tokens dejan de servir al reiniciar la aplicación.
+2026-12-08 08:11:48.867 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: no se configuró sales.jwt.clave-privada; se generó un par RSA en memoria. Todos los tokens dejan de servir al reiniciar la aplicación.
+2026-12-08 08:11:49.085 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: no se configuró sales.jwt.clave-privada; se generó un par RSA en memoria. Todos los tokens dejan de servir al reiniciar la aplicación.
+2026-12-08 08:11:49.093 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.catalogo.categoria.controller.CategoriaControllerTest]: CategoriaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:49.102 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.catalogo.categoria.controller.CategoriaControllerTest
+2026-12-08 08:11:49.103 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.catalogo.categoria.controller.CategoriaControllerTest]: CategoriaControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:49.105 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.catalogo.categoria.controller.CategoriaControllerTest
+2026-12-08 08:11:49.107 [] INFO  o.s.b.d.r.RestartApplicationListener - Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08 08:11:49.126 [] INFO  p.e.u.s.c.c.c.CategoriaControllerTest - Starting CategoriaControllerTest using Java 21.0.7 with PID 38702 (started by usuario in sistema-auditado/sales-backend)
+2026-12-08 08:11:49.126 [] DEBUG p.e.u.s.c.c.c.CategoriaControllerTest - Running with Spring Boot v4.0.7, Spring v7.0.8
+2026-12-08 08:11:49.126 [] INFO  p.e.u.s.c.c.c.CategoriaControllerTest - The following 2 profiles are active: "dev", "test"
+2026-12-08 08:11:49.216 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: claves leídas de class path resource [keys/dev-private.pem] y class path resource [keys/dev-public.pem]. Si son las de desarrollo del repositorio, NO las uses en producción.
+2026-12-08 08:11:49.257 [] DEBUG p.e.u.s.filter.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-08 08:11:49.257 [] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-08 08:11:49.257 [] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-08 08:11:49.257 [] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-08 08:11:49.263 [] INFO  p.e.u.s.c.c.c.CategoriaControllerTest - Started CategoriaControllerTest in 0.157 seconds (process running for 6.498)
+2026-12-08 08:11:49.473 [] INFO  p.e.u.s.c.c.s.CategoriaServiceImpl - Listando categorías - consulta real a la base
+2026-12-08 08:11:49.474 [] INFO  p.e.u.s.c.c.s.CategoriaServiceImpl - Categoría creada id=null nombre=Lácteos
+2026-12-08 08:11:49.474 [] INFO  p.e.u.s.c.c.s.CategoriaServiceImpl - Listando categorías - consulta real a la base
+2026-12-08 08:11:49.476 [] INFO  p.e.u.s.c.c.s.CategoriaServiceImpl - Obteniendo categoría id=1 - consulta real a la base
+2026-12-08 08:11:49.477 [] INFO  p.e.u.s.c.c.s.CategoriaServiceImpl - Listando categorías - consulta real a la base
+2026-12-08 08:11:49.480 [] INFO  p.e.u.s.c.c.s.CategoriaServiceImpl - Listando categorías - consulta real a la base
+2026-12-08 08:11:49.480 [] INFO  p.e.u.s.c.c.s.CategoriaServiceImpl - Obteniendo categoría id=1 - consulta real a la base
+2026-12-08 08:11:49.503 [] INFO  p.e.u.s.c.c.s.CategoriaServiceImpl - Obteniendo categoría id=1 - consulta real a la base
+2026-12-08 08:11:49.506 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.catalogo.producto.controller.ProductoControllerTest]: ProductoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:49.514 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.catalogo.producto.controller.ProductoControllerTest
+2026-12-08 08:11:49.514 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.catalogo.producto.controller.ProductoControllerTest]: ProductoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:49.516 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.catalogo.producto.controller.ProductoControllerTest
+2026-12-08 08:11:49.517 [] INFO  o.s.b.d.r.RestartApplicationListener - Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08 08:11:49.533 [] INFO  p.e.u.s.c.p.c.ProductoControllerTest - Starting ProductoControllerTest using Java 21.0.7 with PID 38702 (started by usuario in sistema-auditado/sales-backend)
+2026-12-08 08:11:49.533 [] DEBUG p.e.u.s.c.p.c.ProductoControllerTest - Running with Spring Boot v4.0.7, Spring v7.0.8
+2026-12-08 08:11:49.533 [] INFO  p.e.u.s.c.p.c.ProductoControllerTest - The following 2 profiles are active: "dev", "test"
+2026-12-08 08:11:49.590 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: claves leídas de class path resource [keys/dev-private.pem] y class path resource [keys/dev-public.pem]. Si son las de desarrollo del repositorio, NO las uses en producción.
+2026-12-08 08:11:49.628 [] DEBUG p.e.u.s.filter.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-08 08:11:49.629 [] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-08 08:11:49.629 [] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-08 08:11:49.629 [] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-08 08:11:49.634 [] INFO  p.e.u.s.c.p.c.ProductoControllerTest - Started ProductoControllerTest in 0.117 seconds (process running for 6.868)
+2026-12-08 08:11:49.791 [] INFO  c.tngtech.archunit.core.PluginLoader - Detected Java version 21.0.7
+2026-12-08 08:11:51.061 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.HelloControllerTest]: HelloControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:51.066 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.HelloControllerTest
+2026-12-08 08:11:51.066 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.HelloControllerTest]: HelloControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:51.068 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.HelloControllerTest
+2026-12-08 08:11:51.069 [] INFO  o.s.b.d.r.RestartApplicationListener - Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08 08:11:51.083 [] INFO  p.edu.upeu.sales.HelloControllerTest - Starting HelloControllerTest using Java 21.0.7 with PID 38702 (started by usuario in sistema-auditado/sales-backend)
+2026-12-08 08:11:51.083 [] DEBUG p.edu.upeu.sales.HelloControllerTest - Running with Spring Boot v4.0.7, Spring v7.0.8
+2026-12-08 08:11:51.083 [] INFO  p.edu.upeu.sales.HelloControllerTest - The following 2 profiles are active: "dev", "test"
+2026-12-08 08:11:51.131 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: claves leídas de class path resource [keys/dev-private.pem] y class path resource [keys/dev-public.pem]. Si son las de desarrollo del repositorio, NO las uses en producción.
+2026-12-08 08:11:51.163 [] DEBUG p.e.u.s.filter.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-08 08:11:51.163 [] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-08 08:11:51.163 [] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-08 08:11:51.163 [] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-08 08:11:51.168 [] INFO  p.edu.upeu.sales.HelloControllerTest - Started HelloControllerTest in 0.099 seconds (process running for 8.402)
+2026-12-08 08:11:51.177 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.exception.GlobalExceptionHandlerTest]: GlobalExceptionHandlerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:51.182 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.exception.GlobalExceptionHandlerTest
+2026-12-08 08:11:51.182 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.exception.GlobalExceptionHandlerTest]: GlobalExceptionHandlerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:51.184 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.exception.GlobalExceptionHandlerTest
+2026-12-08 08:11:51.194 [cf71e342-323f-4299-8e35-32daaeee0f7c] ERROR p.e.u.s.e.GlobalExceptionHandler - Error inesperado en GET /api/v1/categorias
+java.lang.IllegalStateException: ORA-12345 detalle interno
+	at pe.edu.upeu.sales.catalogo.categoria.controller.CategoriaController.listar(CategoriaController.java:38)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:235)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.authentication.AuthenticationFilter.doFilterInternal(AuthenticationFilter.java:194)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.doFilterInternal(BearerTokenAuthenticationFilter.java:174)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.oauth2.server.resource.web.OAuth2ProtectedResourceMetadataFilter.doFilterInternal(OAuth2ProtectedResourceMetadataFilter.java:97)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at pe.edu.upeu.sales.filter.CorrelationIdFilter.doFilterInternal(CorrelationIdFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+	at pe.edu.upeu.sales.exception.GlobalExceptionHandlerTest.errorInesperado_devuelve500GenericoSinDetallesInternos(GlobalExceptionHandlerTest.java:60)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-08 08:11:51.209 [abdcdf5a-dc45-4b11-a571-a5a884788e4c] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Failure in @ExceptionHandler pe.edu.upeu.sales.exception.GlobalExceptionHandler#handleInesperado(Exception, HttpServletRequest)
+org.springframework.web.HttpMediaTypeNotAcceptableException: No acceptable representation
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodProcessor.writeWithMessageConverters(AbstractMessageConverterMethodProcessor.java:287)
+	at org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor.handleReturnValue(HttpEntityMethodProcessor.java:261)
+	at org.springframework.web.method.support.HandlerMethodReturnValueHandlerComposite.handleReturnValue(HandlerMethodReturnValueHandlerComposite.java:77)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:135)
+	at org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:460)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:72)
+	at org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:176)
+	at org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:78)
+	at org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1227)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.processHandlerException(TestDispatcherServlet.java:144)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1035)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:980)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:235)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:376)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.authentication.AuthenticationFilter.doFilterInternal(AuthenticationFilter.java:194)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.doFilterInternal(BearerTokenAuthenticationFilter.java:174)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.oauth2.server.resource.web.OAuth2ProtectedResourceMetadataFilter.doFilterInternal(OAuth2ProtectedResourceMetadataFilter.java:97)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:385)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at pe.edu.upeu.sales.filter.CorrelationIdFilter.doFilterInternal(CorrelationIdFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+	at pe.edu.upeu.sales.exception.GlobalExceptionHandlerTest.excepcionDeSpringConCodigoPropio_conservaElCodigo(GlobalExceptionHandlerTest.java:83)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-08 08:11:51.210 [abdcdf5a-dc45-4b11-a571-a5a884788e4c] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpMediaTypeNotAcceptableException: No acceptable representation]
+2026-12-08 08:11:51.214 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.CorsConfigTest]: CorsConfigTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:51.216 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.CorsConfigTest
+2026-12-08 08:11:51.216 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.CorsConfigTest]: CorsConfigTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:51.217 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.CorsConfigTest
+08:11:52.530 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pe.edu.upeu.sales.integracion.FlujoVentaIT]: FlujoVentaIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:11:52.614 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.integracion.FlujoVentaIT
+08:11:52.674 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pe.edu.upeu.sales.integracion.FlujoVentaIT]: FlujoVentaIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:11:52.676 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.integracion.FlujoVentaIT
+08:11:52.724 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08 08:11:53.034 [] INFO  p.e.u.sales.integracion.FlujoVentaIT - Starting FlujoVentaIT using Java 21.0.7 with PID 38890 (started by usuario in sistema-auditado/sales-backend)
+2026-12-08 08:11:53.035 [] DEBUG p.e.u.sales.integracion.FlujoVentaIT - Running with Spring Boot v4.0.7, Spring v7.0.8
+2026-12-08 08:11:53.035 [] INFO  p.e.u.sales.integracion.FlujoVentaIT - The following 2 profiles are active: "dev", "test"
+2026-12-08 08:11:53.680 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-08 08:11:53.682 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08 08:11:53.773 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 84 ms. Found 5 JPA repository interfaces.
+2026-12-08 08:11:54.211 [] INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 0 (http)
+2026-12-08 08:11:54.221 [] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-08 08:11:54.221 [] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-12-08 08:11:54.250 [] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1206 ms
+2026-12-08 08:11:54.326 [] DEBUG p.e.u.s.filter.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-08 08:11:54.482 [] INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08 08:11:54.522 [] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.19.Final
+2026-12-08 08:11:54.788 [] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08 08:11:54.813 [] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-08 08:11:55.127 [] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@6bc269bf
+2026-12-08 08:11:55.128 [] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-08 08:11:55.326 [] WARN  org.hibernate.orm.jdbc - HHH100123: Low default JDBC fetch size: 10 (consider setting 'hibernate.jdbc.fetch_size')
+2026-12-08 08:11:55.330 [] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:oracle:thin:@localhost:1522/FREEPDB1]
+	Database driver: Oracle JDBC driver
+	Database dialect: OracleDialect
+	Database version: 23.26.4
+	Default catalog/schema: undefined/SALES_APP
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 10
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08 08:11:56.045 [] INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08 08:11:56.297 [] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08 08:11:56.347 [] INFO  o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-08 08:11:56.843 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: claves leídas de class path resource [keys/dev-private.pem] y class path resource [keys/dev-public.pem]. Si son las de desarrollo del repositorio, NO las uses en producción.
+2026-12-08 08:11:57.302 [] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name usuarioDetailsService
+2026-12-08 08:11:57.511 [] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
+2026-12-08 08:11:57.674 [] WARN  i.n.r.d.DnsServerAddressStreamProviders - Can not find io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider in the classpath, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'
+2026-12-08 08:11:58.032 [] INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 58808 (http) with context path '/'
+2026-12-08 08:11:58.038 [] INFO  o.s.s.config.TaskSchedulerRouter - No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-12-08 08:11:58.041 [] INFO  p.e.u.sales.integracion.FlujoVentaIT - Started FlujoVentaIT in 5.324 seconds (process running for 6.121)
+2026-12-08 08:11:58.043 [] WARN  o.s.c.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-08 08:11:58.044 [] WARN  o.s.c.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (~/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-08 08:11:58.435 [] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-08 08:11:58.436 [] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-08 08:11:58.436 [] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:11:58.791 [50d656e7-3dd8-4219-9f7f-5bbfdb8dcebb] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=admin
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:11:58.969 [3ad9d5d4-7a29-481b-8288-fee471014a9a] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=supervisor
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:11:59.055 [04589c91-f5b4-4d9b-a4e2-848eeb27cda4] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=vendedor
+2026-12-08 08:11:59.072 [6aab54ce-9bbe-4167-94ae-a4dd22c8d2a7] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Reporte de ventas 2026-12-08..2026-12-08 - consulta real a la base
+Hibernate: 
+    select
+        count(v1_0.id),
+        coalesce(sum(v1_0.total), 0) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.fecha,
+        v1_0.estado,
+        v1_0.total,
+        (select
+            count(*) 
+        from
+            detalle_ventas d1_0 
+        where
+            v1_0.id=d1_0.id_venta) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<? 
+    order by
+        v1_0.fecha desc
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    insert 
+    into
+        productos
+        (id_categoria, nombre, precio, stock, id) 
+    values
+        (?, ?, ?, ?, default)
+2026-12-08 08:11:59.169 [2063c390-336b-4561-a532-b068cc2682dc] INFO  p.e.u.s.c.p.s.ProductoServiceImpl - Producto creado id=9 nombre=Yogurt IT 142590845142541 categoriaId=4
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+2026-12-08 08:11:59.255 [17e765c4-0832-4de7-8bf0-893d90000eeb] DEBUG p.e.u.s.c.p.s.ProductoServiceImpl - Stock descontado productoId=9 cantidad=3 nuevoStock=7
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-12-08 08:11:59.275 [17e765c4-0832-4de7-8bf0-893d90000eeb] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Venta registrada id=7 vendedor=vendedor lineas=1 total=10.5
+Hibernate: 
+    update
+        productos 
+    set
+        id_categoria=?,
+        nombre=?,
+        precio=?,
+        stock=? 
+    where
+        id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+2026-12-08 08:11:59.323 [f4f6365c-020e-4ff3-a200-4f031f1a0c23] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Reporte de ventas 2026-12-08..2026-12-08 - consulta real a la base
+Hibernate: 
+    select
+        count(v1_0.id),
+        coalesce(sum(v1_0.total), 0) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.fecha,
+        v1_0.estado,
+        v1_0.total,
+        (select
+            count(*) 
+        from
+            detalle_ventas d1_0 
+        where
+            v1_0.id=d1_0.id_venta) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<? 
+    order by
+        v1_0.fecha desc
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.estado,
+        v1_0.fecha,
+        v1_0.total,
+        v1_0.vendedor,
+        d1_0.id_venta,
+        d1_0.id,
+        d1_0.cantidad,
+        d1_0.nombre_producto,
+        d1_0.precio_unitario,
+        d1_0.id_producto,
+        d1_0.subtotal 
+    from
+        ventas v1_0 
+    left join
+        detalle_ventas d1_0 
+            on v1_0.id=d1_0.id_venta 
+    where
+        v1_0.id=? 
+    order by
+        d1_0.id
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+2026-12-08 08:11:59.349 [345b171e-9ef1-4182-a548-c70443749586] DEBUG p.e.u.s.c.p.s.ProductoServiceImpl - Stock repuesto productoId=9 cantidad=3 nuevoStock=10
+2026-12-08 08:11:59.349 [345b171e-9ef1-4182-a548-c70443749586] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Venta anulada id=7 lineas=1 total=10.5
+Hibernate: 
+    update
+        ventas 
+    set
+        estado=?,
+        fecha=?,
+        total=?,
+        vendedor=? 
+    where
+        id=?
+Hibernate: 
+    update
+        productos 
+    set
+        id_categoria=?,
+        nombre=?,
+        precio=?,
+        stock=? 
+    where
+        id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+2026-12-08 08:11:59.364 [59081fea-e2ac-4698-b03d-0dc0303b5a08] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Reporte de ventas 2026-12-08..2026-12-08 - consulta real a la base
+Hibernate: 
+    select
+        count(v1_0.id),
+        coalesce(sum(v1_0.total), 0) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.fecha,
+        v1_0.estado,
+        v1_0.total,
+        (select
+            count(*) 
+        from
+            detalle_ventas d1_0 
+        where
+            v1_0.id=d1_0.id_venta) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<? 
+    order by
+        v1_0.fecha desc
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.estado,
+        v1_0.fecha,
+        v1_0.total,
+        v1_0.vendedor,
+        d1_0.id_venta,
+        d1_0.id,
+        d1_0.cantidad,
+        d1_0.nombre_producto,
+        d1_0.precio_unitario,
+        d1_0.id_producto,
+        d1_0.subtotal 
+    from
+        ventas v1_0 
+    left join
+        detalle_ventas d1_0 
+            on v1_0.id=d1_0.id_venta 
+    where
+        v1_0.id=? 
+    order by
+        d1_0.id
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    delete 
+    from
+        productos 
+    where
+        id=?
+2026-12-08 08:11:59.394 [b39c6d1c-7988-4b79-840b-a3a8d1b4ca88] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 2292, SQLState: 23000
+2026-12-08 08:11:59.395 [b39c6d1c-7988-4b79-840b-a3a8d1b4ca88] WARN  org.hibernate.orm.jdbc.error - ORA-02292: restricción de integridad (SALES_APP.FK_DETALLE_VENTAS_PRODUCTO) violada - registro secundario encontrado
+
+https://docs.oracle.com/error-help/db/ora-02292/
+2026-12-08 08:11:59.424 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.integracion.ErroresHttpIT]: ErroresHttpIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:59.425 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.integracion.ErroresHttpIT
+2026-12-08 08:11:59.425 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.integracion.ErroresHttpIT]: ErroresHttpIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:59.426 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.integracion.ErroresHttpIT
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:11:59.496 [fe85af14-7032-45a0-8743-8a0839c5d495] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=admin
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.estado,
+        v1_0.fecha,
+        v1_0.total,
+        v1_0.vendedor,
+        d1_0.id_venta,
+        d1_0.id,
+        d1_0.cantidad,
+        d1_0.nombre_producto,
+        d1_0.precio_unitario,
+        d1_0.id_producto,
+        d1_0.subtotal 
+    from
+        ventas v1_0 
+    left join
+        detalle_ventas d1_0 
+            on v1_0.id=d1_0.id_venta 
+    where
+        v1_0.id=? 
+    order by
+        d1_0.id
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+2026-12-08 08:11:59.600 [6d1c8401-1c4d-4744-b657-025d03a51686] WARN  p.e.u.s.s.a.service.AuthServiceImpl - Login fallido usuario=vendedor causa=BadCredentialsException
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:11:59.680 [f43c8fc6-fb0d-478f-a2e6-2ed98e4c7d02] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=admin
+Hibernate: 
+    select
+        c1_0.id 
+    from
+        categorias c1_0 
+    where
+        upper(c1_0.nombre)=upper(?) 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    delete 
+    from
+        productos 
+    where
+        id=?
+2026-12-08 08:11:59.713 [c94015e5-8333-484b-8ecc-0d49481175b9] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 2292, SQLState: 23000
+2026-12-08 08:11:59.713 [c94015e5-8333-484b-8ecc-0d49481175b9] WARN  org.hibernate.orm.jdbc.error - ORA-02292: restricción de integridad (SALES_APP.FK_DETALLE_VENTAS_PRODUCTO) violada - registro secundario encontrado
+
+https://docs.oracle.com/error-help/db/ora-02292/
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:11:59.787 [f7999420-654f-47d3-8fec-657c5e1845a2] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=vendedor
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:11:59.866 [c5c2b392-d44f-4585-b284-a622aa138119] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=vendedor
+2026-12-08 08:11:59.877 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.SalesBackendApplicationIT]: SalesBackendApplicationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:59.882 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.SalesBackendApplicationIT
+2026-12-08 08:11:59.882 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.SalesBackendApplicationIT]: SalesBackendApplicationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:11:59.883 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.SalesBackendApplicationIT
+2026-12-08 08:11:59.890 [] INFO  o.s.b.d.r.RestartApplicationListener - Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08 08:11:59.907 [] INFO  p.e.u.s.SalesBackendApplicationIT - Starting SalesBackendApplicationIT using Java 21.0.7 with PID 38890 (started by usuario in sistema-auditado/sales-backend)
+2026-12-08 08:11:59.907 [] DEBUG p.e.u.s.SalesBackendApplicationIT - Running with Spring Boot v4.0.7, Spring v7.0.8
+2026-12-08 08:11:59.907 [] INFO  p.e.u.s.SalesBackendApplicationIT - The following 2 profiles are active: "dev", "test"
+2026-12-08 08:11:59.994 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-08 08:11:59.994 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08 08:12:00.001 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 5 JPA repository interfaces.
+2026-12-08 08:12:00.053 [] INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08 08:12:00.062 [] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08 08:12:00.062 [] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-12-08 08:12:00.127 [] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection oracle.jdbc.driver.T4CConnection@611ab4a5
+2026-12-08 08:12:00.127 [] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-12-08 08:12:00.131 [] WARN  org.hibernate.orm.jdbc - HHH100123: Low default JDBC fetch size: 10 (consider setting 'hibernate.jdbc.fetch_size')
+2026-12-08 08:12:00.131 [] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:oracle:thin:@localhost:1522/FREEPDB1]
+	Database driver: Oracle JDBC driver
+	Database dialect: OracleDialect
+	Database version: 23.26.4
+	Default catalog/schema: undefined/SALES_APP
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 10
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08 08:12:00.154 [] INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08 08:12:00.220 [] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08 08:12:00.248 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: claves leídas de class path resource [keys/dev-private.pem] y class path resource [keys/dev-public.pem]. Si son las de desarrollo del repositorio, NO las uses en producción.
+2026-12-08 08:12:00.284 [] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name usuarioDetailsService
+2026-12-08 08:12:00.340 [] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
+2026-12-08 08:12:00.389 [] INFO  o.s.s.config.TaskSchedulerRouter - No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-12-08 08:12:00.389 [] INFO  p.e.u.s.SalesBackendApplicationIT - Started SalesBackendApplicationIT in 0.499 seconds (process running for 8.469)
+2026-12-08 08:12:00.390 [] WARN  o.s.c.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-08 08:12:00.390 [] WARN  o.s.c.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-08 08:12:00.399 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.repository.VentaRepositoryReporteIT]: VentaRepositoryReporteIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:00.411 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.repository.VentaRepositoryReporteIT
+2026-12-08 08:12:00.411 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.repository.VentaRepositoryReporteIT]: VentaRepositoryReporteIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:00.415 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.repository.VentaRepositoryReporteIT
+2026-12-08 08:12:00.417 [] INFO  o.s.b.d.r.RestartApplicationListener - Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08 08:12:00.432 [] INFO  p.e.u.s.v.v.r.VentaRepositoryReporteIT - Starting VentaRepositoryReporteIT using Java 21.0.7 with PID 38890 (started by usuario in sistema-auditado/sales-backend)
+2026-12-08 08:12:00.432 [] DEBUG p.e.u.s.v.v.r.VentaRepositoryReporteIT - Running with Spring Boot v4.0.7, Spring v7.0.8
+2026-12-08 08:12:00.432 [] INFO  p.e.u.s.v.v.r.VentaRepositoryReporteIT - The following 2 profiles are active: "dev", "test"
+2026-12-08 08:12:00.457 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-08 08:12:00.457 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08 08:12:00.465 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 7 ms. Found 5 JPA repository interfaces.
+2026-12-08 08:12:00.479 [] INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08 08:12:00.486 [] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08 08:12:00.486 [] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-12-08 08:12:00.504 [] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection oracle.jdbc.driver.T4CConnection@13a42980
+2026-12-08 08:12:00.504 [] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-12-08 08:12:00.508 [] WARN  org.hibernate.orm.jdbc - HHH100123: Low default JDBC fetch size: 10 (consider setting 'hibernate.jdbc.fetch_size')
+2026-12-08 08:12:00.508 [] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:oracle:thin:@localhost:1522/FREEPDB1]
+	Database driver: Oracle JDBC driver
+	Database dialect: OracleDialect
+	Database version: 23.26.4
+	Default catalog/schema: undefined/SALES_APP
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 10
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08 08:12:00.530 [] INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08 08:12:00.570 [] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08 08:12:00.597 [] INFO  p.e.u.s.v.v.r.VentaRepositoryReporteIT - Started VentaRepositoryReporteIT in 0.181 seconds (process running for 8.677)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        count(v1_0.id),
+        coalesce(sum(v1_0.total), 0) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<?
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.fecha,
+        v1_0.estado,
+        v1_0.total,
+        (select
+            count(*) 
+        from
+            detalle_ventas d1_0 
+        where
+            v1_0.id=d1_0.id_venta) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<? 
+    order by
+        v1_0.fecha desc
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        dv1_0.id_producto,
+        dv1_0.nombre_producto,
+        sum(dv1_0.cantidad),
+        sum(dv1_0.subtotal) 
+    from
+        detalle_ventas dv1_0 
+    join
+        ventas v1_0 
+            on v1_0.id=dv1_0.id_venta 
+    where
+        v1_0.estado=? 
+        and (
+            ? is null 
+            or v1_0.fecha>=?
+        ) 
+        and (
+            ? is null 
+            or v1_0.fecha<?
+        ) 
+    group by
+        dv1_0.id_producto,
+        dv1_0.nombre_producto 
+    order by
+        sum(dv1_0.cantidad) desc,
+        sum(dv1_0.subtotal) desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        dv1_0.id_producto,
+        dv1_0.nombre_producto,
+        sum(dv1_0.cantidad),
+        sum(dv1_0.subtotal) 
+    from
+        detalle_ventas dv1_0 
+    join
+        ventas v1_0 
+            on v1_0.id=dv1_0.id_venta 
+    where
+        v1_0.estado=? 
+        and (
+            ? is null 
+            or v1_0.fecha>=?
+        ) 
+        and (
+            ? is null 
+            or v1_0.fecha<?
+        ) 
+    group by
+        dv1_0.id_producto,
+        dv1_0.nombre_producto 
+    order by
+        sum(dv1_0.cantidad) desc,
+        sum(dv1_0.subtotal) desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        v1_0.id,
+        d1_0.id_venta,
+        d1_0.id,
+        d1_0.cantidad,
+        d1_0.nombre_producto,
+        d1_0.precio_unitario,
+        d1_0.id_producto,
+        d1_0.subtotal,
+        v1_0.estado,
+        v1_0.fecha,
+        v1_0.total,
+        v1_0.vendedor 
+    from
+        ventas v1_0 
+    left join
+        detalle_ventas d1_0 
+            on v1_0.id=d1_0.id_venta 
+    where
+        (
+            ? is null 
+            or v1_0.estado=?
+        ) 
+        and (
+            ? is null 
+            or v1_0.fecha>=?
+        ) 
+        and (
+            ? is null 
+            or v1_0.fecha<?
+        ) 
+    order by
+        v1_0.fecha,
+        d1_0.id
+Hibernate: 
+    select
+        v1_0.id,
+        d1_0.id_venta,
+        d1_0.id,
+        d1_0.cantidad,
+        d1_0.nombre_producto,
+        d1_0.precio_unitario,
+        d1_0.id_producto,
+        d1_0.subtotal,
+        v1_0.estado,
+        v1_0.fecha,
+        v1_0.total,
+        v1_0.vendedor 
+    from
+        ventas v1_0 
+    left join
+        detalle_ventas d1_0 
+            on v1_0.id=d1_0.id_venta 
+    where
+        (
+            ? is null 
+            or v1_0.estado=?
+        ) 
+        and (
+            ? is null 
+            or v1_0.fecha>=?
+        ) 
+        and (
+            ? is null 
+            or v1_0.fecha<?
+        ) 
+    order by
+        v1_0.fecha,
+        d1_0.id
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        count(v1_0.id),
+        coalesce(sum(v1_0.total), 0) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<?
+2026-12-08 08:12:00.762 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.service.VentaAnularIT]: VentaAnularIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:00.767 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.service.VentaAnularIT
+2026-12-08 08:12:00.768 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.service.VentaAnularIT]: VentaAnularIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:00.768 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.service.VentaAnularIT
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+2026-12-08 08:12:00.778 [] DEBUG p.e.u.s.c.p.s.ProductoServiceImpl - Stock descontado productoId=1 cantidad=3 nuevoStock=117
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+2026-12-08 08:12:00.779 [] DEBUG p.e.u.s.c.p.s.ProductoServiceImpl - Stock descontado productoId=8 cantidad=2 nuevoStock=48
+Hibernate: 
+    insert 
+    into
+        ventas
+        (estado, fecha, total, vendedor, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        detalle_ventas
+        (cantidad, nombre_producto, precio_unitario, id_producto, subtotal, id_venta, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-12-08 08:12:00.790 [] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Venta registrada id=28 vendedor=vendedor lineas=2 total=11.5
+Hibernate: 
+    update
+        productos 
+    set
+        id_categoria=?,
+        nombre=?,
+        precio=?,
+        stock=? 
+    where
+        id=?
+Hibernate: 
+    update
+        productos 
+    set
+        id_categoria=?,
+        nombre=?,
+        precio=?,
+        stock=? 
+    where
+        id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.estado,
+        v1_0.fecha,
+        v1_0.total,
+        v1_0.vendedor,
+        d1_0.id_venta,
+        d1_0.id,
+        d1_0.cantidad,
+        d1_0.nombre_producto,
+        d1_0.precio_unitario,
+        d1_0.id_producto,
+        d1_0.subtotal 
+    from
+        ventas v1_0 
+    left join
+        detalle_ventas d1_0 
+            on v1_0.id=d1_0.id_venta 
+    where
+        v1_0.id=? 
+    order by
+        d1_0.id
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+2026-12-08 08:12:00.799 [] DEBUG p.e.u.s.c.p.s.ProductoServiceImpl - Stock repuesto productoId=1 cantidad=3 nuevoStock=120
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+2026-12-08 08:12:00.800 [] DEBUG p.e.u.s.c.p.s.ProductoServiceImpl - Stock repuesto productoId=8 cantidad=2 nuevoStock=50
+2026-12-08 08:12:00.800 [] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Venta anulada id=28 lineas=2 total=11.5
+Hibernate: 
+    update
+        ventas 
+    set
+        estado=?,
+        fecha=?,
+        total=?,
+        vendedor=? 
+    where
+        id=?
+Hibernate: 
+    update
+        productos 
+    set
+        id_categoria=?,
+        nombre=?,
+        precio=?,
+        stock=? 
+    where
+        id=?
+Hibernate: 
+    update
+        productos 
+    set
+        id_categoria=?,
+        nombre=?,
+        precio=?,
+        stock=? 
+    where
+        id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.estado,
+        v1_0.fecha,
+        v1_0.total,
+        v1_0.vendedor,
+        d1_0.id_venta,
+        d1_0.id,
+        d1_0.cantidad,
+        d1_0.nombre_producto,
+        d1_0.precio_unitario,
+        d1_0.id_producto,
+        d1_0.subtotal 
+    from
+        ventas v1_0 
+    left join
+        detalle_ventas d1_0 
+            on v1_0.id=d1_0.id_venta 
+    where
+        v1_0.id=? 
+    order by
+        d1_0.id
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+2026-12-08 08:12:00.820 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.service.VentaRollbackIT]: VentaRollbackIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:00.821 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.service.VentaRollbackIT
+2026-12-08 08:12:00.821 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.ventas.venta.service.VentaRollbackIT]: VentaRollbackIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:00.821 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.ventas.venta.service.VentaRollbackIT
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+2026-12-08 08:12:00.832 [] DEBUG p.e.u.s.c.p.s.ProductoServiceImpl - Stock descontado productoId=1 cantidad=2 nuevoStock=118
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?
+2026-12-08 08:12:00.840 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.seguridad.auth.AuthIntegracionIT]: AuthIntegracionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:00.845 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.seguridad.auth.AuthIntegracionIT
+2026-12-08 08:12:00.845 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.seguridad.auth.AuthIntegracionIT]: AuthIntegracionIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:00.846 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.seguridad.auth.AuthIntegracionIT
+2026-12-08 08:12:00.847 [] INFO  o.s.b.d.r.RestartApplicationListener - Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08 08:12:00.861 [] INFO  p.e.u.s.s.auth.AuthIntegracionIT - Starting AuthIntegracionIT using Java 21.0.7 with PID 38890 (started by usuario in sistema-auditado/sales-backend)
+2026-12-08 08:12:00.861 [] DEBUG p.e.u.s.s.auth.AuthIntegracionIT - Running with Spring Boot v4.0.7, Spring v7.0.8
+2026-12-08 08:12:00.861 [] INFO  p.e.u.s.s.auth.AuthIntegracionIT - The following 2 profiles are active: "dev", "test"
+2026-12-08 08:12:00.933 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-08 08:12:00.933 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08 08:12:00.940 [] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 5 JPA repository interfaces.
+2026-12-08 08:12:00.984 [] INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08 08:12:00.992 [] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08 08:12:00.992 [] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-12-08 08:12:01.009 [] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-4 - Added connection oracle.jdbc.driver.T4CConnection@3c343917
+2026-12-08 08:12:01.009 [] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-12-08 08:12:01.012 [] WARN  org.hibernate.orm.jdbc - HHH100123: Low default JDBC fetch size: 10 (consider setting 'hibernate.jdbc.fetch_size')
+2026-12-08 08:12:01.012 [] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:oracle:thin:@localhost:1522/FREEPDB1]
+	Database driver: Oracle JDBC driver
+	Database dialect: OracleDialect
+	Database version: 23.26.4
+	Default catalog/schema: undefined/SALES_APP
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 10
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08 08:12:01.034 [] INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08 08:12:01.108 [] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08 08:12:01.138 [] WARN  p.e.u.s.s.config.JwtKeyConfig - JWT: claves leídas de class path resource [keys/dev-private.pem] y class path resource [keys/dev-public.pem]. Si son las de desarrollo del repositorio, NO las uses en producción.
+2026-12-08 08:12:01.173 [] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name usuarioDetailsService
+2026-12-08 08:12:01.216 [] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
+2026-12-08 08:12:01.256 [] DEBUG p.e.u.s.filter.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-08 08:12:01.256 [] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-08 08:12:01.256 [] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-08 08:12:01.257 [] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-08 08:12:01.275 [] INFO  o.s.s.config.TaskSchedulerRouter - No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-12-08 08:12:01.276 [] INFO  p.e.u.s.s.auth.AuthIntegracionIT - Started AuthIntegracionIT in 0.429 seconds (process running for 9.356)
+2026-12-08 08:12:01.276 [] WARN  o.s.c.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-08 08:12:01.276 [] WARN  o.s.c.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:12:01.418 [821ffb4a-60b3-48d9-8824-6cc313abe8f7] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=admin
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+2026-12-08 08:12:01.501 [f5e5470b-9dc8-47b8-bd23-974e4d9ab29a] WARN  p.e.u.s.s.a.service.AuthServiceImpl - Login fallido usuario=vendedor causa=BadCredentialsException
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+2026-12-08 08:12:01.567 [1aecc512-3b00-40e7-b8ee-040f50b320b4] WARN  p.e.u.s.s.a.service.AuthServiceImpl - Login fallido usuario=noexiste causa=BadCredentialsException
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:12:01.636 [35662e87-2b50-4829-a1db-a06cf98a6b5c] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=supervisor
+2026-12-08 08:12:01.642 [6446173c-f53c-47ed-a063-169a835da6f0] INFO  p.e.u.s.v.v.service.VentaServiceImpl - Reporte de ventas 2026-11-01..2026-12-07 - consulta real a la base
+Hibernate: 
+    select
+        count(v1_0.id),
+        coalesce(sum(v1_0.total), 0) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<?
+Hibernate: 
+    select
+        v1_0.id,
+        v1_0.fecha,
+        v1_0.estado,
+        v1_0.total,
+        (select
+            count(*) 
+        from
+            detalle_ventas d1_0 
+        where
+            v1_0.id=d1_0.id_venta) 
+    from
+        ventas v1_0 
+    where
+        v1_0.estado=? 
+        and v1_0.fecha>=? 
+        and v1_0.fecha<? 
+    order by
+        v1_0.fecha desc
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=? 
+        or u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+2026-12-08 08:12:01.719 [8ef05103-aaec-4161-b357-3749fea127ab] INFO  p.e.u.s.s.a.service.AuthServiceImpl - Login correcto usuario=vendedor
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    join
+        categorias c1_0 
+            on c1_0.id=p1_0.id_categoria 
+    order by
+        p1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.activo,
+        u1_0.email,
+        u1_0.nombre,
+        u1_0.password,
+        r1_0.id_usuario,
+        r1_1.id,
+        r1_1.nombre,
+        u1_0.username 
+    from
+        usuarios u1_0 
+    left join
+        usuarios_roles r1_0 
+            on u1_0.id=r1_0.id_usuario 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.id_rol 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    join
+        categorias c1_0 
+            on c1_0.id=p1_0.id_categoria 
+    order by
+        p1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+2026-12-08 08:12:01.822 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.catalogo.producto.service.ProductoEliminarIT]: ProductoEliminarIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:01.827 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.catalogo.producto.service.ProductoEliminarIT
+2026-12-08 08:12:01.828 [] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [pe.edu.upeu.sales.catalogo.producto.service.ProductoEliminarIT]: ProductoEliminarIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08 08:12:01.828 [] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration pe.edu.upeu.sales.SalesBackendApplication for test class pe.edu.upeu.sales.catalogo.producto.service.ProductoEliminarIT
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    delete 
+    from
+        productos 
+    where
+        id=?
+2026-12-08 08:12:01.835 [] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 2292, SQLState: 23000
+2026-12-08 08:12:01.835 [] WARN  org.hibernate.orm.jdbc.error - ORA-02292: restricción de integridad (SALES_APP.FK_DETALLE_VENTAS_PRODUCTO) violada - registro secundario encontrado
+
+https://docs.oracle.com/error-help/db/ora-02292/
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.id_categoria,
+        p1_0.nombre,
+        p1_0.precio,
+        p1_0.stock 
+    from
+        productos p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.descripcion,
+        c1_0.nombre 
+    from
+        categorias c1_0 
+    where
+        c1_0.id=?

@@ -1,0 +1,18 @@
+caracteristica,subcaracteristica,metrica,valor,puntaje,tipo,fuente
+Adecuación funcional,Corrección funcional,Defectos mayores abiertos,1,0.0,cero,IN-01-D1: actualización perdida de stock con ventas simultáneas (acta-inspeccion-01.md)
+Adecuación funcional,Completitud funcional,Requisitos Must con prueba que pasa,12/12,10.0,proporcion,SW1 08-pruebas/reporte-ejecucion.md §2
+Seguridad,Confidencialidad,Secretos versionados,2,0.0,cero,LP2 semana-16: sales-backend/src/main/resources/keys/dev-private.pem (repositorio público) y password 123456 en application-dev.yml
+Seguridad,Integridad,Avisos SpotBugs de prioridad alta,0,10.0,cero,spotbugs.csv
+Seguridad,Responsabilidad,Operaciones sensibles sin registro de usuario y motivo,1,0.0,cero,PATCH /ventas/{id}/anular recibe solo el id: la entidad Venta no guarda quién anuló ni por qué (contradice OE-4 del Charter de SW1)
+Fiabilidad,Ausencia de fallos,Pruebas que fallan,0,10.0,cero,pruebas.csv
+Fiabilidad,Ausencia de fallos,Escenarios críticos sin prueba,1,0.0,cero,IN-01-D2: no hay prueba de ventas concurrentes
+Fiabilidad,Tolerancia a fallos,Pruebas de recuperación a mitad de una venta,1,10.0,existe,VentaRollbackIT (sistema-auditado)
+Mantenibilidad,Modificabilidad,Métodos con CC <= 10,163/163,10.0,proporcion,metodos.csv
+Mantenibilidad,Modificabilidad,Métodos con complejidad cognitiva <= 15,163/163,10.0,proporcion,metodos.csv
+Mantenibilidad,Modificabilidad,Métodos con <= 20 líneas,148/150,9.87,proporcion,metodos.csv
+Mantenibilidad,Modularidad,Clases con CBO <= 20,44/50,8.8,proporcion,clases.csv
+Mantenibilidad,Reusabilidad,Densidad de duplicación (%),0.32,10.0,menos,resumen.csv (CPD)
+Mantenibilidad,Capacidad de prueba,Cobertura de líneas (%),85.8,10.0,mas,resumen.csv (JaCoCo)
+Mantenibilidad,Capacidad de prueba,Cobertura de ramas (%),60.3,7.41,mas,resumen.csv (JaCoCo)
+Mantenibilidad,Analizabilidad,Clases con WMC <= 20,49/50,9.8,proporcion,clases.csv
+Mantenibilidad,Analizabilidad,Clases con LCOM <= 50,49/50,9.8,proporcion,clases.csv

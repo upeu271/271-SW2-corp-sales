@@ -1,0 +1,18 @@
+caracteristica,subcaracteristica,puntaje,nivel,peso_pct,aporte,veto
+Adecuación funcional,Corrección funcional,0.00,Inaceptable,,,
+Adecuación funcional,Completitud funcional,10.00,Excelente,,,
+Adecuación funcional,(característica),5.00,Mínimamente aceptable,28.8,1.44,sí
+Seguridad,Confidencialidad,0.00,Inaceptable,,,
+Seguridad,Integridad,10.00,Excelente,,,
+Seguridad,Responsabilidad,0.00,Inaceptable,,,
+Seguridad,(característica),3.33,Inaceptable,26.9,0.90,sí
+Fiabilidad,Ausencia de fallos,5.00,Mínimamente aceptable,,,
+Fiabilidad,Tolerancia a fallos,10.00,Excelente,,,
+Fiabilidad,(característica),7.50,Satisfactorio,25.1,1.88,no
+Mantenibilidad,Modificabilidad,9.96,Excelente,,,
+Mantenibilidad,Modularidad,8.80,Satisfactorio,,,
+Mantenibilidad,Reusabilidad,10.00,Excelente,,,
+Mantenibilidad,Capacidad de prueba,8.71,Satisfactorio,,,
+Mantenibilidad,Analizabilidad,9.80,Excelente,,,
+Mantenibilidad,(característica),9.45,Excelente,19.3,1.82,no
+Calidad global,(ponderada),6.04,Mínimamente aceptable,100.0,6.04,

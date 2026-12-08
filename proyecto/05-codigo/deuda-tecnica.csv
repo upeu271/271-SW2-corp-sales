@@ -1,0 +1,13 @@
+id,origen,descripcion,ubicacion,caracteristica_25010,interes,principal_horas,prioridad,estado,decision
+DT-01,CS-01,Acoplamiento alto (CBO 24),AuthServiceImpl,Mantenibilidad - modularidad,Bajo: la autenticación casi no cambia,6,Baja,Abierta,Aceptada hasta la segunda tienda
+DT-02,CS-03 (antes CS-04),Acoplamiento alto (CBO 21),ProductoServiceImpl,Mantenibilidad - modularidad,Medio: el catálogo crecerá con la segunda tienda,8,Media,Abierta,Separar consultas de comandos
+DT-03,CS-05 (antes CS-06),Acoplamiento alto (CBO 27),VentaServiceImpl,Mantenibilidad - modularidad,Alto: la venta es el proceso central,10,Alta,Abierta,Separar el registro de la anulación y el reporte
+DT-04,CS-02 y CS-04 (antes CS-03 y CS-05),Acoplamiento alto por anotaciones (CBO 25 y 26),ProductoController y VentaController,Mantenibilidad - modularidad,Bajo: parte del CBO son anotaciones de Spring,0,Baja,Aceptada,Falso positivo parcial documentado
+DT-05,CS-06 (antes CS-10),Método largo (24 líneas),AuthServiceImpl.registrar,Mantenibilidad - modificabilidad,Bajo,1,Baja,Abierta,Extraer la validación del usuario
+DT-06,Checkstyle,26 números mágicos,Configuración y servicios,Mantenibilidad - analizabilidad,Bajo,3,Baja,Abierta,Mover a constantes con nombre o a application.yml
+DT-07,SpotBugs,22 avisos EI_EXPOSE_REP/REP2,Entidades y DTO,Seguridad - integridad,Bajo: patrón esperado en entidades JPA,2,Baja,Aceptada,Revisar solo los DTO
+DT-08,JaCoCo,Cobertura de ramas 60.3 % (meta 70 %),Sistema,Mantenibilidad - capacidad de prueba,Medio: ramas de error sin probar,12,Media,Abierta,Pruebas de las ramas de error de los services
+DT-09,IN-01-D2,No hay pruebas de ventas concurrentes,src/test,Fiabilidad - ausencia de fallos,Alto: oculta IN-01-D1,4,Alta,Abierta,Prueba con dos hilos que venden la última unidad
+CS-09/RF-01,CS-09,Código duplicado del cuerpo de error,GlobalExceptionHandler y RespuestaErrorJson,Mantenibilidad - reusabilidad,—,1.5,—,Pagada,RF-01 (semana 8)
+CS-02/07/08/RF-02,CS-02 CS-07 CS-08,Clase grande y poco cohesiva,GlobalExceptionHandler,Mantenibilidad - analizabilidad,—,3,—,Pagada,RF-02 (semana 8)
+CS-11/RF-03,CS-11,Método largo,VentaServiceImpl.crear,Mantenibilidad - modificabilidad,—,1,—,Pagada,RF-03 (semana 8)

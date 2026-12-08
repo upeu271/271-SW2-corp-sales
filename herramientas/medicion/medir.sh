@@ -5,7 +5,7 @@
 # Uso (desde la raíz del repositorio):
 #   herramientas/medicion/medir.sh <carpeta-de-salida> [--integracion]
 #
-#   <carpeta-de-salida>  p. ej. proyecto/07-producto/mediciones/antes
+#   <carpeta-de-salida>  p. ej. proyecto/05-codigo/medicion-antes
 #   --integracion        además levanta un Oracle desechable (puerto 1522, Docker) y corre las
 #                        pruebas de integración (*IT): la cobertura sale de unitarias + integración.
 #                        Sin esta opción solo corren las pruebas unitarias (no necesitan base de datos).
@@ -95,4 +95,21 @@ cp target/failsafe-reports/TEST-*.xml "$TMP/" 2>/dev/null || true
 
 echo "== 9. Resumen"
 python3 "$HERR/resumir.py" "$SALIDA" "$TMP" "$APP"
+# Los reportes crudos traen rutas absolutas de la máquina que midió (con el nombre de usuario):
+# se dejan relativas a la raíz del repositorio para que no expongan datos personales y se puedan comparar.
+for f in "$SALIDA"/*; do
+  [ -f "$f" ] && python3 - "$f" "$RAIZ/" <<'PY'
+import sys
+ruta, raiz = sys.argv[1], sys.argv[2]
+with open(ruta, encoding="utf-8", errors="surrogateescape") as fh:
+    texto = fh.read()
+import os
+import getpass
+limpio = (texto.replace(raiz, "").replace(os.path.expanduser("~"), "~")
+          .replace("started by " + getpass.getuser() + " ", "started by usuario "))
+if limpio != texto:
+    with open(ruta, "w", encoding="utf-8", errors="surrogateescape") as fh:
+        fh.write(limpio)
+PY
+done
 echo "Listo: $SALIDA"

@@ -1,0 +1,25 @@
+metrica,valor,unidad,fuente
+clases_java,76,clases,archivos .java de src/main/java
+lineas_codigo,2224,LOC,sin líneas en blanco ni comentarios
+lineas_codigo_pruebas,2154,LOC,src/test/java
+metodos_medidos,166,métodos,PMD
+complejidad_ciclomatica_promedio,1.3,por método,PMD
+complejidad_ciclomatica_maxima,7,por método,PMD
+metodos_complejidad_mayor_10,0,métodos,PMD
+metodos_mas_de_20_lineas,1,métodos,CK
+cbo_maximo,27,por clase,CK
+clases_cbo_mayor_20,5,clases,CK
+wmc_maximo,18,por clase,CK
+bloques_duplicados,1,bloques,"CPD, 50 tokens o más"
+lineas_duplicadas,8,LOC,CPD
+densidad_duplicacion,0.36,%,CPD
+avisos_checkstyle,31,avisos,Checkstyle
+avisos_checkstyle_numero_magico,26,avisos,Checkstyle
+avisos_spotbugs,26,avisos,SpotBugs
+avisos_spotbugs_prioridad_alta,0,avisos,SpotBugs
+code_smells,7,smells,umbrales de niveles.json
+pruebas_unitarias,104,pruebas,Surefire
+pruebas_integracion,20,pruebas,Failsafe
+pruebas_fallidas,0,pruebas,Surefire y Failsafe
+cobertura_lineas,85.8,%,JaCoCo
+cobertura_ramas,60.3,%,JaCoCo

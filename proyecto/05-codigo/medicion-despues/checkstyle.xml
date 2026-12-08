@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.21.4">
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/SalesBackendApplication.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/HelloController.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/OpenApiConfig.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/dto/VentaAgregado.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/dto/DetalleVentaRequest.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/dto/DetalleVentaResponse.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/dto/ProductoVendido.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/dto/VentaResumen.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/repository/VentaRepository.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/entity/EstadoVenta.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java">
+<error line="40" column="66" severity="warning" message="&apos;120&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="46" column="69" severity="warning" message="&apos;10&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="49" column="62" severity="warning" message="&apos;12&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/entity/Venta.java">
+<error line="38" column="57" severity="warning" message="&apos;20&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="41" column="59" severity="warning" message="&apos;12&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="48" column="59" severity="warning" message="&apos;50&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/mapper/VentaMapper.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/controller/VentaController.java">
+<error line="33" column="1" severity="warning" message="La complejidad Fan-Out de clase es 25 (máxima permitida es 20)." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassFanOutComplexityCheck"/>
+<error line="78" column="26" severity="warning" message="&apos;50&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/service/VentaService.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/service/VentaServiceImpl.java">
+<error line="33" column="1" severity="warning" message="La complejidad Fan-Out de clase es 26 (máxima permitida es 20)." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassFanOutComplexityCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/venta/service/VentaCacheConfig.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/ventas/package-info.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/config/SecurityConfig.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/config/JwtProperties.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/config/JwtKeyConfig.java">
+<error line="36" column="1" severity="warning" message="La complejidad Fan-Out de clase es 23 (máxima permitida es 20)." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassFanOutComplexityCheck"/>
+<error line="57" column="34" severity="warning" message="&apos;2048&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/config/JsonAccessDeniedHandler.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/config/AutenticacionConfig.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/config/RespuestaErrorJson.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/config/JsonAuthenticationEntryPoint.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java">
+<error line="19" column="21" severity="warning" message="&apos;150&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="23" column="21" severity="warning" message="&apos;120&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="27" column="21" severity="warning" message="&apos;8&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="27" column="30" severity="warning" message="&apos;72&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/dto/RefreshRequest.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/dto/LoginRequest.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/dto/TokenResponse.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/controller/AuthController.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/controller/JwksController.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/service/JwtService.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/service/AuthService.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/auth/service/AuthServiceImpl.java">
+<error line="34" column="1" severity="warning" message="La complejidad Fan-Out de clase es 24 (máxima permitida es 20)." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassFanOutComplexityCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/usuario/repository/RolRepository.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/usuario/repository/UsuarioRepository.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java">
+<error line="30" column="74" severity="warning" message="&apos;50&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="33" column="71" severity="warning" message="&apos;150&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="37" column="59" severity="warning" message="&apos;100&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="40" column="57" severity="warning" message="&apos;120&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/usuario/entity/Rol.java">
+<error line="25" column="72" severity="warning" message="&apos;30&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/usuario/service/UsuarioDetailsService.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/seguridad/package-info.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/CacheConfig.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/dto/CategoriaRequest.java">
+<error line="9" column="21" severity="warning" message="&apos;80&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="12" column="21" severity="warning" message="&apos;200&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/dto/CategoriaResumen.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/dto/CategoriaResponse.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/repository/CategoriaRepository.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/entity/Categoria.java">
+<error line="24" column="72" severity="warning" message="&apos;80&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="27" column="44" severity="warning" message="&apos;200&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/mapper/CategoriaMapper.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/controller/CategoriaController.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/service/CategoriaCacheConfig.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/service/CategoriaServiceImpl.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/categoria/service/CategoriaService.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/dto/ProductoResponse.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/dto/ProductoRequest.java">
+<error line="16" column="21" severity="warning" message="&apos;120&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/dto/package-info.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/repository/ProductoRepository.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/entity/Producto.java">
+<error line="29" column="57" severity="warning" message="&apos;120&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="32" column="60" severity="warning" message="&apos;10&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/mapper/ProductoMapper.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/controller/ProductoController.java">
+<error line="31" column="1" severity="warning" message="La complejidad Fan-Out de clase es 24 (máxima permitida es 20)." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassFanOutComplexityCheck"/>
+<error line="53" column="54" severity="warning" message="&apos;10&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/service/ProductoServiceImpl.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/service/ProductoService.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/catalogo/producto/service/package-info.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/filter/CorrelationIdFilter.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/exception/ResourceNotFoundException.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/exception/SolicitudInvalidaException.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/exception/CuerpoError.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/exception/ErroresHttpHandler.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/exception/ConflictException.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/exception/StockInsuficienteException.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/exception/GlobalExceptionHandler.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/exception/VentaYaAnuladaException.java">
+</file>
+<file name="sistema-auditado/sales-backend/src/main/java/pe/edu/upeu/sales/CorsConfig.java">
+<error line="30" column="25" severity="warning" message="&apos;3600&apos; es un número mágico." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+</checkstyle>

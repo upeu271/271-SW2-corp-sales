@@ -1,0 +1,1145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.9.3" sequence="0" timestamp="1796735511059" analysisTimestamp="1796735530394" release="">
+  <Project projectName="">
+    <Jar>target/classes</Jar>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/4.0.7/spring-boot-starter-actuator-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter/4.0.7/spring-boot-starter-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-logging/4.0.7/spring-boot-starter-logging-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/ch/qos/logback/logback-classic/1.5.34/logback-classic-1.5.34.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/ch/qos/logback/logback-core/1.5.34/logback-core-1.5.34.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.25.4/log4j-to-slf4j-2.25.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/apache/logging/log4j/log4j-api/2.25.4/log4j-api-2.25.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/slf4j/jul-to-slf4j/2.0.18/jul-to-slf4j-2.0.18.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/yaml/snakeyaml/2.5/snakeyaml-2.5.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-micrometer-metrics/4.0.7/spring-boot-starter-micrometer-metrics-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-micrometer-metrics/4.0.7/spring-boot-micrometer-metrics-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-micrometer-observation/4.0.7/spring-boot-micrometer-observation-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/4.0.7/spring-boot-actuator-autoconfigure-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-health/4.0.7/spring-boot-health-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/micrometer/micrometer-observation/1.16.6/micrometer-observation-1.16.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/micrometer/micrometer-commons/1.16.6/micrometer-commons-1.16.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/micrometer/micrometer-jakarta9/1.16.6/micrometer-jakarta9-1.16.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/micrometer/micrometer-core/1.16.6/micrometer-core-1.16.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/4.0.7/spring-boot-starter-data-jpa-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/4.0.7/spring-boot-starter-jdbc-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/zaxxer/HikariCP/7.0.2/HikariCP-7.0.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-data-jpa/4.0.7/spring-boot-data-jpa-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-data-commons/4.0.7/spring-boot-data-commons-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-persistence/4.0.7/spring-boot-persistence-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/data/spring-data-commons/4.0.6/spring-data-commons-4.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-hibernate/4.0.7/spring-boot-hibernate-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-jpa/4.0.7/spring-boot-jpa-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.2.0/jakarta.persistence-api-3.2.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/hibernate/orm/hibernate-core/7.2.19.Final/hibernate-core-7.2.19.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/hibernate/models/hibernate-models/1.0.1/hibernate-models-1.0.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.9/jaxb-runtime-4.0.9.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.9/jaxb-core-4.0.9.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/eclipse/angus/angus-activation/2.0.3/angus-activation-2.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/glassfish/jaxb/txw2/4.0.9/txw2-4.0.9.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-orm/7.0.8/spring-orm-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/data/spring-data-jpa/4.0.6/spring-data-jpa-4.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/antlr/antlr4-runtime/4.13.2/antlr4-runtime-4.13.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-aspects/7.0.8/spring-aspects-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/aspectj/aspectjweaver/1.9.25.1/aspectjweaver-1.9.25.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-jdbc/4.0.7/spring-boot-jdbc-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-sql/4.0.7/spring-boot-sql-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-transaction/4.0.7/spring-boot-transaction-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-jdbc/7.0.8/spring-jdbc-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-validation/4.0.7/spring-boot-starter-validation-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-validation/4.0.7/spring-boot-validation-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/11.0.22/tomcat-embed-el-11.0.22.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/hibernate/validator/hibernate-validator/9.0.1.Final/hibernate-validator-9.0.1.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/jakarta/validation/jakarta.validation-api/3.1.1/jakarta.validation-api-3.1.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/jboss/logging/jboss-logging/3.6.3.Final/jboss-logging-3.6.3.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/fasterxml/classmate/1.7.3/classmate-1.7.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-webmvc/4.0.7/spring-boot-starter-webmvc-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-jackson/4.0.7/spring-boot-starter-jackson-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-jackson/4.0.7/spring-boot-jackson-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/tools/jackson/core/jackson-databind/3.1.4/jackson-databind-3.1.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/tools/jackson/core/jackson-core/3.1.4/jackson-core-3.1.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/4.0.7/spring-boot-starter-tomcat-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat-runtime/4.0.7/spring-boot-starter-tomcat-runtime-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/11.0.22/tomcat-embed-core-11.0.22.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/11.0.22/tomcat-embed-websocket-11.0.22.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-tomcat/4.0.7/spring-boot-tomcat-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-http-converter/4.0.7/spring-boot-http-converter-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-web/7.0.8/spring-web-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-webmvc/4.0.7/spring-boot-webmvc-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-servlet/4.0.7/spring-boot-servlet-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-webmvc/7.0.8/spring-webmvc-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-expression/7.0.8/spring-expression-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-ui/3.0.2/springdoc-openapi-starter-webmvc-ui-3.0.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-api/3.0.2/springdoc-openapi-starter-webmvc-api-3.0.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springdoc/springdoc-openapi-starter-common/3.0.2/springdoc-openapi-starter-common-3.0.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/swagger/core/v3/swagger-core-jakarta/2.2.43/swagger-core-jakarta-2.2.43.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/apache/commons/commons-lang3/3.19.0/commons-lang3-3.19.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/swagger/core/v3/swagger-annotations-jakarta/2.2.43/swagger-annotations-jakarta-2.2.43.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/swagger/core/v3/swagger-models-jakarta/2.2.43/swagger-models-jakarta-2.2.43.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.21.4/jackson-databind-2.21.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.21.4/jackson-core-2.21.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.21.4/jackson-dataformat-yaml-2.21.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.21.4/jackson-datatype-jsr310-2.21.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-web-server/4.0.7/spring-boot-web-server-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/webjars/swagger-ui/5.32.0/swagger-ui-5.32.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/webjars/webjars-locator-lite/1.1.3/webjars-locator-lite-1.1.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-starter-core/2.0.7/spring-modulith-starter-core-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-api/2.0.7/spring-modulith-api-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-apt/2.0.7/spring-modulith-apt-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-core/2.0.7/spring-modulith-core-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/tngtech/archunit/archunit/1.4.2/archunit-1.4.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-core/7.0.8/spring-core-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/commons-logging/commons-logging/1.3.6/commons-logging-1.3.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-context/7.0.8/spring-context-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-moments/2.0.7/spring-modulith-moments-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/jmolecules/jmolecules-events/2.0.1/jmolecules-events-2.0.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/jmolecules/jstereotype/2.0.1/jstereotype-2.0.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-security/4.0.7/spring-boot-starter-security-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-security/4.0.7/spring-boot-security-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/security/spring-security-config/7.0.6/spring-security-config-7.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/security/spring-security-core/7.0.6/spring-security-core-7.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/security/spring-security-crypto/7.0.6/spring-security-crypto-7.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/security/spring-security-web/7.0.6/spring-security-web-7.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-aop/7.0.8/spring-aop-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-beans/7.0.8/spring-beans-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-security-oauth2-resource-server/4.0.7/spring-boot-starter-security-oauth2-resource-server-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-security-oauth2-resource-server/4.0.7/spring-boot-security-oauth2-resource-server-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/security/spring-security-oauth2-jose/7.0.6/spring-security-oauth2-jose-7.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/security/spring-security-oauth2-core/7.0.6/spring-security-oauth2-core-7.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/nimbusds/nimbus-jose-jwt/10.4/nimbus-jose-jwt-10.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/security/spring-security-oauth2-resource-server/7.0.6/spring-security-oauth2-resource-server-7.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-cache/4.0.7/spring-boot-starter-cache-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-cache/4.0.7/spring-boot-cache-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-context-support/7.0.8/spring-context-support-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-data-redis/4.0.7/spring-boot-starter-data-redis-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-data-redis/4.0.7/spring-boot-data-redis-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/lettuce/lettuce-core/6.8.2.RELEASE/lettuce-core-6.8.2.RELEASE.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/redis/clients/authentication/redis-authx-core/0.1.1-beta2/redis-authx-core-0.1.1-beta2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/netty/netty-common/4.2.15.Final/netty-common-4.2.15.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/netty/netty-handler/4.2.15.Final/netty-handler-4.2.15.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/netty/netty-resolver/4.2.15.Final/netty-resolver-4.2.15.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/netty/netty-buffer/4.2.15.Final/netty-buffer-4.2.15.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/netty/netty-transport-native-unix-common/4.2.15.Final/netty-transport-native-unix-common-4.2.15.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/netty/netty-codec-base/4.2.15.Final/netty-codec-base-4.2.15.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/netty/netty-transport/4.2.15.Final/netty-transport-4.2.15.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/projectreactor/reactor-core/3.8.6/reactor-core-3.8.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/netty/netty-resolver-dns/4.2.15.Final/netty-resolver-dns-4.2.15.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/netty/netty-codec-dns/4.2.15.Final/netty-codec-dns-4.2.15.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/data/spring-data-redis/4.0.6/spring-data-redis-4.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/data/spring-data-keyvalue/4.0.6/spring-data-keyvalue-4.0.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-oxm/7.0.8/spring-oxm-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-netty/4.0.7/spring-boot-netty-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-devtools/4.0.7/spring-boot-devtools-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot/4.0.7/spring-boot-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/4.0.7/spring-boot-autoconfigure-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/oracle/database/jdbc/ojdbc11/23.9.0.25.07/ojdbc11-23.9.0.25.07.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-actuator/2.0.7/spring-modulith-actuator-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-runtime/2.0.7/spring-modulith-runtime-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-actuator/4.0.7/spring-boot-actuator-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/mapstruct/mapstruct/1.6.3/mapstruct-1.6.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-actuator-test/4.0.7/spring-boot-starter-actuator-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-test/4.0.7/spring-boot-starter-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-test/4.0.7/spring-boot-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/4.0.7/spring-boot-test-autoconfigure-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/jayway/jsonpath/json-path/2.10.0/json-path-2.10.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.5/jakarta.xml.bind-api-4.0.5.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/net/minidev/json-smart/2.6.0/json-smart-2.6.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/net/minidev/accessors-smart/2.6.0/accessors-smart-2.6.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/net/bytebuddy/byte-buddy/1.17.8/byte-buddy-1.17.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/junit/jupiter/junit-jupiter/6.0.3/junit-jupiter-6.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.0.3/junit-jupiter-api-6.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/junit/platform/junit-platform-commons/6.0.3/junit-platform-commons-6.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.0.3/junit-jupiter-params-6.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.0.3/junit-jupiter-engine-6.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/junit/platform/junit-platform-engine/6.0.3/junit-platform-engine-6.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/mockito/mockito-core/5.20.0/mockito-core-5.20.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/mockito/mockito-junit-jupiter/5.20.0/mockito-junit-jupiter-5.20.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-test/7.0.8/spring-test-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/xmlunit/xmlunit-core/2.10.4/xmlunit-core-2.10.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-micrometer-metrics-test/4.0.7/spring-boot-starter-micrometer-metrics-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-micrometer-metrics-test/4.0.7/spring-boot-micrometer-metrics-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/io/micrometer/micrometer-observation-test/1.16.6/micrometer-observation-test-1.16.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa-test/4.0.7/spring-boot-starter-data-jpa-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc-test/4.0.7/spring-boot-starter-jdbc-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-jdbc-test/4.0.7/spring-boot-jdbc-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-data-jpa-test/4.0.7/spring-boot-data-jpa-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-jpa-test/4.0.7/spring-boot-jpa-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-validation-test/4.0.7/spring-boot-starter-validation-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-webmvc-test/4.0.7/spring-boot-starter-webmvc-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-jackson-test/4.0.7/spring-boot-starter-jackson-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.0.7/spring-boot-webmvc-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-resttestclient/4.0.7/spring-boot-resttestclient-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-starter-test/2.0.7/spring-modulith-starter-test-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-test/2.0.7/spring-modulith-test-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/spring-tx/7.0.8/spring-tx-7.0.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/modulith/spring-modulith-docs/2.0.7/spring-modulith-docs-2.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/structurizr/structurizr-core/5.0.3/structurizr-core-5.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/com/structurizr/structurizr-export/5.0.3/structurizr-export-5.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-starter-security-test/4.0.7/spring-boot-starter-security-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/boot/spring-boot-security-test/4.0.7/spring-boot-security-test-4.0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>~/.m2/repository/org/springframework/security/spring-security-test/7.0.6/spring-security-test-7.0.6.jar</AuxClasspathEntry>
+  </Project>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="2cac580b70d8b3c21c6480ab3305f5f5" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse.content() may expose internal representation by returning PaginaResponse.content</LongMessage>
+    <Class classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" start="19" end="24" sourcefile="PaginaResponse.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java">
+        <Message>At PaginaResponse.java:[lines 19-24]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" name="content" signature="()Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" start="19" end="19" startBytecode="0" endBytecode="64" sourcefile="PaginaResponse.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java"/>
+      <Message>In method pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse.content()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" name="content" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" sourcefile="PaginaResponse.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java">
+        <Message>In PaginaResponse.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse.content</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" primary="true" start="19" end="19" startBytecode="4" endBytecode="4" sourcefile="PaginaResponse.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java">
+      <Message>At PaginaResponse.java:[line 19]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="97b566f1704f0828e851e1a6d65282c8" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>new pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse(List, int, int, long, int, boolean, boolean) may expose internal representation by storing an externally mutable object into PaginaResponse.content</LongMessage>
+    <Class classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" start="19" end="24" sourcefile="PaginaResponse.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java">
+        <Message>At PaginaResponse.java:[lines 19-24]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" name="&lt;init&gt;" signature="(Ljava/util/List;IIJIZZ)V" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" start="19" end="19" startBytecode="0" endBytecode="183" sourcefile="PaginaResponse.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java"/>
+      <Message>In method new pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse(List, int, int, long, int, boolean, boolean)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" name="content" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" sourcefile="PaginaResponse.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java">
+        <Message>In PaginaResponse.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse.content</Message>
+    </Field>
+    <LocalVariable name="content" register="1" pc="6" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named content</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" primary="true" start="19" end="19" startBytecode="6" endBytecode="6" sourcefile="PaginaResponse.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java">
+      <Message>At PaginaResponse.java:[line 19]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="91eb986cdef5b54845e104dad61d8f94" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.catalogo.producto.entity.Producto.getCategoria() may expose internal representation by returning Producto.categoria</LongMessage>
+    <Class classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" start="21" end="44" sourcefile="Producto.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/entity/Producto.java">
+        <Message>At Producto.java:[lines 21-44]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.catalogo.producto.entity.Producto</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" name="getCategoria" signature="()Lpe/edu/upeu/sales/catalogo/categoria/entity/Categoria;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" start="44" end="44" startBytecode="0" endBytecode="46" sourcefile="Producto.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/entity/Producto.java"/>
+      <Message>In method pe.edu.upeu.sales.catalogo.producto.entity.Producto.getCategoria()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" name="categoria" signature="Lpe/edu/upeu/sales/catalogo/categoria/entity/Categoria;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" sourcefile="Producto.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/entity/Producto.java">
+        <Message>In Producto.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.catalogo.producto.entity.Producto.categoria</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" primary="true" start="44" end="44" startBytecode="4" endBytecode="4" sourcefile="Producto.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/entity/Producto.java">
+      <Message>At Producto.java:[line 44]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="2bd81ebd731f07c56626533ea342b530" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.catalogo.producto.entity.Producto.setCategoria(Categoria) may expose internal representation by storing an externally mutable object into Producto.categoria</LongMessage>
+    <Class classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" start="21" end="44" sourcefile="Producto.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/entity/Producto.java">
+        <Message>At Producto.java:[lines 21-44]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.catalogo.producto.entity.Producto</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" name="setCategoria" signature="(Lpe/edu/upeu/sales/catalogo/categoria/entity/Categoria;)V" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" start="21" end="21" startBytecode="0" endBytecode="57" sourcefile="Producto.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/entity/Producto.java"/>
+      <Message>In method pe.edu.upeu.sales.catalogo.producto.entity.Producto.setCategoria(Categoria)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" name="categoria" signature="Lpe/edu/upeu/sales/catalogo/categoria/entity/Categoria;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" sourcefile="Producto.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/entity/Producto.java">
+        <Message>In Producto.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.catalogo.producto.entity.Producto.categoria</Message>
+    </Field>
+    <LocalVariable name="categoria" register="1" pc="2" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named categoria</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.catalogo.producto.entity.Producto" primary="true" start="21" end="21" startBytecode="2" endBytecode="2" sourcefile="Producto.java" sourcepath="pe/edu/upeu/sales/catalogo/producto/entity/Producto.java">
+      <Message>At Producto.java:[line 21]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="91d2f4bf301d1820b4a951fac5f1cda4" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest.roles() may expose internal representation by returning RegistroRequest.roles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" start="11" end="11" sourcefile="RegistroRequest.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java">
+        <Message>At RegistroRequest.java:[line 11]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" name="roles" signature="()Ljava/util/Set;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" start="11" end="11" startBytecode="0" endBytecode="46" sourcefile="RegistroRequest.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java"/>
+      <Message>In method pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest.roles()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" name="roles" signature="Ljava/util/Set;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" sourcefile="RegistroRequest.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java">
+        <Message>In RegistroRequest.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest.roles</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" primary="true" start="11" end="11" startBytecode="4" endBytecode="4" sourcefile="RegistroRequest.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java">
+      <Message>At RegistroRequest.java:[line 11]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="8c94675282c774d65ff11a57e004c335" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>new pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest(String, String, String, String, Set) may expose internal representation by storing an externally mutable object into RegistroRequest.roles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" start="11" end="11" sourcefile="RegistroRequest.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java">
+        <Message>At RegistroRequest.java:[line 11]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" name="&lt;init&gt;" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;)V" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" start="11" end="11" startBytecode="0" endBytecode="141" sourcefile="RegistroRequest.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java"/>
+      <Message>In method new pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest(String, String, String, String, Set)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" name="roles" signature="Ljava/util/Set;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" sourcefile="RegistroRequest.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java">
+        <Message>In RegistroRequest.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest.roles</Message>
+    </Field>
+    <LocalVariable name="roles" register="5" pc="28" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named roles</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" primary="true" start="11" end="11" startBytecode="28" endBytecode="28" sourcefile="RegistroRequest.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java">
+      <Message>At RegistroRequest.java:[line 11]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="66fedf075f97392e8178d90641ebd40" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse.roles() may expose internal representation by returning UsuarioResponse.roles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" start="6" end="6" sourcefile="UsuarioResponse.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java">
+        <Message>At UsuarioResponse.java:[line 6]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" name="roles" signature="()Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" start="6" end="6" startBytecode="0" endBytecode="46" sourcefile="UsuarioResponse.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java"/>
+      <Message>In method pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse.roles()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" name="roles" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" sourcefile="UsuarioResponse.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java">
+        <Message>In UsuarioResponse.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse.roles</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" primary="true" start="6" end="6" startBytecode="4" endBytecode="4" sourcefile="UsuarioResponse.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java">
+      <Message>At UsuarioResponse.java:[line 6]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="c5e8ed43d76fcb93b71b4f83de6383a9" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>new pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse(Long, String, String, String, boolean, List) may expose internal representation by storing an externally mutable object into UsuarioResponse.roles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" start="6" end="6" sourcefile="UsuarioResponse.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java">
+        <Message>At UsuarioResponse.java:[line 6]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" name="&lt;init&gt;" signature="(Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;)V" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" start="6" end="6" startBytecode="0" endBytecode="157" sourcefile="UsuarioResponse.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java"/>
+      <Message>In method new pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse(Long, String, String, String, boolean, List)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" name="roles" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" sourcefile="UsuarioResponse.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java">
+        <Message>In UsuarioResponse.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse.roles</Message>
+    </Field>
+    <LocalVariable name="roles" register="6" pc="34" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named roles</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" primary="true" start="6" end="6" startBytecode="34" endBytecode="34" sourcefile="UsuarioResponse.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java">
+      <Message>At UsuarioResponse.java:[line 6]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="CT_CONSTRUCTOR_THROW" priority="2" rank="16" abbrev="CT" category="BAD_PRACTICE" instanceHash="d21f9e20386bead8e184ec03e5f98c48" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Be wary of letting constructors throw exceptions.</ShortMessage>
+    <LongMessage>Exception thrown in class pe.edu.upeu.sales.seguridad.auth.service.JwtService at new pe.edu.upeu.sales.seguridad.auth.service.JwtService(JwtEncoder, RSAKey, JwtProperties) will leave the constructor. The object under construction remains partially initialized and may be vulnerable to Finalizer attacks.</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.auth.service.JwtService" primary="true" classAnnotationNames="org.springframework.stereotype.Service">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.service.JwtService" start="47" end="100" sourcefile="JwtService.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/service/JwtService.java">
+        <Message>At JwtService.java:[lines 47-100]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.auth.service.JwtService</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.auth.service.JwtService" name="&lt;init&gt;" signature="(Lorg/springframework/security/oauth2/jwt/JwtEncoder;Lcom/nimbusds/jose/jwk/RSAKey;Lpe/edu/upeu/sales/seguridad/config/JwtProperties;)V" isStatic="false" primary="true" classAnnotationNames="org.springframework.stereotype.Service">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.service.JwtService" start="47" end="56" startBytecode="0" endBytecode="184" sourcefile="JwtService.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/service/JwtService.java"/>
+      <Message>In method new pe.edu.upeu.sales.seguridad.auth.service.JwtService(JwtEncoder, RSAKey, JwtProperties)</Message>
+    </Method>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.service.JwtService" primary="true" start="52" end="52" startBytecode="21" endBytecode="21" sourcefile="JwtService.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/service/JwtService.java">
+      <Message>At JwtService.java:[line 52]</Message>
+    </SourceLine>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.auth.service.JwtService" start="52" end="52" startBytecode="21" endBytecode="21" sourcefile="JwtService.java" sourcepath="pe/edu/upeu/sales/seguridad/auth/service/JwtService.java">
+      <Message>At JwtService.java:[line 52]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="b94fc465b642b6276f23bf108a8d5068" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>new pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler(ObjectMapper) may expose internal representation by storing an externally mutable object into JsonAccessDeniedHandler.objectMapper</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler" start="20" end="33" sourcefile="JsonAccessDeniedHandler.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JsonAccessDeniedHandler.java">
+        <Message>At JsonAccessDeniedHandler.java:[lines 20-33]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler" name="&lt;init&gt;" signature="(Ltools/jackson/databind/ObjectMapper;)V" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler" start="20" end="20" startBytecode="0" endBytecode="80" sourcefile="JsonAccessDeniedHandler.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JsonAccessDeniedHandler.java"/>
+      <Message>In method new pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler(ObjectMapper)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler" name="objectMapper" signature="Ltools/jackson/databind/ObjectMapper;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler" sourcefile="JsonAccessDeniedHandler.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JsonAccessDeniedHandler.java">
+        <Message>In JsonAccessDeniedHandler.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler.objectMapper</Message>
+    </Field>
+    <LocalVariable name="objectMapper" register="1" pc="17" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named objectMapper</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler" primary="true" start="20" end="20" startBytecode="17" endBytecode="17" sourcefile="JsonAccessDeniedHandler.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JsonAccessDeniedHandler.java">
+      <Message>At JsonAccessDeniedHandler.java:[line 20]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="fc671242b2b7eaf7028c7105355d7b12" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>new pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint(ObjectMapper) may expose internal representation by storing an externally mutable object into JsonAuthenticationEntryPoint.objectMapper</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint" start="21" end="34" sourcefile="JsonAuthenticationEntryPoint.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JsonAuthenticationEntryPoint.java">
+        <Message>At JsonAuthenticationEntryPoint.java:[lines 21-34]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint" name="&lt;init&gt;" signature="(Ltools/jackson/databind/ObjectMapper;)V" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint" start="21" end="21" startBytecode="0" endBytecode="80" sourcefile="JsonAuthenticationEntryPoint.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JsonAuthenticationEntryPoint.java"/>
+      <Message>In method new pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint(ObjectMapper)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint" name="objectMapper" signature="Ltools/jackson/databind/ObjectMapper;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint" sourcefile="JsonAuthenticationEntryPoint.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JsonAuthenticationEntryPoint.java">
+        <Message>In JsonAuthenticationEntryPoint.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint.objectMapper</Message>
+    </Field>
+    <LocalVariable name="objectMapper" register="1" pc="17" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named objectMapper</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint" primary="true" start="21" end="21" startBytecode="17" endBytecode="17" sourcefile="JsonAuthenticationEntryPoint.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JsonAuthenticationEntryPoint.java">
+      <Message>At JsonAuthenticationEntryPoint.java:[line 21]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION" priority="3" rank="19" abbrev="THROWS" category="BAD_PRACTICE" instanceHash="905ad8d21d405ca64cb0c9f57ca7c69e" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Method lists Exception in its throws clause, but it could be more specific.</ShortMessage>
+    <LongMessage>Method lists Exception in its throws clause, but it could be more specific.</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" primary="true" classAnnotationNames="org.springframework.context.annotation.Configuration,org.springframework.boot.context.properties.EnableConfigurationProperties">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" start="36" end="95" sourcefile="JwtKeyConfig.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JwtKeyConfig.java">
+        <Message>At JwtKeyConfig.java:[lines 36-95]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.config.JwtKeyConfig</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" name="jwtDecoder" signature="(Lcom/nimbusds/jose/jwk/RSAKey;Lpe/edu/upeu/sales/seguridad/config/JwtProperties;)Lorg/springframework/security/oauth2/jwt/JwtDecoder;" isStatic="false" primary="true" classAnnotationNames="org.springframework.context.annotation.Configuration,org.springframework.boot.context.properties.EnableConfigurationProperties">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" start="83" end="87" startBytecode="0" endBytecode="144" sourcefile="JwtKeyConfig.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JwtKeyConfig.java"/>
+      <Message>In method pe.edu.upeu.sales.seguridad.config.JwtKeyConfig.jwtDecoder(RSAKey, JwtProperties)</Message>
+    </Method>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" start="83" end="87" startBytecode="0" endBytecode="144" sourcefile="JwtKeyConfig.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JwtKeyConfig.java" synthetic="true">
+      <Message>At JwtKeyConfig.java:[lines 83-87]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION" priority="3" rank="19" abbrev="THROWS" category="BAD_PRACTICE" instanceHash="f489414791e2479662919da108810f6f" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Method lists Exception in its throws clause, but it could be more specific.</ShortMessage>
+    <LongMessage>Method lists Exception in its throws clause, but it could be more specific.</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" primary="true" classAnnotationNames="org.springframework.context.annotation.Configuration,org.springframework.boot.context.properties.EnableConfigurationProperties">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" start="36" end="95" sourcefile="JwtKeyConfig.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JwtKeyConfig.java">
+        <Message>At JwtKeyConfig.java:[lines 36-95]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.config.JwtKeyConfig</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" name="rsaKey" signature="(Lpe/edu/upeu/sales/seguridad/config/JwtProperties;)Lcom/nimbusds/jose/jwk/RSAKey;" isStatic="false" primary="true" classAnnotationNames="org.springframework.context.annotation.Configuration,org.springframework.boot.context.properties.EnableConfigurationProperties">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" start="50" end="64" startBytecode="0" endBytecode="333" sourcefile="JwtKeyConfig.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JwtKeyConfig.java"/>
+      <Message>In method pe.edu.upeu.sales.seguridad.config.JwtKeyConfig.rsaKey(JwtProperties)</Message>
+    </Method>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" start="50" end="64" startBytecode="0" endBytecode="333" sourcefile="JwtKeyConfig.java" sourcepath="pe/edu/upeu/sales/seguridad/config/JwtKeyConfig.java" synthetic="true">
+      <Message>At JwtKeyConfig.java:[lines 50-64]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION" priority="3" rank="19" abbrev="THROWS" category="BAD_PRACTICE" instanceHash="6a6b4b04c60881008449b88355bc93db" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Method lists Exception in its throws clause, but it could be more specific.</ShortMessage>
+    <LongMessage>Method lists Exception in its throws clause, but it could be more specific.</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.config.SecurityConfig" primary="true" classAnnotationNames="org.springframework.context.annotation.Configuration,org.springframework.context.annotation.Import">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.SecurityConfig" start="39" end="123" sourcefile="SecurityConfig.java" sourcepath="pe/edu/upeu/sales/seguridad/config/SecurityConfig.java">
+        <Message>At SecurityConfig.java:[lines 39-123]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.config.SecurityConfig</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.config.SecurityConfig" name="securityFilterChain" signature="(Lorg/springframework/security/config/annotation/web/builders/HttpSecurity;Lorg/springframework/security/oauth2/server/resource/authentication/JwtAuthenticationConverter;Lorg/springframework/security/oauth2/server/resource/web/BearerTokenResolver;Ltools/jackson/databind/ObjectMapper;)Lorg/springframework/security/web/SecurityFilterChain;" isStatic="false" primary="true" classAnnotationNames="org.springframework.context.annotation.Configuration,org.springframework.context.annotation.Import">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.config.SecurityConfig" start="88" end="123" startBytecode="0" endBytecode="225" sourcefile="SecurityConfig.java" sourcepath="pe/edu/upeu/sales/seguridad/config/SecurityConfig.java"/>
+      <Message>In method pe.edu.upeu.sales.seguridad.config.SecurityConfig.securityFilterChain(HttpSecurity, JwtAuthenticationConverter, BearerTokenResolver, ObjectMapper)</Message>
+    </Method>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.config.SecurityConfig" start="88" end="123" startBytecode="0" endBytecode="225" sourcefile="SecurityConfig.java" sourcepath="pe/edu/upeu/sales/seguridad/config/SecurityConfig.java" synthetic="true">
+      <Message>At SecurityConfig.java:[lines 88-123]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="baad97b094ec736336fe756115b19eec" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.seguridad.usuario.entity.Usuario.getRoles() may expose internal representation by returning Usuario.roles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" start="21" end="56" sourcefile="Usuario.java" sourcepath="pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java">
+        <Message>At Usuario.java:[lines 21-56]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.usuario.entity.Usuario</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" name="getRoles" signature="()Ljava/util/Set;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" start="56" end="56" startBytecode="0" endBytecode="46" sourcefile="Usuario.java" sourcepath="pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java"/>
+      <Message>In method pe.edu.upeu.sales.seguridad.usuario.entity.Usuario.getRoles()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" name="roles" signature="Ljava/util/Set;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" sourcefile="Usuario.java" sourcepath="pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java">
+        <Message>In Usuario.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.seguridad.usuario.entity.Usuario.roles</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" primary="true" start="56" end="56" startBytecode="4" endBytecode="4" sourcefile="Usuario.java" sourcepath="pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java">
+      <Message>At Usuario.java:[line 56]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="c0fee8a9c52f0957917cb30d91a615c3" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.seguridad.usuario.entity.Usuario.setRoles(Set) may expose internal representation by storing an externally mutable object into Usuario.roles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" start="21" end="56" sourcefile="Usuario.java" sourcepath="pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java">
+        <Message>At Usuario.java:[lines 21-56]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.seguridad.usuario.entity.Usuario</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" name="setRoles" signature="(Ljava/util/Set;)V" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" start="21" end="21" startBytecode="0" endBytecode="75" sourcefile="Usuario.java" sourcepath="pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java"/>
+      <Message>In method pe.edu.upeu.sales.seguridad.usuario.entity.Usuario.setRoles(Set)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" name="roles" signature="Ljava/util/Set;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" sourcefile="Usuario.java" sourcepath="pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java">
+        <Message>In Usuario.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.seguridad.usuario.entity.Usuario.roles</Message>
+    </Field>
+    <LocalVariable name="roles" register="1" pc="2" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named roles</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" primary="true" start="21" end="21" startBytecode="2" endBytecode="2" sourcefile="Usuario.java" sourcepath="pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java">
+      <Message>At Usuario.java:[line 21]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="68f33a4909a2a86377215144d80b152e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.ventas.venta.dto.VentaReporte.ventas() may expose internal representation by returning VentaReporte.ventas</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" start="10" end="10" sourcefile="VentaReporte.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java">
+        <Message>At VentaReporte.java:[line 10]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.dto.VentaReporte</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" name="ventas" signature="()Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" start="10" end="10" startBytecode="0" endBytecode="46" sourcefile="VentaReporte.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java"/>
+      <Message>In method pe.edu.upeu.sales.ventas.venta.dto.VentaReporte.ventas()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" name="ventas" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" sourcefile="VentaReporte.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java">
+        <Message>In VentaReporte.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.dto.VentaReporte.ventas</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" primary="true" start="10" end="10" startBytecode="4" endBytecode="4" sourcefile="VentaReporte.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java">
+      <Message>At VentaReporte.java:[line 10]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="629ad01b90da4026ea34be8bcbe866a3" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>new pe.edu.upeu.sales.ventas.venta.dto.VentaReporte(LocalDate, LocalDate, VentaAgregado, List) may expose internal representation by storing an externally mutable object into VentaReporte.ventas</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" start="10" end="10" sourcefile="VentaReporte.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java">
+        <Message>At VentaReporte.java:[line 10]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.dto.VentaReporte</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" name="&lt;init&gt;" signature="(Ljava/time/LocalDate;Ljava/time/LocalDate;Lpe/edu/upeu/sales/ventas/venta/dto/VentaAgregado;Ljava/util/List;)V" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" start="10" end="10" startBytecode="0" endBytecode="125" sourcefile="VentaReporte.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java"/>
+      <Message>In method new pe.edu.upeu.sales.ventas.venta.dto.VentaReporte(LocalDate, LocalDate, VentaAgregado, List)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" name="ventas" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" sourcefile="VentaReporte.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java">
+        <Message>In VentaReporte.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.dto.VentaReporte.ventas</Message>
+    </Field>
+    <LocalVariable name="ventas" register="4" pc="22" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named ventas</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" primary="true" start="10" end="10" startBytecode="22" endBytecode="22" sourcefile="VentaReporte.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java">
+      <Message>At VentaReporte.java:[line 10]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="eb50ea13fbcfe253198ed0e395b42417" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.ventas.venta.dto.VentaRequest.detalles() may expose internal representation by returning VentaRequest.detalles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" start="11" end="11" sourcefile="VentaRequest.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java">
+        <Message>At VentaRequest.java:[line 11]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.dto.VentaRequest</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" name="detalles" signature="()Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" start="11" end="11" startBytecode="0" endBytecode="46" sourcefile="VentaRequest.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java"/>
+      <Message>In method pe.edu.upeu.sales.ventas.venta.dto.VentaRequest.detalles()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" name="detalles" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" sourcefile="VentaRequest.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java">
+        <Message>In VentaRequest.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.dto.VentaRequest.detalles</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" primary="true" start="11" end="11" startBytecode="4" endBytecode="4" sourcefile="VentaRequest.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java">
+      <Message>At VentaRequest.java:[line 11]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="8729f1040022cce0c5d5f224d4ddfa80" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>new pe.edu.upeu.sales.ventas.venta.dto.VentaRequest(List) may expose internal representation by storing an externally mutable object into VentaRequest.detalles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" start="11" end="11" sourcefile="VentaRequest.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java">
+        <Message>At VentaRequest.java:[line 11]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.dto.VentaRequest</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" name="&lt;init&gt;" signature="(Ljava/util/List;)V" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" start="11" end="11" startBytecode="0" endBytecode="79" sourcefile="VentaRequest.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java"/>
+      <Message>In method new pe.edu.upeu.sales.ventas.venta.dto.VentaRequest(List)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" name="detalles" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" sourcefile="VentaRequest.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java">
+        <Message>In VentaRequest.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.dto.VentaRequest.detalles</Message>
+    </Field>
+    <LocalVariable name="detalles" register="1" pc="6" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named detalles</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" primary="true" start="11" end="11" startBytecode="6" endBytecode="6" sourcefile="VentaRequest.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java">
+      <Message>At VentaRequest.java:[line 11]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="bc703455ed312d4b72ca799c99ab80d" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.ventas.venta.dto.VentaResponse.detalles() may expose internal representation by returning VentaResponse.detalles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" start="9" end="9" sourcefile="VentaResponse.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java">
+        <Message>At VentaResponse.java:[line 9]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.dto.VentaResponse</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" name="detalles" signature="()Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" start="9" end="9" startBytecode="0" endBytecode="46" sourcefile="VentaResponse.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java"/>
+      <Message>In method pe.edu.upeu.sales.ventas.venta.dto.VentaResponse.detalles()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" name="detalles" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" sourcefile="VentaResponse.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java">
+        <Message>In VentaResponse.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.dto.VentaResponse.detalles</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" primary="true" start="9" end="9" startBytecode="4" endBytecode="4" sourcefile="VentaResponse.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java">
+      <Message>At VentaResponse.java:[line 9]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="e187efd100e1425190caee19dda378d3" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>new pe.edu.upeu.sales.ventas.venta.dto.VentaResponse(Long, LocalDateTime, EstadoVenta, BigDecimal, String, List) may expose internal representation by storing an externally mutable object into VentaResponse.detalles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" start="9" end="9" sourcefile="VentaResponse.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java">
+        <Message>At VentaResponse.java:[line 9]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.dto.VentaResponse</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" name="&lt;init&gt;" signature="(Ljava/lang/Long;Ljava/time/LocalDateTime;Lpe/edu/upeu/sales/ventas/venta/entity/EstadoVenta;Ljava/math/BigDecimal;Ljava/lang/String;Ljava/util/List;)V" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" start="9" end="9" startBytecode="0" endBytecode="157" sourcefile="VentaResponse.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java"/>
+      <Message>In method new pe.edu.upeu.sales.ventas.venta.dto.VentaResponse(Long, LocalDateTime, EstadoVenta, BigDecimal, String, List)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" name="detalles" signature="Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" sourcefile="VentaResponse.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java">
+        <Message>In VentaResponse.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.dto.VentaResponse.detalles</Message>
+    </Field>
+    <LocalVariable name="detalles" register="6" pc="34" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named detalles</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" primary="true" start="9" end="9" startBytecode="34" endBytecode="34" sourcefile="VentaResponse.java" sourcepath="pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java">
+      <Message>At VentaResponse.java:[line 9]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="46b42a0a99f65557af440104c641aa1c" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta.getVenta() may expose internal representation by returning DetalleVenta.venta</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" start="24" end="50" sourcefile="DetalleVenta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java">
+        <Message>At DetalleVenta.java:[lines 24-50]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" name="getVenta" signature="()Lpe/edu/upeu/sales/ventas/venta/entity/Venta;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" start="35" end="35" startBytecode="0" endBytecode="46" sourcefile="DetalleVenta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java"/>
+      <Message>In method pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta.getVenta()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" name="venta" signature="Lpe/edu/upeu/sales/ventas/venta/entity/Venta;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" sourcefile="DetalleVenta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java">
+        <Message>In DetalleVenta.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta.venta</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" primary="true" start="35" end="35" startBytecode="4" endBytecode="4" sourcefile="DetalleVenta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java">
+      <Message>At DetalleVenta.java:[line 35]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="fa2562ad4c427fbb020314257f4669d3" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta.setVenta(Venta) may expose internal representation by storing an externally mutable object into DetalleVenta.venta</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" start="24" end="50" sourcefile="DetalleVenta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java">
+        <Message>At DetalleVenta.java:[lines 24-50]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" name="setVenta" signature="(Lpe/edu/upeu/sales/ventas/venta/entity/Venta;)V" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" start="24" end="24" startBytecode="0" endBytecode="57" sourcefile="DetalleVenta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java"/>
+      <Message>In method pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta.setVenta(Venta)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" name="venta" signature="Lpe/edu/upeu/sales/ventas/venta/entity/Venta;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" sourcefile="DetalleVenta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java">
+        <Message>In DetalleVenta.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta.venta</Message>
+    </Field>
+    <LocalVariable name="venta" register="1" pc="2" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named venta</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" primary="true" start="24" end="24" startBytecode="2" endBytecode="2" sourcefile="DetalleVenta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java">
+      <Message>At DetalleVenta.java:[line 24]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="5211e4b0f91a59f66113a716e93a7e71" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.ventas.venta.entity.Venta.getDetalles() may expose internal representation by returning Venta.detalles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" start="26" end="66" sourcefile="Venta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/Venta.java">
+        <Message>At Venta.java:[lines 26-66]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.entity.Venta</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" name="getDetalles" signature="()Ljava/util/List;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" start="60" end="60" startBytecode="0" endBytecode="46" sourcefile="Venta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/Venta.java"/>
+      <Message>In method pe.edu.upeu.sales.ventas.venta.entity.Venta.getDetalles()</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" name="detalles" signature="Ljava/util/List;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" sourcefile="Venta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/Venta.java">
+        <Message>In Venta.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.entity.Venta.detalles</Message>
+    </Field>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" primary="true" start="60" end="60" startBytecode="4" endBytecode="4" sourcefile="Venta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/Venta.java">
+      <Message>At Venta.java:[line 60]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="914e6948f91e7a81cb635cdbcde0d9d7" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
+    <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
+    <LongMessage>pe.edu.upeu.sales.ventas.venta.entity.Venta.setDetalles(List) may expose internal representation by storing an externally mutable object into Venta.detalles</LongMessage>
+    <Class classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" start="26" end="66" sourcefile="Venta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/Venta.java">
+        <Message>At Venta.java:[lines 26-66]</Message>
+      </SourceLine>
+      <Message>In class pe.edu.upeu.sales.ventas.venta.entity.Venta</Message>
+    </Class>
+    <Method classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" name="setDetalles" signature="(Ljava/util/List;)V" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" start="26" end="26" startBytecode="0" endBytecode="75" sourcefile="Venta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/Venta.java"/>
+      <Message>In method pe.edu.upeu.sales.ventas.venta.entity.Venta.setDetalles(List)</Message>
+    </Method>
+    <Field classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" name="detalles" signature="Ljava/util/List;" isStatic="false" primary="true" classAnnotationNames="jakarta.persistence.Entity,jakarta.persistence.Table">
+      <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" sourcefile="Venta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/Venta.java">
+        <Message>In Venta.java</Message>
+      </SourceLine>
+      <Message>Field pe.edu.upeu.sales.ventas.venta.entity.Venta.detalles</Message>
+    </Field>
+    <LocalVariable name="detalles" register="1" pc="2" role="LOCAL_VARIABLE_NAMED">
+      <Message>Local variable named detalles</Message>
+    </LocalVariable>
+    <SourceLine classname="pe.edu.upeu.sales.ventas.venta.entity.Venta" primary="true" start="26" end="26" startBytecode="2" endBytecode="2" sourcefile="Venta.java" sourcepath="pe/edu/upeu/sales/ventas/venta/entity/Venta.java">
+      <Message>At Venta.java:[line 26]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugCategory category="BAD_PRACTICE">
+    <Description>Bad practice</Description>
+  </BugCategory>
+  <BugCategory category="MALICIOUS_CODE">
+    <Description>Malicious code vulnerability</Description>
+  </BugCategory>
+  <BugPattern type="EI_EXPOSE_REP2" abbrev="EI2" category="MALICIOUS_CODE" cweid="374">
+    <ShortDescription>May expose internal representation by incorporating reference to mutable object</ShortDescription>
+    <Details><![CDATA[
+
+  <p> This code stores a reference to an externally mutable object into the
+  internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Storing a copy of the object is better approach in many situations.</p>
+
+    ]]></Details>
+  </BugPattern>
+  <BugPattern type="EI_EXPOSE_REP" abbrev="EI" category="MALICIOUS_CODE" cweid="374">
+    <ShortDescription>May expose internal representation by returning reference to mutable object</ShortDescription>
+    <Details><![CDATA[
+
+  <p> Returning a reference to a mutable object value stored in one of the object's fields
+  exposes the internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Returning a new copy of the object is better approach in many situations.</p>
+
+    ]]></Details>
+  </BugPattern>
+  <BugPattern type="THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION" abbrev="THROWS" category="BAD_PRACTICE">
+    <ShortDescription>Method lists Exception in its throws clause, but it could be more specific.</ShortDescription>
+    <Details><![CDATA[
+      
+        <p>
+        Method lists Exception in its throws clause.<br>
+
+
+        When declaring a method, the types of exceptions in the throws clause should be the most specific.
+        Therefore, using Exception in the throws clause would force the caller to either use it in its own throws clause, or use it in a try-catch block (when it does not necessarily
+        contain any meaningful information about the thrown exception).<br><br>
+
+        For more information, see the <a href="https://wiki.sei.cmu.edu/confluence/display/java/ERR07-J.+Do+not+throw+RuntimeException%2C+Exception%2C+or+Throwable">SEI CERT ERR07-J rule</a>.
+        </p>
+    ]]></Details>
+  </BugPattern>
+  <BugPattern type="CT_CONSTRUCTOR_THROW" abbrev="CT" category="BAD_PRACTICE">
+    <ShortDescription>Be wary of letting constructors throw exceptions.</ShortDescription>
+    <Details><![CDATA[
+      
+            <p>Classes that throw exceptions in their constructors are vulnerable to Finalizer attacks</p>
+
+            <p>A finalizer attack can be prevented, by declaring the class final, using an empty finalizer declared as final, or by a clever use of a private constructor.</p>
+
+            <p>See <a href="https://wiki.sei.cmu.edu/confluence/display/java/OBJ11-J.+Be+wary+of+letting+constructors+throw+exceptions"><code>SEI CERT Rule OBJ-11</code></a>
+            for more information.
+            </p>
+            
+    ]]></Details>
+  </BugPattern>
+  <BugCode abbrev="CT">
+    <Description>Constructor throws</Description>
+  </BugCode>
+  <BugCode abbrev="EI">
+    <Description>Method returning array may expose internal representation</Description>
+  </BugCode>
+  <BugCode abbrev="THROWS">
+    <Description>Exception throwing related problems</Description>
+  </BugCode>
+  <BugCode abbrev="EI2">
+    <Description>Storing reference to mutable object</Description>
+  </BugCode>
+  <Errors errors="0" missingClasses="0"></Errors>
+  <FindBugsSummary timestamp="Tue, 8 Dec 2026 08:11:51 -0500" total_classes="80" referenced_classes="433" total_bugs="26" total_size="1395" num_packages="30" java_version="21.0.7" vm_version="21.0.7+6-LTS" cpu_seconds="7.22" clock_seconds="1.64" peak_mbytes="472.05" alloc_mbytes="9216.00" gc_seconds="0.01" priority_3="3" priority_2="23">
+    <FileStats path="pe/edu/upeu/sales/CacheConfig.java" bugCount="0" size="29"/>
+    <FileStats path="pe/edu/upeu/sales/CorsConfig.java" bugCount="0" size="12"/>
+    <FileStats path="pe/edu/upeu/sales/HelloController.java" bugCount="0" size="5"/>
+    <FileStats path="pe/edu/upeu/sales/OpenApiConfig.java" bugCount="0" size="15"/>
+    <FileStats path="pe/edu/upeu/sales/SalesBackendApplication.java" bugCount="0" size="6"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/controller/CategoriaController.java" bugCount="0" size="18"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/dto/CategoriaRequest.java" bugCount="0" size="10"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/dto/CategoriaResponse.java" bugCount="0" size="12"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/dto/CategoriaResumen.java" bugCount="0" size="10"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/entity/Categoria.java" bugCount="0" size="16"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/mapper/CategoriaMapper.java" bugCount="0" size="5"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/mapper/CategoriaMapperImpl.java" bugCount="0" size="36"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/repository/CategoriaRepository.java" bugCount="0" size="3"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/service/CategoriaCacheConfig.java" bugCount="0" size="17"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/service/CategoriaService.java" bugCount="0" size="6"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/categoria/service/CategoriaServiceImpl.java" bugCount="0" size="41"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/controller/ProductoController.java" bugCount="0" size="17"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/dto/PaginaResponse.java" bugCount="2" size="23" bugHash="3a7d71705abc247c860dbd4ccf693319"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/dto/ProductoRequest.java" bugCount="0" size="14"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/dto/ProductoResponse.java" bugCount="0" size="16"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/dto/package-info.java" bugCount="0" size="1"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/entity/Producto.java" bugCount="2" size="24" bugHash="2bc24cfb3c343284bd459b0fc4dfac2b"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/mapper/ProductoMapper.java" bugCount="0" size="4"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/mapper/ProductoMapperImpl.java" bugCount="0" size="34"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/repository/ProductoRepository.java" bugCount="0" size="11"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/service/ProductoService.java" bugCount="0" size="11"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/service/ProductoServiceImpl.java" bugCount="0" size="74"/>
+    <FileStats path="pe/edu/upeu/sales/catalogo/producto/service/package-info.java" bugCount="0" size="1"/>
+    <FileStats path="pe/edu/upeu/sales/exception/ConflictException.java" bugCount="0" size="4"/>
+    <FileStats path="pe/edu/upeu/sales/exception/CuerpoError.java" bugCount="0" size="14"/>
+    <FileStats path="pe/edu/upeu/sales/exception/ErroresHttpHandler.java" bugCount="0" size="46"/>
+    <FileStats path="pe/edu/upeu/sales/exception/GlobalExceptionHandler.java" bugCount="0" size="39"/>
+    <FileStats path="pe/edu/upeu/sales/exception/ResourceNotFoundException.java" bugCount="0" size="4"/>
+    <FileStats path="pe/edu/upeu/sales/exception/SolicitudInvalidaException.java" bugCount="0" size="4"/>
+    <FileStats path="pe/edu/upeu/sales/exception/StockInsuficienteException.java" bugCount="0" size="4"/>
+    <FileStats path="pe/edu/upeu/sales/exception/VentaYaAnuladaException.java" bugCount="0" size="4"/>
+    <FileStats path="pe/edu/upeu/sales/filter/CorrelationIdFilter.java" bugCount="0" size="15"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/controller/AuthController.java" bugCount="0" size="12"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/controller/JwksController.java" bugCount="0" size="6"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/dto/LoginRequest.java" bugCount="0" size="10"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/dto/RefreshRequest.java" bugCount="0" size="8"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/dto/RegistroRequest.java" bugCount="2" size="16" bugHash="76d58a60db2f7281bd6e0d58c7095c95"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/dto/TokenResponse.java" bugCount="0" size="16"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/dto/UsuarioResponse.java" bugCount="2" size="18" bugHash="341292bb9c1fec6c001525ee444003d9"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/service/AuthService.java" bugCount="0" size="5"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/service/AuthServiceImpl.java" bugCount="0" size="68"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/auth/service/JwtService.java" bugCount="1" size="42" bugHash="08934f0c1b1f6ff2b7c43a33e06589ba"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/config/AutenticacionConfig.java" bugCount="0" size="7"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/config/JsonAccessDeniedHandler.java" bugCount="1" size="12" bugHash="3a7957770de1216f7f7dcc2f469599dc"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/config/JsonAuthenticationEntryPoint.java" bugCount="1" size="13" bugHash="fda1f36980b6ebb6d3feb8ebe3564c5b"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/config/JwtKeyConfig.java" bugCount="2" size="37" bugHash="5790feb74480dba3a2d406184e2334c5"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/config/JwtProperties.java" bugCount="0" size="17"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/config/RespuestaErrorJson.java" bugCount="0" size="11"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/config/SecurityConfig.java" bugCount="1" size="63" bugHash="a1334baaa2c15fc726bf138119348d0c"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/package-info.java" bugCount="0" size="1"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/usuario/entity/Rol.java" bugCount="0" size="12"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/usuario/entity/Usuario.java" bugCount="2" size="34" bugHash="8657a02f2cd475f381ecc606597bacb6"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/usuario/repository/RolRepository.java" bugCount="0" size="2"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/usuario/repository/UsuarioRepository.java" bugCount="0" size="5"/>
+    <FileStats path="pe/edu/upeu/sales/seguridad/usuario/service/UsuarioDetailsService.java" bugCount="0" size="14"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/package-info.java" bugCount="0" size="1"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/controller/VentaController.java" bugCount="0" size="16"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/dto/DetalleVentaRequest.java" bugCount="0" size="10"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/dto/DetalleVentaResponse.java" bugCount="0" size="16"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/dto/ProductoVendido.java" bugCount="0" size="14"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/dto/VentaAgregado.java" bugCount="0" size="17"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/dto/VentaReporte.java" bugCount="2" size="14" bugHash="210cf7de0520538780c6069fbdb821de"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/dto/VentaRequest.java" bugCount="2" size="8" bugHash="da1c71f25a200deae4bd807d1434893c"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/dto/VentaResponse.java" bugCount="2" size="18" bugHash="101091d0e2c66f5fcc7402477a1fcf67"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/dto/VentaResumen.java" bugCount="0" size="16"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/entity/DetalleVenta.java" bugCount="2" size="32" bugHash="aa9ae88039072373c952892dd207911f"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/entity/EstadoVenta.java" bugCount="0" size="12"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/entity/Venta.java" bugCount="2" size="33" bugHash="ade68cf957c8dbe4a49c0f2264c1f88d"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/mapper/VentaMapper.java" bugCount="0" size="3"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/mapper/VentaMapperImpl.java" bugCount="0" size="43"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/repository/VentaRepository.java" bugCount="0" size="10"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/service/VentaCacheConfig.java" bugCount="0" size="12"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/service/VentaService.java" bugCount="0" size="7"/>
+    <FileStats path="pe/edu/upeu/sales/ventas/venta/service/VentaServiceImpl.java" bugCount="0" size="79"/>
+    <PackageStats package="pe.edu.upeu.sales" total_bugs="0" total_types="6" total_size="67">
+      <ClassStats class="pe.edu.upeu.sales.CacheConfig" sourceFile="CacheConfig.java" interface="false" size="14" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.CacheConfig$1" sourceFile="CacheConfig.java" interface="false" size="15" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.CorsConfig" sourceFile="CorsConfig.java" interface="false" size="12" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.HelloController" sourceFile="HelloController.java" interface="false" size="5" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.OpenApiConfig" sourceFile="OpenApiConfig.java" interface="false" size="15" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.SalesBackendApplication" sourceFile="SalesBackendApplication.java" interface="false" size="6" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.categoria.controller" total_bugs="0" total_types="1" total_size="18">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.controller.CategoriaController" sourceFile="CategoriaController.java" interface="false" size="18" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.categoria.dto" total_bugs="0" total_types="3" total_size="32">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.dto.CategoriaRequest" sourceFile="CategoriaRequest.java" interface="false" size="10" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.dto.CategoriaResponse" sourceFile="CategoriaResponse.java" interface="false" size="12" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.dto.CategoriaResumen" sourceFile="CategoriaResumen.java" interface="false" size="10" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.categoria.entity" total_bugs="0" total_types="1" total_size="16">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.entity.Categoria" sourceFile="Categoria.java" interface="false" size="16" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.categoria.mapper" total_bugs="0" total_types="2" total_size="41">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.mapper.CategoriaMapper" sourceFile="CategoriaMapper.java" interface="true" size="5" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.mapper.CategoriaMapperImpl" sourceFile="CategoriaMapperImpl.java" interface="false" size="36" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.categoria.repository" total_bugs="0" total_types="1" total_size="3">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.repository.CategoriaRepository" sourceFile="CategoriaRepository.java" interface="true" size="3" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.categoria.service" total_bugs="0" total_types="3" total_size="64">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.service.CategoriaCacheConfig" sourceFile="CategoriaCacheConfig.java" interface="false" size="17" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.service.CategoriaService" sourceFile="CategoriaService.java" interface="true" size="6" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.categoria.service.CategoriaServiceImpl" sourceFile="CategoriaServiceImpl.java" interface="false" size="41" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.producto.controller" total_bugs="0" total_types="1" total_size="17">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.controller.ProductoController" sourceFile="ProductoController.java" interface="false" size="17" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.producto.dto" total_bugs="2" total_types="4" total_size="54" priority_2="2">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.dto.PaginaResponse" sourceFile="PaginaResponse.java" interface="false" size="23" bugs="2" priority_2="2"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.dto.ProductoRequest" sourceFile="ProductoRequest.java" interface="false" size="14" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.dto.ProductoResponse" sourceFile="ProductoResponse.java" interface="false" size="16" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.dto.package-info" sourceFile="package-info.java" interface="true" size="1" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.producto.entity" total_bugs="2" total_types="1" total_size="24" priority_2="2">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.entity.Producto" sourceFile="Producto.java" interface="false" size="24" bugs="2" priority_2="2"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.producto.mapper" total_bugs="0" total_types="2" total_size="38">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.mapper.ProductoMapper" sourceFile="ProductoMapper.java" interface="true" size="4" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.mapper.ProductoMapperImpl" sourceFile="ProductoMapperImpl.java" interface="false" size="34" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.producto.repository" total_bugs="0" total_types="1" total_size="11">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.repository.ProductoRepository" sourceFile="ProductoRepository.java" interface="true" size="11" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.catalogo.producto.service" total_bugs="0" total_types="3" total_size="86">
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.service.ProductoService" sourceFile="ProductoService.java" interface="true" size="11" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.service.ProductoServiceImpl" sourceFile="ProductoServiceImpl.java" interface="false" size="74" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.catalogo.producto.service.package-info" sourceFile="package-info.java" interface="true" size="1" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.exception" total_bugs="0" total_types="8" total_size="119">
+      <ClassStats class="pe.edu.upeu.sales.exception.ConflictException" sourceFile="ConflictException.java" interface="false" size="4" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.exception.CuerpoError" sourceFile="CuerpoError.java" interface="false" size="14" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.exception.ErroresHttpHandler" sourceFile="ErroresHttpHandler.java" interface="false" size="46" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.exception.GlobalExceptionHandler" sourceFile="GlobalExceptionHandler.java" interface="false" size="39" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.exception.ResourceNotFoundException" sourceFile="ResourceNotFoundException.java" interface="false" size="4" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.exception.SolicitudInvalidaException" sourceFile="SolicitudInvalidaException.java" interface="false" size="4" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.exception.StockInsuficienteException" sourceFile="StockInsuficienteException.java" interface="false" size="4" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.exception.VentaYaAnuladaException" sourceFile="VentaYaAnuladaException.java" interface="false" size="4" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.filter" total_bugs="0" total_types="1" total_size="15">
+      <ClassStats class="pe.edu.upeu.sales.filter.CorrelationIdFilter" sourceFile="CorrelationIdFilter.java" interface="false" size="15" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.seguridad" total_bugs="0" total_types="1" total_size="1">
+      <ClassStats class="pe.edu.upeu.sales.seguridad.package-info" sourceFile="package-info.java" interface="true" size="1" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.seguridad.auth.controller" total_bugs="0" total_types="2" total_size="18">
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.controller.AuthController" sourceFile="AuthController.java" interface="false" size="12" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.controller.JwksController" sourceFile="JwksController.java" interface="false" size="6" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.seguridad.auth.dto" total_bugs="4" total_types="5" total_size="68" priority_2="4">
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.dto.LoginRequest" sourceFile="LoginRequest.java" interface="false" size="10" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.dto.RefreshRequest" sourceFile="RefreshRequest.java" interface="false" size="8" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.dto.RegistroRequest" sourceFile="RegistroRequest.java" interface="false" size="16" bugs="2" priority_2="2"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.dto.TokenResponse" sourceFile="TokenResponse.java" interface="false" size="16" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.dto.UsuarioResponse" sourceFile="UsuarioResponse.java" interface="false" size="18" bugs="2" priority_2="2"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.seguridad.auth.service" total_bugs="1" total_types="3" total_size="115" priority_2="1">
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.service.AuthService" sourceFile="AuthService.java" interface="true" size="5" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.service.AuthServiceImpl" sourceFile="AuthServiceImpl.java" interface="false" size="68" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.auth.service.JwtService" sourceFile="JwtService.java" interface="false" size="42" bugs="1" priority_2="1"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.seguridad.config" total_bugs="5" total_types="7" total_size="160" priority_3="3" priority_2="2">
+      <ClassStats class="pe.edu.upeu.sales.seguridad.config.AutenticacionConfig" sourceFile="AutenticacionConfig.java" interface="false" size="7" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.config.JsonAccessDeniedHandler" sourceFile="JsonAccessDeniedHandler.java" interface="false" size="12" bugs="1" priority_2="1"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.config.JsonAuthenticationEntryPoint" sourceFile="JsonAuthenticationEntryPoint.java" interface="false" size="13" bugs="1" priority_2="1"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.config.JwtKeyConfig" sourceFile="JwtKeyConfig.java" interface="false" size="37" bugs="2" priority_3="2"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.config.JwtProperties" sourceFile="JwtProperties.java" interface="false" size="17" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.config.RespuestaErrorJson" sourceFile="RespuestaErrorJson.java" interface="false" size="11" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.config.SecurityConfig" sourceFile="SecurityConfig.java" interface="false" size="63" bugs="1" priority_3="1"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.seguridad.usuario.entity" total_bugs="2" total_types="2" total_size="46" priority_2="2">
+      <ClassStats class="pe.edu.upeu.sales.seguridad.usuario.entity.Rol" sourceFile="Rol.java" interface="false" size="12" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.usuario.entity.Usuario" sourceFile="Usuario.java" interface="false" size="34" bugs="2" priority_2="2"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.seguridad.usuario.repository" total_bugs="0" total_types="2" total_size="7">
+      <ClassStats class="pe.edu.upeu.sales.seguridad.usuario.repository.RolRepository" sourceFile="RolRepository.java" interface="true" size="2" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.seguridad.usuario.repository.UsuarioRepository" sourceFile="UsuarioRepository.java" interface="true" size="5" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.seguridad.usuario.service" total_bugs="0" total_types="1" total_size="14">
+      <ClassStats class="pe.edu.upeu.sales.seguridad.usuario.service.UsuarioDetailsService" sourceFile="UsuarioDetailsService.java" interface="false" size="14" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.ventas" total_bugs="0" total_types="1" total_size="1">
+      <ClassStats class="pe.edu.upeu.sales.ventas.package-info" sourceFile="package-info.java" interface="true" size="1" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.ventas.venta.controller" total_bugs="0" total_types="1" total_size="16">
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.controller.VentaController" sourceFile="VentaController.java" interface="false" size="16" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.ventas.venta.dto" total_bugs="6" total_types="8" total_size="113" priority_2="6">
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.dto.DetalleVentaRequest" sourceFile="DetalleVentaRequest.java" interface="false" size="10" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.dto.DetalleVentaResponse" sourceFile="DetalleVentaResponse.java" interface="false" size="16" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.dto.ProductoVendido" sourceFile="ProductoVendido.java" interface="false" size="14" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.dto.VentaAgregado" sourceFile="VentaAgregado.java" interface="false" size="17" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.dto.VentaReporte" sourceFile="VentaReporte.java" interface="false" size="14" bugs="2" priority_2="2"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.dto.VentaRequest" sourceFile="VentaRequest.java" interface="false" size="8" bugs="2" priority_2="2"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.dto.VentaResponse" sourceFile="VentaResponse.java" interface="false" size="18" bugs="2" priority_2="2"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.dto.VentaResumen" sourceFile="VentaResumen.java" interface="false" size="16" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.ventas.venta.entity" total_bugs="4" total_types="3" total_size="77" priority_2="4">
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.entity.DetalleVenta" sourceFile="DetalleVenta.java" interface="false" size="32" bugs="2" priority_2="2"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.entity.EstadoVenta" sourceFile="EstadoVenta.java" interface="false" size="12" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.entity.Venta" sourceFile="Venta.java" interface="false" size="33" bugs="2" priority_2="2"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.ventas.venta.mapper" total_bugs="0" total_types="2" total_size="46">
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.mapper.VentaMapper" sourceFile="VentaMapper.java" interface="true" size="3" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.mapper.VentaMapperImpl" sourceFile="VentaMapperImpl.java" interface="false" size="43" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.ventas.venta.repository" total_bugs="0" total_types="1" total_size="10">
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.repository.VentaRepository" sourceFile="VentaRepository.java" interface="true" size="10" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="pe.edu.upeu.sales.ventas.venta.service" total_bugs="0" total_types="3" total_size="98">
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.service.VentaCacheConfig" sourceFile="VentaCacheConfig.java" interface="false" size="12" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.service.VentaService" sourceFile="VentaService.java" interface="true" size="7" bugs="0"/>
+      <ClassStats class="pe.edu.upeu.sales.ventas.venta.service.VentaServiceImpl" sourceFile="VentaServiceImpl.java" interface="false" size="79" bugs="0"/>
+    </PackageStats>
+    <FindBugsProfile>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="246" invocations="2092" avgMicrosecondsPerInvocation="117" maxMicrosecondsPerInvocation="6229" standardDeviationMicrosecondsPerInvocation="298"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="87" invocations="433" avgMicrosecondsPerInvocation="203" maxMicrosecondsPerInvocation="5913" standardDeviationMicrosecondsPerInvocation="568"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="78" invocations="2106" avgMicrosecondsPerInvocation="37" maxMicrosecondsPerInvocation="1466" standardDeviationMicrosecondsPerInvocation="44"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="78" invocations="433" avgMicrosecondsPerInvocation="180" maxMicrosecondsPerInvocation="6955" standardDeviationMicrosecondsPerInvocation="490"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="44" invocations="825" avgMicrosecondsPerInvocation="53" maxMicrosecondsPerInvocation="1360" standardDeviationMicrosecondsPerInvocation="119"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="37" invocations="622" avgMicrosecondsPerInvocation="60" maxMicrosecondsPerInvocation="3945" standardDeviationMicrosecondsPerInvocation="193"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="32" invocations="422" avgMicrosecondsPerInvocation="77" maxMicrosecondsPerInvocation="7025" standardDeviationMicrosecondsPerInvocation="377"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="32" invocations="433" avgMicrosecondsPerInvocation="73" maxMicrosecondsPerInvocation="3271" standardDeviationMicrosecondsPerInvocation="226"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="31" invocations="422" avgMicrosecondsPerInvocation="73" maxMicrosecondsPerInvocation="1761" standardDeviationMicrosecondsPerInvocation="128"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="30" invocations="422" avgMicrosecondsPerInvocation="73" maxMicrosecondsPerInvocation="4183" standardDeviationMicrosecondsPerInvocation="224"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="28" invocations="419" avgMicrosecondsPerInvocation="69" maxMicrosecondsPerInvocation="925" standardDeviationMicrosecondsPerInvocation="105"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="27" invocations="80" avgMicrosecondsPerInvocation="348" maxMicrosecondsPerInvocation="15224" standardDeviationMicrosecondsPerInvocation="1689"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="27" invocations="433" avgMicrosecondsPerInvocation="64" maxMicrosecondsPerInvocation="3461" standardDeviationMicrosecondsPerInvocation="251"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="25" invocations="433" avgMicrosecondsPerInvocation="59" maxMicrosecondsPerInvocation="7533" standardDeviationMicrosecondsPerInvocation="399"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="25" invocations="477" avgMicrosecondsPerInvocation="53" maxMicrosecondsPerInvocation="2710" standardDeviationMicrosecondsPerInvocation="132"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="24" invocations="422" avgMicrosecondsPerInvocation="56" maxMicrosecondsPerInvocation="1012" standardDeviationMicrosecondsPerInvocation="90"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="23" invocations="477" avgMicrosecondsPerInvocation="48" maxMicrosecondsPerInvocation="9144" standardDeviationMicrosecondsPerInvocation="422"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="22" invocations="2020" avgMicrosecondsPerInvocation="11" maxMicrosecondsPerInvocation="293" standardDeviationMicrosecondsPerInvocation="23"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="21" invocations="433" avgMicrosecondsPerInvocation="49" maxMicrosecondsPerInvocation="1528" standardDeviationMicrosecondsPerInvocation="126"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="21" invocations="433" avgMicrosecondsPerInvocation="49" maxMicrosecondsPerInvocation="3032" standardDeviationMicrosecondsPerInvocation="188"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="16" invocations="433" avgMicrosecondsPerInvocation="38" maxMicrosecondsPerInvocation="2760" standardDeviationMicrosecondsPerInvocation="167"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="14" invocations="220" avgMicrosecondsPerInvocation="65" maxMicrosecondsPerInvocation="753" standardDeviationMicrosecondsPerInvocation="81"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="13" invocations="433" avgMicrosecondsPerInvocation="32" maxMicrosecondsPerInvocation="859" standardDeviationMicrosecondsPerInvocation="89"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="11" invocations="80" avgMicrosecondsPerInvocation="145" maxMicrosecondsPerInvocation="1234" standardDeviationMicrosecondsPerInvocation="186"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.impl.ZipCodeBaseFactory" totalMilliseconds="11" invocations="198" avgMicrosecondsPerInvocation="57" maxMicrosecondsPerInvocation="811" standardDeviationMicrosecondsPerInvocation="67"/>
+    </FindBugsProfile>
+  </FindBugsSummary>
+  <ClassFeatures></ClassFeatures>
+  <History></History>
+</BugCollection>

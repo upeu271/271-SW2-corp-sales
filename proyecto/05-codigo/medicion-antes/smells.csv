@@ -1,0 +1,12 @@
+id,tipo,ubicacion,metrica,valor,umbral,herramienta
+CS-01,Alto acoplamiento,AuthServiceImpl,CBO,24,> 20,CK
+CS-02,Alto acoplamiento,GlobalExceptionHandler,CBO,26,> 20,CK
+CS-03,Alto acoplamiento,ProductoController,CBO,25,> 20,CK
+CS-04,Alto acoplamiento,ProductoServiceImpl,CBO,21,> 20,CK
+CS-05,Alto acoplamiento,VentaController,CBO,26,> 20,CK
+CS-06,Alto acoplamiento,VentaServiceImpl,CBO,26,> 20,CK
+CS-07,Baja cohesión,GlobalExceptionHandler,LCOM (pares de métodos sin atributos en común),136,> 50,CK
+CS-08,Clase grande,GlobalExceptionHandler,WMC,26,> 20,CK
+CS-09,Código duplicado,GlobalExceptionHandler:231-237 y RespuestaErrorJson:25-31,tokens repetidos,75,>= 50,CPD
+CS-10,Método largo,AuthServiceImpl.registrar(RegistroRequest),líneas del método,24,> 20,CK
+CS-11,Método largo,"VentaServiceImpl.crear(VentaRequest, String)",líneas del método,24,> 20,CK
