@@ -21,6 +21,11 @@
 | Mantenibilidad | 19.3 % | **9.54** | Excelente | no |
 | **Calidad global (ponderada)** | 100 % | **6.05** | **Mínimamente aceptable** | |
 
+> **¿El veto cambió algún número?** No. En las dos características vetadas el promedio ya quedó por debajo del tope de 6.9
+> (5.00 y 3.33), así que el resultado es igual con veto y sin veto. El veto se activa (columna «sí») porque la condición se cumple,
+> pero solo **recorta** cuando el resto de subcaracterísticas sube el promedio por encima de 6.9: por ejemplo, si Seguridad tuviera
+> más subcaracterísticas medidas y todas excelentes. Es una protección para el futuro del modelo, no un ajuste de este resultado.
+
 ```mermaid
 xychart-beta
     title "Puntaje por característica (0 a 10)"
@@ -53,7 +58,7 @@ xychart-beta
 | Mantenibilidad | 9.45 | **9.54** |
 | Calidad global | 6.04 | **6.05** |
 
-La refactorización mejoró lo que podía mejorar (cuatro smells menos, cero duplicación) y casi no movió la calidad global.
+La refactorización mejoró lo que podía mejorar (cinco smells menos, de 11 a 6, y cero duplicación) y casi no movió la calidad global.
 **Los problemas que importan para la segunda tienda no están en la estructura del código**, sino en una regla de negocio
 (concurrencia), en el manejo de secretos y en la trazabilidad de las anulaciones. Eso no lo arregla una refactorización:
 requiere cambios de comportamiento con sus propias pruebas.
