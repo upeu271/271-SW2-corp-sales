@@ -62,16 +62,20 @@ gantt
     T-02 Métricas y aseguramiento :t2, after t1, 7d
     T-03 Enunciado y plan        :t3, after t2, 7d
     T-04 Proceso SI y Charter    :t4, after t3, 7d
+    T-05 Sustentación U1         :t5, after t4, 7d
     E-01 Charter sustentado      :milestone, 2027-04-12, 0d
     section Unidad II · Producto
     T-06 a T-09 Evaluación 25010 :t6, 2027-04-19, 28d
+    T-10 Control de avance U2    :t10, after t6, 7d
     E-02 Evaluación de calidad   :milestone, 2027-05-17, 0d
     section Unidad III · Auditoría
     T-11 Mapeo CMMI              :t11, 2027-05-24, 7d
     T-12 a T-14 Checklists       :t12, after t11, 21d
     E-03 Checklists              :milestone, 2027-06-20, 0d
     T-15 Hallazgos               :t15, 2027-06-21, 7d
-    E-05 Informe y sustentación  :milestone, 2027-06-28, 0d
+    E-04 Hallazgos y plan        :milestone, 2027-06-24, 0d
+    T-16 Informe final           :t16, 2027-06-28, 3d
+    E-05 Informe y sustentación  :milestone, 2027-06-30, 0d
 ```
 
 ## 4. Recursos
@@ -91,6 +95,8 @@ gantt
 | Trabajo autónomo | 5 personas × 1 h × 16 semanas | 80 |
 | Trabajo de equipo fuera de clase | 5 personas × 2 h × 16 semanas | 160 |
 | **Total** | | **400** |
+
+Cada tarea se planifica con **25 horas-persona** (400 h / 16 tareas); el registro de seguimiento compara contra esa cifra.
 
 No hay costo monetario: el proyecto es académico y las herramientas son libres.
 
@@ -119,3 +125,5 @@ el 30/06/2027 (semana 16). La aceptación se registra en un acta firmada por la 
 ## 9. Seguimiento
 
 El avance se registra cada semana en el [registro de seguimiento](registro-seguimiento.csv) (PM.2 Ejecución del plan y PM.3 Evaluación y control).
+
+**Criterio de control (PM.3):** si la desviación **acumulada** del esfuerzo supera el **10 %** de las horas planificadas a la fecha, o un entregable se atrasa más de una semana, la gerente del proyecto replanifica con el equipo y lo comunica a la patrocinadora. Por debajo de ese umbral se registra la causa y se mantiene el plan.
